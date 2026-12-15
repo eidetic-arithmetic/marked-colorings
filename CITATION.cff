@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use these results or their formalization, please cite the paper."
+title: "Marked colorings"
+type: software
+authors:
+  - family-names: Etz
+    given-names: Nick
+  - family-names: Gray
+    given-names: Jason
+version: "1.0"
+preferred-citation:
+  type: manuscript
+  title: "Superexponential denominators of fractional chromatic numbers"
+  authors:
+    - family-names: Etz
+      given-names: Nick
+    - family-names: Gray
+      given-names: Jason
+  year: 2026

@@ -1,0 +1,109 @@
+# Lean 4 axiom audit — fractional chromatic denominators
+# Toolchain: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+# Mathlib: v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+# Date (UTC): 2026-12-10T19:41:50Z
+# Command: lake build && lake env lean Audit.lean
+# Zero sorry, zero native_decide, zero custom axioms, zero hypotheses. Build is warning-free except Mathlib's module-system import notices.
+# theorem_A / theorem_A' / theorem_B / theorem_C (Paper.lean): the paper's headline Theorems A, A′, B, C as single declarations; A bundles one_edge17, upper_bound_half, increase_ge', log_sd_theta, smallest_increase; A′ derives the one-edge statement for exact_mass6's graph from the veto lemma; B bundles the realization theorem for Realize.graph (chi_eq, deg, deg_join, opt_sound, opt_complete, int_complete, size 6(5 + 116n + 5J)); C is markuniversal.
+# one_edge_free: for N ≥ 3030, r = 2^h the largest power of two with 1908 r + 1122 ≤ N (so N < 3816 r + 1122): χ_f(G) = 6 < χ_f(G + e) ≤ 6 + 1/(4 r^r) on N vertices, every denominator ≥ 4 r^r.
+# one_edge17: the same with Δ(G + e) ≤ 17, for N ≥ 15990 and 10152 r + 5838 ≤ N < 20304 r + 5838.
+# log_sd_theta / smallest_increase (Asymptotic.lean): the Θ forms of Theorem A without a definition of sd: N log N / 81216 ≤ log q for every denominator q of some graph with Δ ≤ 17 (N ≥ 40608²), log q ≤ ½ N log N for some denominator of every graph; positive changes ≥ exp(-N log N), some one-edge change ≤ exp(-N log N / 81216).
+# keyCard6 / keyCard17: at most 318 r + 187 (unsplit) and 1692 r + 973 (split, Δ ≤ 17) tables, using the reduced Tseitin CNF split into three- and two-literal clauses (Circuit.sat2_iff_eqns; WalshCircuit.card_Cl52, card_Cl2712: 5|Cl3| + 2|Cl2| ≤ 256 r + 133 and 27|Cl3| + 12|Cl2| ≤ 1440 r + 759), the two-literal clauses realized by the two-vertex gadget of Signal.lean (gadget2_sound, gadget2_complete).
+# markuniversal: χ_f(G) = 6, Δ ≤ 17, marks of two vertices, at most 800000 (|R|+1)(L+1)(m+3)² vertices with L the bit length (binary program, Binary.lean); integral optimal colorings at scale s hit exactly sP ∩ ℤ^m, real optimal ones exactly P.
+# semifreq: bounded monoids are finitely generated iff they are degree-and-count monoids of integral optimal colorings (two-vertex marks, each B_i disjoint from A₀).
+# nRise6_theta: vertex count of a rise from 6 with Δ ≤ 17 is Θ(log k / log log k).
+# exact_mass6: every optimal coloring of the graph of Theorem A′ (at most 10152 r + 5838 vertices) gives the marked event mass exactly 1/(4 r^r).
+# Carry.iff / binProg_sound / binProg_complete: the binary carry chain and the polytope program in binary used by markuniversal.
+# ratio_test: the shared ratio test (Lemma 3.1), used by Rational.exists_better_aux and Poly.ratio.
+# row_eq / SymProg.sound: the shared row device (Lemma 4.2) and symbolic count programs, used by WalshCircuit.forced and Count.circ_sound.
+# Realize.*: the realization theorem (Theorem 4.3); keyCard17/keyCard6 (Theorem A′) and Universal (Theorem C) are instances. SymProg.complete / walsh_sol: the Walsh rows as a symbolic count program.
+# circuit_universal: Theorem B, E(F(G)) = 2·(observation set) for every quota circuit with a quota-meeting distribution.
+# Brooks.brooks / chi_gap / rise_needs_degree: Brooks' theorem (Lovász's proof) and the degree gap, Lemma 9.1: a rise from 6 into (6,7) needs Δ ≥ 7.
+# Hadamard: abs_det_le_prod_norm, det_sq_le_of_zero_one; fracChromaticNumber_eq_div' (q ≤ N! and q² ≤ N^N), upper_bound_half (log sd(N) ≤ ½ N log N), increase_ge' (differences ≥ N^{-N}), rise6_vertex_lower_sq; theorem_A and nRise6_theta use them.
+# Signal: gadget2_sound / gadget2_complete: the two-vertex gadget for two-literal clauses (only propext).
+'FracDenom.theorem_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.log_sd_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.smallest_increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.log_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.theorem_A'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.theorem_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.theorem_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.markuniversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.semifreq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Poly.ratComb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.solMonoid_fg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.exact_mass6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.one_edge_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.one_edge17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.keyCard6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.ratio_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.row_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.SymProg.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.SymProg.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Realize.opt_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Realize.opt_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Realize.int_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Realize.chi_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.circuit_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Brooks.brooks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.chi_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.rise_needs_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.abs_det_le_prod_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.det_sq_le_of_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.fracChromaticNumber_eq_div'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.upper_bound_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.increase_ge'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.rise6_vertex_lower_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Realize.deg_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Realize.card_Vtx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.WalshCircuit.walsh_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Circuit.sat'_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.WalshCircuit.card_Cl'_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Circuit.sat2_iff_eqns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.WalshCircuit.card_Cl52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.WalshCircuit.card_Cl2712' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Signal.gadget2_sound' depends on axioms: [propext]
+'FracDenom.Signal.gadget2_complete' depends on axioms: [propext]
+'FracDenom.Signal.sat_of_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Signal.colOf_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.keyCard17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Count.binProg_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Count.binProg_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Universal.card_Vtx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Carry.iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Carry.linear_eq_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Count.circ_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Count.circ_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.LabeledSystem.alloc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Palette6.family6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.nRise6_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.degree_split6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.LabeledSystem.neighbor_split_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Palette6.trials6_of_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Palette6.feasible6_of_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.LabeledSystem.degree_split_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.LabeledSystem.feasible_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.LabeledSystem.feasible_unsplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.exists_one_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.fracChromaticNumber_eq_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.fracChromaticRational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.exists_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.card_le_fracChromaticNumber_of_isClique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.fracChromaticNumber_joinAB_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.lt_fracChromaticNumber_joinAB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.denom_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.fracChromaticNumber_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.TableSystem.fracChromaticNumber_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.TableSystem.balanced_of_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.TableSystem.eventMass_eq_of_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.LabeledSystem.feasible_of_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.LabeledSystem.balanced_of_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.LabeledSystem.eventProb_liftLab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Walsh.W_mul_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Walsh.walsh_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Walsh.walsh_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.Circuit.eq_of_eqns' depends on axioms: [Quot.sound]
+'FracDenom.WalshCircuit.eq_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.WalshCircuit.card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.WalshCircuit.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FracDenom.WalshCircuit.trials_exist' depends on axioms: [propext, Classical.choice, Quot.sound]

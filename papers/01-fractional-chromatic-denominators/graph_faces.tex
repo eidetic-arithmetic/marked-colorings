@@ -1,0 +1,660 @@
+\section{Introduction}\label{intro}
+Given a Boolean circuit with jointly realizable wire frequencies in $\{0,\tfrac12,1\}$, we construct a graph whose optimal fractional colorings recover, through marked events, exactly twice the attainable vectors of wire probabilities (Theorem~\ref{mainB}). The construction connects three kinds of object: the optimal faces of fractional-coloring linear programs, probability distributions on the evaluations of Boolean circuits, and the lattice points of rational polytopes. We give two applications. The first settles the order of growth of the largest denominator of a fractional chromatic number (Theorems~\ref{numdenom} and~\ref{scale}). The second, a corollary of Theorem~\ref{mainB}, represents every nonempty rational polytope in the unit cube, together with the lattice points of its dilations, as a linear projection of the optimal face of a single bounded-degree graph (Theorem~\ref{markuniversal}).
+
+\subsection{The denominator problem}
+For a finite simple graph $G$ let $\mathcal I(G)$ be its independent sets. A fractional coloring is a vector $\lambda\ge0$ indexed by $\mathcal I(G)$ with $\sum_{I\ni v}\lambda_I\ge1$ at every vertex $v$; its weight is $\sum_I\lambda_I$. The least weight is the fractional chromatic number $\cf(G)$. It is the optimum of a linear program over the independent sets, so it is attained and rational, and the colorings of weight $\cf(G)$ are called optimal; see \cite{SU} for the theory of fractional colorings and \cite{GLS} for its polyhedral setting through the stable-set polytope. Let $\sd(N)$ be the largest reduced denominator of $\cf(G)$ over graphs $G$ on $N$ vertices. Throughout, $\Delta(G)$ is the maximum degree of $G$ and $\lfloor\cdot\rfloor$ the integer part.
+
+Erd\H{o}s asked (see \cite{Bonamy,XZ}) whether $\cf(G)$ always has a denominator at most the number of vertices. Chv\'atal, Garey and Johnson \cite{CGJ} answered this in the negative with a superpolynomial lower bound on $\sd(N)$. They also proved $\sd(N)\le N^{N/2}$ by Cramer's rule and Hadamard's inequality, and Alon, Tuza and Voigt \cite{ATV} sharpened the upper bound to $2^{-N}(N+1)^{(N+1)/2}$. The first exponential lower bound is due to Fisher \cite{Denom}, who iterated the Mycielski construction using the formula of Larsen, Propp and Ullman \cite{LPU}. Bonamy, Hylasov\'a, Kaiser and Sereni \cite{Bonamy} proved $\sd(N)\ge2^{N/2}$, and Xu and Zhu \cite{XZ} improved this to $\limsup_N\sd(N)^{1/N}\ge3^{1/3}$ while lowering the upper bound by a lower-order factor. So far $\log\sd(N)$ was known to lie between a linear function of $N$ and $(\frac12+o(1))N\log N$.
+
+\begin{mainthm}\label{numdenom}
+$\log\sd(N)=\Theta(N\log N)$, and the smallest positive change of $\cf$ caused by adding one edge to a graph on $N$ vertices is $\exp(-\Theta(N\log N))$. The lower bound on $\sd(N)$ and the upper bound on the change are attained by adding one edge to a graph with $\cf=6$ and maximum degree at most $17$.
+\end{mainthm}
+
+\paragraph{Constants.} The upper bound $\log\sd(N)\le\frac12N\log N$, and with it the lower bound $N^{-N}$ on every positive change, is Hadamard's inequality, as in \cite{CGJ} (Lemma~\ref{rational}); \cite{ATV,XZ} sharpen it by lower-order factors. Proposition~\ref{explicit} gives the lower bound with explicit constants:
+\[
+ \Bigl(\tfrac1{3816}-o(1)\Bigr)N\log N\;\le\;\log\sd(N),
+\]
+and $\frac1{20304}$ in place of $\frac1{3816}$ among graphs of maximum degree at most $17$. These constants come from the vertex counts $1908r+1122$ and $10152r+5838$ in Theorem~\ref{scale}, and we have made no attempt to optimize them. Theorem~\ref{numdenom} therefore settles the order of $\log\sd(N)$ but not its leading constant, and whether $\log\sd(N)/(N\log N)$ converges remains open. The theorem is purely asymptotic. For practical values of $N$, the earlier exponential constructions give larger lower bounds.
+
+\paragraph{Compulsory events.} The proof rests on controlling which joint frequencies the optimal colorings of a graph are forced to carry. For disjoint vertex sets $A,B$ and a fractional coloring $\lambda$ let
+\[
+  E_{A,B}(\lambda)\;=\sum_{I\cap A\ne\varnothing\ne I\cap B}\lambda_I
+\]
+be the mass of the event that a color class meets both $A$ and $B$. Write $F(G)$ for the set of optimal fractional colorings, which is a polytope, the optimal face of the linear program. Call the event \emph{compulsory} if $E_{A,B}$ is positive on all of $F(G)$. Joining every vertex of $A$ to every vertex of $B$ forbids the event. If it is compulsory, this raises $\cf$ strictly, and by at most the least mass of the event over $F(G)$ (Lemma~\ref{veto}). The added edges can then be inserted one at a time. So a graph on few vertices with a compulsory event of tiny mass yields a tiny one-edge increase of $\cf$, and with it a large denominator. Ill-conditioning alone would not suffice: a linear program can have optimal solutions with large denominators and still a simple optimal value. What matters here is that the whole optimal face carries one prescribed event of tiny mass, so that forbidding the event moves the optimal value itself. The following theorem provides such graphs, with an event whose mass is not merely small but the same on the whole optimal face. Theorem~\ref{numdenom} follows from it (Section~\ref{assembly}).
+
+\begin{customthm}{A$'$}[Exact forcing]\label{scale}
+For every power of two $r$ there exist a graph $G_r$ on at most $10152r+5838$ vertices with $\cf(G_r)=6$ and disjoint sets $A,B$ of two vertices each such that \emph{every} optimal fractional coloring $\lambda$ of $G_r$ satisfies $E_{A,B}(\lambda)=1/(4r^r)$. The graph $G'_r$ obtained by joining $A$ to $B$ satisfies $\Delta(G'_r)\le17$ and $6<\cf(G'_r)\le6+1/(4r^r)$. Some intermediate graph $H$, between $G_r$ and $G'_r$, and a non-edge $e$ of $H$ satisfy $\cf(H)=6<\cf(H+e)\le6+1/(4r^r)$, and every denominator of $\cf(H+e)$ is at least $4r^r$.
+\end{customthm}
+
+\subsection{One construction: circuits with quotas}
+We build graphs with such rigid optimal faces from circuits. A \emph{quota circuit} is a Boolean circuit some of whose wires carry \emph{quotas}, prescribed frequencies $0$, $\frac12$ or $1$, and some of whose wires $o_1,\dots,o_m$ are \emph{observed}. A \emph{trial} is an assignment of the inputs together with the resulting evaluation of all wires, and a probability distribution on trials \emph{meets the quotas} if every quota wire is true with its prescribed frequency. For a distribution $\nu$ on trials and a wire $o$ we write $\nu(o)$ for the probability that $o$ is true. The \emph{observation set} $\mathcal O\subseteq[0,1]^m$ is the set of vectors $(\nu(o_1),\dots,\nu(o_m))$ over all distributions $\nu$ meeting the quotas. For marked sets $A_0,B_1,\dots,B_m$ write $E=(E_{A_0,B_1},\dots,E_{A_0,B_m})$, and call a multiset of $\cf(G)\,s$ independent sets covering every vertex at least $s$ times an \emph{integral optimal coloring at scale $s$}; when $\cf(G)=6$ these are the integer points of the dilated face $sF(G)$.
+
+\begin{mainthm}[Realization]\label{mainB}
+Let a quota circuit with $n$ variables (inputs and binary gates) and $J$ quota wires have a distribution on trials that meets its quotas. There exist a graph $G$ on at most $6(5+116n+5J)$ vertices with $\cf(G)=6$ and $\Delta(G)\le17$, a pair $A_0$ of vertices and, for every variable $o$, a pair $B_o$ of vertices disjoint from $A_0$ with $\Delta(G+A_0\times B_o)\le17$, such that:
+\begin{enumerate}
+\item[(a)] for every optimal fractional coloring $\lambda$ of $G$ some distribution $\nu$ meeting the quotas satisfies $E_{A_0,B_o}(\lambda)=2\nu(o)$ for every $o$, and every distribution meeting the quotas arises in this way; in particular $E(F(G))=2\,\mathcal O$ for the marks $B_i=B_{o_i}$;
+\item[(b)] for every $s\ge1$, a list of $2s$ trials in which each quota wire with quota $h/2$ is true exactly $hs$ times yields an integral optimal coloring at scale $s$ in which the number of color classes meeting $A_0$ and $B_o$ is the number of trials with $o$ true.
+\end{enumerate}
+\end{mainthm}
+Theorem~\ref{realize} in Section~\ref{palette} constructs the graph even for infeasible quotas and describes its colorings of weight $6$. It counts clauses in the reduced Tseitin form, which gives sharper constants in the applications.
+
+\paragraph{Probabilistic satisfiability.} A distribution on trials meeting the quotas is a probabilistic model of the circuit in the sense of Nilsson's probabilistic logic \cite{Nilsson}, in which a sentence has probability $p$ when a distribution on truth assignments gives the set of its models mass $p$. Deciding whether such a model exists is an instance of probabilistic satisfiability, which Georgakopoulos, Kavvadias and Papadimitriou \cite{GKP} write as a linear system with one unknown per truth assignment and show to be NP-complete. The realizable probability vectors form Pitowsky's correlation polytopes \cite{Pitowsky}: for $n$ events and Boolean combinations $\varphi_1,\dots,\varphi_k$ of them, the convex hull of the $0/1$ vectors $\bigl(e,\varphi_1(e),\dots,\varphi_k(e)\bigr)$ over all $e\in\{0,1\}^n$. Their defining inequalities are Boole's ``conditions of possible experience'' \cite{Hailperin}, and Pitowsky shows that membership is NP-complete already when the $\varphi_l$ are pairwise conjunctions. The observation set of a quota circuit is a section of a projection of such a polytope: take the correlation polytope of the inputs, with the quota wires and observed wires as the Boolean combinations, fix the quota coordinates and project onto the observed ones. Theorem~\ref{mainB} neither decides feasibility nor describes facets. It gives these sets, for quotas in $\{0,\frac12,1\}$, a graph representation: they are exactly the marked projections of the optimal faces of graphs with $\cf=6$ and $\Delta\le17$, and by~(b) lists of trials meeting the quotas exactly become integral optimal colorings. The marked quantity $E_{A_0,B_o}$ is a joint event of the coloring but a marginal probability, $\nu(o)$, of the circuit.
+
+\subsection{Two applications}
+\paragraph{Exact forcing.} Theorem~\ref{scale}, and with it Theorem~\ref{numdenom}, applies Theorem~\ref{mainB} to a circuit whose observation set is the single point $\{1/(8r^r)\}$. Theorem~\ref{markuniversal} could also produce a graph with this forced mass, from the one-point polytope $\{1/(8r^r)\}$, but that polytope's description has bit length $L\approx r\log r$. Theorem~\ref{markuniversal}(c) then gives a graph on $O(r\log r)$ vertices, and on $N$ vertices this yields only $\log\sd(N)=\Omega(N)$, the order already known. The circuit of Section~\ref{walsh} saves exactly this logarithmic factor, which accounts for the difference between $\Omega(N)$ and $\Omega(N\log N)$. A trial picks a symbol and an address, a binary string of length $\log_2r$, and $x_a$ denotes the frequency of trials with the symbol $X$ and the address $a$. The quotas of the circuit impose the linear equations $y=Wx$, $(Wy)_{a_k}=x_{a_{k+1}}$ for $k<r-1$ and $(Wy)_{a_{r-1}}=t$, where $W$ is the $r\times r$ Walsh matrix, $a_0,\dots,a_{r-1}$ is an enumeration of the addresses, and $t$ is the frequency of a reference event pinned to $\frac18$. Since $W^2=rI$, these equations force the geometric chain $x_{a_{k+1}}=rx_{a_k}$ and $t=rx_{a_{r-1}}$, so the observed wire has frequency $x_{a_0}=t/r^r=1/(8r^r)$, and by Theorem~\ref{mainB}(a) the marked event of the graph has twice that mass, $1/(4r^r)$. Although $W$ has $r^2$ entries, the circuit has only $O(r)$ gates: a trial tests a single address, so each row of $W$ costs one device and a few gates, never a dense matrix product.
+
+\paragraph{Polytopes as projected optimal faces.} The second application shows that, seen through finitely many marked events, the optimal face of a graph can take the shape of any rational polytope in the unit cube, lattice points included. Only this projection is prescribed; the face itself, with one coordinate per independent set, is not controlled beyond its image.
+
+\begin{mainthm}[Polytopes as projected optimal faces]\label{markuniversal}
+Let $K\in\mathbb Z^{R\times m}$ and $c\in\mathbb Z^R$ define a nonempty polytope $P=\{x\in\mathbb R^m:Kx\le c\}$ contained in $[0,1]^m$. There exist a graph $G$ with $\cf(G)=6$ and $\Delta(G)\le17$, and vertex sets $A_0,B_1,\dots,B_m$ of two vertices each, such that $A_0\cap B_i=\varnothing$ and joining $A_0$ to any single $B_i$ keeps the maximum degree at most $17$, and such that:
+\begin{enumerate}
+\item[(a)] $E(F(G))=P$;
+\item[(b)] for every integer $s\ge1$, the vectors of event counts of the integral optimal colorings at scale $s$ are exactly the points of $sP\cap\mathbb Z^m$;
+\item[(c)] $G$ has at most $800000\,(|R|+1)(L+1)(m+3)^2$ vertices, where $L$ is the number of binary digits of $\sum_\rho\bigl(\sum_i|K_{\rho i}|+|c_\rho|\bigr)$.
+\end{enumerate}
+In particular the size of $G$ is polynomial in the length of the binary description of $K$ and $c$.
+\end{mainthm}
+
+The three parts are claims of different strengths. Part~(a) is about real frequencies: the image of the optimal face under the marked events is exactly $P$. Part~(b) is about integers and holds at every scale at once: one graph realizes the lattice points of every dilation $sP$, so a single object carries the integer points that Ehrhart theory counts \cite{Ehrhart,BR}. Our statement concerns realizing those points, not a formula for their number. Part~(c) says the representation is compact. For example, for $P=[\frac13,\frac23]\subseteq[0,1]$, the integral optimal colorings at scale $s$ have exactly the marked counts $\lceil s/3\rceil,\dots,\lfloor2s/3\rfloor$; at scale $5$ these are $2$ and $3$.
+
+Representations of this kind are not new. De Loera and Onn \cite{Transport} showed that every rational polytope is polynomial-time representable as a slim three-way transportation polytope, and they call this a universality theorem. Their representation is an isomorphism: the transportation polytope has the facial structure of $P$, so that every linear and integer program becomes a transportation program. They also obtained bitransportation programs whose feasible solutions must have arbitrarily large prescribed denominators. Theorem~\ref{markuniversal} differs in its representing object, the optimal face of the fractional-coloring program of a graph with $\cf=6$ and $\Delta\le17$, and it is weaker in form. The map $E$ is a projection, so many optimal colorings map to each point of $P$ and (a) is neither an affine nor a combinatorial equivalence; and (b) realizes the lattice points of each $sP$ as images of integral optimal colorings, with no bijection between the two. Once Theorem~\ref{mainB} is available, the proof compiles the binary-carry program of Section~\ref{universal}, and as in \cite{Transport} the size is polynomial in the binary description of the data. In the language of extended formulations \cite{Yannakakis}, $F(G)$ is an extension of $P$. It lives in one coordinate per independent set and is cut out by exponentially many nonnegativity constraints, however, so Theorem~\ref{markuniversal} says nothing about extension complexity in the usual sense of counting inequalities. We speak of a representation rather than of universality, both because the representation is not an isomorphism and to avoid confusion with Mn\"ev's universality theorem \cite{Mnev}, which concerns the realization spaces of oriented matroids and polytopes.
+
+Theorem~\ref{markuniversal} is Theorem~\ref{mainB} applied to a circuit that checks the binary description of $P$ on counts (Section~\ref{universal}); its observation set is $\frac12P$. Its integral part has an algebraic form, proved in Section~\ref{semisec}: a monoid of bounded frequency vectors is finitely generated exactly when it is the monoid of marked counts of the integral optimal colorings of such a graph (Corollary~\ref{semifreq}).
+
+\subsection{Organization}\label{guide}
+All results are proved through one correspondence. Section~\ref{tables} identifies optimal fractional colorings of graphs partitioned into cliques with probability distributions, and proves the veto lemma and the splitting lemma that bounds degrees. Section~\ref{ratsec} proves the denominator bound $N^{N/2}$ through the ratio test. Section~\ref{palette} encodes circuits with quotas into cliques of size six and proves the realization theorem. Section~\ref{walsh} builds the Walsh circuit, which forces a mass of $1/(8r^r)$, and Section~\ref{assembly} proves Theorems~\ref{scale} and~\ref{numdenom}. Sections~\ref{universal} and~\ref{semisec} prove Theorem~\ref{markuniversal} and Corollary~\ref{semifreq}. Section~\ref{formal} describes the formal verification and open questions. A reader interested only in the denominator problem can read Sections~\ref{tables}, \ref{walsh} and~\ref{assembly}, taking Theorem~\ref{mainB} on trust.
+
+\paragraph{Formal verification.} Section~\ref{formal} relates the main results to their Lean~4 \cite{Lean} formalizations with Mathlib \cite{Mathlib}.
+
+\section{Clique tables, the veto lemma and splitting}\label{tables}
+
+\begin{lem}[Veto]\label{veto}
+Let $A,B$ be disjoint vertex sets of $G$, and let $G'$ be $G$ with every vertex of $A$ joined to every vertex of $B$.
+\begin{enumerate}
+\item[(a)] For every fractional coloring $\lambda$ of $G$, $\cf(G')\le\sum_I\lambda_I+E_{A,B}(\lambda)$.
+\item[(b)] If $E_{A,B}(\lambda)>0$ for every optimal coloring $\lambda$ of $G$, then $\cf(G')>\cf(G)$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) Replace each independent set $I$ that meets both $A$ and $B$ by the two sets $I\cap B$ and $I\setminus B$, each with weight $\lambda_I$. Both are independent in $G'$, coverage is preserved, and the weight grows by exactly $E_{A,B}(\lambda)$. (b) Every fractional coloring of $G'$ is one of $G$, so $\cf(G')\ge\cf(G)$. As for every graph, the optimum of $G'$ is attained. If $\cf(G')=\cf(G)$, an optimal coloring of $G'$ would be an optimal coloring of $G$ with event mass $0$, since no independent set of $G'$ meets both $A$ and $B$.
+\end{proof}
+
+\begin{lem}[One edge at a time]\label{oneedge}
+If $G\le G'$ on the same vertex set and $\cf(G)\le\theta<\cf(G')$, then some $H$ with $G\le H$ and some non-edge $e$ of $H$ with $H+e\le G'$ satisfy $\cf(H)\le\theta<\cf(H+e)$.
+\end{lem}
+\begin{proof}
+Add the missing edges of $G'$ to $G$ one at a time and stop at the first graph whose value exceeds $\theta$.
+\end{proof}
+
+The upper bound in Lemma~\ref{veto}(a) can be strict. In the six-vertex path, partitioned into its three disjoint edges, mark vertices $1$ and $5$. At weight $2$ the ends of each edge use complementary sets of colors, so vertices $1$ and $5$ always agree, and the least event mass is $1$. Adding the edge $15$ gives a five-cycle with a pendant vertex, whose fractional chromatic number is $5/2<2+1$.
+
+\begin{dfn}\label{tabledef}
+A \emph{table system} with tables of size $b\ge1$ consists of a finite nonempty set $T$ of tables and a graph on the entries $T\times\{1,\dots,b\}$ in which each table is a clique. A \emph{selection} picks one entry from each table, and it is \emph{consistent} if its entries are pairwise non-adjacent. A probability distribution $\mu$ on consistent selections is \emph{balanced} if every entry is selected with probability exactly $1/b$.
+\end{dfn}
+
+\begin{lem}\label{tablelemma}
+Let $G$ be the graph of a nonempty table system with tables of size $b\ge1$. Then $\cf(G)\ge b$. The fractional colorings of weight $b$ are exactly the vectors $b\mu$ for balanced distributions $\mu$, viewed as weights on the independent sets formed by consistent selections. In particular $\cf(G)=b$ if and only if a balanced distribution exists, and then $E_{A,B}(b\mu)=b\,\mu(\text{the selection meets }A\text{ and }B)$.
+\end{lem}
+\begin{proof}
+For a table $t$ and a fractional coloring $\lambda$, $b\le\sum_{v\in t}\sum_{I\ni v}\lambda_I=\sum_I\lambda_I|I\cap t|\le\sum_I\lambda_I$, since an independent set meets a clique at most once. At weight $b$ equality holds throughout: every independent set of positive weight meets every table, so it is a consistent selection, and every vertex is covered exactly once. Thus $\lambda/b$ is a balanced distribution. Conversely $b\mu$ covers each entry exactly once and has weight $b$.
+\end{proof}
+
+Conflicts between tables are easier to describe through labels. In a \emph{labeled} table system each entry $(t,i)$ carries a label $\ell(t,i)$ in a finite set $\Lambda$, and two entries of different tables $t\ne t'$ are adjacent exactly when a given relation $\mathrm{bad}(t,\alpha,t',\alpha')$ holds between their tables and labels. Let $\mathrm{mult}_t(\alpha)$ be the number of entries of $t$ with label $\alpha$. A \emph{label assignment} is a map $\psi:T\to\Lambda$; it is consistent if no two of its values are bad. A distribution $\eta$ on consistent label assignments is \emph{feasible} if $\eta(\psi(t)=\alpha)=\mathrm{mult}_t(\alpha)/b$ for every $t$ and $\alpha$.
+
+\begin{lem}\label{labellemma}
+Balanced distributions push forward to feasible distributions, and every feasible distribution is the push-forward of a balanced one. If $A$ consists of the entries of a table $t_A$ with labels in $S_A$, and similarly for $B$, then $\mu(\text{meets }A\text{ and }B)=\eta\bigl(\psi(t_A)\in S_A,\ \psi(t_B)\in S_B\bigr)$ for $\eta$ the push-forward of $\mu$.
+\end{lem}
+\begin{proof}
+The push-forward of a consistent selection is consistent, and its one-table marginals are the label multiplicities divided by $b$. Conversely, given $\eta$, choose a label assignment from $\eta$ and then, independently for every table, an entry uniformly among the entries carrying the chosen label. Every entry is selected with probability $(\mathrm{mult}_t(\alpha)/b)\cdot(1/\mathrm{mult}_t(\alpha))=1/b$. Marked events depend only on labels.
+\end{proof}
+
+Degree is controlled by one general step. Let $\mathcal L$ be a set of unordered pairs of distinct tables, the \emph{links}, containing every pair between which some conflict exists, and let $d_t$ be the number of links at $t$.
+
+\begin{lem}[Splitting]\label{split}
+Replace every table $t$ by a path of $\max(d_t,1)$ copies (Figure~\ref{fig:split}) carrying the same labels. Join entries of consecutive copies of the same table exactly when their labels differ, and attach each link $\{t,t'\}$ to one copy of $t$ and one copy of $t'$, with the original conflicts between those two copies, so that every copy carries at most one link. Then:
+\begin{enumerate}
+\item[(a)] feasible distributions of the new system and of the old one correspond, and a marked event on the first copies of $t_A$ and $t_B$ has the same probability as the event it copies;
+\item[(b)] the new system has at most $|T|+2|\mathcal L|$ tables;
+\item[(c)] an entry $\epsilon$ in a copy of $t$ has at most $(b-1)+\sum\mathrm{dif}_t(\epsilon)+\mathrm{bad}(\epsilon)$ neighbours, where the sum has one term for each neighbouring copy, $\mathrm{dif}_t(\epsilon)$ is the number of entries of $t$ whose label differs from that of $\epsilon$, and $\mathrm{bad}(\epsilon)$ is the number of entries in the linked copy, if any, that conflict with $\epsilon$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+A consistent label assignment of the new system is constant along each path, because consecutive copies with different labels conflict, and it is consistent for the old conflicts because each link is present between some pair of copies. Conversely, repeating each label along its path gives a consistent assignment. This bijection preserves all marginals, which proves (a). Part (b) holds because $\sum_t\max(d_t,1)\le|T|+\sum_td_t=|T|+2|\mathcal L|$. For (c), an entry of a copy is adjacent to the other $b-1$ entries of its copy; in a neighbouring copy of the same table, exactly to the $\mathrm{dif}_t(\epsilon)$ entries with another label; in the copy attached by its link, exactly to the $\mathrm{bad}(\epsilon)$ conflicting entries; and to nothing else, since every other pair of copies is non-adjacent.
+\end{proof}
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[tb/.style={draw,rounded corners=2pt,minimum width=9mm,minimum height=6mm,font=\small},scale=0.95]
+\begin{scope}
+\node[tb] (t) at (0,0) {$t$};
+\node[tb] (s1) at (-1.8,1.6) {$s_1$};
+\node[tb] (s2) at (0,1.6) {$s_2$};
+\node[tb] (s3) at (1.8,1.6) {$s_3$};
+\draw (t)--(s1) (t)--(s2) (t)--(s3);
+\end{scope}
+\draw[->,thick] (3,0.8)--(4.2,0.8);
+\begin{scope}[xshift=7.2cm]
+\node[tb] (t1) at (-1.8,0) {$t_1$};
+\node[tb] (t2) at (0,0) {$t_2$};
+\node[tb] (t3) at (1.8,0) {$t_3$};
+\node[tb] (s1) at (-1.8,1.6) {$s_1$};
+\node[tb] (s2) at (0,1.6) {$s_2$};
+\node[tb] (s3) at (1.8,1.6) {$s_3$};
+\draw[double,double distance=2pt,thick] (t1)--(t2) (t2)--(t3);
+\draw (t1)--(s1) (t2)--(s2) (t3)--(s3);
+\end{scope}
+\end{tikzpicture}
+\caption{Splitting (Lemma~\ref{split}). A table $t$ with three links becomes a path of three copies. Double lines join consecutive copies, whose entries conflict exactly when their labels differ; each copy keeps one of the original links.}\label{fig:split}
+\end{figure}
+
+\section{A denominator bound}\label{ratsec}
+The following bound is that of \cite{CGJ}; \cite{ATV,XZ} improve it by lower-order factors. It is an instance of the standard bounds on the sizes of vertices of rational polyhedra and of optimal values of rational linear programs \cite[Ch.~10]{Schrijver}: an optimal basic solution solves a nonsingular square subsystem, so Cramer's rule bounds its denominators by a subdeterminant of the constraint matrix. What is specific to fractional colorings is that this subsystem is a $0/1$ matrix of order at most $N$, so Hadamard's inequality bounds the determinant by $N^{N/2}$. We give the short self-contained proof that is verified formally.
+
+Both uses of linear programming in this paper rest on one step.
+
+\begin{lem}[Ratio test]\label{ratiotest}
+Let $a_\rho+\tau b_\rho$, for $\rho$ in a finite set, be affine functions of $\tau\in\mathbb R$ with $a_\rho\ge0$, call $\rho$ \emph{tight} if $a_\rho=0$, and suppose that $b_\rho=0$ for every tight $\rho$ and $b_\rho<0$ for some $\rho$. Then there is $\tau^*>0$ with $a_\rho+\tau^*b_\rho\ge0$ for all $\rho$ such that strictly fewer functions are nonzero at $\tau^*$ than at $0$.
+\end{lem}
+\begin{proof}
+Take $\tau^*=\min\{a_\rho/(-b_\rho):b_\rho<0\}$, attained at some $\rho_0$. Then $a_{\rho_0}>0$, since $\rho_0$ is not tight, so $\tau^*>0$. Functions with $b_\rho\ge0$ stay nonnegative, the others by the choice of $\tau^*$. Tight functions stay zero because $b_\rho=0$, and $\rho_0$ becomes zero.
+\end{proof}
+
+\begin{lem}\label{rational}
+For every graph $G$ on $N$ vertices, $\cf(G)=p/q$ with integers $p$ and $1\le q\le N^{N/2}$.
+\end{lem}
+\begin{proof}
+Fractional colorings may be taken as weights on all vertex subsets, vanishing off independent sets. Among optimal colorings choose $\lambda$ minimizing $\Phi(\lambda)=|\mathrm{supp}\,\lambda|+|\{v:\sum_{I\ni v}\lambda_I>1\}|$. Call a vertex tight if its coverage is $1$.
+
+We claim that the indicator vectors of the sets in the support, restricted to the tight vertices, are linearly independent. Otherwise there is a nonzero $d$ supported on $\mathrm{supp}\,\lambda$ with $\sum_{I\ni v}d_I=0$ at every tight $v$; replacing $d$ by $-d$ if necessary, $\sum_Id_I\le0$. Then $d$ has a negative coordinate, since otherwise $\sum_Id_I>0$. Apply Lemma~\ref{ratiotest} to the functions $\lambda_I+\tau d_I$ and $\sum_{I\ni v}(\lambda_I+\tau d_I)-1$. Their tight members are the weights outside the support and the tight vertices, on which $d$ vanishes, and $\Phi(\lambda)$ is the number of members that are not tight. So $\lambda+\tau^*d$ is a fractional coloring, its weight is at most that of $\lambda$, so it is optimal, and it has smaller $\Phi$, a contradiction.
+
+So the support has $k\le N$ elements and some $k$ tight vertices give a nonsingular $k\times k$ matrix $M$ with entries in $\{0,1\}$ and $M\lambda_{\mathrm{supp}}=\mathbf 1$. From $\operatorname{adj}(M)M=\det(M)I$ we get $\det(M)\,\lambda_{\mathrm{supp}}=\operatorname{adj}(M)\mathbf 1\in\mathbb Z^k$. Hence $\cf(G)=p/|\det M|$ with $p\in\mathbb Z$. By Hadamard's inequality $|\det M|\le\prod_i\|M_i\|_2$, and every row of $M$ has norm at most $\sqrt k$, so $|\det M|\le k^{k/2}\le N^{N/2}$.
+\end{proof}
+The potential $\Phi$ replaces the usual small-perturbation argument: a single step of the ratio test lowers it, whether a weight vanishes or a constraint becomes tight. The same step, applied to the rows of a polytope, gives its rational points in the proof of Theorem~\ref{markuniversal}.
+
+\section{Circuits with quotas in tables of six}\label{palette}
+This section proves Theorem~\ref{realize}. Colorings of weight $6$ exist exactly when the circuit quotas are feasible. Their marked event masses give twice the attainable wire probabilities. The construction has three layers.
+
+\emph{Proper $3$-colorings encode evaluations.} The clause gadget of Garey, Johnson and Stockmeyer \cite{GJS} turns the circuit into a graph, the \emph{signal graph}. Two palette vertices $T$ and $D$ are colored $0$ and $2$, and a variable counts as true when its literal vertex has the color of $T$. With this convention, the proper $3$-colorings of the signal graph decode to evaluations of the circuit, and every evaluation extends to such a coloring. Together with the Tseitin form \cite{Tseitin}, this is the classical reduction from circuits to $3$-colorings, and it preserves satisfiability. The next two layers make it preserve much more: the whole space of distributions on evaluations, with their frequencies, and in Theorem~\ref{realize}(c) its integral form.
+
+\emph{Tables of six turn colorings into fractional colorings of weight $6$.} Every vertex of the signal graph is blown up into a clique of six entries, two for each color, and entries of adjacent vertices conflict when they carry the same color. By Lemmas~\ref{tablelemma} and~\ref{labellemma}, an optimal coloring of the resulting graph, normalized and pushed forward to labels, gives a probability distribution on proper $3$-colorings of the signal graph in which every vertex receives every color with probability exactly $1/3$. This uniformity does not restrict which distributions on evaluations can occur. Given any distribution on evaluations, rotate all colors by one common, uniformly random element of $\mathbb Z/3$. The rotation acts as a one-time pad: it makes the color of every single vertex uniform, yet it preserves all joint information, because the color of $T$ reveals the key. Conditioning on $T$ having color $0$ recovers the original distribution on evaluations.
+
+\emph{Quota tables fix frequencies.} To prescribe that a wire is true with frequency $h/2$, we add one more table of six entries. It records the color of $T$ together with whether the wire is true, and its label multiplicities ($h$ ``true'' entries and $2-h$ ``false'' entries for each color of $T$) pin the conditional probability that the wire is true. The available frequencies are therefore $0$, $\frac12$ and $1$. The row device (Lemma~\ref{rowdevice}) then builds arbitrary linear equations between frequencies out of pairs of half quotas. Finally, splitting (Lemma~\ref{split}) bounds the maximum degree by $17$ while preserving feasible label distributions and marked event probabilities. Figure~\ref{fig:pipeline} summarizes the three layers.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[
+  font=\small,
+  panel/.style={draw=ink,rounded corners=3pt,minimum width=3.3cm,minimum height=3.0cm,thick},
+  ttl/.style={font=\small\bfseries,text=ink,anchor=south},
+  corr/.style={font=\footnotesize,align=center,text width=3.45cm,anchor=north,inner xsep=0pt},
+  pstep/.style={-{Stealth[length=2.2mm]},thick,draw=ink},
+  steplab/.style={font=\scriptsize,align=center,above=1pt,inner sep=1pt},
+  v/.style={circle,draw,fill=white,inner sep=1.1pt},
+  g/.style={draw,rounded corners=1pt,inner sep=1.5pt,font=\scriptsize},
+  c0/.style={circle,draw,fill=white,inner sep=0pt,minimum size=1.7mm},
+  c1/.style={circle,draw,fill=black!35,inner sep=0pt,minimum size=1.7mm},
+  c2/.style={circle,draw,fill=black,inner sep=0pt,minimum size=1.7mm},
+  tab/.style={draw,rounded corners=2pt,minimum width=1.05cm,minimum height=0.42cm},
+]
+% panel frames
+\node[panel] (P1) at (0,0) {};
+\node[panel] (P2) at (4.2,0) {};
+\node[panel] (P3) at (8.4,0) {};
+\node[panel] (P4) at (12.6,0) {};
+\node[ttl] at (P1.north) {Quota circuit};
+\node[ttl] at (P2.north) {Signal graph};
+\node[ttl] at (P3.north) {Tables of six};
+\node[ttl] at (P4.north) {Split tables};
+
+% ---- panel 1: a gate with a quota on its output
+\begin{scope}[shift={(P1.center)}]
+  \node[font=\scriptsize] (a) at (-1.05,0.75) {$a$};
+  \node[font=\scriptsize] (b) at (-1.05,-0.05) {$b$};
+  \node[g,minimum width=0.75cm,minimum height=0.55cm] (gt) at (0,0.35) {$\land$};
+  \draw (a.east) -- ++(0.35,0) |- ($(gt.west)+(0,0.12)$);
+  \draw (b.east) -- ++(0.35,0) |- ($(gt.west)+(0,-0.12)$);
+  \draw[-{Stealth[length=1.3mm]}] (gt.east) -- ++(0.65,0) node[right,font=\scriptsize,inner sep=1pt] {$v$};
+  \node[text=ink,font=\scriptsize] at (0,-0.38) {quota $\tfrac12$ on $v$};
+  \node[font=\scriptsize,align=center] at (0,-0.85) {trial: inputs $+$ all wires};
+\end{scope}
+\node[corr] at ($(P1.south)+(0,-0.12)$) {distributions $\nu$ on trials\\ that meet the quotas};
+
+% ---- panel 2: palette T,D, literals v+,v-, gadget R(u,w,T)
+\begin{scope}[shift={(P2.center)}]
+  \node[v,label={[font=\scriptsize,inner sep=1pt]above:$T$}] (T) at (-0.95,0.95) {};
+  \node[v,label={[font=\scriptsize,inner sep=1pt]above:$D$}] (D) at (0.95,0.95) {};
+  \node[v,label={[font=\scriptsize,inner sep=1pt]below:$v^+$}] (vp) at (0.5,0.05) {};
+  \node[v,label={[font=\scriptsize,inner sep=1pt]below:$v^-$}] (vm) at (1.2,0.05) {};
+  \node[v] (p) at (-1.15,-0.15) {};
+  \node[v] (q) at (-0.45,-0.15) {};
+  \node[v,label={[font=\scriptsize,inner sep=1pt]below:$u$}] (u) at (-1.15,-0.85) {};
+  \node[v,label={[font=\scriptsize,inner sep=1pt]below:$w$}] (w) at (-0.45,-0.85) {};
+  \draw (T)--(D) (D)--(vp) (D)--(vm) (vp)--(vm);
+  \draw (p)--(q) (p)--(u) (q)--(w) (p)--(T) (q)--(T);
+  \node[font=\scriptsize] at (0.85,-0.8) {gadget $R$};
+\end{scope}
+\node[corr] at ($(P2.south)+(0,-0.12)$) {distributions on proper\\ $3$-colorings};
+
+% ---- panel 3: two vertex tables (colors 0,0,1,1,2,2) and conflicts on equal colors
+\begin{scope}[shift={(P3.center)}]
+  \foreach \nm/\y in {X/0.55, Y/-0.55} {
+    \node[tab,minimum width=1.75cm] (\nm) at (0,\y) {};
+    \foreach \i/\st in {0/c0,1/c0,2/c1,3/c1,4/c2,5/c2} {
+      \node[\st] (\nm\i) at ($(\nm.west)+(0.2+0.27*\i,0)$) {};
+    }
+  }
+  \draw[ink!70] (X0)--(Y0) (X0)--(Y1) (X1)--(Y0) (X1)--(Y1);
+  \draw[ink!70] (X2)--(Y2) (X2)--(Y3) (X3)--(Y2) (X3)--(Y3);
+  \draw[ink!70] (X4)--(Y4) (X4)--(Y5) (X5)--(Y4) (X5)--(Y5);
+  \node[font=\scriptsize,left=1pt] at (X.west) {$x$};
+  \node[font=\scriptsize,left=1pt] at (Y.west) {$y$};
+  \node[font=\scriptsize,align=center] at (0,1.15) {one table per vertex};
+  \node[font=\scriptsize,align=center] at (0,-1.15) {(+ quota tables)};
+\end{scope}
+\node[corr] at ($(P3.south)+(0,-0.12)$) {optimal colorings $=6\,\times$\\ balanced distributions};
+
+% ---- panel 4: a table with three links becomes a path of three copies
+\begin{scope}[shift={(P4.center)}]
+  \foreach \i/\x in {1/-1.05,2/0,3/1.05} {
+    \node[tab,minimum width=0.8cm] (t\i) at (\x,-0.25) {\scriptsize $t_\i$};
+    \node[tab,minimum width=0.8cm] (s\i) at (\x,0.85) {\scriptsize $s_\i$};
+    \draw (t\i)--(s\i);
+  }
+  \draw[double,double distance=1.6pt,thick] (t1)--(t2) (t2)--(t3);
+  \node[font=\scriptsize,align=center] at (0,-1.05) {same marked masses};
+\end{scope}
+\node[corr] at ($(P4.south)+(0,-0.12)$) {$\chi_f(G)=6$,\enspace $\Delta(G)\le17$,\\ $E_{A_0,B_o}(\lambda)=2\,\nu(o)$};
+
+% ---- arrows between panels, with the step that performs them
+\draw[pstep] (P1.east) -- node[steplab] {GJS} (P2.west);
+\draw[pstep] (P2.east) -- node[steplab] {$\times6$} (P3.west);
+\draw[pstep] (P3.east) -- node[steplab] {split} (P4.west);
+\end{tikzpicture}
+\caption{The construction of Theorem~\ref{realize}. A quota circuit becomes the signal graph of its reduced Tseitin form, built from the gadget $R$ of Garey, Johnson and Stockmeyer, whose proper $3$-colorings encode its evaluations. Every vertex then becomes a clique of six entries, two of each color (white, grey, black), with conflicts between equal colors of adjacent vertices; quota tables fix the frequencies (Lemmas~\ref{tablelemma}, \ref{labellemma} and~\ref{boundedpalette}). Splitting each table into a path of copies bounds the degree while preserving feasible label distributions and marked event probabilities (Lemma~\ref{split}). The line under each stage says what it carries, from distributions on trials to optimal fractional colorings.}\label{fig:pipeline}
+\end{figure}
+
+A \emph{circuit} assigns to some of its variables a binary Boolean gate $g$ and two arguments of smaller rank; the others are inputs. Its Tseitin form \cite{Tseitin} is the $3$-CNF with the clauses $a\ne\alpha\ \lor\ b\ne\beta\ \lor\ v=g(\alpha,\beta)$ for every gate $v=g(a,b)$ and every $(\alpha,\beta)\in\{0,1\}^2$. We use it reduced: if $g(\alpha,\cdot)$ is constant, the two clauses for $a=\alpha$ merge into $a\ne\alpha\lor v=g(\alpha,0)$; otherwise, if $g(\cdot,\beta)$ is constant, the clause drops $a\ne\alpha$. An AND- or OR-type gate then has one three-literal and two two-literal clauses, an XOR gate four three-literal clauses and an input none. Its satisfying assignments are exactly the assignments obeying every gate equation, and by induction on rank they are determined by their inputs. A trial, as in Section~\ref{intro}, is an input assignment together with its evaluation. In a quota circuit the quota wires are variables $\mathrm{out}_j$ with quotas $h_j/2$, $h_j\in\{0,1,2\}$, and a distribution on trials meets the quotas if each $\mathrm{out}_j$ is true with probability $h_j/2$.
+
+\paragraph{The signal graph.} Take two palette vertices $T,D$, adjacent. For every variable $v$ take literal vertices $v^+,v^-$, adjacent to each other and to $D$. For a clause $u\lor v\lor w$ in literal vertices add a fresh vertex $z$ adjacent to $D$ and two copies of the gadget $R$ of \cite{GJS}: $R(u,v,z)$ and $R(z,w,T)$; for a two-literal clause $u\lor v$ add the single gadget $R(u,v,T)$. Here $R(u,v,w)$ is a new adjacent pair $p,q$ with edges $pu$, $qv$, $pw$, $qw$ (Figure~\ref{fig:gadget}). In a proper $3$-coloring $p$ and $q$ take the two colors other than that of $w$ in some order, and this is impossible exactly when $u$ and $v$ have the same color, different from that of $w$. Call a literal true when it has the color of $T$. With $D$ colored differently from $T$, every literal has one of the two other colors, and complementary literals differ. If $u,v,w$ are all false, $R(u,v,z)$ forces $z$ false and then $R(z,w,T)$ fails. Otherwise coloring $z$ as $u\lor v$ extends. Likewise $R(u,v,T)$ fails exactly when $u$ and $v$ are both false. So the proper colorings in which $T$ has color $0$ and $D$ has color $2$ are exactly the satisfying assignments, extended; if $D$ has color $1$ instead, swapping colors $1$ and $2$ reduces to that case.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[v/.style={circle,draw,fill=white,inner sep=1.6pt},every label/.style={font=\small},scale=0.95]
+\begin{scope}
+\node[v,label=below:$u$] (u) at (0,0) {};
+\node[v,label=below:$v$] (v) at (2,0) {};
+\node[v,label=left:$p$] (p) at (0,1.4) {};
+\node[v,label=right:$q$] (q) at (2,1.4) {};
+\node[v,label=above:$w$] (w) at (1,2.8) {};
+\draw (p)--(q) (p)--(u) (q)--(v) (p)--(w) (q)--(w);
+\node at (1,-1.1) {(a) $R(u,v,w)$};
+\end{scope}
+\begin{scope}[xshift=5cm]
+\node[v,label=below:$u$] (u) at (0,0) {};
+\node[v,label=below:$v$] (v) at (1.6,0) {};
+\node[v,label=below:$w$] (w) at (4.8,0) {};
+\node[v] (p1) at (0,1.4) {};
+\node[v] (q1) at (1.6,1.4) {};
+\node[v,label=left:$z$] (z) at (0.8,2.8) {};
+\node[v] (p2) at (3.2,2.8) {};
+\node[v] (q2) at (4.8,1.4) {};
+\node[v,label=above:$T$] (T) at (4.8,4.0) {};
+\node[v,label=above:$D$] (D) at (2.2,4.0) {};
+\draw (p1)--(q1) (p1)--(u) (q1)--(v) (p1)--(z) (q1)--(z);
+\draw (p2)--(q2) (p2)--(z) (q2)--(w) (p2)--(T) (q2)--(T);
+\draw (z)--(D) (D)--(T);
+\node at (2.4,-1.1) {(b) the clause $u\lor v\lor w$};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) The gadget $R(u,v,w)$ has no proper $3$-coloring extending a coloring of $u,v,w$ exactly when $u$ and $v$ have the same color and $w$ another. (b) A clause is the gadgets $R(u,v,z)$ and $R(z,w,T)$ with a fresh vertex $z$. The edges from the literal vertices $u,v,w$ to $D$ are not drawn. A two-literal clause $u\lor v$ is the single gadget $R(u,v,T)$.}\label{fig:gadget}
+\end{figure}
+
+\paragraph{The tables.} Every vertex $x$ of the signal graph becomes a \emph{vertex table} of six entries labeled by the colors $0,1,2$, each twice. Every quota wire $\mathrm{out}_j$ gets a \emph{quota table} with labels $(k,\beta)\in\mathbb Z/3\times\{0,1\}$: for each rotation $k$ it has $h_j$ entries labeled $(k,1)$ and $2-h_j$ labeled $(k,0)$. The conflicts are:
+\begin{itemize}
+\item adjacent signal vertices conflict on entries of equal color;
+\item a quota table conflicts with $T$ on an entry $(k,\beta)$ and a color $\ne k$;
+\item a quota table conflicts with the vertex $\mathrm{out}_j^+$ on $(k,1)$ and a color $\ne k$, and on $(k,0)$ and the color $k$.
+\end{itemize}
+A consistent label assignment is thus a proper coloring of the signal graph together with, for each quota table, the color $k$ of $T$ and the bit ``$\mathrm{out}_j^+$ has color $k$''. For a variable $o$, mark the two entries of color $0$ in the table of $T$ and the two entries of color $0$ in the table of $o^+$. The marked event is \emph{$T$ has color $0$ and $o$ is true}.
+
+\begin{lem}[Bounded palette]\label{boundedpalette}
+\begin{enumerate}
+\item[(a)] Every feasible distribution $\eta$ yields, by conditioning on $T$ having color $0$, a probability distribution $\nu$ on trials in which each $\mathrm{out}_j$ is true with probability $h_j/2$, and $\eta(\text{marked event})=\nu(o)/3$.
+\item[(b)] Conversely every such $\nu$ yields a feasible $\eta$ with $\eta(\text{marked event})=\nu(o)/3$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) Feasibility gives $\eta(T\text{ has color }0)=2/6=1/3$. Conditioned on that event, decoding $v\mapsto\Iv{v^+\text{ has color }0}$ gives satisfying assignments, hence trials. The quota table of $j$ has label $(0,1)$ exactly when $T$ has color $0$ and $\mathrm{out}_j$ is true, and feasibility gives this probability $h_j/6$. So $\nu(\mathrm{out}_j)=3h_j/6=h_j/2$, and similarly $\nu(o)=3\eta(\text{marked event})$.
+
+(b) Extend each trial to a proper coloring with $T,D$ colored $0,2$, and add an independent uniformly random rotation $k\in\mathbb Z/3$ to every color. Each color is carried to each color by exactly one rotation, so every vertex receives each color with probability $1/3=2/6$. This is the one-time pad of the construction. The quota table of $j$ receives $(k,\beta)$ with probability $\frac13\cdot\nu(\mathrm{out}_j=\beta)$, which is $h_j/6$ or $(2-h_j)/6$. The marked event is rotation $0$ together with $o$ true.
+\end{proof}
+
+\paragraph{Rows and symbolic count programs.} Linear equations among frequencies are imposed by one device. A \emph{row} is a pair of predicates $P^+,P^-$ of a trial; the row device adds a free input bit $\xi$, the \emph{neutral bit}, and the two outputs
+\[
+ o_1=P^+\lor(\lnot P^+\land\lnot P^-\land\xi),\qquad o_2=P^-\lor(\lnot P^+\land\lnot P^-\land\xi),
+\]
+both with quota $\frac12$. Often a trial chooses a \emph{symbol} from a finite alphabet, the predicates of every row read only the symbol, and the frequencies $x_\sigma$ of the symbols are the unknowns. A \emph{symbolic count program} is then a list of rows, each read as the linear equation $\sum_{\sigma\in P^+}x_\sigma=\sum_{\sigma\in P^-}x_\sigma$. A row costs one device, plus the gates evaluating its two predicates, however many symbols it mentions.
+
+\begin{lem}[Row device]\label{rowdevice}
+\begin{enumerate}
+\item[(a)] On every trial $\Iv{o_1}-\Iv{o_2}=\Iv{P^+}-\Iv{P^-}$. Hence for any weighting of trials in which $o_1$ and $o_2$ have equal weight, $P^+$ and $P^-$ have equal weight; in particular, symbol frequencies of a distribution meeting the quotas of every row solve the symbolic count program.
+\item[(b)] If $P^+$ and $P^-$ exclude each other and $\xi$ is uniform and independent of them, then $\Pr(o_1)=\Pr(P^+)+\frac12(1-\Pr(P^+)-\Pr(P^-))$, and symmetrically for $o_2$; so both quotas $\frac12$ hold exactly when $\Pr(P^+)=\Pr(P^-)$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) If neither predicate holds, $o_1=o_2=\xi$. Otherwise $o_1=P^+$ and $o_2=P^-$. Summing with the weights gives the rest. (b) is the same case distinction, with $\Pr(\xi)=\frac12$ on the trials where neither predicate holds.
+\end{proof}
+No exclusivity is needed in (a), and with it the soundness direction never has to reason about which predicate a trial satisfies.
+
+\paragraph{Realization.} The following theorem combines the three layers. We count clauses to obtain the constants used in the applications.
+
+\begin{thm}[Realization]\label{realize}
+Let a quota circuit have $n$ variables, $c_3$ three-literal and $c_2$ two-literal clauses in its reduced Tseitin form and $J$ quota wires. There exist a graph $G$ on at most $6(5+8n+27c_3+12c_2+5J)$ vertices with $\Delta(G)\le17$, a pair $A_0$ of vertices and, for every variable $o$, a pair $B_o$ disjoint from $A_0$ with $\Delta(G+A_0\times B_o)\le17$, such that:
+\begin{enumerate}
+\item[(a)] if some distribution on trials meets the quotas, then $\cf(G)=6$;
+\item[(b)] for every fractional coloring $\lambda$ of $G$ of weight $6$ some distribution $\nu$ meeting the quotas satisfies $E_{A_0,B_o}(\lambda)=2\nu(o)$ for every $o$, and conversely every distribution $\nu$ meeting the quotas arises in this way from some $\lambda$ of weight $6$;
+\item[(c)] for every $s\ge1$, a list of $2s$ trials in which each $\mathrm{out}_j$ is true exactly $h_js$ times yields an integral optimal coloring at scale $s$ in which the number of color classes meeting $A_0$ and $B_o$ is the number of trials with $o$ true.
+\end{enumerate}
+Without splitting, (a) and (b) hold for a graph on at most $6(3+2n+5c_3+2c_2+J)$ vertices, with no bound on the degree.
+\end{thm}
+\begin{proof}
+Take the signal graph of the reduced Tseitin form and its tables, and apply Lemma~\ref{split} with the links of the conflicts. Let $A_0$ be the two entries of color $0$ in the first copy of the table of $T$, and $B_o$ those in the first copy of the table of $o^+$.
+
+(a), (b). By Lemma~\ref{tablelemma} the fractional colorings of weight $6$ are the balanced distributions on consistent selections scaled by $6$, with $E_{A_0,B_o}=6\Pr(\text{marked event})$. By Lemma~\ref{labellemma} and Lemma~\ref{split}(a) balanced distributions correspond to feasible label distributions of the unsplit system with the same marked probabilities, and by Lemma~\ref{boundedpalette} these correspond to distributions $\nu$ meeting the quotas, with marked probability $\nu(o)/3$; the constructions of Lemma~\ref{boundedpalette}(b) do not depend on $o$. So $E_{A_0,B_o}=6\cdot\nu(o)/3=2\nu(o)$. If one $\nu$ exists, a balanced distribution exists and $\cf(G)=6$ by Lemma~\ref{tablelemma}.
+
+(c). Each trial, under each of the three rotations, gives a consistent label assignment. If each $\mathrm{out}_j$ is true in exactly $h_js$ of the $2s$ trials, then among the $6s$ assignments every label of every table occurs exactly $\mathrm{mult}\cdot s$ times, also after copying labels along the paths of Lemma~\ref{split}. Allocating these occurrences among the entries carrying each label gives $6s$ consistent selections that hit every entry exactly $s$ times, that is, an integral optimal coloring, and its marked count is the number of trials with $o$ true.
+
+\emph{Size.} The signal graph has at most $3+2n+5c_3+2c_2$ vertices, and there are $J$ quota tables. There are at most $3n+11c_3+5c_2+1+2J$ links: three per variable, eleven per three-literal and five per two-literal clause, the edge $TD$ and two per quota table. By Lemma~\ref{split}(b) there are at most $(3+2n+5c_3+2c_2+J)+2(3n+11c_3+5c_2+1+2J)=5+8n+27c_3+12c_2+5J$ tables of six entries.
+
+\emph{Degree.} By Lemma~\ref{split}(c), an entry has at most $5$ neighbours in its own copy, at most $\mathrm{dif}$ in each of the at most two neighbouring copies on its path, and at most $\mathrm{bad}$ in the copy attached to it by its link, if any. A vertex table has each color twice, so $\mathrm{dif}=4$ for its entries. The value of $\mathrm{bad}$ depends on the link:
+\begin{itemize}
+\item between two vertex tables, an entry conflicts with the $2$ entries of its own color;
+\item on the vertex side of a quota link, an entry of $T$ conflicts with the $4$ quota entries of the two other colors of $T$, and an entry of $\mathrm{out}_j^+$ with $2h_j+(2-h_j)=h_j+2\le4$ quota entries;
+\item on the quota side, an entry conflicts with at most $4$ entries.
+\end{itemize}
+So an entry of a vertex table has at most $5+4+4+4=17$ neighbours. A quota table has two links (to $T$ and to $\mathrm{out}_j^+$), hence two copies, and an entry differs in label from at most $5$ entries of its table, so its degree is at most $5+5+4=14$. The marked entries lie in first copies, which are ends of their paths and have at most $5+4+4=13$ neighbours; joining $A_0$ to $B_o$ adds $2$.
+\end{proof}
+\paragraph{The smallest instance.} Take the circuit with one input $s$, no gates, the quota $\frac12$ on $s$, and $s$ observed. Its signal graph has the four vertices $T,D,s^+,s^-$, with $D$ adjacent to the other three and $s^+$ adjacent to $s^-$. Together with the quota table, the unsplit graph $G$ has five tables and $30$ vertices. Up to the rotation, the only distribution meeting the quota makes $s$ a fair coin, so by Theorem~\ref{realize}(b) every optimal coloring of $G$ has $E_{A_0,B_s}=2\cdot\frac12=1$, where $A_0$ is the pair of color-$0$ entries of $T$ and $B_s$ the pair of color-$0$ entries of $s^+$. Lemma~\ref{veto} therefore gives $6<\cf(G+A_0\times B_s)\le7$. In fact $\cf(G+A_0\times B_s)=13/2$. An exact certificate proves it: a fractional coloring of weight $13/2$ with $28$ color classes, and a fractional clique of weight $13/2$ that puts weight $\frac12$ on $13$ vertices, both checked in rational arithmetic against every independent set (the certificate and a checker are among the supplementary files, in \texttt{experiments/exact-rise-lp}).
+
+In fact the last of the four edges alone raises $\cf$ from $6$ to $13/2$, in any order. Leave the pair $(a,b)\in A_0\times B_s$ unjoined. In a coloring of weight $6$, each marked pair has total coverage $2$, of which exactly $1$ is joint. On every class meeting both pairs choose $a$ and $b$. On classes meeting just one pair choose its other entry. These substitutions preserve independence in $G$ because entries of the same label in one table have identical external neighbours. Each marked entry still has coverage $1$, and no class uses any of the three added edges. Thus the one-edge increase is half the forced mass. Section~\ref{formal} asks how close the increase in Theorem~\ref{scale} is to its upper bound.
+
+Theorems~\ref{scale} and~\ref{markuniversal} are the two instances: the Walsh circuit of Section~\ref{walsh}, and the circuit of the binary polytope program of Section~\ref{universal}.
+
+\begin{proof}[Proof of Theorem~\ref{mainB}]
+Feasibility gives $\cf(G)=6$ by Theorem~\ref{realize}(a), so the colorings in part~(b) are exactly the optimal ones. Each variable has at most four reduced clauses, so $27c_3+12c_2\le108n$. In~(a), $E(F(G))=2\,\mathcal O$ is the restatement of Theorem~\ref{realize}(b) for the observed wires.
+\end{proof}
+
+\section{A circuit that forces the mass \texorpdfstring{$1/(8r^r)$}{1/(8 r to the r)}}\label{walsh}
+Let $r$ be a power of two and identify the addresses, the binary strings of length $\log_2r$, with $r$ indices; $i\cdot j$ is the parity of the number of common ones. The Walsh matrix $W_{ij}=(-1)^{i\cdot j}$ is symmetric and satisfies $W^2=rI$ by character cancellation. Fix an enumeration $a_0,\dots,a_{r-1}$ of the addresses.
+
+\paragraph{The idea.} The circuit must force a frequency of $1/(8r^r)$ with $O(r)$ gates and quotas in $\{0,\frac12,1\}$. Lemma~\ref{rowdevice} turns each row into a linear equation between frequencies, so the question is which equations to impose. A chain of halvings, one row per halving, costs $O(1)$ gates per factor of $2$ and would force only $2^{-O(r)}$. Imposing $x_{k+1}=rx_k$ directly would need, at each step, $r$ symbols of frequency $x_k$ equated with one another, so $r^2$ symbols in all. The Walsh matrix gives a factor $r$ per step with $O(r)$ symbols in all. Suppose
+\[
+ y=Wx,\qquad (Wy)_{a_k}=x_{a_{k+1}}\ (k<r-1),\qquad (Wy)_{a_{r-1}}=t .
+\]
+Then $Wy=W^2x=rx$, so $rx_{a_k}=x_{a_{k+1}}$ for $k<r-1$ and $rx_{a_{r-1}}=t$. One pass through $W$ and back multiplies every frequency by $r$ and moves it one place along the chain (Figure~\ref{fig:walsh}), and fixing $t=\frac18$ at the end of the chain forces $x_{a_0}=t/r^r$.
+Three features keep the circuit small. First, each equation $(Wx)_i=y_i$ mentions all $r$ frequencies $x_j$, but a row device only evaluates two predicates of a single trial. The trial carries one symbol and one address $a$, and whether it counts on the positive or the negative side of row $i$ depends only on the parity $\pi_i=i\cdot a$. So a row costs a constant number of gates once $\pi_i$ is known, however many symbols it mentions; the dense matrix is carried by the frequencies, $x_j$ being the probability that a trial has symbol $X$ and address $j$. Second, $y$ has entries of both signs while frequencies are nonnegative, so $y_j$ is represented as the difference of the frequencies of two symbols $Y^+_j$ and $Y^-_j$. Third, the end of the chain is anchored by the quota $\frac12$ on a symbol $U$ and two halving rows, which give $t=\Pr(U\wedge z_0\wedge z_1)=\frac18$; this is the factor $8$ in $1/(8r^r)$.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[n/.style={draw,rounded corners=2pt,minimum height=6mm,inner sep=3pt,font=\small},>=stealth]
+\node[n] (x0) at (0,0) {$x_{a_0}$};
+\node[n] (x1) at (2.1,0) {$x_{a_1}$};
+\node (d) at (4.1,0) {$\cdots$};
+\node[n] (xl) at (6.2,0) {$x_{a_{r-1}}$};
+\node[n] (t) at (8.8,0) {$t=\tfrac18$};
+\node[n] (U) at (12,0) {$\Pr(U)=\tfrac12$};
+\draw[->] (x0) -- node[above,font=\scriptsize]{$\times r$} (x1);
+\draw[->] (x1) -- node[above,font=\scriptsize]{$\times r$} (d);
+\draw[->] (d) -- node[above,font=\scriptsize]{$\times r$} (xl);
+\draw[->] (xl) -- node[above,font=\scriptsize]{$\times r$} (t);
+\draw[->] (U) -- node[above,font=\scriptsize]{$\times\frac14$} (t);
+\end{tikzpicture}
+\caption{The Walsh chain (Lemma~\ref{forced}). Each arrow labeled $\times r$ is one coordinate of the identity $Wy=W^2x=rx$: the frequency at its head is $r$ times the frequency at its tail. The quota on $U$ and two halving rows fix $t=\frac18$, so $x_{a_0}=1/(8r^r)$.}\label{fig:walsh}
+\end{figure}
+
+\paragraph{Trials.} A trial chooses a symbol among $X$, $Y^+$, $Y^-$, $U$ and a dummy (four tag bits, priority encoded, so the symbols exclude each other), an address $a\in\{0,1\}^{\log_2r}$, one free bit for each row below, and bits $z_0,z_1$ with free bits for the two halving rows. Write $X_j$ for ``symbol $X$ and address $j$'', similarly $Y^\pm_j$, and let $\pi_i=i\cdot a$. Let $U_1=U\wedge z_0$ and $U_{11}=U_1\wedge z_1$.
+
+\paragraph{The rows.} The circuit is a symbolic count program over the symbols $X_j$, $Y^\pm_j$ and the refinements of $U$ by $z_0,z_1$, with one row device (Lemma~\ref{rowdevice}) per row. The rows are:
+\begin{itemize}
+\item for each address $i$, a row with $P^+=Y_i^+\lor(X\land\pi_i)$ and $P^-=Y_i^-\lor(X\land\lnot\pi_i)$;
+\item for each address $i$, a row with $P^+=(Y^+\land\lnot\pi_i)\lor(Y^-\land\pi_i)$ and $P^-=(Y^+\land\pi_i)\lor(Y^-\land\lnot\pi_i)\lor N_i$, where $N_i=X_{a_{k+1}}$ if $i=a_k$ with $k<r-1$, and $N_{a_{r-1}}=U_{11}$;
+\item two halving rows, $P^\pm=U\land z_0$ or $U\land\lnot z_0$, and $P^\pm=U_1\land z_1$ or $U_1\land\lnot z_1$;
+\end{itemize}
+and the symbol $U$ itself has quota $1/2$. The observed variable is $o=X_{a_0}$.
+
+\begin{lem}[Forcing]\label{forced}
+In every probability distribution on trials meeting all quotas, $\Pr(X_{a_0})=1/(8r^r)$.
+\end{lem}
+\begin{proof}
+Let $x_j=\Pr(X_j)$, $y_j=\Pr(Y_j^+)-\Pr(Y_j^-)$ and $t=\Pr(U_{11})$. By Lemma~\ref{rowdevice}(a) every row holds as an equation of frequencies. The first rows give $\Pr(Y^+_i)+\sum_{i\cdot j\text{ odd}}x_j=\Pr(Y^-_i)+\sum_{i\cdot j\text{ even}}x_j$, that is, $y=Wx$. The second rows give $(Wy)_{a_k}=x_{a_{k+1}}$ for $k<r-1$ and $(Wy)_{a_{r-1}}=t$. The halving rows give $\Pr(U_1)=\frac12\Pr(U)=\frac14$ and $t=\frac18$. Since $Wy=W^2x=rx$, we get $x_{a_{k+1}}=rx_{a_k}$ and $rx_{a_{r-1}}=t$, hence $x_{a_0}=t/r^r$.
+\end{proof}
+
+\begin{lem}[Existence]\label{exists}
+Some probability distribution on trials meets all quotas.
+\end{lem}
+\begin{proof}
+Give $X_{a_k}$ probability $r^k/(8r^r)$, let $y=Wx$, give $Y_j^+$ or $Y_j^-$ (according to the sign of $y_j$) probability $|y_j|$, give $U$ probability $\frac12$, and the dummy the rest; all free bits and $z_0,z_1$ are independent and uniform. The total is admissible: $\sum_kr^k\le r^r$ gives $\sum x\le\frac18$, and $\sum_k r^{k+1}\le2r^r$ gives $\sum_j|y_j|\le r\sum x\le\frac14$, so $\frac18+\frac14+\frac12<1$. The quota equations of Lemma~\ref{forced} hold by construction, using $W^2=rI$ and $rx_{a_{r-1}}=\frac18$, so $\Pr(P^+)=\Pr(P^-)$ in every row. The two predicates of each row exclude each other, because the symbols do, so Lemma~\ref{rowdevice}(b) gives the quotas $\frac12$ of every row.
+\end{proof}
+
+\paragraph{Four addresses.} Order the addresses as $00,01,10,11$. In units of $1/2048$, the two Walsh transforms give
+\[
+ (1,4,16,64) \xrightarrow{\ W\ } (85,-51,-75,45)
+ \xrightarrow{\ W\ } (4,16,64,256).
+\]
+The second coordinate of the middle vector, for example, comes from $1-4+16-64$ and is carried by $Y^-_{01}$. The first three entries of the last vector repeat the last three of the first, and $256/2048=1/8$ fixes the scale. Thus $X_{00}$ has probability $1/2048$ and the marked event has mass $1/1024$.
+
+\paragraph{Size.} One binary prefix tree with $2r-1$ nodes computes, at every prefix $w$ of the address, both the indicator that the address begins with $w$ and the parity of $w$ against the address. The decoder gives the singletons $\Iv{a=i}$, and the parity tree gives the $r$ parities $\pi_i$. Each address row then uses at most twelve gates. The circuit has $28r+\log_2r+24\le29r+23$ variables, and its reduced Tseitin form has $c_3$ three-literal and $c_2$ two-literal clauses with $5c_3+2c_2\le256r+133$ and $27c_3+12c_2\le1440r+759$: the $2r-1$ decoder gates, the $22r$ row gates and $18$ others are of AND- or OR-type, and only the $2r-1$ parity gates may need four three-literal clauses. A dense matrix product is never represented gate by gate: a trial tests a single address.
+
+\section{Denominators and one-edge perturbations}\label{assembly}
+This section proves Theorem~\ref{scale}, states Theorem~\ref{numdenom} with explicit constants and proves it, and then bounds the number of vertices needed for a given one-edge increase.
+
+
+\begin{proof}[Proof of Theorem~\ref{scale}]
+Apply Theorem~\ref{realize} to the Walsh circuit of Section~\ref{walsh}, with every quota $\frac12$, and let $A=A_0$ and $B=B_o$ for $o=X_{a_0}$. By Lemma~\ref{exists} some distribution meets the quotas, so $\cf(G_r)=6$. By Lemma~\ref{forced} every distribution meeting the quotas has $\nu(o)=1/(8r^r)$, so by Theorem~\ref{realize}(b) every optimal coloring has $E_{A,B}=2/(8r^r)=1/(4r^r)$, and $\Delta(G'_r)\le17$.
+
+\emph{Size.} The circuit has at most $29r+23$ variables, reduced clauses with $5c_3+2c_2\le256r+133$ and $27c_3+12c_2\le1440r+759$, and $4r+5$ quota wires. So $G_r$ has at most $6(1692r+973)=10152r+5838$ vertices, and the unsplit graph, which has the same exact event mass but no degree bound, at most $6(318r+187)=1908r+1122$.
+
+\emph{Values.} Lemma~\ref{veto} gives $6<\cf(G'_r)\le6+1/(4r^r)$. Lemma~\ref{oneedge} with $\theta=6$ gives $H$ and $e$. By monotonicity $\cf(H)=6$ and $\cf(H+e)\le\cf(G'_r)$, and $\Delta(H+e)\le\Delta(G'_r)$. If $\cf(H+e)=p/q$, then $p-6q\ge1$ and so $1/q\le\cf(H+e)-6\le1/(4r^r)$.
+\end{proof}
+
+\begin{prop}\label{explicit}
+Let $(C_1,C_0)$ be $(10152,5838)$ or $(1908,1122)$, let $N\ge C_1+C_0$, and let $r_N$ be the largest power of two with $C_1r_N+C_0\le N$, so that $N<2C_1r_N+C_0$. There exist a graph $G$ on $N$ vertices and a non-edge $e$ of $G$ with
+\[
+ \cf(G)=6<\cf(G+e)\le6+\frac1{4r_N^{r_N}},
+\]
+and every positive integer $q$ with $q\,\cf(G+e)\in\mathbb Z$ satisfies $q\ge4r_N^{r_N}$. If $(C_1,C_0)=(10152,5838)$, then moreover $\Delta(G+e)\le17$.
+\end{prop}
+\begin{proof}
+Put $Q=\lfloor(N-C_0)/C_1\rfloor\ge1$. Then $r_N=2^{\lfloor\log_2Q\rfloor}$, and $Q<2r_N$ gives $N<2C_1r_N+C_0$. Apply Theorem~\ref{scale} with $r=r_N$, or, for $(C_1,C_0)=(1908,1122)$, its unsplit form from Theorem~\ref{realize} and the size count in the proof of Theorem~\ref{scale}. Add isolated vertices to $H$ until it has $N$ vertices; this changes no degree, and it does not change $\cf$, which is at least $1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{numdenom}]
+By Lemma~\ref{rational} every graph on $N$ vertices has a denominator at most $N^{N/2}$, so $\log\sd(N)\le\frac12N\log N$, and two distinct values with such denominators differ by at least $N^{-N}$. For the lower bounds take $(C_1,C_0)=(10152,5838)$ in Proposition~\ref{explicit}. Since $r_N>(N-C_0)/(2C_1)$, we get $\log\sd(N)\ge\log(4r_N^{r_N})\ge(\frac1{2C_1}-o(1))N\log N$, and the one-edge change is at most $1/(4r_N^{r_N})=\exp(-\Omega(N\log N))$. The same computation with $(C_1,C_0)=(1908,1122)$ gives the constant $\frac1{3816}$ of the unrestricted bound.
+\end{proof}
+
+\begin{cor}\label{increase}
+Let $n(k)$ be the least number of vertices of a graph $G$ with a non-edge $e$ such that $\cf(G)=6<\cf(G+e)\le6+1/k$ and $\Delta(G+e)\le17$. For $k\ge24$,
+\[
+ \frac{\log k}{\log\log k}\le n(k)\le 345600\,\frac{\log k}{\log\log k}.
+\]
+\end{cor}
+\begin{proof}[Proof of Corollary~\ref{increase}]
+For the lower bound, which does not use the degree condition, let $L=\log k$. A value in $(6,6+1/k]$ has every denominator at least $k$, so $k^2\le N^N$ by Lemma~\ref{rational}, that is, $2L\le N\log N$. If $N<L/\log L$, then also $\log N<\log L$, so $N\log N<L$, a contradiction. For the upper bound, take the least power of two $r$ with $4r^r\ge k$ in Theorem~\ref{scale}, which uses at most $10152r+5838\le43200r$ vertices; we show $r\le8L/\log L$, where $L\ge\log24>e$, which gives the claim. The function $L/\log L$ is increasing for $L\ge e$. If $r\le4$, then $8L/\log L\ge8\log24/\log\log24>4$. If $r\ge8$, the scale $\varrho=r/2\ge4$ fails, so $\varrho\log\varrho<\log(4\varrho^\varrho)<L$, and $\varrho\log\varrho\ge e$. Hence $L/\log L>\varrho\log\varrho/\log(\varrho\log\varrho)\ge\varrho/4$, because $3\log\varrho\ge\log\log\varrho$. So $r=2\varrho<8L/\log L$.
+\end{proof}
+
+The maximum degree in Theorems~\ref{numdenom} and~\ref{scale} cannot be lowered below $7$:
+
+\begin{lem}[Degree gap]\label{degreegap}
+Let $d\ge3$ and let $G$ have maximum degree at most $d$. Then $\cf(G)\le d$ or $\cf(G)\ge d+1$. In particular, if $\cf(G)=6<\cf(G+e)<7$, then $\Delta(G+e)\ge7$.
+\end{lem}
+King, Lu and Peng \cite{KLP} classify the connected graphs with $\cf(G)\ge\Delta(G)$; the lemma needs only Brooks' theorem.
+\begin{proof}
+If $G$ contains a clique on $d+1$ vertices, then $\cf(G)\ge d+1$. Otherwise Brooks' theorem \cite{Brooks} gives a proper $d$-coloring, and its color classes form a fractional coloring of weight at most $d$.
+\end{proof}
+
+
+\section{Polytopes as projections of optimal faces}\label{universal}
+A \emph{count program} at scale $s$ has variables valued in $[0,s]$ and relations $u=v$, $u+v=w$, $u=s$ and $u=0$. A solution may be real or natural. It is realized below by the same row device as the Walsh circuit: a variable is the count of a masked signal, and an equality of two variables is a row.
+
+\begin{lem}[Sums]\label{sums}
+An equality $\sum_{i\le p}u_{f(i)}=\sum_{j\le q}u_{g(j)}$ of two lists of variables is imposed by a count program with $O(pq)$ further variables. It is sound for real solutions, and every natural solution of the equality extends to a natural solution of the program.
+\end{lem}
+\begin{proof}
+Introduce a $p\times q$ array with partial sums along rows and along columns, all as count variables, with the row totals equal to the $u_{f(i)}$ and the column totals equal to the $u_{g(j)}$. Soundness is summation. For completeness, two families of natural numbers with equal sums are the margins of the natural matrix of overlaps of their two decompositions of $\{1,\dots,\sum_iu_{f(i)}\}$ into consecutive blocks. Every entry and partial sum is at most a single $u$, hence at most $s$.
+\end{proof}
+
+\paragraph{The polytope program.} Let $M_\rho=\sum_i|K_{\rho i}|+|c_\rho|$, and let $L$ be the number of binary digits of $\sum_\rho M_\rho$, so that every $|K_{\rho i}|$, $|c_\rho|$ and $M_\rho$ is below $2^L$. Write $\kappa_{\rho ij},\gamma_{\rho j}\in\{-1,0,1\}$ for the signed binary digits of $K_{\rho i}$ and $c_\rho$ (the sign of the number times its $j$-th bit), so that $K_{\rho i}=\sum_{j<L}2^j\kappa_{\rho ij}$ and $c_\rho=\sum_{j<L}2^j\gamma_{\rho j}$. For each row $\rho$ the program has variables $x_1,\dots,x_m$, a variable pinned to $s$, slack digits $v_{\rho j}$ for $j<L$, and carries
+\[
+ C_{\rho j}=\sum_{k<m+2}C^+_{\rho jk}-\sum_{k<m+2}C^-_{\rho jk}\qquad(0\le j\le L)
+\]
+with pieces $C^\pm_{\rho jk}$, all valued in $[0,s]$. It pins the pieces of $C_{\rho0}$ and $C_{\rho L}$ to $0$ and imposes, for every $j<L$,
+\[
+ C_{\rho j}+\Sigma_{\rho j}=2C_{\rho,j+1},\qquad \Sigma_{\rho j}=\sum_i\kappa_{\rho ij}x_i-\gamma_{\rho j}s+v_{\rho j},
+\]
+written with all negative terms moved across as an equality of two lists of variables, each of length at most $4(m+3)$, by Lemma~\ref{sums}.
+
+\begin{lem}[The binary polytope program]\label{binprog}
+Every real solution at scale $s$ satisfies $Kx\le cs$. Every natural $z\in[0,s]^m$ with $Kz\le cs$ extends to a natural solution. The program has $O\bigl((|R|+1)(L+1)(m+3)^2\bigr)$ variables and relations.
+\end{lem}
+\begin{proof}
+Soundness. Multiplying the equation at position $j$ by $2^j$ and summing over $j<L$ telescopes, because $C_{\rho0}=C_{\rho L}=0$, to $\sum_j2^j\Sigma_{\rho j}=0$, that is, $(Kx)_\rho-c_\rho s+\sum_j2^jv_{\rho j}=0$. The slack digits are nonnegative, so $(Kx)_\rho\le c_\rho s$. Only the ring axioms are used, so this holds for real solutions.
+
+Completeness. The slack $\sigma=c_\rho s-(Kz)_\rho$ satisfies $0\le\sigma\le M_\rho s\le(2^L-1)s$. Split $\sigma$ into $s$ integers in $[0,2^L-1]$ and let $v_{\rho j}$ be the number of them whose $j$-th bit is $1$; then $v_{\rho j}\le s$ and $\sum_j2^jv_{\rho j}=\sigma$. The integers $\Sigma_{\rho j}$ now satisfy $\sum_{j<L}2^j\Sigma_{\rho j}=0$ and $|\Sigma_{\rho j}|\le(m+2)s$. Put $C_{\rho j}=-\sum_{j\le j'<L}2^{j'-j}\Sigma_{\rho j'}$. These are integers, $C_{\rho L}=0$ trivially and $C_{\rho0}=0$ by the previous identity, and they satisfy the recurrence. By induction from $C_{\rho0}=0$, the recurrence gives $|C_{\rho j}|\le(m+2)s$, so the positive and the negative part of each carry split into $m+2$ pieces in $[0,s]$. Lemma~\ref{sums} supplies the arrays.
+
+Size. There are $|R|L$ carry equations, each an array of $O\bigl((m+3)^2\bigr)$ cells, and $O\bigl(|R|(L+1)(m+2)\bigr)$ slack digits and carry pieces.
+\end{proof}
+
+A \emph{weighting} of trials is a finitely supported nonnegative weight $w$ on trials, and the \emph{count} of a signal is the total weight of the trials on which it is true. A weighting of total $2S$, for a real $S>0$, \emph{meets the quotas at scale $S$} if every quota wire with quota $h/2$ has count $hS$. A distribution meeting the quotas is a weighting of total $1$ that meets them at scale $\frac12$, and a list of $2s$ trials in which each quota wire with quota $h/2$ is true exactly $hs$ times is a weighting of total $2s$, with unit weights, that meets them at scale $s$.
+
+\begin{lem}[Half-quota circuits]\label{countcircuit}
+For every count program there is a circuit with quotas in $\{0,\frac12\}$ and one signal $X_v$ for each variable $v$ such that: (a) for every weighting of trials that meets the quotas at scale $S$, the counts of the $X_v$ solve the program at scale $S$; (b) every natural solution at scale $s$ is the vector of counts of some list of $2s$ trials meeting the quotas at scale $s$.
+\end{lem}
+\begin{proof}
+\emph{The circuit.} A \emph{cap} signal, an input, has quota $\frac12$. For every variable $v$ there is an input bit $\beta_v$, and $X_v=\mathrm{cap}\land\beta_v$; at scale $S$ the cap has count $S$, so the count of $X_v$ lies in $[0,S]$. The equality $u=v$ is the row device of Lemma~\ref{rowdevice} with $P^+=X_u\land\lnot X_v$ and $P^-=X_v\land\lnot X_u$, whose outputs are $P^\pm\lor(\Iv{X_u=X_v}\land\xi)$. For $u+v=w$, take fresh signals $X'_u,X'_v$ of the same form, the copies, equate them with $X_u$ and $X_v$, give $X'_u\land X'_v$ quota $0$, and equate $X'_u\lor X'_v$ with $X_w$. The pin $u=0$ is the quota $0$ on $X_u$, and the pin $u=s$ is the quota $0$ on $\mathrm{cap}\land\lnot X_u$.
+
+\emph{Soundness.} Since $\Iv{P^+}-\Iv{P^-}=\Iv{X_u}-\Iv{X_v}$ on every trial, Lemma~\ref{rowdevice}(a) shows that an equality device whose two outputs have equal count forces $X_u$ and $X_v$ to have equal count. In an addition, the quota $0$ on $X'_u\land X'_v$ makes the count of $X'_u\lor X'_v$ the sum of the counts of $X'_u$ and $X'_v$. The pins are immediate.
+
+\emph{Completeness.} Let $(u_v)$ be a natural solution at scale $s$. Take $2s$ trials, with the cap true on the first $s$, and set $\beta_v$ on the first $u_v$ of them, so that $X_v$ has count $u_v$. For each addition $u+v=w$ set the bits of its copies so that $X'_u$ is the first $u$ cap trials and $X'_v$ the next $v$; this fits because $u+v=w\le s$. The copies are disjoint, so $X'_u\land X'_v$ is false on every trial, and $X'_u\lor X'_v$ is the first $w$ cap trials, which is $X_w$. Every equality device compares two signals with the same count. So $P^+$ and $P^-$ hold on the same number $a\le s$ of trials, and neither holds on the other $2s-2a$, where both outputs equal $\xi$. Setting $\xi$ on exactly $s-a$ of these makes each output true on $a+(s-a)=s$ trials, which is its quota. The pins hold by the choice of the $\beta_v$. Each addition has its own copies, so the copies of different additions never constrain each other.
+\end{proof}
+
+\paragraph{Example: two additions sharing a variable.} Take $s=2$ and the program $u+v=w$, $x+u=y$ with the natural solution $u=v=x=1$, $w=y=2$. There are $2s=4$ trials, and the cap is true on trials $1,2$. Following the formal proof, a count $z$ is realized by the first $z$ cap trials, so $X_u=X_v=X_x=\{1\}$ and $X_w=X_y=\{1,2\}$; in an addition $a+b=c$ the copy of $a$ is the first $a$ cap trials and the copy of $b$ the next $b$. Hence
+\[
+ X'_u=\{1\},\quad X'_v=\{2\}\quad\text{for }u+v=w,\qquad X''_x=\{1\},\quad X''_u=\{2\}\quad\text{for }x+u=y .
+\]
+The count $u=1$ is carried by the trial $1$ in $X_u$ and $X'_u$, but by the trial $2$ in $X''_u$. Each addition needs only its own two copies to be disjoint.
+
+The quota-$0$ signals $X'_u\land X'_v$ and $X''_x\land X''_u$ are false on every trial, because each addition's copies are disjoint, and the cap is true on exactly two of the four trials, as its quota $\frac12$ requires at scale $s=2$. Each of the six equality devices has two outputs of quota $\frac12$, each of which must be true on exactly two trials. The table lists them. A row ``$X$ vs.\ $Y$'' is the device for the equality of $X$ and $Y$, with $P^+=X\land\lnot Y$ and $P^-=Y\land\lnot X$ as in the proof of Lemma~\ref{countcircuit}, and every other column gives the set of trials on which that signal is true; in particular, $\xi$ is the set of trials on which the neutral bit is set. Following Lemma~\ref{countcircuit}, let $a$ be the common count of $P^+$ and $P^-$, and set the neutral bit on $s-a$ of the $2s-2a$ neutral trials:
+\begin{center}\small
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+addition & device & $P^+$ & $P^-$ & $a$ & $\xi$ & $o_1,\ o_2$\\
+\midrule
+$u+v=w$ & $X_u$ vs.\ $X'_u$ & $\varnothing$ & $\varnothing$ & $0$ & $\{3,4\}$ & $\{3,4\},\ \{3,4\}$\\
+        & $X_v$ vs.\ $X'_v$ & $\{1\}$ & $\{2\}$ & $1$ & $\{3\}$ & $\{1,3\},\ \{2,3\}$\\
+        & $X'_u\lor X'_v$ vs.\ $X_w$ & $\varnothing$ & $\varnothing$ & $0$ & $\{3,4\}$ & $\{3,4\},\ \{3,4\}$\\
+$x+u=y$ & $X_x$ vs.\ $X''_x$ & $\varnothing$ & $\varnothing$ & $0$ & $\{3,4\}$ & $\{3,4\},\ \{3,4\}$\\
+        & $X_u$ vs.\ $X''_u$ & $\{1\}$ & $\{2\}$ & $1$ & $\{3\}$ & $\{1,3\},\ \{2,3\}$\\
+        & $X''_x\lor X''_u$ vs.\ $X_y$ & $\varnothing$ & $\varnothing$ & $0$ & $\{3,4\}$ & $\{3,4\},\ \{3,4\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every output is true on exactly two trials, so every quota is met, and the counts of $X_u,X_v,X_x,X_w,X_y$ are $1,1,1,2,2$. In the fifth row, $u$ is carried by trial $1$ in $X_u$ but by trial $2$ in its copy $X''_u$, and the device accepts this because it compares counts, not sets.
+
+The copies become essential when additions share variables in a cycle. Adding $v+x=z$ with $z=2$ keeps a natural solution, and its fresh copies $\{1\},\{2\}$ are completed in the same way. If instead the three disjointness constraints were imposed directly on the original signals, $X_u,X_v,X_x$ would have to be pairwise disjoint nonempty subsets of a cap of two trials, which is impossible.
+
+\begin{proof}[Proof of Theorem~\ref{markuniversal}]
+Compile the polytope program into a quota circuit by Lemmas~\ref{binprog} and~\ref{countcircuit}, and apply Theorem~\ref{realize} with $B_i=B_{X_{x_i}}$. The degree bounds are those of the theorem.
+
+\emph{Feasibility.} Since $P$ is nonempty, it contains a rational point $z/s$ with $s\ge1$ by the argument for real completeness below. Lemmas~\ref{binprog} and~\ref{countcircuit}(b) give a list of $2s$ trials realizing $z$. Sampling uniformly from the list meets the quotas, so $\cf(G)=6$ by Theorem~\ref{realize}(a).
+
+\emph{Real soundness.} By Theorem~\ref{realize}(b) an optimal coloring gives a distribution $\nu$ on trials meeting the quotas, which is a weighting of total $1$ meeting the quotas at scale $S=\frac12$, with $E_{A_0,B_i}=2\nu(X_{x_i})$. By Lemma~\ref{countcircuit}(a) the counts $u_i=\nu(X_{x_i})$ satisfy $Ku\le c/2$. So $E=2u$ satisfies $KE\le c$, and $E(F(G))\subseteq P$.
+
+\emph{Integral completeness.} Let $z\in sP\cap\mathbb Z^m$, so $0\le z\le s$. Lemma~\ref{binprog} extends $z$ to a natural solution, Lemma~\ref{countcircuit}(b) gives $2s$ trials meeting the quotas exactly in which $X_{x_i}$ is true $z_i$ times, and Theorem~\ref{realize}(c) gives the integral optimal coloring.
+
+\emph{Integral soundness.} An integral optimal coloring at scale $s$, divided by $s$, is an optimal fractional coloring, so its event vector lies in $sP$ by real soundness.
+
+\emph{Real completeness.} Every point of a bounded polytope $\{Kx\le c\}$ with integer data is a convex combination of rational points of it. To see this, induct on the number of non-tight rows. If the tight rows span the dual space, the point solves a nonsingular integer system and is rational by the adjugate formula, as in Lemma~\ref{rational}. Otherwise some nonzero direction $z$ is orthogonal to all tight rows. Boundedness gives a row that decreases along $z$, and one along $-z$, so Lemma~\ref{ratiotest}, applied to the slacks in both senses, writes the point as a convex combination of two points of the polytope with fewer non-tight rows. A rational point $z/s$ of $P$ is the image of an integral optimal coloring divided by $s$, and convex combinations of optimal colorings are optimal with linear event masses.
+
+\emph{Size.} Put $\beta=(|R|+1)(L+1)(m+3)^2$. The program of Lemma~\ref{binprog}, with the arrays of Lemma~\ref{sums}, has $V\le60\beta$ variables, $n_=\le16\beta$ equalities, $n_+\le32\beta$ additions, at most $4\beta$ pins to $0$ and one pin to $s$. In the circuit of Lemma~\ref{countcircuit} an equality device costs seven variables and two quota wires, and an addition costs three equality devices, six further variables and one further quota wire. So the circuit has $n\le2+2V+6n_++7(n_=+3n_+)\le2+1096\beta$ variables and $J\le2+2(n_=+3n_+)+n_++4\beta\le2+260\beta$ quota wires. Its reduced Tseitin form has at most four clauses per variable, so $27c_3+12c_2\le108n$, and Theorem~\ref{realize} gives at most $6(5+116n+5J)\le1482+770616\beta\le800000\beta$ vertices. In the formalization this count is \texttt{Universal.card\_Vtx}.
+\end{proof}
+
+
+
+\section{Monoids of frequencies}\label{semisec}
+\begin{cor}\label{semifreq}
+Let $\mathcal M\subseteq\mathbb N_0\times\mathbb N_0^m$ be an additive monoid with a nonzero element such that $x_i\le s$ for every $(s,x)\in \mathcal M$. Then $\mathcal M$ is finitely generated if and only if, for some graph $G$ and marked sets as in Theorem~\ref{markuniversal}, $\mathcal M$ is the set of vectors $\bigl(s,E(\lambda)\bigr)$ over all integral optimal colorings $\lambda$ at all scales $s\ge0$.
+\end{cor}
+
+The marks matter here. Corollary~\ref{semifreq} records the image of the colorings under a list of joint events. For the classification of the monoids of optimal colorings themselves, up to permutation of the colors, on connected graphs at each rational fractional chromatic number greater than two, see the companion manuscript~\cite{GrayOptimal} in preparation.
+
+Finitely generated monoids of this kind are affine semigroups in the sense of combinatorial commutative algebra \cite{MS}; for a rational polytope $P\subseteq[0,1]^m$ the pairs $(s,z)$ with $z\in sP\cap\mathbb Z^m$ form one, the \emph{Ehrhart monoid} of $P$. It consists of the lattice points of the cone over $\{1\}\times P$, graded by $s$, and its degree-$s$ part $sP\cap\mathbb Z^m$ is counted by the Ehrhart quasi-polynomial of $P$ \cite{Ehrhart,BR}. Theorem~\ref{markuniversal}(b) realizes the Ehrhart monoid of $P$ directly, at every scale at once. It does not rely on an integer decomposition property \cite{CHHH}, under which, for an integral polytope $P$, every lattice point of $sP$ is a sum of $s$ lattice points of $P$. Ehrhart monoids are saturated: they contain every lattice point of their cone. Corollary~\ref{semifreq} reaches further, to finitely generated monoids that are not saturated, by forgetting some of the marks; the example below is one.
+
+\begin{proof}[Proof of Corollary~\ref{semifreq}]
+If $\mathcal M$ is generated by finitely many $(d_j,u_j)$, the generators with $d_j=0$ are zero, and the others define the polytope of $(x,t)$ with $t\ge0$, $\sum_jd_jt_j=1$ and $x=\sum_ju_jt_j$. It is nonempty and lies in the unit cube, because $x_i=\sum_ju_{ji}t_j\le\sum_jd_jt_j=1$. Apply Theorem~\ref{markuniversal} and keep only the marks of $x$. At scale $s$ the integer points have $t_j\in\mathbb N_0$ with $\sum_jd_jt_j=s$ and $x=\sum_ju_jt_j$, which are exactly the elements of $\mathcal M$ of degree $s$; scale $0$ gives $0$.
+
+Conversely the vectors $(s,\lambda,\text{slack})$ of natural numbers with $\sum_I\lambda_I=6s$, $\sum_{I\ni v}\lambda_I=s+\text{slack}_v$ and $\lambda_I=0$ off independent sets form a monoid closed under subtracting a smaller member. Such a monoid is generated by its minimal nonzero elements, which form an antichain and are finite by Dickson's lemma \cite{Dickson}. Its image under the linear map $(s,\lambda)\mapsto(s,E(\lambda))$ is $\mathcal M$.
+\end{proof}
+
+The following example shows that Corollary~\ref{semifreq} covers monoids that are not saturated. Take the generators $(1,0,0)$, $(1,1,1)$, $(2,0,2)$, $(2,2,0)$ and $(3,1,0)$. Their cone has the full square as its degree-one section, their difference group is $\mathbb Z^3$ (without $(3,1,0)$ it would be the sublattice of index $2$ on which the last two coordinates have an even sum), and each single mark takes every value from $0$ to $s$ at every scale $s$, using only the first two generators. Yet $(1,1,0)$ is missing. So $\mathcal M$ is not saturated, and in particular it is not the Ehrhart monoid of any polytope, although Corollary~\ref{semifreq} realizes it. For the graph that realizes $\mathcal M$, each marked count takes every value from $0$ to $s$ at every scale $s$, yet no integral optimal coloring at scale $1$ has the marked counts $(1,0)$.
+
+\section{Formal verification and questions}\label{formal}
+\subsection*{Formal verification}
+Table~\ref{leantable} lists the Lean declarations supporting the numbered results. The development uses Lean~4.36.0 \cite{Lean} and Mathlib~v4.36.0 \cite{Mathlib}. The supplementary material includes the proofs, a statement-by-statement guide and a script to reproduce the axiom audit. For the audited declarations the only axioms reported are propositional extensionality, the axiom of choice and quotient soundness.
+
+\emph{Reading the formal statements.} For the denominator bound the two central definitions are as follows. A fractional coloring is a nonnegative real weight on the vertex subsets that vanishes off independent sets and covers every vertex with total weight at least $1$. The fractional chromatic number $\cf(G)$ is the infimum of the total weights. The development proves that this infimum is attained and rational. The theorem statements also use four auxiliary definitions of one to three lines each, which a reader should check against the text: \texttt{joinAB} (joining two vertex sets), \texttt{eventMass} (the mass $E_{A,B}$), \texttt{DegLE} (a bound on the maximum degree) and \texttt{IntColoring} with \texttt{intEvent} (integral colorings at scale $s$ and their event counts). As an example, the formal statement of Proposition~\ref{explicit} with the degree bound reads as follows, in the namespace \texttt{FracDenom}:
+\begin{alltt}\footnotesize
+theorem one_edge17 (N : \(\mathbb{N}\)) (hN : 15990 \(\le\) N) :
+    \(\exists\) h : \(\mathbb{N}\), 10152 * 2 ^ h + 5838 \(\le\) N \(\wedge\) N < 20304 * 2 ^ h + 5838 \(\wedge\)
+    \(\exists\) G : SimpleGraph (Fin N), \(\exists\) u v : Fin N, u \(\ne\) v \(\wedge\) \(\neg\) G.Adj u v \(\wedge\)
+      fracChromaticNumber G = 6 \(\wedge\) 6 < fracChromaticNumber (G \(\sqcup\) edge u v) \(\wedge\)
+      fracChromaticNumber (G \(\sqcup\) edge u v) \(\le\) 6 + 1 / (4 * ((2 ^ h : \(\mathbb{N}\)) : \(\mathbb{R}\)) ^ (2 ^ h)) \(\wedge\)
+      DegLE (G \(\sqcup\) edge u v) 17 \(\wedge\)
+      \(\forall\) p : \(\mathbb{Z}\), \(\forall\) q : \(\mathbb{N}\), 0 < q \(\to\) fracChromaticNumber (G \(\sqcup\) edge u v) = p / q \(\to\)
+        4 * (2 ^ h) ^ (2 ^ h) \(\le\) q
+\end{alltt}
+Here $2^h$ is $r_N$: the first line says that it is the largest power of two with $10152\,r_N+5838\le N$. Further, $G\sqcup\texttt{edge u v}$ is $G+e$, and \texttt{DegLE H 17} says that no vertex of $H$ has more than $17$ neighbours. The last two lines say that every denominator of $\cf(G+e)$ is at least $4r_N^{r_N}$. In the formalization, the polytope of Theorem~\ref{markuniversal} is written $\{x:Ax\le c\}$.
+
+The formal development follows the structure of the paper, and Table~\ref{leantable} gives the Lean name of every result. Each headline theorem is a single declaration, \texttt{theorem\_A}, \texttt{theorem\_A'}, \texttt{theorem\_B} and \texttt{theorem\_C}. In particular, \texttt{theorem\_B} assumes feasibility, whereas \texttt{Realize.opt\_sound} requires only a coloring of weight $6$. The declaration \texttt{theorem\_A} also contains the asymptotic forms in Theorem~\ref{numdenom}, with explicit constants and in a form that needs no definition of $\sd(N)$: \texttt{log\_sd\_theta} shows that every graph on $N$ vertices has a denominator $q$ with $\log q\le\frac12N\log N$, and that for $N\ge40608^2$ some graph on $N$ vertices with maximum degree at most $17$ has every denominator at least $\exp(N\log N/81216)$; \texttt{smallest\_increase} shows that every positive change of $\cf$ on $N$ vertices is at least $\exp(-N\log N)$, and that for $N\ge40608^2$ some one-edge change is positive and at most $\exp(-N\log N/81216)$. Two classical theorems that Mathlib does not contain are proved along the way: Hadamard's inequality for Lemma~\ref{rational}, and Brooks' theorem for Lemma~\ref{degreegap}. The latter follows Lov\'asz's proof \cite{Lovasz}, with connectivity expressed by edge boundaries. The path, the four-address calculation, the shared-variable example and the monoid example are illustrations. In the smallest instance of Section~\ref{palette}, an exact primal--dual certificate establishes the value $13/2$ for the full join, and the argument for the last edge is given on paper.
+
+\subsection*{Questions}
+Does $\log\sd(N)/(N\log N)$ converge, and to what? The bounds show that its lower limit is at least $1/3816$ and its upper limit at most $\frac12$. The lower constant reflects the clause gadgets and the circuit encoding, which we have not tried to make economical.
+
+How small can the maximum degree be in Theorem~\ref{numdenom}? It is at least $7$ by Lemma~\ref{degreegap}, and $17$ is the limit of the present gadgets. For denominators alone, without the base value $6$, the question changes: a graph of maximum degree at most $2$ is a disjoint union of paths and cycles, so its fractional chromatic number is $1$, $2$ or $2+1/k$ and its denominator is less than $N$. We do not know the least maximum degree that permits superexponential denominators.
+
+Is $6$ the least fixed value $b$ for which there are graphs $G$ on arbitrarily large numbers $N$ of vertices and nonedges $e$ satisfying
+\[
+  \cf(G)=b,\qquad 0<\cf(G+e)-b\le \exp(-cN\log N)
+\]
+for some constant $c>0$ independent of $N$? A forthcoming paper treats smaller base values and smaller maximum degrees.
+
+How large is the one-edge increase itself? Theorem~\ref{scale} bounds $\cf(H+e)-6$ above by the forced mass $1/(4r^r)$, and the smallest instance of Section~\ref{palette} shows that the bound need not be attained. A lower bound of the form $\cf(G'_r)-6\ge c/r^r$, or even $\ge 1/(\mathrm{poly}(r)\,r^r)$, would determine $\cf(G'_r)$ to within that factor.
+
+Do restricted classes, such as planar graphs or graphs of bounded treewidth, still have superexponential denominators?
+
+\begin{table}[ht]\centering\footnotesize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.68\textwidth}@{}}
+\toprule
+Result & Lean name\\
+\midrule
+Theorem~\ref{numdenom} & \texttt{theorem\_A} (from \texttt{log\_sd\_theta}, \texttt{smallest\_increase}, \texttt{upper\_bound\_half}, \texttt{increase\_ge'}, \texttt{one\_edge17})\\
+Theorem~\ref{scale} & \texttt{theorem\_A'} (from \texttt{exact\_mass6}); \texttt{keyCard17}, \texttt{keyCard6}\\
+Proposition~\ref{explicit} & \texttt{one\_edge17}, \texttt{one\_edge\_free}, \texttt{scale\_aff}\\
+Corollary~\ref{increase} & \texttt{rise6\_vertex\_lower\_sq}, \texttt{nRise6\_theta}\\
+Lemma~\ref{degreegap} & \texttt{chi\_gap}, \texttt{rise\_needs\_degree}, \texttt{Brooks.brooks}\\
+Theorem~\ref{markuniversal} & \texttt{theorem\_C} $=$ \texttt{markuniversal}, \texttt{Poly.ratComb}, \texttt{Universal.card\_Vtx}\\
+Corollary~\ref{semifreq} & \texttt{semifreq}, \texttt{solMonoid\_fg}\\
+Lemmas~\ref{veto}, \ref{oneedge} & \texttt{fracChromaticNumber\_joinAB\_le}, \texttt{lt\_fracChromaticNumber\_joinAB}, \texttt{exists\_one\_edge}\\
+Lemmas~\ref{tablelemma}, \ref{labellemma} & \texttt{TableSystem.fracChromaticNumber\_eq}, \texttt{LabeledSystem.balanced\_of\_feasible}, \texttt{LabeledSystem.feasible\_of\_balanced}\\
+Lemma~\ref{split} & \texttt{LabeledSystem.feasible\_split}, \texttt{.feasible\_unsplit}, \texttt{.card\_splitT\_le}, \texttt{.neighbor\_split\_le}\\
+Lemma~\ref{ratiotest} & \texttt{ratio\_test}, used by \texttt{exists\_better\_aux} and \texttt{Poly.ratio}\\
+Lemma~\ref{rational} & \texttt{fracChromaticNumber\_eq\_div'}, \texttt{upper\_bound\_half}, \texttt{abs\_det\_le\_prod\_norm}, \texttt{det\_sq\_le\_of\_zero\_one}\\
+Lemma~\ref{boundedpalette} & \texttt{Palette6.trials6\_of\_feasible}, \texttt{Palette6.feasible6\_of\_trials}\\
+Lemma~\ref{rowdevice} & \texttt{ind\_out\_sub}, \texttt{row\_eq}, \texttt{SymProg.sound}, \texttt{SymProg.complete}\\
+Theorem~\ref{mainB} & \texttt{theorem\_B} (for the explicit graph \texttt{Realize.graph}); \texttt{circuit\_universal}\\
+Theorem~\ref{realize} & \texttt{Realize.chi\_eq}, \texttt{.opt\_sound}, \texttt{.opt\_complete}, \texttt{.int\_complete}, \texttt{.deg\_join}, \texttt{.card\_Vtx}, \texttt{.sound0}, \texttt{.complete0}, \texttt{Signal.gadget2\_sound}, \texttt{Signal.gadget2\_complete}\\
+Lemmas~\ref{forced}, \ref{exists} & \texttt{WalshCircuit.forced}, \texttt{WalshCircuit.trials\_exist}, \texttt{walshProg}, \texttt{walsh\_sol}, \texttt{WalshCircuit.card\_le'}, \texttt{WalshCircuit.card\_Cl52}, \texttt{WalshCircuit.card\_Cl2712}, \texttt{Circuit.sat2\_iff\_eqns}\\
+Lemma~\ref{sums} & \texttt{Count.sumEq\_sound}, \texttt{Count.sumEq\_complete}\\
+Lemma~\ref{binprog} & \texttt{Count.binProg\_sound}, \texttt{Count.binProg\_complete}, \texttt{Count.card\_BPV}, \texttt{Carry.iff}\\
+Lemma~\ref{countcircuit} & \texttt{Count.circ\_sound}, \texttt{Count.circ\_complete}\\
+\bottomrule
+\end{tabular}
+\caption{Formal statements for the results of this paper, in the Lean namespace \texttt{FracDenom}.}\label{leantable}
+\end{table}
+\clearpage
+
