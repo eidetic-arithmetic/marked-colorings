@@ -1,0 +1,75 @@
+\subsection{Packing and indecomposable palettes}\label{packing}
+
+The usual denominator bound clears a single fractional coloring. For Theorem~\ref{atoms} we need to find small integral pieces \emph{inside} a prescribed coloring. We give the argument with capacities, which will also let us prescribe errors in the counts.
+
+\begin{lem}[Integral packing]\label{pack}
+Let $A$ have $r$ rows and entries in $\{0,1,-1\}$. Suppose $x\ge0$ and $Ax=0$. For a finite family of sets $T_i$ of columns with nonnegative integral capacities $b_i$, put
+\[
+ x(T)=\sum_{j\in T} x_j,\qquad
+ F(x,b)=\sum_i\max\{x(T_i)-b_i,0\},\qquad B_d=\lfloor d^{d/2}\rfloor .
+\]
+There is an integral $0\le z\le x$ with $Az=0$ and $z(T_i)\le b_i$ for every $i$, satisfying
+\[
+             \|x-z\|_1\le \bigl(|\operatorname{supp}x|+F(x,b)\bigr)B_{r+1}.
+\]
+The sets $T_i$ may overlap arbitrarily.
+\end{lem}
+
+\begin{proof}
+Assume $x\ne0$, the zero case being immediate. First find a nonzero nonnegative integral vector $m$ supported on $\operatorname{supp}x$ with $Am=0$ and $\|m\|_1\le B_{r+1}$. Normalize $x$ to unit sum and take a solution of minimum support within this support, retaining both the equations and the normalization. The supported columns in the augmented system are independent. Otherwise a null direction permits motion to the first zero, as in Lemma~\ref{rational}. Thus there are $d\le r+1$ supported columns. Choose $d$ independent rows restricted to them. The absolute determinant of that square matrix clears all the coordinates simultaneously and is at most $d^{d/2}$ by Hadamard's inequality. Multiplying by it gives $m$.
+
+Take the largest real $t$ with $tm\le x$. The residual $y=x-tm$ has smaller support. Take the largest integer $k\le t$ for which $km(T_i)\le b_i$ for every $i$, and set $c_i=b_i-km(T_i)$. We claim
+\[
+                   t-k+F(y,c)\le1+F(x,b).
+\]
+No summand of $F$ increased, so we need only the case $t-k>1$. Then some $i$ has $c_i<m(T_i)$. Write $M=m(T_i)\ge1$. Before taking positive parts, the excess in that row decreased by $(t-k)M$. Its old value was at least $(t-k)M-c_i>t-k-1$. The decrease after taking positive parts is therefore at least $t-k-1$. This proves the claim. Apply induction to $y,c$ and add back $km$. The loss from this step is $(t-k)\|m\|_1$, so the claim gives the required estimate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{atoms}]
+For (a), fix a vertex $v_0$ and index the columns by vertex subsets $I$. Use the $N-1$ rows
+\[
+                     A_{vI}=\mathbf1_{\{v\in I\}}-\mathbf1_{\{v_0\in I\}}
+                  \qquad(v\ne v_0).
+\]
+The multiplicities $x_I$ of the color classes, including any empty classes, form an integral nonnegative vector with $Ax=0$. If the palette is nonempty, impose a single capacity of $\sum_I x_I-1$ on all columns. The overload is one. In Lemma~\ref{pack}, $x-z$ is now nonzero and has total at most $(2^N+1)B_N$. Select this many actual symbols with their prescribed multiplicities. Each selected class was independent, and the equations say that the selected symbols cover all vertices equally often. These symbols constitute a part. Repeat on the complement.
+
+Each part of order $t$ and size $h$ has nonnegative integral excess $qh-at$. The excesses sum to $qp-as$. Discarding all parts of positive excess therefore removes at most $(qp-as)H_N$ symbols.
+
+For (b), apply Theorem~\ref{strongforcing} with mass $1/Q$ and $L=Q$. Suppose a minimum palette splits into two nonempty parts. For $s<Q$ the total excess is one, so one part is tight. It is nonempty and hence of positive order, contradicting minimality of $Q$. At $Q$ both parts would be tight and of smaller positive order, again impossible.
+
+To arrange the order of the graph, take $Q=r^{r-1}+1$ for a power of two $r$ proportional to $N$ with sufficiently small constant. We have $Q^2\le(2r)^{2r}$, so the inversion used for Theorem~\ref{scale} gives $D(Q)\le8r$. Leave room for at least two additional vertices. At a marked vertex of degree two, attach a triangle sharing just that vertex, and optionally add one further vertex adjacent to the two new vertices. Each attachment preserves the degree bound and leaves a new tip of degree two. It retracts to an existing triangle at the attachment vertex. Restriction and pullback preserve all fold minima. Use attachments of sizes two and three to reach exactly $N$ vertices. Finally $\log(Q-1)=(r-1)\log r=\Omega(N\log N)$.
+\end{proof}
+
+\subsection{A separate error allowance for every constraint}\label{errors}
+
+A bound on the length of a completely arbitrary word also controls much longer words. The useful quantity is now the number of errors in a given constraint. The positions of the errors can vary from one constraint to the next.
+
+\begin{thm}[Absolute errors at every fold]\label{tolerance}
+Fix a feasible trial system with $n$ wires and $c$ triples, and an integer $L\ge1$. There is a graph as in Theorem~\ref{boxthm} on $O(1+n+c+D(L))$ vertices with the following additional properties. Write $P$ for the set of vectors of wire probabilities of satisfying laws. For all $s,k\ge1$, a palette of size $3s+k$ suffices for any one of the following requests.
+\begin{enumerate}
+\item[(i)] A word of length $s$ in which each triple fails at most $kL$ times and the counts in each listed equality differ by at most $kL$.
+\item[(ii)] A word whose histogram $h$ has $\frac12\sum_\alpha|h_\alpha-s\nu_\alpha|\le(n+1)kL$ for some satisfying law $\nu$.
+\item[(iii)] An integer vector $z\in[0,s]^n$ with $\|z-sx\|_1\le(n+1)kL$ for some $x\in P$.
+\end{enumerate}
+In particular (iii) allows error $kL$ independently on every wire. For $k=1$ the exact price in all three cases is $3s$ on attainable lists or counts and $3s+1$ otherwise.
+\end{thm}
+
+\begin{proof}
+Put $d=(n+c+1)L$. Use the construction of Theorem~\ref{boxthm} with range
+\[
+                         L'=\bigl(2^n+n+(n+1)d\bigr)B_{n+1}.
+\]
+Take a power of two $M\ge\max(4,n+c+1)$ with $L<M^M$ and $M=O(1+n+c+D(L))$. The product of $2^{n+1}$, $n+c+1$, $L+1$, and $B_{n+1}$ dominates $L'$. Each factor is at most $M^M$, so $L'<(4M)^{4M}$. Radix $4M$ gives the stated size.
+
+On the alphabet $\{0,1\}^n$ use one row of $A$ per wire. Its entry at a letter is the bit of that wire minus the bit of the representative of its equality class. A nonnegative integral vector $y$ with $Ay=0$, supported on letters satisfying the triples, is the histogram of a satisfying list. We extract such a list with at most $kL'$ positions left to fill.
+
+For (i), at most $ckL$ positions violate some triple. Along a simple path of listed equalities the count can change by at most $nkL$. Hence on the actual histogram $h$, each component of $Ah$ has absolute value at most $kd$. Append one signed unit column per row, choosing the sign and multiplicity to cancel this imbalance. Impose a single zero capacity on all the artificial columns and all the illegal letters together. The overload is at most $(n+1)kd$. By Lemma~\ref{pack} the retained histogram is that of a satisfying subword, and we lose at most
+\[
+                   \bigl(2^n+n+(n+1)kd\bigr)B_{n+1}\le kL'
+\]
+positions, even counting the artificial columns.
+
+For (ii), start with $s\nu$ and impose capacity $h_\alpha$ on each letter $\alpha$. The overload is the stated half-sum because both vectors have sum $s$. For (iii), choose a law $\nu$ with marginals $x$. Start again with $s\nu$. For each $i$ put capacity $z_i$ on the set of letters with bit $i$ equal to one, and $s-z_i$ on its complement. The sum of these two overloads is $|sx_i-z_i|$. In both cases Lemma~\ref{pack} gives the required bound on the unfilled positions. The zero and one capacities in (iii) guarantee that every remaining count fits.
+
+Use disjoint palettes for the satisfying list and at most $k$ pieces of length at most $L'$ filling the remaining slots. For (i) and (ii), rename the symbols at the anchor to recover the prescribed word. The exact price when $k=1$ follows from the triangle lower bound and the exact transfer at $3s$.
+\end{proof}

@@ -11,7 +11,7 @@ Soundness holds in any commutative ring (it telescopes), so it serves the real d
 of the count programs. Completeness is over `ℤ`, with every carry bounded by any bound on
 the `S j`, which is what lets each carry be split into boundedly many pieces in `[0, s]`.
 -/
-import Mathlib
+import FracDenom.Prelude
 
 open Finset
 

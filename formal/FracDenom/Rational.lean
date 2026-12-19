@@ -208,12 +208,14 @@ end LinAlg
 
 /-! ### Rationality with a denominator bound -/
 
-/-- **The fractional chromatic number is rational**, with a denominator `q` that is the
-absolute determinant of a `0/1` matrix of order at most `|V|`: so `q ≤ |V|!` (expansion) and
-`q² ≤ |V|^|V|` (Hadamard's inequality). -/
-theorem fracChromaticNumber_eq_div' (G : SimpleGraph V) :
-    ∃ p : ℤ, ∃ q : ℕ, 0 < q ∧ q ≤ (Fintype.card V).factorial ∧
-      q ^ 2 ≤ Fintype.card V ^ Fintype.card V ∧ fracChromaticNumber G = p / q := by
+/-- An optimal fractional coloring has a common denominator bounded by the
+absolute determinant of a square zero-one matrix of order at most the number
+of vertices.  In particular the same bound applies to every event mass. -/
+theorem exists_optimal_common_denominator (G : SimpleGraph V) :
+    ∃ f : FracColoring G, f.weight = fracChromaticNumber G ∧
+      ∃ q : ℕ, 0 < q ∧ q ≤ (Fintype.card V).factorial ∧
+        q ^ 2 ≤ Fintype.card V ^ Fintype.card V ∧
+        ∀ I, ∃ p : ℤ, f.w I = p / q := by
   classical
   obtain ⟨f, hopt, hmin⟩ := exists_basic G
   have hspan := span_tight_eq_top f hopt hmin
@@ -257,20 +259,11 @@ theorem fracChromaticNumber_eq_div' (G : SimpleGraph V) :
     rw [← hBx, Matrix.mulVec_mulVec, Matrix.adjugate_mul, Matrix.smul_mulVec, Matrix.one_mulVec]
   -- integrality
   set Dz := Bz.det with hDz
-  set P : ℤ := ∑ j, ∑ k, Bz.adjugate j k with hP
   have hdetB : B.det = (Dz : ℝ) := by
     have := (Int.castRingHom ℝ).map_det Bz
     rw [hDz]; exact this.symm
   have hadj : B.adjugate = (Int.castRingHom ℝ).mapMatrix Bz.adjugate := by
     rw [RingHom.map_adjugate]
-  have hχ : fracChromaticNumber G = ∑ j, x j := by
-    rw [← hopt, FracColoring.weight, sum_supp f f.w (fun I h => h)]
-  have hDχ : (Dz : ℝ) * fracChromaticNumber G = P := by
-    rw [hχ, Finset.mul_sum, ← hdetB]
-    have : ∀ j, B.det * x j = (B.adjugate *ᵥ 1) j := fun j => by
-      rw [← key]; simp [smul_eq_mul]
-    simp only [this, hadj, hP, Matrix.mulVec, dotProduct, Pi.one_apply, mul_one,
-      RingHom.mapMatrix_apply, Matrix.map_apply, Int.coe_castRingHom, Int.cast_sum]
   have hDz0 : Dz ≠ 0 := by
     intro h; apply hdet; rw [hdetB, h, Int.cast_zero]
   -- the determinant bound
@@ -304,7 +297,7 @@ theorem fracChromaticNumber_eq_div' (G : SimpleGraph V) :
     · have : c = 0 := by omega
       rw [this, hN]
     · exact (Nat.pow_le_pow_left hcardV c).trans (Nat.pow_le_pow_right hN hcardV)
-  refine ⟨Dz.sign * P, Dz.natAbs, Int.natAbs_pos.2 hDz0, hq, hsq, ?_⟩
+  refine ⟨f, hopt, Dz.natAbs, Int.natAbs_pos.2 hDz0, hq, hsq, ?_⟩
   have hqR : ((Dz.natAbs : ℕ) : ℝ) = ((|Dz| : ℤ) : ℝ) := by
     rw [← Int.natCast_natAbs]; rfl
   have hDzR : (Dz : ℝ) ≠ 0 := by exact_mod_cast hDz0
@@ -312,9 +305,68 @@ theorem fracChromaticNumber_eq_div' (G : SimpleGraph V) :
     rcases lt_or_gt_of_ne hDz0 with h | h <;>
       simp [Int.sign_eq_neg_one_of_neg, Int.sign_eq_one_of_pos, h]
   have habs : (|Dz| : ℤ) = Dz.sign * Dz := (Int.sign_mul_self_eq_abs Dz).symm
+  intro I
+  by_cases hI : f.w I = 0
+  · exact ⟨0, by simp [hI]⟩
+  let j : {J : Finset V // f.w J ≠ 0} := ⟨I,hI⟩
+  refine ⟨Dz.sign * ∑ k, Bz.adjugate j k, ?_⟩
+  have hD : (Dz : ℝ) * f.w I = ↑(∑ k, Bz.adjugate j k) := by
+    have h := congrFun key j
+    simp only [Pi.smul_apply, smul_eq_mul, x, hadj, Matrix.mulVec, dotProduct,
+      Pi.one_apply, mul_one, RingHom.mapMatrix_apply, Matrix.map_apply,
+      Int.coe_castRingHom] at h
+    rw [hdetB] at h
+    push_cast
+    exact h
   rw [hqR, habs, eq_div_iff (by push_cast; exact mul_ne_zero hsign hDzR)]
-  push_cast
-  rw [← hDχ]; ring
+  simp only [Int.cast_mul]
+  rw [← hD]
+  ring
+
+/-- Every sum of weights of the common-denominator coloring has the same
+denominator, including the total weight and every marked event. -/
+theorem common_denominator_sum {f : FracColoring G} {q : ℕ}
+    (h : ∀ I, ∃ p : ℤ, f.w I = p / q) (S : Finset (Finset V)) :
+    ∃ p : ℤ, ∑ I ∈ S, f.w I = p / q := by
+  classical
+  choose p hp using h
+  refine ⟨∑ I ∈ S, p I, ?_⟩
+  simp only [hp, Int.cast_sum, Finset.sum_div]
+
+/-- A reduced fraction forced on an event throughout the optimal face has
+denominator squared at most `N^N`. This is the lower-bound half of exact forcing,
+independent of the construction and of the base. -/
+theorem forced_mass_denominator (G : SimpleGraph V) (A B : Finset V)
+    {p q : ℕ} (hq : 0 < q) (hcop : p.Coprime q)
+    (hforced : ∀ f : FracColoring G, f.weight = fracChromaticNumber G →
+      eventMass f.w A B = (p : ℝ) / q) :
+    q ^ 2 ≤ Fintype.card V ^ Fintype.card V := by
+  obtain ⟨f,hf,d,hd,_,hbound,hweights⟩ := exists_optimal_common_denominator G
+  obtain ⟨z,hz⟩ := common_denominator_sum hweights (univ.filter (MeetsBoth A B))
+  change eventMass f.w A B = (z : ℝ) / d at hz
+  have he : (p : ℝ) / q = (z : ℝ) / d := (hforced f hf).symm.trans hz
+  have hqr : (0 : ℝ) < q := by exact_mod_cast hq
+  have hdr : (0 : ℝ) < d := by exact_mod_cast hd
+  have hz0 : 0 ≤ z := by
+    have hzR : (0 : ℝ) ≤ (z : ℝ) / d := by rw [← he]; positivity
+    have h := mul_nonneg hzR hdr.le
+    rw [div_mul_cancel₀ _ hdr.ne'] at h
+    exact_mod_cast h
+  have hm : (p : ℝ) * d = (z : ℝ) * q := (div_eq_div_iff hqr.ne' hdr.ne').1 he
+  have hmN : p * d = z.toNat * q := by
+    have hzN : (z.toNat : ℝ) = (z : ℝ) := by exact_mod_cast Int.toNat_of_nonneg hz0
+    exact_mod_cast (show (p : ℝ) * d = (z.toNat : ℝ) * q by rw [hzN]; exact hm)
+  have hqd : q ∣ d := hcop.symm.dvd_of_dvd_mul_left (by rw [hmN]; exact dvd_mul_left _ _)
+  exact (Nat.pow_le_pow_left (Nat.le_of_dvd hd hqd) 2).trans hbound
+
+/-- **The fractional chromatic number is rational**, with a denominator satisfying
+the factorial and Hadamard bounds. -/
+theorem fracChromaticNumber_eq_div' (G : SimpleGraph V) :
+    ∃ p : ℤ, ∃ q : ℕ, 0 < q ∧ q ≤ (Fintype.card V).factorial ∧
+      q ^ 2 ≤ Fintype.card V ^ Fintype.card V ∧ fracChromaticNumber G = p / q := by
+  obtain ⟨f,hf,q,hq,hfac,hhad,h⟩ := exists_optimal_common_denominator G
+  obtain ⟨p,hp⟩ := common_denominator_sum h Finset.univ
+  exact ⟨p,q,hq,hfac,hhad,hf ▸ hp⟩
 
 /-- **The fractional chromatic number is rational, with denominator at most `|V|!`.** -/
 theorem fracChromaticNumber_eq_div (G : SimpleGraph V) :

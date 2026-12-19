@@ -1,0 +1,220 @@
+\section{Extension at several prices}\label{acrosssec}
+
+\subsection{A product forced by positive requirements}
+
+We first explain why the least spectrum exists. For each required
+assignment of positive fold $s_i$ on $n_i$ symbols form the graph
+$\mathrm{KG}(n_i,s_i)$. An extension to $G$ is just a homomorphism
+from $G$ to this graph with prescribed values at the marks.
+Choosing one extension for each $i$ gives a homomorphism
+\[
+                         G\longrightarrow P=\prod_i\mathrm{KG}(n_i,s_i).
+\]
+Let $a_j$ be the image of mark $j$. Its $i$th coordinate is the set
+specified by requirement $i$ at mark $j$. In particular the $a_j$
+are known before $G$ is chosen. Every coloring of $P$ pulls back to
+one of $G$ with exactly the same sets of symbols on the marks.
+
+\begin{proof}[Proof of Theorem~\ref{across}]
+The projections realize all the requirements of positive fold.
+Requirements of fold zero use only blank symbols and always hold.
+Taking disjoint unions of palettes and permuting their symbols
+realizes all sums. By Theorem~\ref{whole} only sums of tight
+projections occur on $kn=ps$. These are exactly the records in
+$E$ on the line, since the excess $kn-ps$ is additive and
+nonnegative. The circle diagonals give $\cf(P)\ge p/k$.
+
+For (a), also include a coordinate $\mathrm{KG}(n,2)$ with
+$kn>2p$, as in the proof of Theorem~\ref{laws}. Use different
+pairs sharing one letter for the marks. This works even without
+any positive requirements. The extra coordinate contributes
+nothing on the line.
+
+For (b), use only the required factors. Keep $P$ and add a new
+vertex $v_j$ for each mark, even when several $a_j$ coincide.
+Join $v_j$ to all the neighbors of $a_j$ in $P$. Join $v_j$ to
+$v_\ell$ if $j\ell\in E(R)$ and $a_j a_\ell\in E(P)$. Thus the
+induced graph has exactly the asserted edges. Every old vertex
+has a neighbor, since $n_i>2s_i$. The new graph is connected
+and maps back to $P$ by $v_j\mapsto a_j$.
+
+Any competitor maps to this enlarged product. Start with the
+homomorphism displayed above and change the value at each mark
+$j$ to $v_j$. Edges to unmarked vertices are preserved by the
+neighbor rule. Edges between marks are preserved by the upper
+bound $R$ and the original homomorphism. Pullback proves
+minimality at \emph{all} prices.
+
+To check the tight slice, restrict a $(pt:kt)$-coloring to $P$.
+Enlarge the set at $a_j$ by the symbols of $v_j$. It still avoids
+every neighbor. Every vertex on the product must have coverage
+exactly $kt$ even if we only require at least $kt$, by applying
+the circle inequality on each diagonal. Hence $v_j$ had precisely
+the set at $a_j$.
+
+For (c), use an integer variable $y_I$ for each independent set,
+including the empty set. Impose
+\[
+   \sum_{I\ni v}y_I=s\quad(v\in V(G)),\qquad
+   k\sum_I y_I=ps+\delta .
+\]
+All variables are nonnegative integers. The last equation keeps
+the excess, which is always nonnegative by the lower bound on
+$\cf(G)$. Componentwise subtraction of comparable solutions
+preserves the equations. Dickson's lemma therefore gives finite
+generation. The map to $(s,z)$ is additive.
+
+Use a generating list of this spectrum as the requirements.
+The graph has a coloring with a different symbol at each vertex,
+so some generator distinguishes each pair of marks. Thus the
+tuples $a_j$ themselves are distinct. The original product accepts
+the entire spectrum by addition, and the map from $G$ to $P$
+proves the reverse inclusion.
+\end{proof}
+
+This gives a criterion using only the proposed spectrum. Suppose
+that a finitely generated monoid $E$ satisfies the marginal equations
+and $kn\ge ps$, contains a positive fold, and distinguishes every
+pair of marks. Construct the product just from the positive
+generators. Then $E$ is an entire spectrum if and only if the records
+of that product all belong to $E$. The choice of generating list
+does not affect the test. For finite lists of required and forbidden
+assignments with a positive requirement, part (b) gives the simpler
+test of trying the forbidden assignments on one finite graph.
+
+\subsection{A rule on words controlled by two sets}
+
+We use the distinction between a condition on one symbol and
+a condition on a whole palette. A word rule is a set $S$ of
+allowed binary words on a finite list of marks. Suppose $S$
+contains the blank word. Designate two marks $X,Y$ on the list,
+writing the same letters for their symbol sets.
+
+\begin{lem}[Conditional word rule]\label{wordrule}
+There is a connected graph with these marks distinct and independent
+such that, for $kn\ge ps$, an assignment extends if all its words
+belong to $S$ or if $X\cap Y=\varnothing$. At equality, if $X=Y$,
+every word must belong to $S$.
+\end{lem}
+
+\begin{proof}
+For a support restriction take the nonnegative integral solutions
+to the marginal equations and $k\sum_bz_b=ps+\delta$ with
+$\delta\ge0$, setting all forbidden coordinates to zero. This
+monoid is finitely generated by the same subtraction argument.
+Use the sum of two such monoids. The first allows $S$. The second
+allows all words avoiding a simultaneous one at $X,Y$.
+Apply Theorem~\ref{across}(a).
+
+At equality the entire histogram is a sum from the two monoids.
+If $X=Y$, neither summand can use a word distinguishing these
+marks. In the second summand both bits must then vanish everywhere.
+Its fold is zero by the marginal equation, so it contributes only
+blank words.
+\end{proof}
+
+\subsection{Paying once for a long interval}
+
+\begin{proof}[Proof of Theorem~\ref{shared}]
+Apply Lemma~\ref{wordrule} to five marks $X,Y,A,B,C$ with
+the rule $b_A=b_B=b_C$. Denote the resulting graph by $Q_0$.
+Its order depends only on $p,k$. Make one copy per label $i$,
+identifying all the $X$ marks and all the $Y$ marks, respectively.
+The remaining three marks in copy $i$ are $A_i,B_i,C_i$.
+Give the test $(i,j)$ the edge $B_iC_j$. These are distinct
+missing edges, including when $i=j$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+    box/.style={draw=ink!70,fill=ink!3,rounded corners=2pt},
+    wire/.style={draw=ink!75,line width=.55pt},
+    port/.style={circle,draw=ink,fill=white,inner sep=1.2pt}]
+  \node[box,minimum width=3.10cm,minimum height=.83cm] at (0,1.45) {one interval};
+  \node[port] (x) at (-1.55,1.45) {$X$};
+  \node[port] (y) at ( 1.55,1.45) {$Y$};
+  \draw[wire] (x) -| (-2.62,.74) -- (2.46,.74);
+  \draw[wire] (y) -| (2.90,.35) -- (-2.18,.35);
+  \foreach \i/\z in {1/-2.4,2/0,3/2.4}{
+    \draw[wire] (\z-.22,.74) -- (\z-.22,-.09);
+    \draw[wire] (\z+.22,.35) -- (\z+.22,-.09);
+    \fill[ink] (\z-.22,.74) circle (1.3pt) (\z+.22,.35) circle (1.3pt);
+    \draw[box] (\z-.84,-.09) rectangle (\z+.84,-.96);
+    \node at (\z,-.48) {$Q_0$};
+    \node[port] (a\i) at (\z-.84,-.48) {$A_{\i}$};
+    \node[port] (b\i) at (\z-.41,-.96) {$B_{\i}$};
+    \node[port] (c\i) at (\z+.41,-.96) {$C_{\i}$};
+  }
+  \draw[ink,densely dashed,line width=.9pt] (b1) to[out=-90,in=-90,looseness=.67] (c3);
+  \draw[ink,densely dashed,line width=.9pt] (b2) to[out=-90,in=-90,looseness=1.6] (c1);
+  \node[anchor=west,align=left,text width=5.4cm] at (3.72,-.08)
+    {Three labels, with tests $(1,3)$\\ and $(2,1)$ selected.\\[4pt]
+     The two horizontal lines give\\ the same $X,Y$ to each copy.\\[4pt]
+     Dashed curves are tests before\\ the ports are separated.};
+\end{tikzpicture}
+\end{center}
+
+\emph{Separating the tests.}
+Use the first construction in the proof of Theorem~\ref{farhost},
+with a separate cell for every vertex of the graph just described.
+Keep the internal edges of the copies as permanent tests. The edges
+$B_iC_j$ become a matching of optional tests, since a separate port
+is available for each partner. Reserve a tip in every cell. An
+assignment on the original graph at $kn\ge ps$ lifts to all tips,
+and every coloring on the line restricts back. Even without
+optional tests this graph is connected through the shared cells.
+Its order is $O_{p,k,g}(m^2)$.
+
+Now use just \emph{one} graph of Theorem~\ref{girthband} with
+$u=v=1$, horizon $L$, and girth at least $g+1$. Identify its two
+terminals with the tips at $X,Y$. The reported marks are the
+tips at the $A_i$. The degrees at a joint add, so the bound on
+the maximum degree still depends only on $p$. A path through
+the cells from the tip at $X$ to the tip at $Y$ has length at
+least $g$ already before it first leaves the cell at $X$.
+This remains true after a join between reported marks. A simple
+cycle using both parts must contain such a path. This proves (b).
+
+\smallskip\noindent\emph{The two uses of the controls.}
+At equality the interval graph forces $X=Y$. Hence $A_i=B_i=C_i$
+as sets in every copy. This gives necessity on the line.
+Conversely, to extend a passing assignment at any $kn\ge ps$,
+choose equal sets on the interval graph as in the proof of
+Theorem~\ref{farhost}. Set $B_i=C_i=A_i$. The rule permits all
+these choices, and the tests hold. Below the line the interval
+graph alone precludes a coloring.
+
+If $kn>ps$ and $s\le kL$, choose disjoint $s$-sets $X,Y$
+on the interval graph. Now use
+\[
+                        B_i=X,\qquad C_i=Y\qquad (1\le i\le m).
+\]
+All tests pass, and every $A_i$ is free. The copies agree on the
+two identified rows. This proves (a). As in Theorem~\ref{farhost},
+the cells and the interval graph force exact coverage at weight
+$p/k$. Clearing denominators and taking mixtures gives the
+assertion about laws for any ordinary input graph.
+
+\smallskip\noindent\emph{Order.}
+The interval graph costs $O_{p,k,g}(D(L))$ vertices. For an exact
+order $N$, let $s_0$ denote the order of the part made from cells.
+Choose the interval graph on $N-s_0+2$ vertices. Taking
+$N\ge C_{p,k,g}m^2$ makes this at least $N/2$ and above the
+threshold of Corollary~\ref{growing}. The asserted bound on
+$\log L$ follows.
+
+The matching has $2m^2$ ends away from the marks. For the other
+lower bound use a setting with just one test, and prescribe the
+same $k$ symbols out of $p$ at every mark. No positive number
+of copies of this assignment extends. If $L>B_{N-m}$, take
+$B_{N-m}+1$ copies with one extra blank symbol. Part (a) gives
+an extension, contradicting Theorem~\ref{completion}. Therefore
+$L^2\le (N-m)^{N-m}$. Inverting this inequality as for
+Theorem~\ref{scale} proves (c).
+\end{proof}
+
+The same obstruction to a long interval applies to any graph
+where no tight coloring of positive fold admits a symbol common
+to all the marks. The quadratic term is also robust.
+Proposition~\ref{farlower} needs only an answer about sharing
+one symbol on one palette and allows the settings to encode
+input graphs arbitrarily.

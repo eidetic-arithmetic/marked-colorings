@@ -101,84 +101,14 @@ theorem real_sound (f : FracColoring (graph A c)) (hf : f.weight = 6) :
 
 /-! ### From integral to real colorings -/
 
-/-- An integral coloring at scale `s ≥ 1`, divided by `s`. -/
-noncomputable def toFrac {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {s : ℕ}
-    (hs : 1 ≤ s) (lam : IntColoring G 6 s) : FracColoring G where
-  w I := lam.w I / s
-  nonneg I := by positivity
-  indep I hI := by
-    by_contra h
-    have : lam.w I ≠ 0 := fun h0 => h (by simp [h0])
-    exact hI (lam.indep I this)
-  cover v := by
-    have hsR : (0 : ℝ) < s := by exact_mod_cast hs
-    rw [← Finset.sum_div, le_div_iff₀ hsR, one_mul]
-    exact_mod_cast lam.cover v
-
-lemma toFrac_weight {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {s : ℕ}
-    (hs : 1 ≤ s) (lam : IntColoring G 6 s) : (toFrac hs lam).weight = 6 := by
-  have hsR : (0 : ℝ) < s := by exact_mod_cast hs
-  unfold FracColoring.weight toFrac
-  rw [← Finset.sum_div, div_eq_iff hsR.ne']
-  exact_mod_cast lam.total
-
-lemma toFrac_event {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {s : ℕ}
-    (hs : 1 ≤ s) (lam : IntColoring G 6 s) (A₀ B₀ : Finset V) :
-    eventMass (toFrac hs lam).w A₀ B₀ = intEvent lam.w A₀ B₀ / s := by
-  unfold eventMass intEvent toFrac
-  rw [← Finset.sum_div]; push_cast; rfl
-
-/-! ### Rational points to integer points -/
-
-lemma int_point {y : Fin m → ℝ} (hy : Poly.Mem A c y) (hr : Poly.IsRat y)
-    (hbox : ∀ i, 0 ≤ y i ∧ y i ≤ 1) :
-    ∃ s : ℕ, 1 ≤ s ∧ ∃ z : Fin m → ℕ, (∀ i, (z i : ℝ) = y i * s) ∧ (∀ i, z i ≤ s) ∧
-      ∀ r, ∑ i, A r i * (z i : ℤ) ≤ c r * s := by
-  classical
-  obtain ⟨q, hq⟩ := hr
-  let s : ℕ := ∏ i, (q i).den
-  have hs : 1 ≤ s := Nat.one_le_iff_ne_zero.2 (Finset.prod_ne_zero_iff.2 fun i _ => (q i).den_nz)
-  have hint : ∀ i, ∃ n : ℤ, (n : ℝ) = y i * s := by
-    intro i
-    refine ⟨(q i).num * ∏ j ∈ univ.erase i, ((q j).den : ℤ), ?_⟩
-    rw [hq i]
-    have : (s : ℝ) = (q i).den * ∏ j ∈ univ.erase i, ((q j).den : ℝ) := by
-      simp only [s]; push_cast
-      exact (Finset.mul_prod_erase _ (fun j => ((q j).den : ℝ)) (Finset.mem_univ i)).symm
-    rw [this]
-    have h1 : (q i : ℝ) * (q i).den = (q i).num := by exact_mod_cast Rat.mul_den_eq_num (q i)
-    rw [← mul_assoc, h1]; push_cast; ring
-  choose n hn using hint
-  have hsR : (0 : ℝ) < s := by exact_mod_cast hs
-  have hn0 : ∀ i, 0 ≤ n i := fun i => by
-    have : (0 : ℝ) ≤ n i := by rw [hn i]; exact mul_nonneg (hbox i).1 hsR.le
-    exact_mod_cast this
-  refine ⟨s, hs, fun i => (n i).toNat, fun i => ?_, fun i => ?_, fun r => ?_⟩
-  · rw [← hn i]; exact_mod_cast Int.toNat_of_nonneg (hn0 i)
-  · have : (n i : ℝ) ≤ s := by rw [hn i]; nlinarith [(hbox i).2]
-    have : n i ≤ s := by exact_mod_cast this
-    show (n i).toNat ≤ s
-    omega
-  · have h1 := hy r
-    have : ((∑ i, A r i * ((n i).toNat : ℤ) : ℤ) : ℝ) ≤ ((c r * s : ℤ) : ℝ) := by
-      push_cast
-      have e : ∀ i, (((n i).toNat : ℕ) : ℝ) = y i * s := fun i => by
-        rw [← hn i]; exact_mod_cast Int.toNat_of_nonneg (hn0 i)
-      simp_rw [e]
-      have : ∑ i, (A r i : ℝ) * (y i * s) = (∑ i, (A r i : ℝ) * y i) * s := by
-        rw [Finset.sum_mul]; refine Finset.sum_congr rfl fun i _ => by ring
-      rw [this]
-      exact mul_le_mul_of_nonneg_right h1 hsR.le
-    exact_mod_cast this
-
 /-! ### Integral soundness and real completeness -/
 
 /-- **Integral soundness**: the event counts of an integral optimal coloring at scale
 `s ≥ 1` lie in `s P`. -/
 theorem int_sound {s : ℕ} (hs : 1 ≤ s) (lam : IntColoring (graph A c) 6 s) (r : R) :
     ∑ i, A r i * (intEvent lam.w (markA A c) (markB A c i) : ℤ) ≤ c r * s := by
-  have h := real_sound A c (toFrac hs lam) (toFrac_weight hs lam) r
-  simp only [Poly.val, toFrac_event] at h
+  have h := real_sound A c (IntColoring.toFrac hs lam) (IntColoring.toFrac_weight hs lam) r
+  simp only [Poly.val, IntColoring.toFrac_event] at h
   have hsR : (0 : ℝ) < s := by exact_mod_cast hs
   have : ((∑ i, A r i * (intEvent lam.w (markA A c) (markB A c i) : ℤ) : ℤ) : ℝ) ≤
       ((c r * s : ℤ) : ℝ) := by
@@ -201,11 +131,11 @@ theorem real_complete (hbox : ∀ x, Poly.Mem A c x → ∀ i, 0 ≤ x i ∧ x i
   have hpt : ∀ k, ∃ s : ℕ, ∃ hs : 1 ≤ s, ∃ lam : IntColoring (graph A c) 6 s,
       ∀ i, (intEvent lam.w (markA A c) (markB A c i) : ℝ) = y k i * s := by
     intro k
-    obtain ⟨s, hs, z, hz, hzs, hzA⟩ := int_point A c (hy k).1 (hy k).2 (hbox _ (hy k).1)
+    obtain ⟨s, hs, z, hz, hzs, hzA⟩ := Poly.int_point A c (hy k).1 (hy k).2 (hbox _ (hy k).1)
     obtain ⟨lam, hlam⟩ := int_complete A c z hzs hzA
     exact ⟨s, hs, lam, fun i => by rw [hlam i, hz i]⟩
   choose s hs lam hlam using hpt
-  let F : ι → FracColoring (graph A c) := fun k => toFrac (hs k) (lam k)
+  let F : ι → FracColoring (graph A c) := fun k => IntColoring.toFrac (hs k) (lam k)
   refine ⟨⟨fun I => ∑ k, θ k * (F k).w I,
     fun I => Finset.sum_nonneg fun k _ => mul_nonneg (hθ k) ((F k).nonneg I),
     fun I hI => Finset.sum_eq_zero fun k _ => by rw [(F k).indep I hI, mul_zero],
@@ -219,14 +149,14 @@ theorem real_complete (hbox : ∀ x, Poly.Mem A c x → ∀ i, 0 ≤ x i ∧ x i
   · unfold FracColoring.weight
     rw [Finset.sum_comm]
     simp_rw [← Finset.mul_sum]
-    have : ∀ k, ∑ I, (F k).w I = 6 := fun k => toFrac_weight (hs k) (lam k)
+    have : ∀ k, ∑ I, (F k).w I = 6 := fun k => IntColoring.toFrac_weight (hs k) (lam k)
     simp only [this, ← Finset.sum_mul, hθ1, one_mul]
   · unfold eventMass
     rw [Finset.sum_comm]
     simp_rw [← Finset.mul_sum]
     have : ∀ k, ∑ I ∈ univ.filter (MeetsBoth (markA A c) (markB A c i)), (F k).w I = y k i := by
       intro k
-      have := toFrac_event (hs k) (lam k) (markA A c) (markB A c i)
+      have := IntColoring.toFrac_event (hs k) (lam k) (markA A c) (markB A c i)
       unfold eventMass at this
       rw [this, hlam k i]
       have : (0 : ℝ) < s k := by exact_mod_cast hs k

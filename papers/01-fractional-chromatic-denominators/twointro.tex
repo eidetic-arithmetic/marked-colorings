@@ -1,0 +1,33 @@
+\subsection{Maximal spectra on two marks}
+
+Theorem~\ref{across} minimizes a spectrum subject to positive
+requirements. What happens if we fix the number of vertices and
+ask for a maximal spectrum? With two marks we can give the whole
+list. Here $z$ is their overlap at fold $s$ on $n$ symbols.
+The four membership counts are $z,s-z,s-z,n-2s+z$, so these
+data also specify two named lists up to a permutation.
+
+\begin{mainthm}[Maximal spectra]\label{maximal}
+Order the two-mark spectra of connected nonbipartite graphs on $N$
+vertices by inclusion, with distinct marks. The maximal spectra
+are indexed without repetition by the integer triples
+\[
+  1\le a\le r,\qquad 0\le b\le r,\qquad r\le a+b,\qquad
+  r+a+b+1=N.
+\]
+At $n=2s+\delta$, where $\delta\ge0$, the spectrum for $(r,a,b)$
+consists of exactly the overlaps $0\le z\le s$ satisfying
+\begin{equation}\label{threebudgets}
+                s\le r\delta,\qquad s-z\le a\delta,\qquad z\le b\delta.
+\end{equation}
+There are no smaller prices than $2s$. The list is the same with
+an upper budget of $N$ vertices. Every member has a realization
+of maximum degree at most three and treewidth at most two,
+both bounds holding even after adding the marked edge.
+\end{mainthm}
+
+One can read the three parameters at $\delta=1$ by maximizing
+$s,s-z,z$ separately. The proof gives an explicit smallest graph.
+At the opposite extreme, to force just one interior fraction
+$p/q$ in lowest terms at treewidth two takes exactly $2q+1$
+vertices. Only the odd cycle attains equality.

@@ -11,12 +11,12 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Verify manifest and exact certificate
+      - name: Verify manifest, certificate, and proof map
         env:
           VERIFY_LOG_DIR: ${{ runner.temp }}/marked-colorings-verification
         run: bash scripts/verify.sh --checks-only
@@ -30,7 +30,7 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'false'
           use-github-cache: 'false'
-      - name: Build library and audit theorem dependencies
+      - name: Build, audit, and replay the library
         env:
           VERIFY_LOG_DIR: ${{ runner.temp }}/marked-colorings-verification
         run: bash scripts/verify.sh

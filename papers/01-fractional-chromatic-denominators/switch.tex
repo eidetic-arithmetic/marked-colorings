@@ -1,0 +1,184 @@
+\section{An edge invisible at optimum}\label{switchsec}
+
+An added edge can exclude a class of positive weight. How long can it
+take to witness such an exclusion with a literal set of symbols?
+
+\begin{cor}[A short witness for a single class]\label{class-test}
+Let $G$ have $N\ge1$ vertices and let $I\subseteq V(G)$. Some optimum
+gives positive weight to $I$ if and only if $I$ occurs as a color class
+of a tight $s$-fold coloring with $1\le s\le B_N$. At any prescribed
+rational weight $p/k$, the analogous test uses $kt$-fold colorings on
+$pt$ symbols with $1\le t\le B_{N+1}$.
+
+For a second graph $J$ on the same vertex set, every coloring on the
+specified face or weight slice is a coloring of $J$ with its entire
+weight vector unchanged if and only if all the corresponding bounded
+folds respect $J$ with every symbol membership unchanged.
+\end{cor}
+\begin{proof}
+If a class has positive weight, Theorem~\ref{image-test} gives a small
+integral multiset with an occurrence of that class. Protect this one
+symbol when trimming each vertex to the requested number of symbols.
+This is possible even at a vertex of excess coverage, since the order
+is positive. Conversely, normalize a fold by its order. To prove the
+last assertion apply the criterion to each class containing an edge
+of $J$. This also gives preservation of integral multisets of arbitrary
+order on the slice, even with excess coverage.
+\end{proof}
+
+\subsection{A switch on ten vertices}
+
+In a graph $G$ mark $a,v$. A bracket $[v,t,u]$ adds a fresh edge and
+joins both its ends to each of the listed vertices. Use fresh vertices
+$t,u,r,b$ and three brackets
+\[
+           [v,t,u],\qquad [t,r],\qquad [b,r,u].
+\]
+Call this graph $H_2$. Delete the edge $e$ joining $u$ to the second
+end of the last bracket to get $H_3$. The new pair of marks is $a,b$.
+The probe is $f=ab$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.96cm,y=0.81cm,thick,
+ dot/.style={circle,fill=ink,draw=ink,inner sep=2.25pt},
+ tip/.style={circle,fill=white,draw=ink,inner sep=2.65pt}]
+\coordinate (p) at (0,0); \coordinate (q) at (3.2,0);
+\coordinate (m) at (5,1.6); \coordinate (n) at (5,3);
+\coordinate (j) at (6.8,0); \coordinate (l) at (10,0);
+\coordinate (t) at (1.6,2.35); \coordinate (r) at (8.4,2.35);
+\coordinate (v) at (1.6,0.86); \coordinate (b) at (8.4,0.86);
+\coordinate (u) at (5,-1.40);
+\draw[ink] (p)--(t)--(q)--(v)--(p)--(u)--(q)
+ (t)--(n)--(r)--(m)--(t)
+ (j)--(r)--(l)--(b)--(j)--(u);
+\draw[ink,very thick] (p)--(q) (m)--(n) (j)--(l);
+\draw[orange!70!black,densely dashed,very thick]
+ (u)--node[below=3pt]{$e$}(l);
+\foreach \x in {p,q,m,n,j,l} \node[dot] at (\x) {};
+\foreach \x in {t,r,v,b} \node[tip,label=above:$\x$] at (\x) {};
+\node[tip,label=below:$u$] at (u) {};
+\end{tikzpicture}
+\caption{The switch meets the old graph just at $v$. The dashed
+edge cuts the number of steps from $v$ to $b$ through brackets from
+three to two. The six filled vertices form the three bracket edges.}
+\label{switchfig}
+\end{figure}
+
+Write $Z_G(s,d)$ for the possible intersection counts at the two
+marks in $s$-fold colorings on $3s+d$ symbols. Here and below $s,d$
+are nonnegative integers.
+
+\begin{lem}\label{switch-width}
+For $j=2,3$,
+\[
+ Z_{H_j}(s,d)=\{z\in\{0,\ldots,s\}:
+         |z-w|\le jd\text{ for some }w\in Z_G(s,d)\}.
+\]
+Every coloring of $H_3$ with $d=0$ already respects $e$.
+\end{lem}
+\begin{proof}
+Use capital letters for the $s$-sets on the corresponding vertices,
+and put $\rho(V,B)=|V\setminus B|$. A bracket can be filled precisely
+when the union of its tip sets has size at most $s+d$, leaving two
+disjoint $s$-sets for its edge. Hence $\rho(V,B)\le jd$, by the
+triangle inequality along $V,U,B$ in $H_2$ and $V,T,R,B$ in $H_3$.
+At $d=0$ the two ends of each bracket use the complement of any tip.
+It follows that $V=T=R=B=U$ in $H_3$, so $e$ is respected.
+
+Conversely suppose $\rho(V,B)\le jd$. Exchange the elements of
+$V\setminus B$ for those of $B\setminus V$ in $j$ steps, each of size
+at most $d$. In $H_2$ put the intermediate set at $u,t,r$. In $H_3$
+put the intermediate sets at $t,r$ in order and take $U=V$. For the
+last bracket first choose an $s$-set outside $V\cup B$, since this union contains
+$R$. Then choose its partner avoiding this first set and $B\cup R$,
+possible since $|B\cup R|\le s+d$. The other two brackets can be
+filled independently.
+
+A change at distance $h$ changes the intersection with $A$ by at most
+$h$. Every decrease up to $|A\cap V|$ is possible at exactly that
+distance by using symbols outside $A\cup V$. For an increase exchange
+members of $V\setminus A$ for members of $A\setminus V$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{delayed}}
+
+Use Theorem~\ref{strongforcing} with $p=q=1$ and
+$L=\lfloor\exp(cN\log N)\rfloor$ for a sufficiently small absolute
+$c>0$. The cost bound gives at most $N-15$ vertices for all large $N$.
+At the two marks $a,v$ the sets always agree on $3s$ symbols and such
+colorings exist for all $s$. With one spare symbol the sets can be
+disjoint through order $L$.
+
+Pad to $N-10$ vertices by a bridge at $a$. A three-colorable filler of
+any order at least five starts with a triangle and adds two or three
+vertices at a time by attaching a triangle or a diamond at a degree-two
+tip. Reserve a different tip of the first triangle for the bridge.
+The filler maps to a triangle through $a$ with the bridge contact sent
+to a neighbor of $a$. Every old coloring extends, the degree bound is
+preserved and the marks have degrees three and two. Now take
+$H=H_3$. The brackets give the required connectivity, triangle, and
+degree properties, including the degree bound after adding $e,f$.
+Lemma~\ref{switch-width} and the observation at the start of this
+section prove (a). Theorem~\ref{image-test} applied to the intersection count gives mass one at the two marks in every optimum of either graph.
+
+Write $m_s=\min Z_G(s,1)$ for the padded input. Three-colorability
+gives existence and appending one tight trial gives $m_{s+1}\le m_s+1$.
+Let $k$ be the first $s$ with $m_s>2$. Such an $s$ exists since
+$\cf(H_2+f)>3$ by the veto lemma. Indeed otherwise $3+1/s$ would be
+an upper bound at every $s$ by Lemma~\ref{switch-width}. Thus $k>L$
+and $m_k=3$. At $k$ disjointness is still possible in $H_3$ with
+one spare symbol. In $H_2$ it takes two, by adding disjoint solutions
+of orders $k-1$ and one. For $0<z\le s\le k$ take disjoint sets at
+order $s-z$ with one spare and append $z$ tight trials. This gives
+every positive intersection in both graphs. Permuting symbols
+specifies the actual sets, since the four regions of a pair of sets
+are determined in size. Unused symbols can be added freely. This
+proves (b) and the integral prices in (c).
+
+Finally an order $s$ solution in $H_2+f$ with excess $d$ comes from a
+base coloring with intersection at most $2d$. Append $d$ tight trials
+to that coloring. The new intersection is at most $3d$, giving an order
+$s+d$ solution in $H_3+f$ with the same excess. In the reverse direction
+take two copies of the base coloring and add $d$ unused symbols. The
+intersection is at most $6d$, giving an order $2s$ solution in $H_2+f$
+with excess $3d$. Apply these operations at folds attaining the two
+fractional chromatic numbers to get $y\le x/(1+x)$ and $2x\le3y$.
+Positivity follows from the veto lemma and $x\le1/(k-1)$ from the
+integral price at $k-1$. A positive rational increase over an integer
+is at least the reciprocal of the reduced denominator.
+\hfill$\square$
+
+\subsection{A first disagreement for every excess}\label{reachsec}
+
+For a graph $K$ and an integer $0\le b<\cf(K)$ put
+\[
+ R_K(d)=\max\{t:\chi_s(K)\le bs+d\text{ for every }0\le s\le t\}
+ \qquad(d=0,1,\ldots).
+\]
+The base $b$ is understood. This maximum exists since
+$(\cf(K)-b)t\le d$ for any admissible $t$. An order at most
+$R_K(d)+R_K(d')$ splits into two orders within the respective ranges.
+Adding their colorings shows that $R_K$ is superadditive.
+
+\begin{cor}\label{successive}
+Use the same two graphs as in Theorem~\ref{delayed}. Write $R_2,R_3$
+for the functions of $H_2+f,H_3+f$ with $b=3$. Then
+\[
+ d(k-1)\le R_2(d),\qquad R_2(d)+d\le R_3(d).
+\]
+For every $d\ge1$, on $3s+d$ symbols, all pairs of $s$-sets occur at
+the ends of $f$ in both graphs before $k_d=R_2(d)+1$. At $k_d$ all
+pairs still occur in $H_3$, while $H_2$ loses exactly the disjoint
+pairs. The price in $H_2+f$ at this order is exactly $3k_d+d+1$.
+\end{cor}
+\begin{proof}
+The first inequality follows from $R_2(1)=k-1$. Orders up to $R_2(d)$
+work in $H_3+f$ by inclusion. For higher orders up to $R_2(d)+d$
+subtract $d$ and use the operation that increases the order by $d$
+in the preceding proof. This proves the second inequality. At order
+$s$, intersection $z$ is available whenever $s-z$ is within the
+corresponding range, by adding $z$ tight trials. Only $z=0$ can fail
+at the next order and by definition it does fail. Adding one order-one
+solution on four symbols suffices there.
+\end{proof}

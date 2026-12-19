@@ -1,0 +1,48 @@
+\subsection{Prescribing the whole coloring on the marks}
+
+Let $M$ index the marks. A symbol gives a word $b\in\{0,1\}^M$
+indicating which marks receive it. Include the zero word.
+At the price $(pt:kt)$ the record $(t,z)$ lists the number $z_b$
+of symbols of each word. Write $\mathcal H_{p,k}(M)$ for all
+nonnegative integer records satisfying
+\begin{equation}\label{marginals}
+       \sum_b z_b=pt,\qquad
+       \sum_{b:\,b_i=1} z_b=kt\quad(i\in M).
+\end{equation}
+In a fractional coloring replace counts by masses. The vector of
+these masses is the \emph{law} on the marks.
+
+\begin{mainthm}[Complete marked laws]\label{laws}
+Fix $p/k>2$ in lowest terms and finite sets $M,J$.
+The possible families of record monoids for increasing graphs
+$G_T\subseteq G_U$ when $T\subseteq U\subseteq J$ are precisely
+the antitone families of finitely generated submonoids
+$\mathcal M_T\subseteq\mathcal H_{p,k}(M)$.
+For every $g,L\ge1$ one may realize the family by a single connected
+graph with a matching of missing edges indexed by $J$, activating
+the edges of $T$ in setting $T$. The marks are distinct and disjoint
+from this matching. The girth is at least $g$ and the maximum degree is
+bounded in terms of $p$ alone, even after adding any one edge between
+marks. In every setting the following hold.
+\begin{enumerate}
+\item[(a)] At weight $p/k$ the laws are exactly
+$\operatorname{conv}\{z/(kt):(t,z)\in\mathcal M_T,\ t>0\}$.
+Every vertex has unit coverage. Allowing excess coverage in the
+integral formulation likewise adds no records.
+\item[(b)] Every assignment of $s$-sets to the marks extends on the
+same $n$ symbols whenever $kn>ps$ and $1\le s\le kL$.
+Below the line no coloring exists. On the line, at every fold,
+an assignment extends exactly when its record belongs to
+$\mathcal M_T$.
+\item[(c)] The fractional chromatic number equals $p/k$ when
+$\mathcal M_T$ has a positive record and belongs to
+$(p/k,p/k+1/(kL)]$ otherwise.
+\end{enumerate}
+For a fixed family, base, and girth, $O(D(L))$ vertices suffice.
+\end{mainthm}
+
+A product of Kneser graphs supplies the integer arithmetic. A
+two-position exchange on the circle shows that every tight coloring of
+the product splits into whole coordinate palettes. An edge simply
+deletes some of the available summands. We use a separate construction
+to control girth, degree, and the behavior immediately above the line.

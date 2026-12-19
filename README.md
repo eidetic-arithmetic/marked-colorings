@@ -1,70 +1,66 @@
 # Marked colorings
 
-Research papers and their Lean formalizations on the structures realized by optimal graph colorings.
+How much can a single edge change a fractional chromatic number? Which assignments of colors at marked vertices extend to a whole graph, and what do they cost?
 
 ## Paper I — Superexponential denominators of fractional chromatic numbers
 
-Nick Etz and Jason Gray.
+Nick Etz and Jason Gray
 
-[Read the paper (PDF)](papers/01-fractional-chromatic-denominators/Superexponential-Denominators-of-Fractional-Chromatic-Numbers.pdf) · [LaTeX source](papers/01-fractional-chromatic-denominators/paper.tex) · [Formalization guide](formal/README.md) · [Proof audit](papers/01-fractional-chromatic-denominators/PROOF-AUDIT.md)
+[Read the paper (PDF)](papers/01-fractional-chromatic-denominators/Superexponential-Denominators-of-Fractional-Chromatic-Numbers.pdf) · [LaTeX source](papers/01-fractional-chromatic-denominators/paper.tex) · [Proof map](papers/01-fractional-chromatic-denominators/PROOF-AUDIT.md) · [Lean library](formal/README.md)
 
 For the largest reduced denominator $\mathrm{sd}(N)$ of the fractional chromatic number of an $N$-vertex graph, we prove
 
 $$
-\log \mathrm{sd}(N)=\Theta(N\log N).
+\log\mathrm{sd}(N)=\Theta(N\log N).
 $$
 
-The smallest positive change of fractional chromatic number under addition of one edge is $\exp(-\Theta(N\log N))$. The constructions can start with fractional chromatic number 6 and keep maximum degree at most 17 after the edge is added. More precisely, for $N\ge3030$ $\mathrm{sd}(N)\ge4r^r$, where $r$ is the largest power of two with $1908r+1122\le N$. For $N\ge15990$ the degree-bounded version uses the largest power of two with $10152r+5838\le N$. The classical upper bound is $N^{N/2}$.
+This remains true for **2-connected planar graphs of maximum degree three and any prescribed minimum girth**. In the same class the smallest positive change caused by adding one edge is $\exp(-\Theta(N\log N))$. Bounded treewidth gives an exponential upper bound on the denominator, attained in order of the logarithm even by planar graphs of bounded width and degree four. At treewidth two the bound is linear. Forcing a reduced interior fraction $p/q$ takes exactly $2q+1$ vertices. Only the odd cycle attains equality.
 
-The common construction encodes Boolean circuits with prescribed wire frequencies as optimal fractional colorings. As a second application, every nonempty rational polytope in the unit cube is a marked-event projection of the optimal face of a single graph with fractional chromatic number 6 and maximum degree at most 17. Integral optimal colorings project onto exactly the lattice points in each positive integral dilation. The representation has polynomial size.
+The construction prescribes the mass of the color classes containing a given pair of vertices. Every rational $u/v$ in the unit interval can be forced in every optimum with the optimal order of $1+\log(v+1)/\log(2+\log(v+1))$ vertices. A single planar strip of bounded pathwidth on $O(h)$ vertices can be set to any such fraction with $v<2^h$ by selecting a subset of a fixed matching.
 
-## Main formal statements
+| Question | Results |
+|---|---|
+| How large can denominators be? | A, A′, A″, and Section 11 give global bounds, exact overlap costs, and planar examples. |
+| What can one read at the marks? | B and C realize distributions of Boolean trials and rational polytopes, including the integer points at every scale. |
+| How long can the integral behavior remain hidden? | D and E give sharp orders for indecomposable palettes and delayed distinctions between graphs. |
+| Which prices occur at each fold? | F and G prescribe tight folds and overlaps at any rational fractional chromatic number greater than two. |
+| Can one change many constraints independently? | H characterizes the count data of a planar graph with a matching of optional edges. |
+| Can short cycles be forbidden? | I preserves the optimal coloring data at prescribed girth. J characterizes the full integer histograms of membership on the marks. |
+| When do partial colorings extend? | K bounds the required number of copies in terms of the unmarked vertices. L gives a finite test for extension at every fold above a prescribed line. |
+| What if several different prices are prescribed? | M constructs the least extension spectrum and identifies a product with the same assignments as any graph above a fixed rational base greater than two. |
+| How long can a matching of tests be switched off by a spare symbol? | N gives the sharp joint cost of the tests and the range of free extension. At every sufficiently large order $N$ relative to $m^2$ it achieves $\exp(\Omega(N\log N))$ folds on $m$ marks. |
+| How much freedom can two marks have on $N$ vertices? | O classifies all maximal extension spectra of connected nonbipartite graphs. Every one is attained at degree three and treewidth two or less. Section 19 gives the exact cost of each interval. |
+| Can one edge produce a large denominator at degree three? | P starts at nine quarters and gives both orders of growth on 2-connected subcubic plane graphs of girth at least eight. A four-list test and a two-edge gluing law give the transfer. |
+| How high can the girth be at degree three? | Q works for every fixed girth, uniformly in the order. Alternating lengths of rungs allow a prescribed set of symbols to travel the length of a ladder. At the threshold the projection gives every coloring at three on those symbols. |
+| How much can long paths cost? | R bounds the spare symbols at an optimum in terms of cycle rank. With $m$ marks there is a finite inclusion test at every price, with the sharp fold cutoff already attained on trees. |
+| What if every edge becomes a path of length $t$? | S gives an eventual affine law for $\chi_f/(\chi_f-2)$ at odd lengths. One short period works for every budget of spare symbols. Section 23 gives the exact addition law on marked records and computes all lengths for cliques. |
+| What does growing girth cost if deleting one vertex makes the graph planar? | T gives simultaneous sharp orders for the logarithm of the reduced excess and the logarithm of the denominator after subtracting the log of the girth. Section 24 extends the upper bound to deletion of metric balls. |
 
-| Paper | Lean declaration |
-| --- | --- |
-| A — denominators and one-edge changes | [`FracDenom.theorem_A`](formal/FracDenom/Paper.lean) |
-| A′ — exact forcing | [`FracDenom.theorem_A'`](formal/FracDenom/Paper.lean) |
-| B — circuit realization | [`FracDenom.theorem_B`](formal/FracDenom/Paper.lean) |
-| C — polytope realization and integral dilations | [`FracDenom.theorem_C`](formal/FracDenom/Paper.lean) |
+For a connected graph of cycle rank $r$ with $\chi_f=p/q>2$ in lowest terms, $\log(p-2q)=O(r\log(2+r))$. The order is sharp even with the order of the graph prescribed separately. For a plane graph of girth $g$ and odd girth $2a+1$ we get $\log q\le\log a+O((N/g)\log(2+N/g))$.
 
-The main theorems are formalized in Lean 4.36.0 with Mathlib v4.36.0. The [axiom audit](formal/AXIOM-AUDIT.txt) records only propositional extensionality, classical choice and quotient soundness. The proof audit distinguishes the written illustrations and literature citations from the Lean declarations.
+For connected graphs of girth at least $g$ that become planar upon deleting one vertex, put $M=\lfloor N/g\rfloor$. The maxima of $\log(p-2q)$ and $\log(q/g)$ both have order $M\log M$ as $M$ grows. One edge gives both lower bounds at the same time. The two graphs are 2-connected with all degrees off the exceptional vertex at most five.
 
-## Reproduce
+The [proof map](papers/01-fractional-chromatic-denominators/PROOF-AUDIT.md) links the numbered results to Lean 4.36.0 with Mathlib v4.36.0. It distinguishes the mathematical statements from historical citations, complexity-class interpretations, and illustrations. The [axiom receipt](formal/AXIOM-AUDIT.txt) uses only propositional extensionality, classical choice, and quotient soundness. The open questions include the leading constant for the logarithm of the denominator, the cost of individual fractions in the plane, and the extent to which the girth can grow.
 
-Install [elan](https://github.com/leanprover/elan). From the repository root, check file integrity and the exact rational certificate for the 30-vertex example, build the library, and compare the printed axiom dependencies with the recorded audit.
+## Verification
+
+Install [elan](https://github.com/leanprover/elan) and Python 3.10 or newer. From a clean checkout, run
 
 ```sh
 bash scripts/verify.sh
 ```
 
-The script keeps separate logs for the integrity check, exact certificate,
-toolchain versions, Mathlib cache download, Lean build and axiom audit. It prints
-the log directory and preserves it even if a command fails. Set `VERIFY_LOG_DIR`
-to choose a directory. The CI workflows retain these logs as artifacts whenever
-a runner reaches the verification steps. To run just the integrity and exact
-certificate checks without installing Lean, use `bash scripts/verify.sh --checks-only`.
-That option does not perform the Lean build or axiom audit.
+This checks the manifest, the separate exact rational example, the proof map, and the recorded receipt. It then builds the complete Lean library, compares freshly printed dependencies with the receipt, replays the local declarations in Lean's kernel, and checks the manifest again. Per-phase logs are retained in the printed directory. Set `VERIFY_LOG_DIR` to select it. The option `--checks-only` runs the checks that need no Lean installation. It omits the proof build, fresh audit, and kernel replay.
 
-For the Lean build alone:
-
-```sh
-cd formal
-lake exe cache get
-lake build
-lake env lean Audit.lean
-```
-
-Build the manuscript with a TeX distribution providing the AMS packages, Latin Modern, TikZ and latexmk.
+For the paper, use a TeX distribution with the AMS packages, Latin Modern, TikZ, and latexmk.
 
 ```sh
 cd papers/01-fractional-chromatic-denominators
-latexmk -pdf -halt-on-error paper.tex
+latexmk -pdf -halt-on-error -jobname=Superexponential-Denominators-of-Fractional-Chromatic-Numbers paper.tex
 ```
 
-## Scope and credits
+## Credits and licenses
 
-Paper I constitutes the first publication in this repository. Subsequent papers will treat optimal multicoloring, extension costs and promise-coloring inference as their proofs and formalizations are completed.
+Assisted by OpenAI Astra and Anthropic Claude.
 
-Research directed by Nick Etz and Jason Gray. Mathematical investigation, proofs, formal verification, and manuscript drafted by Astra (OpenAI) and Claude (Anthropic).
-
-The Lean formalization, code and certificate data are distributed under the [MIT License](LICENSE). The manuscript (PDF and LaTeX source) and its figures are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The Lean formalization, code, and certificate data use the [MIT License](LICENSE). The manuscript, LaTeX sources, and figures use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

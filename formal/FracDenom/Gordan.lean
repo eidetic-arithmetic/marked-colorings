@@ -8,7 +8,7 @@ minimal nonzero members, which form an antichain and are finite by Dickson's lem
 these properties; this replaces Gordan's lemma in the paper's proof of Corollary
 `semifreq`.
 -/
-import Mathlib
+import FracDenom.Prelude
 
 open Finset
 

@@ -1,0 +1,144 @@
+\section{What can a matching of switches do?}\label{diagramsec}
+
+A setting can lose an allowed count when an edge is added. It cannot
+gain one. We show that this restriction, together with finite
+generation at each setting, accounts for the entire diagram.
+
+\begin{proof}[Proof of Theorem~\ref{diagrams}]
+Clearly (c) implies (a). In (a) every coloring at $U$ is a coloring
+at $T$ if $T\subseteq U$. At a fixed setting take the nonnegative
+integer multiplicities of the independent sets, including the empty
+set. Equate each vertex coverage to $s$ and their total multiplicity
+to $3s$. This homogeneous system has a finitely generated monoid of
+solutions, by the argument of Theorem~\ref{atoms}(a). The counts,
+including $s$, are its additive image. This proves (b).
+
+\smallskip\noindent\emph{One polytope for all settings.}
+Assume (b). For each $U$ take a finite generating list of
+$\mathcal M_U$ omitting zero. Concatenate the lists, retaining
+the label $U_r$ on each occurrence $(q_r,c_r)$. Thus $q_r\ge1$.
+Use variables $z_i$ for observations, $t_r$ for coefficients,
+$w_j$ for switches, and $b$ for one further control. All lie in
+$[0,s]$. With $A=L+1$ impose
+\[
+ \begin{aligned}
+ 0\le s-\sum_r q_rt_r &\le Ab,&
+ \left|z_i-\sum_r c_{ri}t_r\right|&\le Ab,\\
+ \sum_{r:\,j\notin U_r}q_rt_r&\le w_j &&(j\in J).
+ \end{aligned}
+\]
+At $s=1$ we may take all coefficients zero and all controls one,
+with arbitrary observations. In particular this polytope is nonempty
+even if all the prescribed monoids are zero.
+
+Apply the construction of Section~\ref{universal} up to the
+three-sector graph $G_0$, before degree reduction. Give each variable
+its own output against the common anchor. The edges from the anchor
+to the controls are absent, since all these overlaps can be positive.
+Add the edge for $b$ permanently and add the edge for $w_j$ just
+when $j\in T$. On a tight palette these edges impose exactly
+$b=0$ and $w_j=0$ for $j\in T$. Indeed the overlap must vanish,
+and any coloring with vanishing overlap already respects the edge.
+
+The remaining coefficients have $T\subseteq U_r$. Their generators
+all belong to $\mathcal M_T$ and include its chosen list. Conversely
+in a representation of degree $s$ every coefficient is at most $s$,
+and inactive controls can be set to $s$. Integral completeness and
+soundness give precisely $\mathcal M_T$. At scale one with real
+variables the weights $q_rt_r$ give a convex combination of the
+remaining slopes. Conversely every integral slope occurs by division
+by its degree, and we may take convex combinations. This gives $P_T$,
+including the empty case.
+
+\smallskip\noindent\emph{Rounding with the controls fixed.}
+For the stated price bound keep the requested $z$ integral and
+first solve the inequalities over the reals, before adding the
+control edges. Set active switch variables to zero, inactive ones to
+$s$, and $b=\min(d,s/A)$. If $s\le Ad$, take all coefficients zero.
+Otherwise write the given $x\in P_T$ using the allowed slopes.
+Scale its coefficients to degree $s$. This gives the required
+tolerance since $Ld\le Ab$.
+
+By real completeness, decoding and scaling, this point extends to a
+real solution of the count program. Use the rounding in
+Section~\ref{spare}, taking floors on the original variables with
+the single exception that $b$ takes zero. This respects pins because
+$b<s$, and gives a deficit of at most $d$ from its ceiling because
+$b\le d$. The other deficits are at most one, including on the private
+occurrences of additions. All can be repaired with the same $d$
+symbols. No observation changes and the selected controls have
+overlap zero. Hence we have a coloring after adding the edges.
+
+\smallskip\noindent\emph{A physical matching.}
+In Theorem~\ref{board-host} put the anchor first. Each switch is now
+one test edge, and these edges form a matching. The terminal segments
+and the degree bound hold with \emph{all} switches present.
+Restriction gives real soundness and exactness at equality.
+Lemma~\ref{largepalette} extends the colorings with spare symbols.
+The tips have no excess coverage at equality, so trimming any
+surplus elsewhere preserves all counts. This proves the claim for
+multisets as well.
+
+A triangle gives the lower bounds $3$ and $3s$. The spare symbol
+at fold $L$ gives the fractional upper bound. The image at weight
+three is empty exactly when there is no positive degree. In that case
+attainment makes the fractional inequality strict at the lower end,
+and every denominator is at least $L$. In the other case, at any
+positive fold round down $sx$ for one $x\in P_T$ to get an unmarked
+coloring with at most one extra symbol. This proves (c).
+\end{proof}
+
+\begin{cor}[Exact number of settings]\label{capacity}
+With $r$ switches one can prescribe any
+$\binom r{\lfloor r/2\rfloor}$ pairwise incomparable finitely
+generated count monoids in $\mathcal B_m$, one per selected setting,
+with the conclusions of Theorem~\ref{diagrams}(c). The bound is sharp
+even for distinct forced rational overlaps at fractional chromatic
+number three.
+\end{cor}
+\begin{proof}
+Take distinct middle-layer sets $T_i$. At $U$ generate the monoid
+by the union of the given lists over $i$ with $U\subseteq T_i$.
+At $T_i$ only list $i$ occurs. For a rational $u_i/v_i$ use the
+one-element list $(v_i,u_i)$. Conversely incomparable monoids
+require incomparable settings, and the proof of
+Proposition~\ref{switchlower} applies.
+\end{proof}
+
+\begin{cor}[Finite tables]\label{truncated}
+At each setting prescribe the accepted points of $\mathcal B_m$
+of degree less than $H$, for an integer $H\ge1$. Simultaneous
+realization on $3s$ symbols is possible exactly when zero is accepted,
+acceptance is closed under sums of degree below $H$, and acceptance
+at $U$ implies acceptance at every $T\subseteq U$.
+One may also require that all settings accept every admissible point
+of degree at least $H$, have the full unit cube as image at weight
+three, and charge exactly $3s+1$ for every rejected point.
+\end{cor}
+\begin{proof}
+Necessity follows by taking disjoint unions of palettes and by
+deleting edges. For sufficiency append all degrees at least $H$.
+These monoids are generated in degrees below $2H$. Indeed at
+$s\ge2H$ split off degree $H$ with coordinates $\min(z_i,H)$,
+leaving an admissible vector of degree $s-H\ge H$. Apply
+Theorem~\ref{diagrams} with $L=H$. At degree $H$ the slopes include
+all cube corners.
+\end{proof}
+
+\begin{cor}[Independent decisions in consecutive folds]\label{block}
+Fix $K\ge1$. For each individual $(s,z)\in\mathcal B_m$ with
+$K\le s<2K$, choose a downward closed family of settings, independently
+for every point. On one plane graph of maximum degree four with a
+matching of switches the price is $3s$ in the chosen settings and
+$3s+1$ in all others. Below this interval all positive folds charge
+$3s+1$ for every count, and above it all charge $3s$. Every setting
+has the same full cube at weight three.
+\end{cor}
+\begin{proof}
+Below degree $K$ accept only zero. Any two positive accepted degrees
+sum to at least $2K$, so Corollary~\ref{truncated} applies.
+\end{proof}
+
+Even $m=0$ allows $K$ unrelated monotone Boolean functions of the
+same switches to be read from the unmarked prices. The number of
+switches is independent of $K$.

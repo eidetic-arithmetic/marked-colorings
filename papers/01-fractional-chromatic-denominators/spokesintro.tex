@@ -1,0 +1,41 @@
+\subsection{Girth as a variable}
+
+A long odd cycle alone gives a denominator proportional to its
+girth. How much can be gained beyond that factor? Call a graph
+\emph{apex} if deleting one vertex leaves a planar graph. This
+includes the planar graphs of positive order.
+
+\begin{mainthm}[Apex graphs]\label{spokes}
+Let $g\ge3$ be an integer, $M=\lfloor N/g\rfloor$, and $Y=50M+51$.
+\begin{enumerate}
+\item[(a)] For every connected apex graph on $N$ vertices of
+girth at least $g$ with $\cf=p/q>2$ in lowest terms,
+\[
+ \log(p-2q)\le\tfrac12 Y\log Y,\qquad
+ \log(q/g)\le\log(M+1)+\tfrac12 Y\log Y .
+\]
+\item[(b)] Let $C\ge2$ be the linear order constant used in
+the proof of Theorem~\ref{subcubic}.
+For $M\ge12((4C)^2+1)$ put $A=M\log M/(384C)$. There exist
+$j\in\{g-1,g\}$, a graph $H$ on $N$ vertices, and a nonedge $xy$
+such that both $H$ and $H+xy$ are $2$-connected and apex, with
+the same exceptional vertex and all other degrees at most five.
+Both girth and odd girth are $6j+1$ in each graph. We have
+\[
+ \cf(H)=2+\frac1{3j},\qquad
+ 0<\cf(H+xy)-\cf(H)\le\frac{2e^{-A}}{9j}.
+\]
+For $\cf(H+xy)=p/q$ in lowest terms,
+\[
+ \log(p-2q)\ge\tfrac12(A-\log 2),\qquad
+ \log(q/g)\ge\tfrac12(A-3\log 2).
+\]
+\end{enumerate}
+\end{mainthm}
+
+Thus the maxima of both logarithms have order $M\log M$ as
+$M$ grows. In particular, the maximum of $\log q$ is
+$\log g+\Theta(M\log M)$, even if $\log g$ dominates the second
+term. We obtain the lower bounds by comparing two lengths on the
+same graph. The upper estimate extends to deletion of entire
+balls around several vertices (Theorem~\ref{balls}).

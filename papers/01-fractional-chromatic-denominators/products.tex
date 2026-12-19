@@ -1,0 +1,158 @@
+\section{The arithmetic of products of Kneser graphs}\label{products}
+
+We now prove Theorem~\ref{laws}. The product in the next lemma
+is the direct (categorical) product. Its vertices are tuples, and
+adjacency is required in every coordinate. Maximum independent sets
+in direct products of vertex-transitive graphs have been studied
+by Zhang~\cite{Zhang}. We give a direct argument for the version
+needed here. It uses the same circle twice, first to identify the
+class of each individual symbol, then to count the copies of the
+palette that it reads.
+
+Fix a nonempty finite family of pairs $(n_i,s_i)$, where $s_i>0$
+and $kn_i\ge ps_i$. Let
+\[
+             P=\prod_i \mathrm{KG}(n_i,s_i).
+\]
+A vertex $v$ chooses an $s_i$-set $v_i\subseteq[n_i]$ in each
+coordinate. The projection $v\mapsto v_i$ gives an
+$(n_i:s_i)$-coloring. Call $i$ \emph{tight} if $kn_i=ps_i$.
+For $b\in[n_i]$ put $C_{i,b}=\{v:b\in v_i\}$.
+
+\begin{thm}[Whole palettes]\label{whole}
+Let $H$ be any graph on $V(P)$ containing all edges of $P$.
+Retain the tight coordinates $i$ for which $v\mapsto v_i$
+is still a coloring of $H$.
+\begin{enumerate}
+\item[(a)] Every $(pt:kt)$-coloring of $H$ is, up to a permutation
+of its symbols, a sum of $m_i$ copies of the retained projections,
+with unique $m_i\in\mathbb N_0$ and $\sum_i m_i s_i=kt$.
+Every such sum works.
+\item[(b)] The colorings of weight $p/k$ form the simplex on the
+retained projections, normalized to unit coverage, or the empty
+set if there are none. In coordinates, each $C_{i,b}$ has mass
+$c_i\ge0$, independent of $b$, with $\sum_i s_i c_i=1$.
+All other masses vanish.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+A \emph{diagonal} is a map of the $p$-circle into $P$ obtained
+by choosing, independently at each factor, an $(n_i:s_i)$-coloring
+of the circle. Balanced bins give these colorings. A permutation
+in each coordinate lets a diagonal take any prescribed value at
+position zero, or any two adjacent values at positions $0,k$.
+
+First work in $P$. In a $(pt:kt)$-coloring fix a symbol and write
+$f$ for the indicator of the vertices that receive it. The key identity
+is
+\begin{equation}\label{diagonalsum}
+                 \sum_{j\in\mathbb Z/p}f(r(j))=k
+                 \qquad\text{on every diagonal }r .
+\end{equation}
+It follows by counting on the circle, as in Section~\ref{ringsec}.
+
+\smallskip\noindent\emph{One position.}
+Consider changing a single letter $x$ to $y$ in $v_i$. If
+$kn_i>ps_i$ then this leaves $f$ unchanged. In this factor use
+balanced bins before trimming. The total of the arc sizes is
+$kn_i>ps_i$, so some arc can spare a letter. Rotate it to position
+zero, trim all the others, and trim this one in two ways differing
+by one exchange. Permute the letters to give the two prescribed
+sets. Holding the other factors fixed gives two diagonals differing
+only at zero. Equation~\eqref{diagonalsum} proves the assertion.
+
+\smallskip\noindent\emph{Two positions.}
+Suppose instead that $i$ is tight. Fix $x\ne y$ there. A context
+$A$ gives all the other sets and an $(s_i-1)$-set in coordinate
+$i$ avoiding $x,y$. Write $A+x,A+y$ for the two completed vertices.
+If $A$ and $B$ are disjoint coordinate by coordinate, then
+\begin{equation}\label{exchangegain}
+             f(A+y)-f(A+x)=f(B+y)-f(B+x).
+\end{equation}
+Indeed, take a diagonal through $A+x$ and $B+y$ at $0,k$.
+Here $n_i=pu$ and $s_i=ku$ for some $u\ge1$. In coordinate $i$
+put $x$ in bin $k-1$ and $y$ in bin $k$, using $u$ letters
+per bin. We can do this by permuting within the two disjoint sets.
+Interchanging $x,y$ now changes only the two arcs starting at $0,k$.
+Subtract the two instances of~\eqref{diagonalsum}.
+
+All contexts are connected by disjointness steps. In a coordinate
+with $s$ letters chosen out of $n$ the inequality $n\ge 2s+1$
+still holds after removing $x,y$ and reducing the required number
+by one in their coordinate. Two contexts differing by one exchange
+therefore have a common disjoint neighbor. Exchanges join all
+contexts, proving that~\eqref{exchangegain} holds for any $A,B$.
+
+\smallskip\noindent\emph{Reading a letter.}
+The function $f$ takes both values by~\eqref{diagonalsum}.
+Connect two such vertices by exchanges, one coordinate at a time.
+Some exchange increases $f$ from zero to one. It occurs in a tight
+coordinate $i$, and by~\eqref{exchangegain} the same gain occurs
+in every context. Thus every vertex with $y$ present and $x$ absent
+in that coordinate receives the symbol. Any vertex omitting $y$
+has a neighbor of this form, since $n_i\ge 2s_i+1$. Independence
+therefore puts the class inside $C_{i,y}$. On each diagonal
+$C_{i,y}$ itself occupies exactly $k$ positions. By
+\eqref{diagonalsum} and the existence of a diagonal through
+every vertex the class equals $C_{i,y}$.
+
+For every coordinate and pair of letters we can make the corresponding
+exchange. It distinguishes all the sets $C_{i,b}$. The symbols lost
+in an exchange are exactly those reading the old letter, and the
+symbols gained are exactly those reading the new one. Since the two
+palettes have the same size, the multiplicities agree. This proves
+(a) for $P$. For $H$, a violation of disjointness in a projection
+forbids one of its classes and hence the whole projection.
+
+At weight $p/k$ each vertex has unit coverage by the circle
+inequality along a diagonal through it. Clearing denominators
+in a rational solution and taking convex combinations proves (b).
+Distinct coordinates give disjoint lists of classes with positive
+mass, so the coefficients are unique.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{laws}]
+For necessity use the class multiplicities $y_S$ and $t$ as
+nonnegative integer variables. Set $y_S=0$ for dependent sets,
+$\sum_S y_S=pt$, and $\sum_{S\ni v}y_S=kt$ at each vertex.
+This homogeneous system gives a finitely generated monoid by
+Dickson's lemma. Taking the histogram is an additive map.
+Monotonicity of the graphs gives the stated inclusions.
+
+For sufficiency choose finite generating lists, omitting zero, and
+concatenate them. A generator $(t_i,z^i)$ carries the label $U_i$
+of the list that supplied it. In setting $T$ exactly the generators
+with $T\subseteq U_i$ are needed. Each belongs to $\mathcal M_T$
+and they include its own list.
+
+Use a factor $\mathrm{KG}(pt_i,kt_i)$ for each generator.
+To specify the marks as vertices of the product, write down $z^i_b$
+copies of each column $b$. By~\eqref{marginals} the resulting
+rows are $kt_i$-sets of a $pt_i$-set. Use them as the $i$th
+coordinates of the marks. Give each switch two further vertices.
+Their $i$th sets are disjoint if $j\in U_i$ and identical otherwise.
+These choices are possible independently for all $j$.
+
+Add one factor $\mathrm{KG}(n,2)$ with $kn>2p$ and $n$ large
+enough to give each mark and each switch endpoint a different pair
+containing a common letter. The specified vertices are now distinct,
+and all switches are missing edges. This factor also handles
+an empty generating list. It contributes no tight coloring.
+Theorem~\ref{whole} shows that adding the switches of $T$ gives
+exactly the required integer records. The real laws are
+$\sum_i c_i z^i$ over the retained coordinates with $c_i\ge0$
+and $\sum_i c_i kt_i=1$. This is exactly the hull in (a).
+
+The product is connected by the same common-neighbor argument
+used for contexts. Apply Theorem~\ref{farhost} with all product
+vertices as labels. Keep the edges testing product adjacency
+permanently, and make only the indicated switch tests optional.
+The tips for the marks have all the required properties.
+Assignments with the same histogram differ on the observed rows
+by a permutation, obtained separately on the symbols of each word.
+For the upper bound in (c) take $s=kL$ and $n=pL+1$ in (b).
+Attainment of $p/k$ is equivalent to existence of a positive
+record by clearing a rational optimum. Finally the number of
+product vertices is independent of $L$, giving the asserted size.
+\end{proof}

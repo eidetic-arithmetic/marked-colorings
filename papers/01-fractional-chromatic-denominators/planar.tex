@@ -1,0 +1,533 @@
+\subsection{Denominators in the plane}\label{planarsec}
+We use straight-line drawings with no crossings and with no vertex
+in the interior of an edge. For outerplanar graphs we use the
+equivalent convention of a drawing on points in strictly convex
+position. We also use the term \emph{triangle-covered} to mean that
+every vertex belongs to a triangle.
+
+We first sharpen the estimate for treewidth. The denominator is
+at most linear at treewidth two, and at most exponential at
+any fixed treewidth. Planar examples of fixed width attain the
+exponential order. Even with maximum degree four, removing the
+width bound lets us reach the full order $\exp(\Theta(N\log N))$.
+The two small graphs in Figure~\ref{fig:crossing} will let us
+control the degree and the crossings separately.
+
+\subsubsection*{Sharpened treewidth bound, clique-sums, and outerplanar linear denominators}
+Grouping the consistency rows of Proposition~\ref{treewidth} by tree edge eliminates the factor of $t$ from the exponent without changing the LP.
+
+\begin{prop}[Sharpened treewidth bound]\label{nice-treewidth}
+Every graph $G$ on $N\ge1$ vertices of treewidth at most $t\ge0$ satisfies
+\[
+ \operatorname{den}(\cf(G))\;\le\;2^{2^t(N-1)}(2^t+1)^{N/2},
+\]
+so $\log\operatorname{den}(\cf(G))\le\bigl((\log 2)\,2^t+\tfrac12\log(2^t+1)\bigr)N$. In particular, every $k$-outerplanar graph (which has treewidth at most $3k-1$ \cite{Bodlaender}) satisfies $\log\operatorname{den}(\cf(G))=O(8^k N)$, which is $o(N\log N)$ whenever $k(N)\le\tfrac13\log_2\log N-\omega(1)$.
+\end{prop}
+\begin{proof}
+Use the exact local-marginal LP and contracted tree decomposition $T$ (with at most $N$ bags and at most $N-1$ edges) from the proof of Proposition~\ref{treewidth}. Because no bag contains an adjacent bag, every tree edge $e=(B,D)$ has intersection size $s=|B\cap D|\le t$. For each of the at most $2^s$ independent subsets $U\subseteq B\cap D$, the corresponding consistency row has entries in $\{-1,0,1\}$ and at most $2^{|B|-s}+2^{|D|-s}\le 2^{t+2-s}$ nonzero entries, hence $\ell_2$-norm at most $2^{(t+2-s)/2}$. Putting $k=t-s\ge0$, the product of the $\ell_2$-norms of all consistency rows belonging to $e$ is at most
+\[
+ \bigl(2^{(t+2-s)/2}\bigr)^{2^s}
+ \;=\;2^{2^{t-1}\cdot (k+2)/2^k}
+ \;\le\;2^{2^t},
+\]
+since $(k+2)/2^k\le 2$ for every integer $k\ge0$. Each of the $N$ coverage rows has at most $2^t$ bag weights containing $v$ plus one slack, so its $\ell_2$-norm is at most $\sqrt{2^t+1}$. Every row of a nonsingular square submatrix $M$ chosen from these constraints has $\ell_2$-norm at least $1$, so Hadamard's inequality gives $|\det M|\le 2^{2^t(N-1)}(2^t+1)^{N/2}$.
+\end{proof}
+
+At $k=1$ (outerplanar graphs, which have treewidth at most~$2$), Proposition~\ref{nice-treewidth} gives only an exponential bound, whereas clique-sum decomposition yields an exact linear denominator bound. Section~\ref{twosec} gives a second proof and the full result at treewidth two.
+
+\begin{prop}[Clique-sums and outerplanar linear denominators]\label{outerplanar-linear}
+\leavevmode
+\begin{enumerate}
+\item[(a)] If $V(G)=V_1\cup V_2$ with no edges between $V_1\setminus V_2$ and $V_2\setminus V_1$ and $K=V_1\cap V_2$ is a clique of $G$, then $\cf(G)=\max\bigl(\cf(G[V_1]),\,\cf(G[V_2])\bigr)$.
+\item[(b)] For $m\ge2$ we have $\cf(C_{2m})=2$, and for $m\ge1$
+we have $\cf(C_{2m+1})=(2m+1)/m$. For every outerplanar graph $G$
+on $N\ge1$ vertices, $\cf(G)\in\{1,2\}$ if $G$ has no odd cycle.
+Otherwise $\cf(G)=(2m+1)/m$, where $2m+1$ is the shortest odd
+cycle length in $G$. In particular,
+\[
+ \operatorname{den}(\cf(G))\;\le\;\max\bigl(1,\lfloor(N-1)/2\rfloor\bigr).
+\]
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) Restriction gives the lower bound. For the reverse inequality
+pad the two optimal colorings to the larger weight $r$ with empty
+classes. At each $v\in K$ trim excess coverage by moving mass from
+sets $I\ni v$ to $I\setminus\{v\}$. Other coverages do not change.
+On either side, the classes meeting $K$ at a given vertex have
+mass one, and those missing $K$ have mass $r-|K|$. Couple the
+two colorings separately within each of these groups of equal mass.
+For a group of mass $z>0$, give the union $I\cup J$ the contribution
+$\lambda_I\mu_J/z$. The unions are independent by the separation
+hypothesis, and the marginals agree with the trimmed colorings.
+
+(b) On $C_{2m+1}$, shifting any independent set by one yields
+a disjoint set. Thus the largest class has size at most $m$.
+Weight $1/m$ on the $2m+1$ rotations of $\{0,2,\ldots,2m-2\}$
+attains the resulting bound. An even cycle is bipartite with an edge.
+
+In a strictly convex drawing, cut along any chord joining
+nonconsecutive vertices. Its endpoints separate the two open arcs,
+and the two induced graphs meet in this edge. Apply (a) and induct
+on the number of vertices. With no chord the graph is a cycle or
+a subgraph of a path, apart from the orders one and two which are
+immediate. Thus any value greater than two comes from an actual
+odd cycle in $G$. Restriction bounds $\cf(G)$ from below by the
+value of every odd cycle it contains. Since $2+1/m$ is strictly
+decreasing, the cycle giving the maximum must be a shortest one.
+\end{proof}
+
+\subsubsection*{Planar degree-four spreading, bounded-treewidth forcing, and exact dyadic rationals}
+We now construct planar bounded-treewidth graphs with $\cf(G)=3$ forcing both exponential lower bounds and \emph{exact} dyadic rational event masses $p/2^k$ identically on the entire optimal face, all at the sharp maximum degree $\Delta\le 4$ of Lemma~\ref{degreegap}.
+
+\paragraph{Planar anchor propagation and single-table prisms.}
+To propagate a $3$-clique $S=(s_0,s_1,s_2)$ to a fresh $3$-clique $D=(d_0,d_1,d_2)$ across an edge $(s_i,s_j)$ (with $k$ the third index of $\mathbb Z/3$), add $d_k$ adjacent to $s_i,s_j$, then $d_i$ adjacent to $d_k,s_j$, and $d_j$ adjacent to $d_k,d_i$. In every weight-$3$ fractional coloring, saturation of the three new triangles forces $1_I(d_r)=1_I(s_r)$ for all $r\in\mathbb Z/3$ and every $I\in\mathrm{supp}(\lambda)$; conversely, mapping $d_r\mapsto s_r$ is a graph homomorphism. This $6$-vertex planar step reverses the cyclic orientation of the triangle on the outer face, so composing two steps preserves orientation while chaining copies along a planar spine.
+
+A \emph{standard wire prism} $X=(x_0,x_1,x_2)$ attaches to a leaf copy $R^{(X)}=(r_0,r_1,r_2)$ of the anchor $R$ by the three conflict edges $(r_r,x_{r+2})$ ($r\in\mathbb Z/3$), forcing $X=r+\xi$ in sector $R=r$ ($\xi\in\{0,1\}$) and exact three-sector balance $\mu_0(X)=\mu_1(X)=\mu_2(X)$. A \emph{shifted wire prism} $D=(d_0,d_1,d_2)$ instead attaches via $(r_r,d_{r+1})$ ($r\in\mathbb Z/3$), which is equally a planar triangular prism and forces $D=r+2\xi$ in sector $R=r$ (so in sector~$0$, $d_0$ marks $D=0$, $d_2$ marks $D=1$, and $d_1$ is forbidden; in sector~$1$, $d_2$ is forbidden; in sector~$2$, $d_0$ is forbidden), again with exact three-sector balance $\mu_0(D)=\mu_1(D)=\mu_2(D)$.
+
+\paragraph{Planar one-way bridges, covering steps, shifted-prism disjointness, and single-edge negation.}
+Let $\nu(w)=3\mu_0(w)\in[0,1]$ denote the normalized truth frequency of a standard or shifted wire $w$.
+\begin{itemize}
+\item \emph{One-way bridges:} For standard wires $x,y$ and a standard bridge $z$, the two edges $(x_1,z_0)$ and $(z_2,y_1)$ enforce $\nu(x)\le\nu(y)$ (forbidding $(x=1,z=0)$ in sector~$0$ and $(z=1,y=0)$ in sector~$1$). For a standard wire $x$ and a shifted wire $d$, a standard bridge $z$ with $(x_1,z_0)$ and $(z_2,d_1)$ enforces $\nu(x)\le\nu(z)=\nu(d)$ (forbidding $(x=1,z=0)$ in sector~$0$ and enforcing $z=d$ in sectors~$1$ and~$2$, while leaving $x$ and $d$ decoupled in sector~$0$).
+\item \emph{Single-edge exact negation:} For two standard wires $x,y$, the single edge $(x_0,y_0)$ forbids $(x=0,y=0)$ in sector~$0$ ($\mu_0(x)+\mu_0(y)\ge\tfrac13$) and $(x=1,y=1)$ in sector~$2$ ($\mu_2(x)+\mu_2(y)\le\tfrac13$), hence by balance enforces $\nu(y)=1-\nu(x)$ \emph{identically} on $F$; symmetrically, the single edge $(x_1,y_1)$ acts in sectors~$0$ and~$1$ and also enforces $\nu(y)=1-\nu(x)$ identically, both satisfied in all three sectors by $y=\lnot x$.
+\item \emph{Planar covering step ($\nu(v)\le 2\nu(u)$):} Introduce standard wires $a,b,v',n'$, three one-way bridges $z_a,z_b,z_v$, and one anchor-free selector triangle $S=(S_0,S_1,S_2)$, with bridges $\nu(a)\le\nu(u)$, $\nu(b)\le\nu(u)$, $\nu(v)\le\nu(v')$, edge $(v'_1,n'_1)$, and selector edges $(S_0,a_0),(S_1,b_0),(S_2,n'_0)$. In sector~$0$, $v'=1\implies n'=0\implies a=1\lor b=1$, so $\nu(v)\le\nu(v')\le\nu(a)+\nu(b)\le 2\nu(u)$.
+\item \emph{Planar shifted-prism disjointness step ($\nu(v)\ge 2\nu(u)$):} Introduce standard wires $c,w',\bar w'$, a \emph{shifted} wire $d$, and three one-way bridges $z_c,z_d,z_w$ enforcing $\nu(u)\le\nu(c)$, $\nu(u)\le\nu(d)$, and $\nu(w')\le\nu(v)$, together with the four edges $(c_1,d_2)$, $(c_1,w'_0)$, $(w'_0,\bar w'_0)$, and $(d_2,\bar w'_1)$. Because $c$ is standard ($c_1=0$ in sector~$2$) and $d$ is shifted ($d_2=0$ in sector~$1$), the single edge $(c_1,d_2)$ forbids $(c=1,d=1)$ in sector~$0$ and is completely inactive in sectors~$1$ and~$2$, eliminating the $K_{3,3}$ obstruction of standard-prism disjointness. Likewise $(c_1,w'_0)$ and $(d_2,\bar w'_1)$ act only in sector~$0$, where together with $(w'_0,\bar w'_0)$ they force $c=1\implies w'=1$ and $d=1\implies\bar w'=0\implies w'=1$; hence $c$ and $d$ are disjoint subsets of $w'$ in sector~$0$, giving
+\[
+ \nu(v)\;\ge\;\nu(w')\;\ge\;\nu(c)+\nu(d)\;\ge\;2\nu(u).
+\]
+Crucially, placing the leaves along a linear anchor spine in the recursive order
+\[
+ \mathcal O_{\mathrm{disj}}(i)\;=\;\bigl(u_i,\,z_{c,i},\,c_i,\,w'_i,\,z_{w,i},\,\mathcal O_{\mathrm{disj}}(i+1),\,\bar w'_i,\,d_i,\,z_{d,i}\bigr)
+\]
+renders every inter-leaf edge either adjacent or a strictly nested outer-face arch: $(w'_{i,0},\bar w'_{i,0})$ encloses $z_{w,i}$ and $\mathcal O_{\mathrm{disj}}(i+1)$, $(c_{i,1},d_{i,2})$ encloses $w'_i,z_{w,i},\mathcal O_{\mathrm{disj}}(i+1),\bar w'_i$, and $(u_{i,1},z_{d,i,0})$ encloses the entire step.
+\end{itemize}
+
+\input{crossingfig}
+
+\begin{prop}[Planar degree-four three-terminal synchronizer]\label{planar-deg4}
+There is a planar graph $S_8$ on $8$ vertices and $13$ edges with $\cf(S_8)=3$, $\Delta(S_8)=4$, and three outer-face terminals $p_0,q_0,r_0$ of degree~$2$ such that:
+\begin{enumerate}
+\item[(a)] in any graph $G$ receiving a homomorphism $\iota:S_8\to G$ and any weight-$3$ fractional coloring $\lambda$ of $G$, every $I\in\mathrm{supp}(\lambda)$ satisfies $1_I(\iota(p_0))=1_I(\iota(q_0))=1_I(\iota(r_0))=1_I(\iota(s_0))$;
+\item[(b)] for any triangle $(v,a,b)$ of $G$, mapping $\{s_0,p_0,q_0,r_0\}\mapsto v$, $\{s_1,c'_0\}\mapsto a$, $\{s_2,c_0\}\mapsto b$ is a graph homomorphism $S_8\to G$.
+\end{enumerate}
+In particular let $G_0$ be triangle-covered with $\cf(G_0)=3$,
+and let $A,B$ be distinct nonadjacent vertices with $G_0+AB$ planar.
+There is a graph $H$ with $\cf(H)=3$ and distinct nonadjacent
+vertices $A',B'$ such that $H+A'B'$ is planar of maximum degree
+at most four. The possible optimal overlaps at the two marks
+agree, and each integral realization lifts at the same scale.
+One can take at most $|V(G_0)|+14|E(G_0+AB)|$ vertices.
+If $\Delta(G_0+AB)\le D$ with $D\ge2$, then
+\[
+ \operatorname{tw}(H+A'B')+1
+ \le(7D-13)(\operatorname{tw}(G_0+AB)+1).
+\]
+\end{prop}
+\begin{proof}
+Take vertices $\{s_0,s_1,s_2,c_0,c'_0,p_0,q_0,r_0\}$ with the $13$ edges forming the triangle $(s_0,s_1,s_2)$, the diamond $s_0\text{--}(c_0,c'_0)\text{--}p_0$ plus the chord $(c_0,s_1)$, and the two degree-$2$ vertices $q_0$ joined to $\{c'_0,s_2\}$ and $r_0$ joined to $\{s_1,s_2\}$. In the planar drawing with outer face $p_0\text{--}c'_0\text{--}q_0\text{--}s_2\text{--}r_0\text{--}s_1\text{--}c_0\text{--}p_0$, the five nonterminal vertices have degree~$4$ and the three outer terminals $p_0,q_0,r_0$ have degree~$2$.
+
+For~(a), in any weight-$3$ fractional coloring $\lambda$ of $G$, saturation of the five triangles $(s_0,s_1,s_2)$, $(s_0,s_1,c_0)$, $(s_0,c_0,c'_0)$, $(p_0,c_0,c'_0)$, and $(r_0,s_1,s_2)$ forces $1_I(\iota(c_0))=1_I(\iota(s_2))$, $1_I(\iota(c'_0))=1_I(\iota(s_1))$, and $1_I(\iota(p_0))=1_I(\iota(r_0))=1_I(\iota(s_0))$ on every $I\in\mathrm{supp}(\lambda)$. Since $q_0$ is adjacent to $c'_0$ and $s_2$, every $I\in\mathrm{supp}(\lambda)$ satisfies $1_I(\iota(q_0))\le 1-1_I(\iota(s_1))-1_I(\iota(s_2))=1_I(\iota(s_0))$; because $\operatorname{cov}(\iota(q_0))\ge1=\operatorname{cov}(\iota(s_0))$, equality $1_I(\iota(q_0))=1_I(\iota(s_0))$ holds on all of $\mathrm{supp}(\lambda)$. Part~(b) is immediate by checking the $13$ edges.
+For a vertex of degree $d\ge5$ in $G_0+AB$, chain $d-2$ copies,
+identifying $r_0$ of one with $p_0$ of the next. The chain uses
+$7d-13$ vertices. Each junction has degree four. Its $d$ free
+terminals have degree two before the old edges are attached, and
+three afterwards. In a small disk at the vertex attach the edges
+in their cyclic order, including the reserved edge $AB$. The
+resulting drawing uses straight segments. One may split off a
+pair of consecutive rays first and continue inside the remaining
+angle, rescaling the drawing of $S_8$ at each step.
+Use the terminals assigned to $AB$ as $A',B'$, retaining the
+original vertex at any unsplit end. Delete $A'B'$ to obtain $H$.
+
+Part (a) makes all representatives of a vertex agree. Reading
+their indicators gives a weight-three coloring of $G_0$ with the
+same overlap. Conversely the homomorphisms of (b) give a single
+map to $G_0$ taking $A',B'$ to $A,B$. Pullback works with real
+or integral weights. There is still a triangle if any vertex has
+been split, and otherwise $H=G_0$. The order bound follows by
+summing $7d$. Replace each vertex in each bag of a tree decomposition
+of $G_0+AB$ by its entire chain. Each old edge is still covered,
+every new internal edge is covered, and the bags containing a new
+vertex form the same subtree as for the vertex it replaced.
+\end{proof}
+
+\begin{prop}[Exponential denominators in a planar strip]\label{planar-exp}
+For every $k\ge1$ there is a graph $H$ with $\cf(H)=3$ on at most
+$323\,750(k+1)$ vertices, with distinct nonadjacent marks $a,b$.
+The graph $H+ab$ is planar, has maximum degree at most four, and has
+treewidth at most $120\,251$. Every optimum of $H$ gives $a,b$ joint
+mass at least $2^{-k}$, and an integral optimum at scale $2^k$
+has joint count one. Consequently
+\[
+  3<\cf(H+ab)\le3+2^{-k},\qquad
+  \operatorname{den}(\cf(H+ab))\ge 2^k .
+\]
+\end{prop}
+\begin{proof}
+Use $k$ consecutive covering steps from $u_0$ to $u_k$. In each
+step the wires occur in the following order on the two sides of a
+strip, with $u_{i+1}$ beginning the next step on the upper side.
+\[
+\begin{array}{c|ccccc}
+ &1&2&3&4&5\\\hline
+ \text{upper}&u_i&z_{a,i}&a_i&v'_i&z_{v,i}\\
+ \text{lower}&z_{b,i}&b_i&S_i&n'_i&\text{rail}
+\end{array}
+\]
+The lower rail carries copies of the anchor. The selector $S_i$ is
+the triangle joining the three tests at $a_i,b_i,n'_i$.
+At the far end pin $\nu(u_k)=1$ by the edge from anchor position
+zero to position zero of $u_k$. At the near end mark positions zero
+of the anchor and one of $u_0$. The covering inequalities give
+$\nu(u_0)\ge2^{-k}$.
+
+At scale $2^k$, number the trials in each sector from $0$ to
+$2^k-1$. Use the first $2^i$ trials for $u_i$. In sectors zero and
+two take the first and second blocks of $2^i$ trials for $a_i$
+and $b_i$, respectively. In sector one take $u_i$ for both.
+Use $z_{a,i}=a_i$, $z_{b,i}=b_i$, $v'_i=z_{v,i}=u_{i+1}$,
+and $n'_i=\neg v'_i$. In sector $r$ use selector value $j+r$
+modulo three, where $j$ is the unique true index among
+$a_i,b_i,n'_i$ at the same trial in sector zero. These assignments
+satisfy the tests and balance every table. The marked count is one.
+
+For clarity, the geometric certificate uses two rows of $5k+2$
+squares, a start column, the five columns per step displayed above,
+and a final column. The fixed tile drawings and their boundary
+ports are given in \texttt{PlanarExpTilesA} and
+\texttt{PlanarExpTilesB}. The two rows are reflected across the
+horizontal gap. Inside a square the checks are finite segment tests.
+Across a gap the ports occur in the same order on the two sides,
+and only corresponding ports are joined. The first square for
+$u_0$ includes the marked edge in the drawing. Deleting it gives
+the constraint graph. The direct checks in \texttt{PlanarExpEmbed}
+also give triangle coverage, and the assignment above lifts by
+copying the labels of the corresponding table vertices.
+
+There are at most $33$ vertices per square and at most four
+squares meeting a vertex or one of its neighbors, including the
+marked edge. Thus the order is at most $350(k+1)$ and the
+maximum degree at most $132$. Two consecutive columns per bag
+give a path decomposition of width at most $131$. Apply
+Proposition~\ref{planar-deg4}. The order increases by a factor
+of at most $1+7\cdot132$, and the bag size by at most
+$7\cdot132-13$. The real lower bound and integral witness
+survive. Lemma~\ref{veto} gives the stated rise, and rational
+separation gives the denominator.
+\end{proof}
+
+Together with Proposition~\ref{nice-treewidth}, this gives
+$\log\sd(N)=\Theta(N)$ for planar graphs of maximum degree four
+and treewidth at most any fixed $t\ge120\,251$. The smallest
+positive rise under one edge addition within this class is
+$\exp(-\Theta(N))$. One can use
+$k=\lfloor N/323\,750\rfloor-1$ and isolated vertices.
+
+\begin{prop}[Exact dyadic forcing in a planar strip]\label{planar-exact-dyadic}
+For $k\ge1$ and odd $0<p<2^k$ there is a graph $H$ of order at
+most $1\,235\,850(k+1)$ with $\cf(H)=3$, and distinct nonadjacent
+marks $a,b$, such that $H+ab$ is planar, has maximum degree at
+most four, and has treewidth at most $195\,383$. Every optimum
+of $H$ gives the pair mass $p/2^k$, and at scale $2^k$ an integral
+optimum has count $p$.
+\end{prop}
+\begin{proof}
+Put $q=2^k-p$ and write $q-1=\sum_{i=0}^{k-1}2^{k-1-i}b_i$
+with $b_i\in\{0,1\}$. Two branches start at the complement of
+the central marked wire, so their initial values are
+$x_0=y_0=1-\nu(u_0)$. The left and right branches require,
+respectively,
+\[
+    x_{i+1}\le2x_i-b_i,\quad x_k=1,\qquad
+    y_{i+1}\ge2y_i-b_i,\quad y_k\le1.
+\]
+For digit zero use a covering step on the left and a disjointness
+step on the right. For digit one complement the input and output
+and interchange the two steps. The end conditions force
+$2^kx_0\ge q$ and $2^ky_0\le q$. Thus $\nu(u_0)=p/2^k$.
+
+At scale $2^k$ take the common counts
+$c_i=2^i(q\bmod 2^{k-i})$ for $0\le i<k$ and $c_k=2^k$.
+Since $q$ is odd and $b_{k-1}=0$, they satisfy
+$c_{i+1}=2c_i-b_i2^k$, including the last step.
+After any required complementation the step doubles its input.
+Partition the output set into two equal parts for the disjoint
+copies. The sector assignments implement these partitions and
+their complements, with count $2^k-c_0=p$ at the marked wire.
+
+The two-row drawing uses six columns per digit on each side,
+including space for the negations, and four further columns
+for the ends and center. The tile definitions and segment checks
+are in \texttt{PlanarExactDyadicTiles} and
+\texttt{PlanarExactDyadicTilesB}. The left branch is reflected
+horizontally. The center includes the marked edge in the drawing.
+The assembled drawing, the two inequalities, and the assignments
+on all tile vertices are given in \texttt{PlanarExactDyadicEmbed}.
+There are at most $42$ vertices per square, at most $1050(k+1)$
+in total, and degree at most $168$. Consecutive columns again
+give bags of size at most $168$. Applying
+Proposition~\ref{planar-deg4} gives the bounds in the statement.
+\end{proof}
+
+\begin{prop}[Obstructions to transmitting two bits]\label{planar-obstruction}
+\leavevmode
+\begin{enumerate}
+\item[(a)] Let $V(H)=W\sqcup P\sqcup E$ with no edge from $W$ to
+$E$. Fix $x\in W$ and $y\in E$. Suppose $I_0,I_1$ occur with
+positive mass in two possibly different weight-three colorings.
+If $I_0,I_1$ agree on $P$, $I_0$ omits both $x,y$, and $I_1$
+contains both, then some weight-three coloring gives positive
+mass to disagreement of $x,y$.
+\item[(b)] The $13$-vertex crossover of Garey, Johnson, and
+Stockmeyer \cite{GJS} forces $c(0)=c(2)$ and $c(1)=c(3)$ in every
+proper three-coloring. Yet a fractional coloring of weight three
+gives mass two to classes violating at least one equality.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) Take the mean of the two colorings and write $\varepsilon$
+for the smaller of the masses on $I_0,I_1$ in the mean. Exchange
+the two sets on $E$, leaving $P$ and $W$ unchanged. The two
+resulting sets are independent and preserve the sum of the
+incidence vectors. Transfer mass $\varepsilon>0$ from each of
+the old sets to its replacement. Each replacement separates
+the two terminals.
+
+(b) For clarity, the neighbors with larger labels in order from
+$0$ through $11$ are
+\[
+\begin{array}{cccc}
+ 4,7,8 & 4,5,9 & 5,6,10 & 6,7,11\\
+ 8 & 9 & 10 & 11\\
+ 9,11,12 & 10,12 & 11,12 & 12.
+\end{array}
+\]
+The cycle on $8,9,10,11$ alternates between the two colors different
+from that on $12$. Fix those colors and enumerate the two choices
+at each of $0,1,2,3$ allowed by their respective neighbors $8,9,10,11$.
+Keep a choice precisely when each of $4,5,6,7$ sees at most two
+colors. After naming the colors on $8,9,12$ as $0,1,2$,
+respectively, the surviving tuples are $(1,0,1,0)$ and
+$(2,2,2,2)$. Now give weight $1/2$ to each of
+\[
+\begin{array}{ccc}
+\{0,1,2,3,12\}&\{4,5,6,7,12\}&\{0,6,9,11\}\\
+\{2,4,9,11\}&\{1,7,8,10\}&\{3,5,8,10\}.
+\end{array}
+\]
+Each vertex occurs twice, and the last four sets violate an equality.
+\end{proof}
+
+Part (a) applies whenever the two sides are separated by a set
+whose membership pattern is already fixed within a sector.
+A crossover has to transmit the second bit even when the first
+is fixed. We use the graph on the right in Figure~\ref{fig:crossing}.
+
+\begin{prop}[Planar fractional-$3$-coloring crossover gadget $X_{25}$ and crossing replacement]\label{planar-crossover}
+There is an explicit planar graph $X_{25}$ on $25$ vertices and $52$ edges, with outer-face terminals $N=0, E=1, S=2, W=3$ in cyclic order, whose $18$ triangles cover all $25$ vertices, such that:
+\begin{enumerate}
+\item[(a)] $\cf(X_{25})=3$, and $X_{25}$ admits two proper $3$-colorings $c_=$ (with $N=S=E=W=0$) and $c_{\ne}$ (with $N=S=0$, $E=W=1$);
+\item[(b)] every triangle-hitting independent set $I$ of $X_{25}$ satisfies $1_I(N)=1_I(S)$ and $1_I(E)=1_I(W)$; consequently, in any graph $G$ receiving a homomorphism $\iota:X_{25}\to G$ and any weight-$3$ fractional coloring $\lambda$ of $G$, every $I\in\mathrm{supp}(\lambda)$ satisfies $1_I(\iota(N))=1_I(\iota(S))$ and $1_I(\iota(E))=1_I(\iota(W))$;
+\item[(c)] for every real $m\in[0,1]$, the mixture $m\,c_=+(1-m)\,c_{\ne}$ gives a weight-$3$ fractional coloring of $X_{25}$ with exact coverage~$1$ on every vertex and terminal weights $(m,1-m,1-m,1+m)$ on $(1,1),(1,0),(0,1),(0,0)$; for every integer $s\ge1$ and $0\le m\le s$, taking $m$ copies of $c_=$ and $s-m$ copies of $c_{\ne}$ gives an integral realization at scale~$s$ with exact terminal counts $(m,s-m,s-m,s+m)$.
+\end{enumerate}
+Let $G$ be triangle-covered, with $\cf(G)=3$, and take a
+straight-line drawing in general position with $c$ crossings.
+There is a plane graph $G^{\mathrm{pl}}$ on $|V(G)|+29c$ vertices
+with $\cf(G^{\mathrm{pl}})=3$. Restriction and lifting preserve
+the masses of all simultaneous membership events on $V(G)$.
+An integral optimal coloring at scale $s$ lifts at the same
+scale, preserving all pair counts. If each vertex belongs to
+a triangle with three uncrossed edges, the new graph is also
+triangle-covered.
+\end{prop}
+\begin{proof}
+The right-hand drawing in Figure~\ref{fig:crossing} specifies
+the graph. For a way to recover the edges without the drawing,
+take all pairs in the following triples,
+\[
+\begin{array}{rrrr}
+ (0,4,5)&(0,4,13)&(1,6,9)&(1,6,11)\\
+ (1,9,15)&(2,8,9)&(2,9,23)&(3,4,7)\\
+ (3,4,17)&(3,7,12)&(5,6,10)&(5,10,20)\\
+ (6,10,21)&(7,8,10)&(8,9,22)&(13,14,18)\\
+ (15,16,24)&(4,7,19)
+\end{array}
+\]
+and add $0$--$11$, $2$--$12$, $2$--$16$, $3$--$14$, $17$--$18$,
+$19$--$20$, $21$--$22$, and $23$--$24$. The two proper
+three-colorings have classes
+\begin{align*}
+ A_0 &= \{0,1,2,3,10,18,19,22,24\}, & A_1 &= \{4,6,8,12,14,15,20,23\}, & A_2 &= V\setminus(A_0\cup A_1),\\
+ B_0 &= \{0,2,6,7,14,15,17,20,22\}, & B_1 &= \{1,3,5,8,13,16,19,21,23\}, & B_2 &= V\setminus(B_0\cup B_1).
+\end{align*}
+The triangles and either coloring give $\cf=3$.
+For (b), include one terminal $i$ and exclude its opposite $j$.
+As soon as a vertex is included, exclude all its neighbors. When
+two vertices of a listed triple are excluded, include the third.
+The table gives both possibilities at a third vertex $t$.
+Each entry lists further forced inclusions, then a triple all of
+whose vertices are excluded. A dash means the contradiction is
+immediate.
+\[
+\begin{array}{ccr@{\qquad}rl@{\qquad}rl}
+\toprule
+i&j&t&\multicolumn{2}{c}{t\text{ excluded}}&
+         \multicolumn{2}{c}{t\text{ included}}\\
+\midrule
+0&2&8&9&(1,6,11)&19&(5,10,20)\\
+1&3&2&8,4&(5,6,10)&22,10&(3,7,12)\\
+2&0&4&5,21&(8,9,22)&\text{---}&(3,7,12)\\
+3&1&0&5,8&(1,6,9)&19,10&(1,6,11)\\
+\bottomrule
+\end{array}
+\]
+For example, in the first row with $8$ included, $4$ and $7$
+are excluded, forcing $19$. Now $0,8,19$ exclude $5,10,20$,
+respectively. Pulling a supported class back along a homomorphism
+gives an independent set hitting every listed triangle, since a
+triangle maps to a triangle. This proves (b). For (c), count the
+terminal patterns in each of the two partitions.
+
+Orient each edge of $G$ arbitrarily. At each crossing insert a
+copy of $X_{25}$, with opposite terminals on each of the two
+crossing edges. For an edge $uv$ oriented from $u$ to $v$,
+write $N_i,S_i$ for its entrance and exit at its $i$th crossing.
+Connect $u$ to $N_1$ and $S_i$ to $N_{i+1}$ by diamonds, using
+the two old ends as the nonadjacent tips and adding two new
+vertices per diamond. End with an edge from the last exit to $v$.
+Leave uncrossed edges alone. This costs $25+2\cdot2=29$ vertices
+per crossing. The drawing uses small disjoint disks at crossings.
+The two pairs of opposite terminals in Figure~\ref{fig:crossing}
+are antipodal, so an invertible linear change of coordinates
+centers them on the four rays of the crossing. Each connecting
+segment has room for a sufficiently thin diamond. The new
+vertices all lie in triangles, and every original uncrossed
+triangle remains.
+
+In each supported class of a weight-three coloring, (b) and
+diamond synchronization transmit the indicator of $u$ to the
+last exit. Thus restriction gives an independent set of $G$.
+For the reverse direction, the two indicators arriving at a
+crossing have unit mass individually. If their intersection has
+mass $m$, their four pattern masses are exactly those in (c).
+For each pattern of positive mass, use the conditional distribution
+from (c) independently at each crossing given the original class.
+For an integral coloring, match the lists in each stratum by
+bijections. Fill the two internal vertices of each diamond by
+copying the other two vertices of a triangle containing the
+source of its edge. This gives exact coverage and retains the
+original memberships. For $c>0$ a new triangle gives the lower
+bound three, and for $c=0$ the graph is unchanged.
+\end{proof}
+
+\begin{prop}[A planar arrangement of the Walsh computation]\label{walsh-planar}
+For $r=2^k\ge4$ there is a triangle-covered graph with $O(r)$
+vertices of bounded degree and fractional chromatic number three.
+Two nonadjacent vertices have overlap $r^{-(r-1)}$ in every
+optimum, with an integral witness at scale $r^{r-1}$. Including
+the edge between them, the graph admits a straight-line drawing
+in general position with $O(r)$ crossings. The added edge is
+uncrossed, and each vertex belongs to an uncrossed triangle
+of the original graph.
+\end{prop}
+\begin{proof}
+Use just one of the Walsh registers from the proof of
+Theorem~\ref{scale}. The tags are $X,Y^+,Y^-$, and unused.
+The count equations at the leaves are
+\[
+ \begin{aligned}
+ Y_i^++N_i&=Y_i^-+P_i &&(0\le i<r),\\
+ X_j+T_{j-1}&=Q_{j-1} &&(2\le j\le r-2),\\
+ h+T_{r-2}&=Q_{r-2},\qquad rh=s .
+ \end{aligned}
+\]
+Here $s$ is the total count, or one for probabilities. As before,
+$Y^+-Y^-=WX$ and $Q-T=W(Y^+-Y^-)=rX$. Thus
+$X_j=rX_{j-1}$, $h=rX_{r-2}$, and $s=r^{r-1}X_1$.
+At $s=r^{r-1}$ take $X_0=X_{r-1}=0$,
+$X_j=r^{j-1}$ for $1\le j\le r-2$, and split $WX$ into
+positive and negative parts. With $h=r^{r-2}$ the budget is
+\[
+ \|X\|_1+\|WX\|_1+h
+ \le(r+1)\frac{r^{r-2}-1}{r-1}+r^{r-2}<s .
+\]
+The shifted sums are disjunctions of disjoint tags. Choose the
+$h$ positions from the unused part. Use $k$ successive doublings
+as count additions, making disjoint copies at each step.
+This proves feasibility with $X_1=1$.
+
+Here is the plane graph that carries the local calculations. Put
+two complete binary trees of depth $k$ above and below the
+horizontal axis. For $0\le d\le k$ put their level-$d$ vertices at
+\[
+ \left((2j+1)2^{k-d},\ \pm(k+1-d)\right),
+ \qquad 0\le j<2^d.
+\]
+Join successive vertices in every row and facing leaves across
+the middle. For $0\le d<k$, join the first vertices of the two
+rows at depth $d$ by an arch going horizontally to $x=-(k-d)$,
+vertically, and back horizontally. Count the bends as vertices.
+Extend the upper leaf row to the right by $k$ vertices. The
+intervals of descendants are nested or disjoint, and the arches
+are nested, so these segments meet only at shared ends. The
+degree is at most five and there are $O(r)$ vertices.
+
+Use the horizontal links at depth $d<k$ and the corresponding
+arch for address bit $d$. The two trees compute address
+indicators and parities, respectively. Carry the tags from
+the roots and copy each required bit along links by the
+pointwise equality triple $(x,\neg y,0)$. A vertex needs only
+a bounded number of bits. Use facing leaves for the first
+equation and consecutive leaves for the shifted equations.
+Use the right-hand extension for the doublings. The local
+three-sector construction uses a separate copy of the anchor
+at each site, synchronized along the edges of a spanning tree.
+Matching the three entries across a link can be done by forbidding
+all unequal choices. Every site has a bounded number of tables,
+each joined only to tables at that site and its neighbors.
+Read $X_1$ at the anchor and the corresponding row of the same site.
+
+Replace each site by its tables in a small disk. Choose the disks
+so that segments for nonincident links are disjoint. Two old
+vertices from the same site which must receive the reserved edge
+can be placed very close together in a free direction. To see
+this, place them first as one point in a generic configuration,
+then separate them inside a ball avoiding every nonincident
+segment. Edges incident to either end meet the reserved edge
+only at their common end. Add two fresh vertices very near each
+old vertex to make a small uncrossed triangle in a free angular
+sector. Each such triangle maps back to an existing triangle at
+its old vertex, so these additions preserve the witnesses and the
+forced overlap. A sufficiently small generic perturbation
+preserves the disjoint segments and avoids multiple crossings.
+Only edges over incident links or sites can cross, and there are
+boundedly many of those per site. This proves the linear bound.
+\end{proof}
+
+\begin{thm}[Planar superexponential denominators at degree four]\label{planar-superexp}
+On planar graphs of maximum degree at most~$4$,
+\[
+ \log\sd_{\mathrm{planar},\,\Delta\le4}(N)\;=\;\Theta(N\log N),
+\]
+and the smallest positive change of $\cf$ caused by adding a single edge (keeping the graph planar and of maximum degree at most~$4$) is $\exp(-\Theta(N\log N))$. More precisely, for every power of two $r=2^k\ge4$ there is a planar graph $H_r$ on $N=O(r)$ vertices with $\cf(H_r)=3$, singleton marks $A,B$ such that $H_r+AB$ is planar and $\Delta(H_r+AB)\le 4$, $E_{A,B}(\lambda)=r^{-(r-1)}$ identically on $F(H_r)$, an integral realization at scale $r^{r-1}$ of event count~$1$, and
+\[
+ 3\;<\;\cf(H_r+AB)\;\le\;3+r^{-(r-1)},\qquad \operatorname{den}\bigl(\cf(H_r+AB)\bigr)\;\ge\;r^{r-1}.
+\]
+\end{thm}
+\begin{proof}
+Use the drawing in Proposition~\ref{walsh-planar}.
+Apply Proposition~\ref{planar-crossover}, keeping the reserved
+segment clear. Inserting it afterwards still gives a plane
+drawing. The order remains $O(r)$ and the degree is bounded,
+since each original incidence costs at most two new incidences.
+The uncrossed triangles give triangle coverage before the edge
+is inserted. Proposition~\ref{planar-deg4} now reduces the degree
+to four, preserving the optimal overlap and the integral witness.
+Lemma~\ref{veto} gives the claimed rise. An increase of at most
+$r^{-(r-1)}$ from an integer requires denominator at least $r^{r-1}$.
+
+Take an absolute $C$ bounding the order by $Cr$. For all sufficiently
+large $N$ take the largest power of two with $Cr\le N$ and pad
+by isolated vertices. Then $r>N/(2C)$, yielding both asymptotic
+bounds. The converse bounds follow from Lemma~\ref{rational}.
+\end{proof}

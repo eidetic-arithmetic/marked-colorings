@@ -1,0 +1,273 @@
+\section{Cycle rank and spare symbols}\label{excesssec}
+
+Throughout this section $G$ is connected, with $N\ge2$ vertices
+and cycle rank at most $r$. We use the notation of
+Theorem~\ref{excess}. A record consists of the fold $k$ and
+the numbers of symbols of each membership pattern on the marks,
+including the empty pattern. As $G$ has an edge the palette size
+is $2k+d$ with $d\ge0$. Both $k$ and $d$ are additive. A record
+at fold zero consists entirely of blanks.
+
+\subsection{Path lengths on the right of the equations}
+
+\begin{lem}\label{smallcore}
+There is an integral matrix $A$ with entries in $\{0,1,-1\}$,
+at most $u+e$ rows and at most $2^u+e$ columns, and a nonzero
+integral vector $b$, with the following property. For every
+$d\ge0$ the records at excess $d$ are the image, under one
+fixed additive map, of the nonnegative integral solutions of
+$Az=db$.
+\end{lem}
+\begin{proof}
+Protect all the marks and one root $o$. Begin with one link
+of length one per edge. A link of length $\ell$ requires the
+lists at its ends to be joined by $\ell$ disjointness steps
+among $k$-sets of the palette. Erase any unprotected leaf or
+suppress any unprotected vertex of degree two, replacing the
+two links by one of their combined length. Count a loop twice.
+A vertex with only a loop would be the whole connected graph,
+hence protected. We may keep parallel links. A leaf can always
+be supplied with a list, and concatenation and splitting show
+that suppression preserves exactly the extendible lists.
+
+Let $v$ vertices and $f$ links remain when no step is possible.
+Then $f+1\le v+r$. If $v>1$, every vertex has degree at least
+one, and the unprotected vertices have degree at least three.
+Thus $3v-2(m+1)\le2f$, giving $v\le u$ and $f\le e$.
+These bounds also hold when $v=1$.
+
+Index the multiplicities $x_S$ by all subsets $S$ of the
+remaining vertices. Write $X_i=\sum_{S\ni i}x_S$ and
+$Z_{ij}=\sum_{S\supseteq\{i,j\}}x_S$. Impose
+\[
+ \sum_S x_S-2X_o=d,\qquad X_i-X_o=0\quad(i\ne o).
+\]
+For a link $l$ from $i$ to $j$, include one slack variable $y_l$
+and one equation
+\[
+ \begin{array}{rl@{\qquad}l}
+ X_i-Z_{ij}+y_l&=cd&\text{if the length is }2c,\\
+ Z_{ij}+y_l&=cd&\text{if the length is }2c+1.
+ \end{array}
+\]
+These are precisely the even and odd walk tests
+of Section~\ref{twosec}, including when $i=j$. For clarity,
+on an even path one can exchange at most $d$ symbols in
+each pair of steps, and any such exchange leaves room for the
+middle list. For an odd path an initial disjoint step can
+keep all elements of the last list absent from the first.
+The remaining exchanges are then possible if and only if
+$Z_{ij}\le cd$.
+
+The first equation has coefficient $1$ or $-1$ in each $x_S$
+column. In particular the lengths occur only on the right.
+The output is $k=X_o$ together with the sums of multiplicities
+over subsets having the specified restrictions to the marks.
+The walk tests give the converse on any names realizing these
+counts. This proves the assertion with $v+f$ rows and $2^v+f$
+columns.
+\end{proof}
+
+\begin{lem}\label{sparesplit}
+Every record with $d>L$ splits into two records of smaller
+positive excesses, one of excess at most $B_{u+e}$.
+\end{lem}
+\begin{proof}
+Represent the record by $z$ as in Lemma~\ref{smallcore}.
+Lemma~\ref{largeray} with $D=1$ gives a nonnegative integral
+$w\le z$ with $Aw=jb$ and $1\le j\le B_{u+e}$, since
+$|\operatorname{supp}z|\le 2^u+e$. Take the images of $w$ and
+$z-w$. The split works with prescribed names by partitioning
+the symbols of each marked pattern into the two indicated
+counts.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{excess}(a) and (b)]
+Use no marks, so $u+e=5r+1$. Write $B=B_{5r+1}$. The walk
+around an odd cycle of length $2a+1$ gives $k\le ad$. Take a
+positive integral fold at the optimum and replicate it until
+$d>L$. Apply Lemma~\ref{sparesplit}. Each summand uses at least
+its fold times $\cf(G)$ symbols. Since the sum attains equality,
+both summands attain equality. In particular the summand with
+$1\le j\le B$ spare symbols has positive fold $k'$.
+
+Now $q\mid k'$, $p-2q=qj/k'\le B$, and
+$q\le a(p-2q)$ follows from $k'\le aj$. Any event on the
+independent sets has mass an integer divided by $k'$ in this
+optimum. This gives the assertion for a constant mass.
+
+For the lower bound, start the proof of Theorem~\ref{subcubic}
+with order budget $r\ge 12((4C)^2+1)$, using its constant $C$.
+When adding the final path, extend it to use all $N$ vertices,
+where $N\ge r$. Both settings retain their prices, degrees,
+girth bounds, and connectivity properties. At most $r-12$
+vertices can have degree three. The others have degree at most
+two, so twice the cycle rank is at most $r$. After adding the
+edge we have $p/q>9/4$, whence
+\[
+ \log(p-2q)>\log q-\log 4\ge
+ \frac{r\log r}{384C}-\log 4 .
+\]
+Part (a) gives the matching order of the upper bound.
+\end{proof}
+
+\subsection{Cancellation at two}
+
+The induction of Lemma~\ref{sparesplit} stops at bounded $d$.
+When $G$ is bipartite this leaves even the fold at $d=0$
+unbounded. We will change the lists away from the marks in
+order to remove a specified pair of symbols.
+
+\begin{lem}[Cancellation]\label{cancelpair}
+Let $G$ be bipartite, and complement the lists on one side
+of the bipartition. Suppose $k>0$ and two distinct symbols
+$x,y$ are respectively present everywhere and absent everywhere
+on these transformed marked lists. There is a coloring on the
+same symbols with the same lists at all marks such that $x,y$
+have those two properties at \emph{every} vertex. In the
+original coordinates they then give a summand at $(1,0)$.
+\end{lem}
+\begin{proof}
+The new lists have sizes $k$ and $k+d$ on the two sides, with
+inclusion along each edge from the former to the latter.
+Conversely these conditions suffice. Compare the membership
+column of $x$ with any other column, putting the pointwise
+maximum in the $x$ column and the minimum in the other one.
+This operation preserves all list sizes and inclusions, and
+fixes the marked lists. Run through all columns in this way.
+Since the lists are nonempty, $x$ now occurs everywhere.
+Similarly compare $y$ with all columns, keeping the minimum
+at $y$. Every list misses at least one symbol. This removes
+$y$ everywhere while retaining $x$ everywhere. Undo the
+complements to conclude.
+\end{proof}
+
+\begin{lem}\label{foldlimit}
+Every record with $k>Td$ has a summand at $(1,0)$.
+\end{lem}
+\begin{proof}
+If there is an odd cycle of length $2a+1$ then
+$k\le ad\le Td$. Otherwise use the transformed lists of
+Lemma~\ref{cancelpair}. For fewer than two marks we may
+include further marks to reach two, using any extension.
+Choose a smallest tree meeting all the marks. Every leaf
+is marked. For a side of size $s$ the sum of the degrees on
+that side is at least $2s-m$ and is the number of tree edges.
+Thus $s\le T+1$ on either side.
+
+Grow the tree from a single vertex, adding one neighbor at a
+time. The intersection of transformed lists loses nothing
+when a vertex on the $(k+d)$-side is added, and at most $d$
+when a vertex on the $k$-side is added. With $s$ vertices of
+the latter kind, the intersection has size at least $k+d-sd$,
+including the initial vertex in this count. Hence it has size
+at least $k-Td>0$. Complementing all the transformed lists
+interchanges the two sides, so some symbol is absent everywhere
+on the tree. Use the two symbols at the marks in
+Lemma~\ref{cancelpair}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{excess}(c)]
+First induct on $d$ by Lemma~\ref{sparesplit}. For $d\le L$
+induct on $k$ by Lemma~\ref{foldlimit}. The indicated region
+contains finitely many records since the number of symbols is
+bounded. Membership of those records in any additive target
+therefore tests inclusion.
+
+For sharpness put $s=\min(m-1,N-2)$,
+$l=\lfloor(N-s-2)/2\rfloor$. From a center run $s$ single
+edges and a path of length $2l+1$. Mark the $s$ short leaves
+and the far end of the path. Add any remaining vertex as
+another leaf at the center, and mark further vertices if
+necessary to obtain $m$ marks.
+
+Take $k=s+l=T$ and $d=1$. Give the center any $k$-set.
+Among the other $k+1$ symbols, each short leaf takes all
+but one, with different omissions. Give the far end the $s$
+omitted symbols and $l$ symbols from the center. The odd
+walk test fills the path. All the specified leaves are on
+the same side and their lists have empty intersection.
+In any nontrivial split one summand has excess zero and is
+nonzero, hence has positive fold. Every such coloring of a
+connected graph alternates complementary lists across the
+edges, forcing a symbol on all those leaves. This is
+impossible. For $N=m=2$ the example is a single blank.
+\end{proof}
+
+\subsection{A uniform estimate in the plane}
+
+We include a counting proof of the girth estimate to make
+explicit the drawing hypothesis. It uses the order of segments
+on a moving line and also applies to drawings with bridges or
+isolated vertices.
+
+\begin{lem}\label{cutgirth}
+In a straight-line plane drawing with $N\ge1$ vertices, $f\ge N$
+edges, and girth at least $g$, we have
+\[
+                    g(f-N+2)\le2f .
+\]
+\end{lem}
+\begin{proof}
+By a shear $(x,y)\mapsto(x+cy,y)$ make the horizontal
+coordinates of vertices distinct, avoiding a finite set of
+$c$. Orient every edge to the right. There are at least
+$2^{f-N+1}$ binary circulations, since the sum of the vertex
+equations vanishes.
+
+At a vertical line avoiding vertices, order the intersected
+edges from bottom to top. Label each gap by the function on
+circulations that sums the coordinates below the gap modulo
+two. The bottom and top labels are both zero, the latter by
+summing the vertex equations to the left of the line. The two
+labels below and above a given edge are constant along its
+interior. Indeed no other edge passes through it. At any
+vertex passed below the edge, the outgoing coordinates replace
+the incoming ones and have the same sum. Vertices above the
+edge have no effect.
+
+Retain the labels on edges whose two labels differ. Evaluations
+on the retained labels, up to a common additive bit, recover
+the circulation by subtraction across each such edge. The
+discarded edges have coordinate zero. Thus if $b$ labels
+remain, $2^{f-N+1}\le 2^{b-1}$, since at least two circulations
+exist and some edge must distinguish them.
+
+For each retained label $z$, give every edge the integer weight
+\[
+  {\bf1}_{\{\text{lower label}=z\}}-
+  {\bf1}_{\{\text{upper label}=z\}}.
+\]
+The weights sum to zero on each vertical line avoiding vertices,
+by telescoping. Compare lines immediately before and after
+each vertex. Incoming and outgoing weights have equal sums,
+so the nonempty support has no vertex of degree one. It
+contains a cycle and hence at least $g$ edges. Each edge is
+counted at most twice. This gives $g(f-N+2)\le gb\le2f$.
+\end{proof}
+
+\begin{cor}\label{planerank}
+Suppose $G$ is planar with girth at least $g\ge3$, odd girth
+$2a+1$, and $\cf(G)=p/q$ in lowest terms. Set
+\[
+ R=\left\lfloor\frac{2N-g-2}{g-2}\right\rfloor,\qquad H=5R+1 .
+\]
+Then $p-2q\le B_H$ and
+\[
+               \log q\le\log a+\tfrac12 H\log H.
+\]
+The logarithmic bound holds for the denominator of any constant
+optimal event mass as well. For any positive integer $b$ with
+$\cf(G)>2+1/b$ we have
+\[
+          \cf(G)-(2+1/b)\ \ge\ \frac1{b(bB_H-1)} .
+\]
+\end{cor}
+\begin{proof}
+There is a cycle, so $f\ge N$ by connectivity.
+Lemma~\ref{cutgirth} gives $(g-2)(f-N+1)+g+2\le2N$.
+Apply Theorem~\ref{excess}(a). In the last assertion take
+the optimal fold $k$ with $1\le d\le B_H$. Since $bd-k$ is
+a positive integer, $k\le bB_H-1$ and
+$(bd-k)/(bk)\ge 1/(b(bB_H-1))$.
+\end{proof}

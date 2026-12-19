@@ -1,0 +1,47 @@
+\begin{proof}[Proof of Theorem~\ref{scale}]
+For the lower bound choose the optimal coloring furnished by the proof of Lemma~\ref{rational}. Its weights have common denominator $|\det M|\le N^{N/2}$. An event is a sum of some of these weights; if it is forced to equal the reduced fraction $p/q$, then $q\mid|\det M|$ and $q^2\le N^N$. For $N\ge2$ this implies $D(q)\le4N$: indeed, writing $L=\log(q+1)$, we have $L\le\log 2+\frac12N\log N$. If $L\le N$, then $L/\log(2+L)\le N/\log 2\le2N$; otherwise $\log(2+L)\ge\log N$, giving $L/\log(2+L)\le1+N/2$. The two distinct marked vertices already give a constant lower bound when $q=1$.
+
+For the upper bound we construct a trial system. We use the count relations from Lemmas~\ref{progsys} and~\ref{sums}, together with Boolean gates evaluated pointwise on trials. A fan-in two Boolean gate is described by at most four clauses of length three, forbidding the output inconsistent with each input pair. A clause $\ell_1\lor\ell_2\lor\ell_3$ is implemented by an exactly-one triple of fresh selector wires $b_1,b_2,b_3$ and, for each $j$, the exactly-one triple $(b_j,\lnot\ell_j,c_j)$ with a fresh slack wire $c_j$. The selected literal must be true; every satisfying assignment of the clause extends to these triples. Constants are pinned with a false wire. Thus gates cost constant size and extend any input assignment. Count constraints can be imposed on separate copies of circuit wires, comparing their counts to those of the original wires by count equalities. The circuit trials and the arithmetic trial assignments can then be filled independently on the same $s$ positions, without additional divisibility.
+
+For $q\le3$, Theorem~\ref{markuniversal} applied to the one-point polytope $\{p/q\}$ gives constant size and an integral realization at scale $q$. Suppose $q\ge4$. Choose the least power of two $r$ for which $q<r^r$. Then $4\le r\le q$: minimality gives $(r/2)^{r/2}\le q$, and $(r/2)^{r/2}\ge r$ for $r\ge4$. Moreover
+\[
+ \log(q+1)\ge\tfrac r4\log r,\qquad
+ \log(2+\log(q+1))\le 3\log r,
+\]
+where the latter follows from $q+1\le r^r$ and $2+r\log r\le r^3$. In particular $r\le12D(q)$.
+
+At scale $s$ we impose the two relations $qu=s$ and $pu=x$ on counts. For each $k=p,q$, write its base-$r$ expansion with exactly $r$ digits $d_1,\ldots,d_r$, including leading zeros; this also covers $p=0$. Compute the digit table $du$ for $0\le d<r$ by successive additions and impose the prefix recurrences
+\[
+ h_0=0,\qquad h_j=rh_{j-1}+d_j u\quad(1\le j\le r).
+\]
+The numerator and denominator banks have separate digit tables and are linked only by equality of their unit counts $u$. Pin the final prefix of the denominator bank to $s$, and read the final prefix of the numerator bank as $x$. In the intended solution $u=s/q$ every digit-table count is in $[0,s]$, since $r\le q$, and so are the prefixes. We describe how to impose the prefix recurrence in linear rather than $O(r\log r)$ size.
+
+Index the Walsh matrix $W$ by binary addresses of length $\log_2 r$, so $W_{ij}=(-1)^{i\cdot j}$ and $W^2=rI$ by cancellation of the nontrivial characters. In each bank, place $h_{j-1}$ for $1\le j<r$ into the first $r-1$ coordinates of $X$ and pin the last coordinate to zero. In the intended solution $h_r=ku\le s$ and $h_{j+1}\ge rh_j$, hence
+\[
+ (r-1)\sum_{j=0}^{r-2} h_j\le h_{r-1},\qquad
+ r(r-1)\|X\|_1\le s,\qquad \|WX\|_1\le r\|X\|_1 .
+\]
+Consequently $\|X\|_1+\|WX\|_1\le (r+1)s/[r(r-1)]\le s$ for $r\ge4$.
+
+Use a single tagged register in each bank, with a binary address and a tag among $X,Y^+,Y^-$, and unused. The $X$-address counts are $X_i$; the signed counts of the other two active tags define $Y_i=Y_i^+-Y_i^-$. In the intended solution take $Y=WX$, assigning its positive and negative parts to the corresponding tags. By the preceding inequality these counts fit into $s$ trials together, and at every multiple of $q$ they are integers.
+
+The address indicators and all binary dot products of the address with a fixed row index are computed in $O(r)$ gates: use a binary prefix tree for the indicators and a doubling list of parities, extending the old list by exclusive-or with the new address bit. Mask with the tag. With $P_i,N_i$ denoting the $X$ counts of even and odd parity, the $i$th row of $WX$ is $P_i-N_i$. For $Y$, the corresponding positive and negative signed-parity counts are $Q_i,T_i$, so the $i$th row of $WY$ is $Q_i-T_i$. Decode $Y_i^+,Y_i^-$ as well. Because the tags are disjoint, the sums $Y_i^++N_i$ and $Y_i^-+P_i$ are themselves counts of Boolean disjunctions, and equality of these two count wires imposes
+\[
+ Y_i^++N_i=Y_i^-+P_i\quad(0\le i<r).
+\]
+Pin the $X$-address counts to the designated prefixes and the final zero. Then impose
+\[
+ h_j+T_{j-1}=Q_{j-1}+d_j u\quad(1\le j<r).
+\]
+The term $d_j u$ here is a reference to the precomputed count, not a list of $d_j$ copies. The first group of equations forces $Y=WX$ even when both signs of an address have positive mass; the second forces $h_j=(WY)_{j-1}+d_j u=rh_{j-1}+d_j u$. The final step uses $\log_2 r$ doublings of $h_{r-1}$ and one addition, with intermediate counts bounded by the final prefix. All arithmetic equations are equalities of two sums of at most two counts, handled by Lemma~\ref{sums} with private auxiliary variables. Their auxiliary counts can be filled independently of the circuit registers. There are $O(r)$ wires, triples, and equalities altogether.
+
+Soundness, over real counts at scale one, follows by telescoping the recurrence: the denominator pin fixes $qu=1$ and the numerator output is $pu=p/q$. Integral completeness at $s=q$ (and at every positive multiple of $q$) follows from the indicated prefixes, digit tables, register histograms, and count gadgets. A normalized list at scale $q$ gives a feasible real distribution. Theorem~\ref{mainB} supplies the desired graph of weight three, degree four, with two singleton marks and the forced event mass $p/q$. It has an integral realization at scale $q$ and $O(r)=O(D(q))$ vertices.
+
+Repeat the scale-$q$ multiset to attain every multiple of $q$. Conversely, a scale-$s$ integral optimal coloring gives $sp/q$ classes containing both marks. Since $p/q$ is reduced, this forces $q\mid s$.
+
+Suppose $p>0$. Write $A=\{a\}$ and $B=\{b\}$. Their joint event has positive mass, so $a$ and $b$ are nonadjacent. Adding the edge $ab$ forbids exactly this event. Lemma~\ref{veto} gives
+\[
+ 3<\cf(G+ab)\le3+p/q .
+\]
+Both marked vertices had degree two. If $\cf(G+ab)=c/d$ with positive integer denominator $d$, then $c-3d\ge1$ and $1/d\le\cf(G+ab)-3\le p/q$. Thus $pd\ge q$.
+\end{proof}

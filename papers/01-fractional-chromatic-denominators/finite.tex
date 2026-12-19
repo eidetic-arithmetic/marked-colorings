@@ -1,0 +1,94 @@
+\subsection{How many tests determine an image?}\label{finite}
+
+Let $G$ have $N$ vertices. Assign a vector $u_I$ to each independent set
+$I$, allowing the empty set. At weight $b$ the observations are
+$\sum_I\lambda_Iu_I$ over fractional colorings $\lambda$ of weight
+exactly $b$. Denote the set of observations by $\mathcal L_b(G,u)$.
+For instance, unit vectors indexed by membership patterns on a list of
+marks give their entire joint distribution, of total mass $b$.
+
+\begin{thm}[Finite test for real images]\label{image-test}
+Let $b=p/k$ with $p,k$ positive integers. For an arbitrary target
+graph $H$, real weight $c$, and target observations $v$, the inclusion
+\[
+       \mathcal L_b(G,u)\subseteq\mathcal L_c(H,v)
+\]
+holds if and only if it holds on the source colorings obtained by
+normalizing multisets of $pt$ independent sets covering each vertex
+at least $kt$ times, with
+\[
+         1\le t\le B_{N+1},\qquad
+         \text{at most }N+1\text{ distinct sets}.
+\]
+At $b=\cf(G)$, $N\ge1$, one can instead test just the tight physical
+orders $1\le s\le B_N$ with at most $N$ distinct sets.
+For an individual source coloring the generators can be restricted
+to its support, keeping all its exact vertex coverages exact.
+\end{thm}
+\begin{proof}
+For a fractional coloring $\lambda$ of weight $p/k$ set $w=k\lambda$
+and introduce a nonnegative slack $d_x$ at each vertex. Use
+\[
+      \sum_{I\ni x} w_I-d_x=k,\qquad \sum_I w_I=p .
+\]
+All coefficients are $0,1,-1$, independently of $p,k$.
+Write $z=(w,d)$. Choose a feasible $y$ of least support using only
+positive coordinates of $z$. Its supported columns are independent,
+since a dependence allows a step to a smaller support by the ratio
+test. Thus $y$ has at most $N+1$ positive coordinates. By Cramer's
+rule and Hadamard's inequality on a square submatrix they have
+a common denominator $t\le B_{N+1}$. Consequently $ty$ gives
+the required multiset with its slacks.
+
+If $z\ne y$, the direction $z-y$ has a negative coordinate, since
+comparable feasible points have equal weights by the total row
+and hence equal slacks. Move from $z$ in this direction until a
+positive coordinate vanishes. This writes $z$ as a convex combination
+of $y$ and a feasible point of smaller support. Induction proves the
+assertion about generators, including the preservation of zeros.
+
+At the optimum use the vertex equations alone, with right-hand side
+one. Every feasible point supported on an optimum is optimal. Otherwise
+a small step from the optimum directly away from that point would
+lower the total. The same proof now uses $N$ rows and produces a
+clearing denominator $s\le B_N$ for the weights themselves.
+For either test take the corresponding convex combination of the
+target witnesses. Necessity follows by restriction.
+\end{proof}
+
+\subsection{Integral tests on named palettes}\label{finint}
+
+Given marked vertices $a_i$ in $G$ and $b_i$ in $H$, ask whether every
+$s$-fold coloring of $G$ can be matched on the same palette by one of
+$H$, giving $b_i$ exactly the set of $a_i$ for every $i$. There is also
+a version with fewer requirements. One can ask only for equality of
+the total counts of specified events. The target can have arbitrarily
+many vertices in either question.
+
+\begin{thm}[Finite test for integral images]\label{palette-test}
+Let $G$ have $N\ge1$ vertices. Both questions, over all folds and all
+palettes, are decided by testing just the palettes $\{1,\ldots,n\}$
+with $n\le H_N$ and orders $0\le s\le n$.
+If $\cf(G)=a/q$, the same conclusion holds when the question and the
+tests are both restricted to $qn-as\le d$ for any fixed $d\ge0$.
+
+More generally, write $I_o,J_o$ for the two independent sets carrying
+a symbol $o$. One may restrict the allowed input classes, require any
+fixed relation on each pair $(I_o,J_o)$, and simultaneously require
+$\sum_o u(I_o,J_o)$ to belong to a specified submonoid of a commutative
+monoid. A counterexample of minimum palette size must be an atom.
+\end{thm}
+\begin{proof}
+The empty palette admits the empty response. If a minimum counterexample
+splits into two nonempty parts, both pass the test. Indeed each retains
+the input restrictions. Its excess is at most the total excess, since
+the other part has nonnegative excess. Combine the two responses by
+disjoint union on the original named symbols. Each vertex has the sum
+of the two orders, the local conditions still hold, and the two totals
+add in the submonoid. This contradiction proves the atom assertion.
+Theorem~\ref{atoms}(a) bounds its size. Relabel the symbols and use
+$s\le n$ at any input vertex. For marked sets take the relation
+$a_i\in I_o\Longleftrightarrow b_i\in J_o$ for every $i$. For equality
+of totals take the difference of the two contribution vectors in an
+abelian group and the zero submonoid.
+\end{proof}

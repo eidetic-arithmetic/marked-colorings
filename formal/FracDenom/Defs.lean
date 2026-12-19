@@ -6,7 +6,7 @@ This file contains the *only* definitions a reader must trust in order to
 understand the main theorem: fractional colorings and the fractional chromatic
 number.  Everything else in the project is proof.
 -/
-import Mathlib
+import FracDenom.Prelude
 
 open Finset
 

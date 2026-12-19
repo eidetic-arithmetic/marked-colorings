@@ -14,6 +14,7 @@ vertex exactly `s` times.  Multisets are handled as families indexed by a finite
   the occurrences of each entry type to its individual vertices `s` times each");
 * `Palette6.family6`: trials and rotations give such a family for `system6`.
 -/
+import FracDenom.IntegralDefs
 import FracDenom.Split
 import FracDenom.Palette6
 
@@ -22,20 +23,6 @@ open Finset
 set_option linter.unusedSectionVars false
 
 namespace FracDenom
-
-variable {V : Type*} [Fintype V] [DecidableEq V]
-
-/-- An integral coloring at scale `s` of total weight `b s`: a multiset of independent sets
-covering every vertex at least `s` times. -/
-structure IntColoring (G : SimpleGraph V) (b s : ℕ) where
-  w : Finset V → ℕ
-  indep : ∀ I, w I ≠ 0 → G.IsIndepSet (I : Set V)
-  total : ∑ I, w I = b * s
-  cover : ∀ v, s ≤ ∑ I ∈ univ.filter (fun I : Finset V => v ∈ I), w I
-
-/-- The event count of an integral coloring. -/
-def intEvent (w : Finset V → ℕ) (A B : Finset V) : ℕ :=
-  ∑ I ∈ univ.filter (MeetsBoth A B), w I
 
 namespace TableSystem
 

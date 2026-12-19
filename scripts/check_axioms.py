@@ -12,7 +12,9 @@ NO_DEPENDENCIES = re.compile(r"^'(.+)' does not depend on any axioms$")
 
 def read_audit(path):
     entries = {}
-    for line in path.read_text(encoding="utf-8").splitlines():
+    # Lean wraps long lists after commas in messages about long declaration names.
+    contents = re.sub(r",\r?\n[ \t]+", ", ", path.read_text(encoding="utf-8"))
+    for line in contents.splitlines():
         match = DEPENDENCIES.fullmatch(line)
         if match:
             name, found = match.groups()
@@ -20,6 +22,8 @@ def read_audit(path):
         else:
             match = NO_DEPENDENCIES.fullmatch(line)
             if not match:
+                if line.startswith("'"):
+                    raise ValueError(f"unrecognized audit entry: {line}")
                 continue
             name, axioms = match[1], set()
         if name in entries:
@@ -34,11 +38,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("audit", type=Path, help="output from lake env lean Audit.lean")
     args = parser.parse_args()
-    expected_names = set(re.findall(
+    targets = re.findall(
         r"^#print axioms (\S+)\s*$",
         (ROOT / "formal/Audit.lean").read_text(encoding="utf-8"),
         flags=re.MULTILINE,
-    ))
+    )
+    expected_names = set(targets)
+    if len(expected_names) != len(targets):
+        raise ValueError("duplicate Lean audit target")
     if not expected_names:
         raise ValueError("empty audit target list")
 

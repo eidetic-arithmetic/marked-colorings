@@ -1,0 +1,42 @@
+\subsection{Lengthening every edge}
+
+For odd $t\ge1$, let $G_t$ replace each edge of $G$ by a path
+of length $t$ with fresh interior. A symbol on the old vertices
+determines a cut of $G$. An edge \emph{misses} the cut if its
+endpoints agree in membership. Let $\alpha$ be the maximum
+number of cuts per allowed miss, that is, the maximum of $n/D$
+over multisets of $n$ cuts missing each edge at most $D$ times,
+with $D>0$. We use this parameter only for nonbipartite graphs.
+It is a reparametrization of the fractional covering of edges
+by cuts \cite{Samal}. A multiset as above covers every edge at
+least $n-D$ times.
+
+\begin{mainthm}[Odd subdivisions]\label{stretch}
+Let $G$ be connected and nonbipartite with cycle rank at most
+$r$. Put $B=B_{5r+2}$. There is a rational $\eta\ge0$ such that
+for every odd $t>B$,
+\[
+ \rho(t):=\frac{\cf(G_t)}{\cf(G_t)-2}=\alpha t-\eta .
+\]
+For odd $t$ starting at one the deficit $\alpha t-\rho(t)$
+is nonnegative and nonincreasing. It reaches zero if and only
+if the sign vectors in some maximizing multiset of cuts span
+the all-ones vector over $\mathbb Q$.
+
+Let $F_t(d)$ be the largest palette size $2k+d$ attainable on
+$G_t$ at excess $d$. There is one even $j$ with $0<j\le2B$
+such that, for all sufficiently large odd $t$ and \emph{every}
+integer $d>0$,
+\[
+                F_{t+j}(d)=F_t(d)+\alpha jd .
+\]
+Thus the set of excesses attaining the fractional optimum
+repeats with period $j$. The start of repetition is bounded
+in terms of $r$ alone.
+\end{mainthm}
+
+For example, $\rho(t)=3t$ on the triangle and $3t-1$ on the
+tetrahedron. On $K_{2b+1}$ the formula $\rho(t)=(2b+1)t/b$
+holds exactly for odd $t\ge b$. The proof also gives an exact
+addition law for the entire integer spectrum, including marks
+and bipartite graphs (Theorem~\ref{stretchsum}).

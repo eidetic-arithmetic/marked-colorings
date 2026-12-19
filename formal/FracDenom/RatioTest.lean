@@ -12,7 +12,7 @@ Both uses in this library are instances:
   `|support| + |non-tight vertices|`;
 * `Poly.ratio`: the rows are the slacks `c r - (A x)_r ≥ 0` of a polytope.
 -/
-import Mathlib
+import FracDenom.Prelude
 
 open Finset
 

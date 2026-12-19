@@ -12,7 +12,7 @@ arithmetic of the paper's proof of Theorem `markuniversal`:
 * helpers for the binary polytope program of `Binary.lean` (`Mr`, `int_toNat_sub`,
   `slack_sum`).
 -/
-import Mathlib
+import FracDenom.Prelude
 
 open Finset
 

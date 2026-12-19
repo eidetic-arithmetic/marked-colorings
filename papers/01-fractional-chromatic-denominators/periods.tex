@@ -1,0 +1,137 @@
+\section{The least period of the prices}\label{periodsec}
+
+Write $p(s)=\chi_s(G)$, $c=\cf(G)$ and $\delta(s)=p(s)-cs$. A positive
+order is \emph{tight} if $\delta(s)=0$. Let $q$ be the first tight order
+and $g$ the gcd of all tight orders. Call $M\ge1$ a bound on the
+pieces if every price $p(s)$ is a sum of prices $p(s_i)$ with
+$1\le s_i\le M$ and $\sum s_i=s$. The partition in
+Theorem~\ref{atoms} gives $M=H_N$ for every nonempty graph, since each
+part of a minimum palette must itself be minimum. We can often use a
+much smaller $M$. The price bound needs just one partition per order.
+
+\begin{thm}\label{period}
+Put $T=(q-1)(M-1)$. Then
+\[
+       p(s+g)=p(s)+cg\qquad(s\ge T).
+\]
+Every eventual identity $p(s+d)=p(s)+w$ has $g\mid d$ and $w=cd$.
+For $s\ge T$ we have $\delta(s)=0$ exactly when $g\mid s$.
+In particular, on $N\ge1$ vertices one may start all these recursions
+at $(2^N+1)N^N$.
+\end{thm}
+
+\begin{proof}
+Choose a partition realizing the minimum price. Remove nonempty
+subcollections with total order divisible by $q$ until none remain.
+At most $q-1$ pieces remain, since the partial sums of $q$ pieces,
+starting with zero, repeat a residue modulo $q$. The pieces removed
+have total order $kq$ and price $kcq$, since copies of a tight
+order-$q$ solution achieve this bound. Thus, at \emph{every} order,
+\[
+ p(s)=\min\{p(t)+c(s-t):0\le t\le\min(s,(q-1)M),\quad q\mid s-t\}.
+\]
+The converse inequality uses the same copies. This also has a version
+for a given minimum palette. Removing subcollections of the partition
+of Theorem~\ref{atoms} leaves at most $(q-1)H_N$ original symbols
+whose order is congruent to $s$ modulo $q$, with tight complement.
+
+For $s\ge T$ we have $s+q>(q-1)M$. At $s+q$ at least one copy of
+order $q$ can thus be saved. We can also append one to a solution at
+$s$, proving $\delta(s+q)=\delta(s)$. All sufficiently large multiples of $g$
+are tight. Indeed the residues of tight orders modulo $q$ form a
+subgroup, hence are precisely the multiples of $g$. Choose one tight
+representative per such residue and append copies of order $q$.
+
+Suppose $g\mid d$. Choose $k$ large enough that $kq+d$ and $kq-d$
+are tight. Appending either of these costs zero in defect. Thus for
+$s\ge T$,
+\[
+ \delta(s+d)=\delta(s+d+kq)\le \delta(s)=\delta(s+kq)\le \delta(s+d).
+\]
+This also propagates tightness back to every multiple of $g$ at least
+$T$. An eventual recursion with shift $d$ and increment $w$ gives
+$q w=cqd$ by starting at a large tight multiple of $q$ and iterating
+$q$ times. A single step therefore carries a tight order to a tight
+order, so $g\mid d$. Finally $q^2\le N^N$ by Lemma~\ref{rational},
+which gives the bound in terms of $N$.
+\end{proof}
+
+For a particular candidate recursion from order $k$ one need only
+check it on $k\le s<\max(k,T)+q$. Subtract $q$ from both orders
+in a later test.
+
+\begin{cor}\label{inverseperiod}
+For the function $R_G$ of Section~\ref{reachsec}, put
+$\epsilon=c-b$ and $u=\epsilon g$, a positive integer. Then
+\[
+  R_G(d+u)=R_G(d)+g\qquad\bigl(d\ge(p(1)-b)(T+g)\bigr).
+\]
+At every $d\ge0$,
+\[
+       0\le d-\epsilon R_G(d)
+            <\epsilon+(p(1)-c)(q-1).
+\]
+\end{cor}
+\begin{proof}
+The hypothesis pays for every order through $T+g$ by single trials.
+At all higher orders subtract $g$ and use Theorem~\ref{period}.
+This transports the first failure at $R_G(d)+1$ as well.
+For the estimate, append copies of a tight solution to fewer than
+$q$ single trials. This gives $\delta(s)\le(p(1)-c)(q-1)$ for every $s$.
+Use this at the first failure, and the fractional lower bound at
+the preceding order.
+\end{proof}
+
+\subsection{A sharp example and the largest finite last gap}
+
+A \emph{last gap} is an order $s$ with $\delta(s)>0$ and $\delta(t)=0$ for
+all $t>s$. Theorem~\ref{period} bounds every last gap by
+$(2^N+1)N^N$, since two consecutive tight orders imply $g=1$.
+We next construct a graph whose last gap is of this logarithmic
+order, with an explicit price at every fold.
+
+\begin{thm}\label{onset}
+For every $q\ge2$ there is a connected graph on $O(D(q))$ vertices
+with $\cf=3$, maximum degree at most four and every vertex in a triangle, with
+\[
+        p(s)=3s+\mathbf1_{\{s\bmod q>\lfloor s/q\rfloor\}}.
+\]
+It has first tight order $q$, least bound on pieces $M=q+1$, and
+least shift $g=1$. For every $d\ge1$ the recursion with shift $d$
+starts exactly at $(q-1)(M-1)=q(q-1)$.
+Over graphs on exactly $N$ vertices, the largest finite last gap has
+logarithm $\Theta(N\log N)$, even with these restrictions on connectivity,
+degree, triangles, and fractional chromatic number.
+\end{thm}
+\begin{proof}
+For a free count $u$ the multiplication $y=qu$ costs $O(D(q))$ wires
+and triples. Use just the denominator calculation of
+Theorem~\ref{scale}, dropping the pin $y=s$. For $q\ge4$ the chosen
+radix satisfies $r\le q$, so $qu\le s$ implies $ru\le s$ and the same
+registers extend every integral solution. Smaller $q$ use additions.
+Such multiplications can be combined freely, comparing their inputs
+and outputs with existing wires by count.
+
+Add the bounded sums $y+z=s$ and $z+w=u$. Thus the exact pairs of
+scale and count are
+\[
+             (s,z)=(qw+(q+1)z,z),\qquad w,z\ge0.
+\]
+In particular there is a list at scale $q$. Apply the conditional
+construction of Section~\ref{forcing} with complete freedom through
+order $q$. In the resulting graph $z$ is a marked intersection count.
+The tight orders are exactly the sums of $q$ and $q+1$ with nonnegative
+integer coefficients. Equivalently $s=aq+r$ with $0\le r<q$ is tight
+if and only if $r\le a$. Indeed a representation gives $r\le z\le u\le a$,
+and conversely one can take $u=a$, $z=r$. At a missing order, append
+$a$ tight solutions of order $q$ to a one-spare solution of order $r$.
+This proves the price formula, as well as the bound on pieces $q+1$.
+The price at $q+1$ cannot split since both pieces would be tight.
+
+The last missing order is $q(q-1)-1$. Every positive shift fails
+there and works from the next order on, with increment three times
+the shift. The vertex cost is optimal in order by the first tight
+fold bound. Finally choose $q=1+\lfloor\exp(c_0 N\log N)\rfloor$
+with sufficiently small $c_0>0$, leaving room for at least two vertices,
+and pad as in Theorem~\ref{atoms}. This preserves every price.
+\end{proof}

@@ -1,0 +1,136 @@
+\subsection{All fractions of a given bit length on a single strip}\label{stripsec}
+
+The quadratic cost in Theorem~\ref{board-host} pays for arbitrary pairs
+of labels. When each calculation only uses the preceding stage and a
+constant number of common labels, we can keep a narrow part of the array.
+
+\begin{thm}[A fixed host for rational overlaps]\label{striphost}
+Let $h\ge1$ and $L=2^h$. There exist a graph, a matching of optional
+edges, and two distinct nonadjacent vertices $a,b$, all fixed in advance,
+on $O(h)$ vertices. With every optional edge present and $ab$ added,
+the graph has a straight line plane drawing, maximum degree at most
+four, and pathwidth bounded by an absolute constant.
+
+For every reduced $0\le u/v\le1$ with $1\le v<L$, some setting $G$
+has $\cf(G)=3$ and overlap $u/v$ at $a,b$ in every optimum. For all
+$s\ge1$ and $0\le z\le s$,
+\[
+ \chi_s(G)=3s+\mathbf1_{v\nmid s},\qquad
+ \mathbf1_{zv\ne su}\ \le\ \kappa_s(z)-3s\
+ \le\ \left\lceil\frac{|z-su/v|}{L}\right\rceil .
+\]
+In particular the marked price is exact for $|z-su/v|\le L$. For $u>0$,
+\[
+ 0<\cf(G+ab)-3\le\frac{u}{vL},\qquad
+ \chi_s(G+ab)=3s+1\quad(0<su\le vL).
+\]
+Every denominator of $\cf(G+ab)$ is at least $vL/u$.
+\end{thm}
+
+For example, at $h=4$ set the overlap to $1/15$. Any count is
+available with one spare symbol through fold $16$. Making the two sets
+disjoint costs exactly one spare symbol through fold $240$.
+The same terminals can be set to overlap one. They then see identical
+sets in every tight coloring, yet adding their edge raises $\cf$ by
+at most $1/16$.
+
+\begin{proof}
+Use $h+1$ stages $0,\ldots,h$ and one further layer for common labels.
+Allocate $w$ labels to each layer, padding with isolates and ordering by
+layer. In the triangular array retain a site just when its row and
+column are in the same or consecutive layers, or the row is in the
+last layer. Every horizontal row is an interval, every diagonal
+site survives, and the row of the last label is complete. The drawing,
+the terminal segment, and the extension and restriction proofs in
+Theorem~\ref{board-host} and Lemma~\ref{largepalette} still work.
+A vertical link may skip many rows.
+
+Group the retained sites by the layer of the column. Each group has
+at most $3w^2$ sites, with row layer equal to the column layer, its
+successor, or the last layer. Links join equal or consecutive groups.
+Use two consecutive groups per bag in a path, and add one terminal
+to every bag. This gives at most $492w^2(h+2)$ vertices and pathwidth
+at most $984w^2$ even with the extra edge.
+
+\smallskip\noindent\emph{The calculation.}
+Use ten variables $O,T,X,Y,X',Y',D,E,M,Z$ per stage. Subscripts
+denote stages. Write $u_i,v_i$ for the binary digits from the low
+end. Impose $O_i+O_i=O_i$, and for $0\le i<h$ impose
+\[
+\begin{aligned}
+ T_{i+1}&=T_i+O_i,& D_i&=2D_{i+1},& E_i&=2E_{i+1},\\
+ X'_i&=2X_{i+1},& X_i&=X'_i+u_iT_i,\\
+ Y'_i&=2Y_{i+1},& Y_i&=Y'_i+v_iT_i .
+\end{aligned}
+\]
+A zero digit uses $O_i$ as the second input. Pin $X_h,Y_h,D_h,E_h$
+to zero and $Y_0$ to $s$. Use two more additions
+\[
+                       Z_0+D_0=M_0=X_0+E_0.
+\]
+Pad to ten additions per stage by repetitions of $O_i+O_i=O_i$.
+Reading backwards gives $D_i=E_i=0$,
+$T_i=s/v$, $X_i=\lfloor u/2^i\rfloor s/v$, and the analogous
+formula for $Y_i$. Thus $Z_0=su/v$. These values give a solution
+in $[0,s]$, integral whenever $v\mid s$.
+
+In the three-sector graph before degree reduction assign every
+private occurrence wire to the layer of the variable it reads.
+An equality class stays in one layer since the only count comparisons
+are of these occurrences with their variables. Put each addition
+selector in the layer of its addition. Use the last layer for the
+anchor, the false wire, its selector, and the five pin selectors.
+All conflicts are allowed. Indeed the literals of an addition occupy
+at most two consecutive layers, and a pin has just one literal
+outside the common layer. To count places, a private wire is specified
+within its layer by the addition slot, one of three roles, and one
+bit saying whether the addition is in the preceding stage. Thus
+$w=478$ suffices, since
+\[
+          3\bigl(1+2(10+1+60)+10+1+5\bigr)=477 .
+\]
+Within each layer we may permute the labels, so the output for $Z_0$
+and the anchor can always have the first and last positions.
+This fixes both terminals independently of the digits.
+All settings use subsets of the same matching. The transfer at
+equality proves the mass assertion and the lower bound on $\kappa_s$.
+
+\smallskip\noindent\emph{Paying for a different output.}
+If $zv=su$, the exact integral solution suffices. Otherwise put
+$d=\lceil |z-su/v|/L\rceil$, take $Z_0=z$, $M_0=\max(z,X_0)$ and set
+\[
+              D_i=(M_0-z)/2^i,\qquad E_i=(M_0-X_0)/2^i .
+\]
+All additions hold. The only possibly incorrect pins are $D_h,E_h$,
+both at most $d$. Apply the rounding of Section~\ref{spare}, with
+each ceiling as common target. Round the original variables down
+except for these two pins, which take zero. Round each private addition
+down on the first input and up on the second. Its output is a rounding
+of the sum. Every count lies between its target minus $d$ and its
+target. Hence simultaneous repair with $d$ symbols preserves $z$,
+and Lemma~\ref{largepalette} carries this coloring to the array.
+Rounding $su/v$ down proves the unmarked formula.
+
+Positive mass implies a strict rise by the veto lemma. Set $z=0$
+and $s=vL$ to get the upper bound with $u$ spare symbols. A rational
+strictly above three with denominator $q$ is at least $3+1/q$,
+which gives $vL\le uq$. The price after adding $ab$ follows by
+setting $z=0$ throughout the stated range.
+\end{proof}
+
+\begin{prop}[Incomparable settings]\label{switchlower}
+Let $m$ edges be optional in any graph and fix an observation.
+If $k$ distinct values are each forced in all optima of some setting,
+at one common fractional chromatic number, then
+$k\le\binom m{\lfloor m/2\rfloor}$. A matching in
+Theorem~\ref{striphost} therefore needs at least $h+1$ edges and
+$2(h+1)$ vertices.
+\end{prop}
+\begin{proof}
+An optimum at a larger setting is also optimal at a smaller one
+with the same optimum value. The chosen settings form an antichain.
+A uniformly random ordering of the $m$ edges can have at most one
+of them as an initial segment. A given $j$-set occurs with probability
+$1/\binom mj$, proving the bound. Taking the $L$ values $i/(L-1)$,
+$0\le i<L$, gives $2^h\le\binom m{\lfloor m/2\rfloor}<2^m$.
+\end{proof}

@@ -1,0 +1,216 @@
+\section{What remains after the marks are prescribed?}\label{completionsec}
+
+Here we count only the $u$ vertices outside the marks. There can be
+more prescribed symbols than vertices. The useful observation is
+that prescribing a symbol gives an equation which can be eliminated
+without increasing the size of the entries in any other equation.
+
+\subsection{Eliminating the block totals}
+
+\begin{lem}[Block totals]\label{blocks}
+Let $A$ be a binary matrix with $u$ rows. Partition its columns
+into blocks. Fix a nonnegative integral total on each block except
+possibly one. Suppose $Ax=b$ has a nonnegative real solution
+with these totals, where $b$ is integral. Let $h$ be the number
+of positive prescribed totals. There is such a solution
+\begin{enumerate}
+\item[(i)] supported within the original support, of size at most $h+u$,
+\item[(ii)] with a common denominator at most $B_u$, and
+\item[(iii)] with no increase of the total on the exceptional block.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Among the solutions subject to the support restriction and (iii),
+choose one of minimum support. Its supported columns in the matrix
+of equations are independent. Indeed, given a dependence, choose
+its sign to decrease the exceptional total if possible. This direction
+has a negative component. If the total is unchanged, either sign
+works and we choose one with a negative component. Moving to the
+first vanishing coordinate gives the contradiction.
+
+Choose one pivot from each of the $h$ represented prescribed blocks
+and eliminate it by the block equation. In the $u$ remaining rows
+a nonpivot column of that block becomes the difference between
+two original columns. Columns of the exceptional block do not
+change. The columns that remain are independent, since a dependence
+would lift by filling in the pivots. There are therefore at most
+$u$ of them. A nonsingular minor using them all has entries in
+$\{0,1,-1\}$. By Hadamard its absolute determinant is at most $B_u$,
+also for the empty minor. This determinant clears all the remaining
+variables because the new right-hand side is integral. The pivot
+formulas preserve the denominator.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{completion}]
+For (a), make one block per symbol, with a column for each independent
+set having its prescribed word. The entries record membership on
+the $u$ unmarked vertices. Each block has total one. Lemma~\ref{blocks}
+gives the asserted piece and denominator bounds in the same
+completion. Multiply by the common denominator and distribute
+the resulting integral multiplicities among the copies. This proves
+(b), which implies (c) by taking $e=0$.
+
+Now assume (c). Divide the multiplicities by $r$ and group all
+classes by word. If $z_b$ symbols originally carried word $b$, the
+nonblank totals are $z_b$ and the blank total is $z_0+e/r$.
+Apply Lemma~\ref{blocks} with the blank block exceptional.
+For the resulting denominator $q\le B_u$, the new blank total
+times $q$ is an integer at most
+\[
+                   qz_0+qe/r<qz_0+1 .
+\]
+Pad to $qz_0$ with empty classes. There are now $qz_b$ classes
+of each word, including the blank. They can be assigned in any
+order to the corresponding named symbols in $q$ copies. Division
+by $q$ gives (a). This is where keeping the blank word matters.
+
+If the first positive number is $q>1$, we have $q^2\le u^u$.
+The inversion used for Theorem~\ref{scale} gives $D(q)\le4u$.
+Conversely use the construction of that theorem for mass $1/q$.
+At a single vertex prescribe the first of three symbols and give
+every vertex demand one. An integral completion on $t$ copies
+exists precisely when $q\mid t$, since one can always rename
+the $t$ symbols at a single vertex. This gives the upper bound.
+\end{proof}
+
+\subsection{Seeing every direction}
+
+Write $P(G)$ for the set of laws of weight-$p/k$ fractional
+colorings covering every vertex exactly once, and $\mathcal M(G)$
+for the monoid of exact records. Neither definition requires
+$\cf(G)=p/k$.
+
+\begin{prop}\label{directions}
+On a graph of order $N$,
+\[
+ P(G)=\operatorname{conv}
+   \{z/(kt):(t,z)\in\mathcal M(G),\ 1\le t\le B_{N+1}\}.
+\]
+For the edgeless graph on the $m$ marks this is the entire marginal
+polytope. For any $(t,z)\in\mathcal H_{p,k}(M)$ with $t>0$,
+\[
+    z/(kt)\in P(G)
+    \quad\Longleftrightarrow\quad
+    q(t,z)\in\mathcal M(G)\ \text{for some }1\le q\le B_u .
+\]
+\end{prop}
+
+\begin{proof}
+Multiply the fractional coloring by $k$. The class variables
+are nonnegative, the total is $p$, and each vertex row has sum
+$k$. The polytope is bounded. At a vertex the supported columns
+are independent, so an integer $t\le B_{N+1}$ clears all variables.
+Project the convex combinations of vertices to the marks. Conversely
+every indicated coloring can be normalized. In the edgeless case
+we can give each subset exactly its prescribed mass. Finally use
+Theorem~\ref{completion} with $z_b$ symbols of word $b$ and common
+demand $kt$. A normalized law can be split equally within each
+word to obtain a fractional completion.
+\end{proof}
+
+A table missing in all positive multiples gives an obstruction
+already at a finite fold. If the marks are free through $kL$ and
+\[
+                        L\ge (B_u+1)B_{m+1},
+\]
+then $P(G)$ is full. Indeed, for any admissible record of scale
+$t\le B_{m+1}$, take $B_u+1$ copies and one extra blank. The price
+is strictly above the line, so they extend. Theorem~\ref{completion}
+and Proposition~\ref{directions} give the normalized law. These laws
+span the entire marginal polytope by applying the proposition to
+the edgeless graph.
+
+\begin{proof}[Proof of Theorem~\ref{permanent}(a)]
+It suffices to check freedom at the all-switch setting, where
+the most edges are present. The preceding argument proves necessity.
+For a realization from Theorem~\ref{laws}, the directions present
+in positive multiples are exactly those whose normalizations are
+in the law polytope. One common multiplier suffices if they are
+all present. Indeed $\mathcal H_{p,k}(M)$ is finitely generated
+by the edgeless case of Theorem~\ref{laws}. Take a product of
+multipliers for its generators.
+
+Suppose now that a common multiplier $d$ works. Use the monoid
+of nonnegative integer triples $(s,z,\delta)$ with
+\[
+     \sum_{b:\, b_i=1}z_b=s\quad(i\in M),\qquad
+     ps+\delta=k\sum_b z_b .
+\]
+It is finitely generated by the same homogeneous-equation argument
+as before. Fix generators of folds $s_i$. Choose $L\ge1$ in
+Theorem~\ref{laws} with $kL\ge d\sum_i s_i$. In a sum of generators
+with positive slack $\delta$, leave each positive coefficient
+with its representative in $\{1,\ldots,d\}$ modulo $d$. The
+remainder still has positive slack and has fold at most $kL$.
+It extends, as does every generator of positive slack, with fold
+zero handled by empty classes. For each zero-slack generator the
+part removed is a multiple of $d$ copies, which extends by
+hypothesis. Sum the disjoint palettes and rename the symbols
+word by word. This proves permanent freedom on the chosen graph.
+
+When a direction is missing, the lower bound follows also from
+part (b) below, which gives $D(L)\le16(N+1)$. The matching upper
+bound is in Theorem~\ref{laws}.
+\end{proof}
+
+\subsection{How late can a first failure occur?}
+
+\begin{lem}\label{largeray}
+Suppose $A$ has $h\ge1$ rows and entries in $\{0,1,-1\}$,
+$b\ne0$ is integral, $x\ge0$, and $Ax=t b$. If
+$t>|\operatorname{supp}x| B_h D$ for an integer $D\ge1$,
+there are $v\ge0$ integral and $1\le q\le B_h$ with $Av=qb$
+and $D v_j<x_j$ whenever $v_j>0$.
+\end{lem}
+
+\begin{proof}
+Solve $Ay=b$ on the support of $x$, starting with $x/t$.
+As in Lemma~\ref{pack}, minimum support and a square minor give
+an integral $v=qy$ with $1\le q\le B_h$. Let $\tau$ be the
+largest real number with $\tau v\le x$. If $\tau>D$ we are done.
+Otherwise $x-\tau v$ has smaller support, and the parameter
+$t$ has decreased by at most $D B_h$. Induction applies to this
+residual vector. The zero-support case cannot satisfy the hypothesis.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{permanent}(b)]
+Take $L=(2^m+1)B_{m+1}B_u$. Assume freedom through $kL$ and
+take a failing assignment of minimum fold $s$, necessarily
+larger than $kL$. Let $z$ be its histogram on $n$ symbols.
+Adjoin the positive coordinate $\alpha=n-ps/k$. The $m$ marked
+marginals and the row $\sum_b z_b-\alpha$ give the system
+\[
+             A(z,\alpha)=(s/k)(k,\ldots,k,p)^{\mathsf T}.
+\]
+The large coefficients occur only on the right. By
+Lemma~\ref{largeray} with $D=B_u$ there is an integral block
+$(v,\beta)$ with marked marginals $kq$, total $pq+\beta$,
+and $1\le q\le B_{m+1}$. Up to $B_u$ copies can be removed
+while retaining positive excess.
+
+If $\beta>0$, one copy extends by the finite hypothesis.
+If $\beta=0$, take $B_u+1$ copies and one extra blank as before,
+using $(B_u+1)q\le L$. Some positive number of copies at most
+$B_u$ therefore extends without the blank. In either case remove
+the available block from the given palette by matching words.
+The remaining fold is smaller, the excess is positive, and so
+the remainder extends. The two extensions together contradict
+the choice of $s$.
+
+At fixed fold $s$, keep all symbols used at the marks and enough
+others to reach $\lfloor ps/k\rfloor+1$ if necessary. Unused
+symbols may always be restored. This proves the bound on the
+palettes to test. For $N=m+u$ a finite horizon satisfies
+\[
+ L^2 < (2^m+1)^2(m+1)^{m+1}u^u\le(4(N+1))^{N+1}.
+\]
+In particular $D(L)\le16(N+1)$ by the same inversion as before.
+For sharpness use Theorem~\ref{band} with unit overlap. Any
+two assignments with the same overlap differ by a permutation.
+All assignments above the line therefore extend through $kL$.
+Permanent freedom would allow disjoint sets at the marks with
+prices approaching $p/k$, contrary to the positive rise upon
+joining them. The size bound there gives the asserted order of
+growth.
+\end{proof}

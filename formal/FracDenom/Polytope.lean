@@ -201,4 +201,52 @@ theorem ratComb (hbox : ∀ x, Mem A c x → ∀ i, 0 ≤ x i ∧ x i ≤ 1) :
     field_simp
     ring
 
+/-! ### Clearing denominators of rational points -/
+
+variable (A c)
+
+omit [Fintype R] [DecidableEq R] in
+/-- A rational point in the unit cube has an integral representative at
+some positive scale, preserving every defining inequality. -/
+lemma int_point {y : Fin m → ℝ} (hy : Poly.Mem A c y) (hr : Poly.IsRat y)
+    (hbox : ∀ i, 0 ≤ y i ∧ y i ≤ 1) :
+    ∃ s : ℕ, 1 ≤ s ∧ ∃ z : Fin m → ℕ, (∀ i, (z i : ℝ) = y i * s) ∧ (∀ i, z i ≤ s) ∧
+      ∀ r, ∑ i, A r i * (z i : ℤ) ≤ c r * s := by
+  classical
+  obtain ⟨q, hq⟩ := hr
+  let s : ℕ := ∏ i, (q i).den
+  have hs : 1 ≤ s := Nat.one_le_iff_ne_zero.2 (Finset.prod_ne_zero_iff.2 fun i _ => (q i).den_nz)
+  have hint : ∀ i, ∃ n : ℤ, (n : ℝ) = y i * s := by
+    intro i
+    refine ⟨(q i).num * ∏ j ∈ univ.erase i, ((q j).den : ℤ), ?_⟩
+    rw [hq i]
+    have : (s : ℝ) = (q i).den * ∏ j ∈ univ.erase i, ((q j).den : ℝ) := by
+      simp only [s]; push_cast
+      exact (Finset.mul_prod_erase _ (fun j => ((q j).den : ℝ)) (Finset.mem_univ i)).symm
+    rw [this]
+    have h1 : (q i : ℝ) * (q i).den = (q i).num := by exact_mod_cast Rat.mul_den_eq_num (q i)
+    rw [← mul_assoc, h1]; push_cast; ring
+  choose n hn using hint
+  have hsR : (0 : ℝ) < s := by exact_mod_cast hs
+  have hn0 : ∀ i, 0 ≤ n i := fun i => by
+    have : (0 : ℝ) ≤ n i := by rw [hn i]; exact mul_nonneg (hbox i).1 hsR.le
+    exact_mod_cast this
+  refine ⟨s, hs, fun i => (n i).toNat, fun i => ?_, fun i => ?_, fun r => ?_⟩
+  · rw [← hn i]; exact_mod_cast Int.toNat_of_nonneg (hn0 i)
+  · have : (n i : ℝ) ≤ s := by rw [hn i]; nlinarith [(hbox i).2]
+    have : n i ≤ s := by exact_mod_cast this
+    show (n i).toNat ≤ s
+    omega
+  · have h1 := hy r
+    have : ((∑ i, A r i * ((n i).toNat : ℤ) : ℤ) : ℝ) ≤ ((c r * s : ℤ) : ℝ) := by
+      push_cast
+      have e : ∀ i, (((n i).toNat : ℕ) : ℝ) = y i * s := fun i => by
+        rw [← hn i]; exact_mod_cast Int.toNat_of_nonneg (hn0 i)
+      simp_rw [e]
+      have : ∑ i, (A r i : ℝ) * (y i * s) = (∑ i, (A r i : ℝ) * y i) * s := by
+        rw [Finset.sum_mul]; refine Finset.sum_congr rfl fun i _ => by ring
+      rw [this]
+      exact mul_le_mul_of_nonneg_right h1 hsR.le
+    exact_mod_cast this
+
 end FracDenom.Poly

@@ -1,0 +1,50 @@
+What can the settings of a matching do collectively? Write
+$\mathcal B_m=\{(s,z)\in\mathbb N_0^{1+m}:z_i\le s\}$. For a graph
+with distinct marks $a,b_1,\ldots,b_m$ record $(s,z)$ when some
+$s$-fold coloring on $3s$ symbols has the indicated overlaps.
+Include $(0,0)$. Call this the \emph{count monoid at three}.
+
+\begin{mainthm}[Programming all settings]\label{diagrams}
+Let $J$ be finite. Prescribe one additive submonoid
+$\mathcal M_T\subseteq\mathcal B_m$ for every $T\subseteq J$.
+The following are equivalent.
+\begin{enumerate}
+\item[(a)] On a fixed vertex set, with fixed marks, some family
+$G_T\subseteq G_U$ for $T\subseteq U$ has the prescribed count
+monoids at three.
+\item[(b)] Each monoid is finitely generated and
+$\mathcal M_U\subseteq\mathcal M_T$ whenever $T\subseteq U$.
+\item[(c)] For every integer $L\ge1$ there is a graph $G$ and
+a matching of missing edges $e_j$ indexed by $J$ such that
+$G_T=G+\{e_j:j\in T\}$ realizes the prescription with the following
+additional properties.
+
+The graph $G_J$ has a straight line plane drawing. Each $ab_i$ is
+a missing edge that may be added separately in the same drawing. All these
+graphs have maximum degree at most four. The count monoids are
+unchanged if one allows coverage at least $s$ on $3s$ symbols.
+In setting $T$ the marked image at weight three equals
+\[
+        P_T=\operatorname{conv}\{z/s:(s,z)\in\mathcal M_T,\ s>0\}.
+\]
+The fractional chromatic number is three if $P_T\ne\varnothing$
+and belongs to $(3,3+1/L]$ otherwise. For every $(s,z)\in\mathcal B_m$
+with $s>0$ and every integer $d\ge1$,
+\[
+ \kappa_s(z)\le 3s+d
+ \quad\text{if}\quad s\le Ld
+ \quad\text{or}\quad \|z-sx\|_\infty\le Ld\ \text{for some }x\in P_T.
+\]
+In particular $\kappa_s(z)=3s+\mathbf1_{(s,z)\notin\mathcal M_T}$
+through fold $L$. If $P_T$ is nonempty then
+$\chi_s(G_T)=3s+\mathbf1_{\{\nexists z:\,(s,z)\in\mathcal M_T\}}$
+at every positive fold.
+\end{enumerate}
+\end{mainthm}
+
+For example, with six switches one can force any list of twenty
+distinct rational overlaps, one at each of twenty settings, and
+twenty is best possible. The switches may also prescribe independent
+Boolean decisions in the prices of consecutive folds, with the same
+full real cube in every setting (Corollaries~\ref{capacity}
+and~\ref{block}).

@@ -6,7 +6,7 @@ bound `Orientation.abs_volumeForm_apply_le` of Mathlib (Gram–Schmidt), read in
 orthonormal basis of `ℝⁿ`.  For a `0/1` matrix of order `c` each row has norm at most `√c`, so
 `(det M)² ≤ c^c` (`det_sq_le_of_zero_one`).
 -/
-import Mathlib
+import FracDenom.Prelude
 
 open Finset
 

@@ -9,7 +9,7 @@ force `x (next i) = r * x i`, so along any chain of `r` successive addresses the
 first value is `r^{-r}` times the last.  (Paper: subsection "A compulsory event of
 mass r^{-r}".)
 -/
-import Mathlib
+import FracDenom.Prelude
 
 open Finset
 

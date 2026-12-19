@@ -1,0 +1,60 @@
+\subsection{Several prices on the same graph}
+
+For a marked graph take all extendible assignments at all folds
+and palette sizes. Retain the fold $s$ and the counts $z_b$,
+including the blank count. Call this monoid the \emph{extension
+spectrum}. Thus $n=\sum_b z_b$ and each marginal is $s$.
+On the line $kn=ps$ the grade here is $s=kt$, where the grade
+in~\eqref{marginals} was $t$.
+
+\begin{mainthm}[Least extension spectrum]\label{across}
+Fix a reduced $p/k>2$. Require a finite list of assignments to
+extend, with possibly different $n,s$ satisfying $kn\ge ps$ and
+each marginal equal to $s$. Let $E$ be the monoid they generate.
+\begin{enumerate}
+\item[(a)] A connected graph with distinct independent marks and
+$\cf\ge p/k$ accepts all of $E$. On $kn=ps$ it accepts exactly the records in $E$.
+\item[(b)] If at least one required fold is positive, a single
+connected graph has the \emph{least} extension spectrum among
+all graphs with distinct marks meeting the requirements. One
+can impose any upper bound $R$ on the graph induced by the marks.
+The least spectrum still agrees with $E$ on the line. The graph
+attains all edges of $R$ that respect every requirement.
+\item[(c)] Every finite graph with $\cf\ge p/k$ and distinct
+marks has the same extension spectrum as a connected direct
+product of Kneser graphs with distinct marked tuples. Its spectrum
+is finitely generated.
+\end{enumerate}
+\end{mainthm}
+
+Thus one can test a collection of forbidden assignments on a
+single graph. The least spectrum need not equal $E$ off the line.
+For instance, padding a required coloring by one blank symbol
+always works. The product may be large. For the next result only
+a product on a fixed number of terminals is needed.
+
+\begin{mainthm}[The joint cost of tests and free extension]\label{shared}
+Fix a reduced $p/k>2$ and integers $g,m,L\ge1$. There is a connected
+graph on $N$ vertices with $m$ marks and a matching of $m^2$ optional
+edges away from them. Each ordered pair $(i,j)$ controls one edge,
+including $i=j$. Call an assignment passing if the sets at $i,j$
+are disjoint for every selected pair.
+\begin{enumerate}
+\item[(a)] No coloring exists below $kn=ps$. On the line precisely
+the passing assignments extend. Above the line all passing assignments
+extend, and through fold $kL$ every assignment extends.
+\item[(b)] The marks are independent. The maximum degree is bounded
+in terms of $p$ alone and the girth is at least $g$, even with
+all switches active and any one edge between marks added.
+\item[(c)] The minimum order is
+$\Theta_{p,k,g}(m^2+D(L))$. In fact $N\ge m+2m^2$ and
+$L^2\le (N-m)^{N-m}$. For every prescribed $N\ge C_{p,k,g}m^2$
+there is such a graph with $\log L\ge c_{p,k,g}N\log N$.
+\end{enumerate}
+\end{mainthm}
+
+For an ordinary input graph one may keep just one orientation
+per edge. At weight $p/k$ the joint laws are exactly those of the
+input graph with unit coverage everywhere. In particular, the same
+quadratic order as for identifying the edges alone buys freedom
+through $\exp(\Omega_{p,k,g}(m^2\log m))$ folds.
