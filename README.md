@@ -67,4 +67,4 @@ The Lean formalization, code, and certificate data use the [MIT License](LICENSE
 
 ## Research draft — logarithmic girth and treewidth-three threshold
 
-[Read the expanded Paper I research draft](research-drafts/paper-one-revision/README.md). The December 23 draft contains Theorems U and AE–AF, with related work through AN. Its new full-edition Lean replay is not yet recorded; the older public release and formal library above are unchanged.
+[Read the expanded Paper I research draft](https://github.com/eidetic-arithmetic/marked-colorings/tree/main/research-drafts/paper-one-revision). The December 23 draft contains Theorems U and AE–AF, with related work through AN. Its new full-edition Lean replay is not yet recorded; the older public release and formal library above are unchanged.
