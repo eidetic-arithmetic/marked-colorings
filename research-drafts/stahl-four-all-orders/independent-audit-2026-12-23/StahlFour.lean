@@ -196,8 +196,55 @@ theorem marked_iff_last_residue (hn : 8 ≤ n) :
     rw [hm, hb] at h
     exact h
 
+/-- Arithmetic and incidence part of first-failure normalization, once
+    all ordinary star colours have been enlarged and separated. -/
+theorem residual_of_separated_stars (n q : Nat) (hn : 8 ≤ n) (hq : 1 ≤ q)
+    (a : Fin n → Nat) (ha : ∀ i, a i ≤ q-1)
+    (fs : List (Family n)) (hf : Covers (stars a ++ fs) (4*q-3) (fun _ => 0))
+    (hlen : (stars a ++ fs).length = q*n-7) :
+    let e : Fin n → Nat := fun i => q-1-a i
+    Covers fs 1 e ∧ fs.length = n+weight e-7 := by
+  dsimp
+  let e : Fin n → Nat := fun i => q-1-a i
+  have hsum : (fun i => a i + e i) = (fun _ => q-1) := by
+    funext i
+    dsimp [e]
+    have := ha i
+    omega
+  have hw : weight a + weight e = n*(q-1) := by
+    unfold weight
+    rw [← sum_map_add, hsum]
+    exact weight_const (n := n) (q-1)
+  have hu : Covers fs 1 e := by
+    constructor
+    · intro f hm
+      exact hf.1 f (List.mem_append.mpr (Or.inr hm))
+    · intro s
+      have hh := hf.2 s
+      rw [marked_const] at hh
+      have hi : incidence (stars a ++ fs) s = marked a s + incidence fs s := by
+        unfold incidence
+        rw [List.countP_append]
+        exact congrArg (fun x => x + incidence fs s)
+          (incidence_starsFrom (List.finRange n) a s)
+      rw [hi] at hh
+      have hm := marked_add a e s
+      rw [hsum, marked_const] at hm
+      omega
+  have hp : q*n = n*(q-1)+n := by
+    have hqp : q = (q-1)+1 := by omega
+    calc
+      q*n = ((q-1)+1)*n := congrArg (fun x => x*n) hqp
+      _ = n*(q-1)+n := by rw [Nat.add_mul, Nat.one_mul, Nat.mul_comm (q-1)]
+  have hlen' : weight a + fs.length = q*n-7 := by
+    simpa only [List.length_append, stars, length_starsFrom, weight] using hlen
+  refine ⟨hu, ?_⟩
+  change fs.length = n+weight e-7
+  omega
+
 #print axioms star_intersecting
 #print axioms cover_append_stars
 #print axioms marked_lower_from_uniform
 #print axioms marked_iff_last_residue
+#print axioms residual_of_separated_stars
 end StahlFour

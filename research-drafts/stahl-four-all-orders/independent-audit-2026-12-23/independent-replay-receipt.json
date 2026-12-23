@@ -1,0 +1,96 @@
+{
+  "status": "all certificate replays passed",
+  "mathematical_dependencies": "The written arguments and cited classification and chromatic theorems remain proof inputs; these scripts verify the finite encodings and calculations.",
+  "scripts": [
+    {
+      "script": "verify_stahl_four.py",
+      "returncode": 0,
+      "stdout": "PASS: family sizes, intersections, degree spectra and equality obstruction\nPASS: original frontier, residual counts and infinite-tail differences\nPASS: independent CNF reconstruction and standalone RUP proof replay\nPASS: invalid proof rejected; KG(11,4) residual certificate verified\nRemaining: size-four tests at ground sizes 12 through 31.\n",
+      "stderr": ""
+    },
+    {
+      "script": "verify_robust.py",
+      "returncode": 0,
+      "stdout": "PASS: n11-e1-exception-inside VERIFIED UNSAT: 1650 variables; 32984 input clauses; 11481 RUP additions; 10547 ignored deletions; final empty clause\nPASS: n11-e1-exception-outside VERIFIED UNSAT: 1650 variables; 32982 input clauses; 10987 RUP additions; 13065 ignored deletions; final empty clause\n",
+      "stderr": ""
+    },
+    {
+      "script": "verify_pair_loss.py",
+      "returncode": 0,
+      "stdout": "PASS: n11-e1-pair-core-inside VERIFIED UNSAT: 1650 variables; 32844 input clauses; 11000 RUP additions; 14395 ignored deletions; final empty clause\nPASS: n11-e1-pair-core-outside VERIFIED UNSAT: 1650 variables; 32788 input clauses; 10005 RUP additions; 9961 ignored deletions; final empty clause\n",
+      "stderr": ""
+    },
+    {
+      "script": "verify_pair_hole.py",
+      "returncode": 0,
+      "stdout": "PASS: n11-e1-pair-hole-inside-00 VERIFIED UNSAT: 1650 variables; 32838 input clauses; 8560 RUP additions; 13756 ignored deletions; final empty clause\nPASS: n11-e1-pair-hole-inside-01 VERIFIED UNSAT: 1650 variables; 32838 input clauses; 11579 RUP additions; 8612 ignored deletions; final empty clause\nPASS: n11-e1-pair-hole-inside-10 VERIFIED UNSAT: 1650 variables; 32840 input clauses; 8146 RUP additions; 10856 ignored deletions; final empty clause\nPASS: n11-e1-pair-hole-inside-11 VERIFIED UNSAT: 1650 variables; 32838 input clauses; 9676 RUP additions; 10693 ignored deletions; final empty clause\nPASS: n11-e1-pair-hole-outside-00 VERIFIED UNSAT: 1650 variables; 32782 input clauses; 12341 RUP additions; 8247 ignored deletions; final empty clause\nPASS: n11-e1-pair-hole-outside-01 VERIFIED UNSAT: 1650 variables; 32782 input clauses; 8504 RUP additions; 9191 ignored deletions; final empty clause\nPASS: n11-e1-pair-hole-outside-10 VERIFIED UNSAT: 1650 variables; 32784 input clauses; 12116 RUP additions; 10058 ignored deletions; final empty clause\nPASS: n11-e1-pair-hole-outside-11 VERIFIED UNSAT: 1650 variables; 32784 input clauses; 9148 RUP additions; 14293 ignored deletions; final empty clause\nPASS: n11-e1-pair-hole-outside-12 VERIFIED UNSAT: 1650 variables; 32782 input clauses; 8310 RUP additions; 10034 ignored deletions; final empty clause\n",
+      "stderr": ""
+    },
+    {
+      "script": "verify_two_mark_pair_loss.py",
+      "returncode": 0,
+      "stdout": "PASS: n11-e2-pair-loss-double-inside VERIFIED UNSAT: 1980 variables; 41470 input clauses; 18551 RUP additions; 17310 ignored deletions; final empty clause\nPASS: n11-e2-pair-loss-double-outside VERIFIED UNSAT: 1980 variables; 41302 input clauses; 19402 RUP additions; 17334 ignored deletions; final empty clause\nPASS: n11-e2-pair-loss-split-both VERIFIED UNSAT: 1980 variables; 41974 input clauses; 31995 RUP additions; 26060 ignored deletions; final empty clause\nPASS: n11-e2-pair-loss-split-one VERIFIED UNSAT: 1980 variables; 41806 input clauses; 21103 RUP additions; 15023 ignored deletions; final empty clause\nPASS: n11-e2-pair-loss-split-neither VERIFIED UNSAT: 1980 variables; 41764 input clauses; 20518 RUP additions; 14820 ignored deletions; final empty clause\n",
+      "stderr": ""
+    },
+    {
+      "script": "verify_two_pair_loss.py",
+      "returncode": 0,
+      "stdout": "PASS: equal-outside VERIFIED UNSAT: 1650 variables; 32740 input clauses; 9935 RUP additions; 10577 ignored deletions; final empty clause\nPASS: equal-inside VERIFIED UNSAT: 1650 variables; 32628 input clauses; 11378 RUP additions; 12812 ignored deletions; final empty clause\nPASS: overlap-leaf VERIFIED UNSAT: 1650 variables; 32628 input clauses; 12339 RUP additions; 8083 ignored deletions; final empty clause\nPASS: overlap-outside VERIFIED UNSAT: 1650 variables; 32628 input clauses; 8512 RUP additions; 11689 ignored deletions; final empty clause\nPASS: disjoint-inside VERIFIED UNSAT: 1650 variables; 32642 input clauses; 8158 RUP additions; 9882 ignored deletions; final empty clause\nPASS: disjoint-outside VERIFIED UNSAT: 1650 variables; 32594 input clauses; 11413 RUP additions; 7707 ignored deletions; final empty clause\nPASS: overlap-center VERIFIED UNSAT: 1650 variables; 32684 input clauses; 16932 RUP additions; 13204 ignored deletions; final empty clause\n",
+      "stderr": ""
+    },
+    {
+      "script": "verify_four_families.py",
+      "returncode": 0,
+      "stdout": "{\n  \"status\": \"verified\",\n  \"stable_vertices\": 25,\n  \"representatives\": [\n    [\n      0,\n      2,\n      4,\n      6\n    ],\n    [\n      0,\n      2,\n      4,\n      7\n    ],\n    [\n      0,\n      2,\n      5,\n      7\n    ]\n  ],\n  \"orbit_sizes\": [\n    10,\n    10,\n    5\n  ],\n  \"intersection_profiles\": [\n    [\n      6,\n      6,\n      6,\n      6,\n      1\n    ],\n    [\n      4,\n      8,\n      8,\n      4,\n      1\n    ],\n    [\n      4,\n      8,\n      8,\n      4,\n      1\n    ]\n  ],\n  \"ordered_distinct_pairs\": [\n    120,\n    180,\n    180,\n    120\n  ],\n  \"pair_denominators\": [\n    3150,\n    16800,\n    18900,\n    5040\n  ],\n  \"joint_probabilities\": [\n    \"4/105\",\n    \"3/280\",\n    \"1/105\",\n    \"1/42\"\n  ],\n  \"one_vertex_probability\": \"5/42\",\n  \"nine_deletions_expectation\": \"15/14\",\n  \"second_factorial_moment_lower\": \"24/35\",\n  \"always_hit_upper\": \"9/14\",\n  \"contradiction_gap\": \"3/70\",\n  \"signed_profile_incidence_contradictions\": [\n    [\n      294,\n      261\n    ],\n    [\n      182,\n      177\n    ]\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "script": "verify_n12_e3.py",
+      "returncode": 0,
+      "stdout": "HM {130: 1, 46: 4, 30: 7}\nJ2 {115: 1, 47: 3, 31: 2, 25: 6}\nG3 {109: 1, 53: 3, 25: 8}\nG2 {81: 3, 25: 9}\nmarks (3,) remaining centers []\nmarks (2, 1) remaining centers []\nmarks (1, 1, 1) remaining centers [(0, 2, 2), (2, 0, 2), (2, 2, 0)]\nAll n12 weight-three arithmetic and template checks passed.\n",
+      "stderr": ""
+    },
+    {
+      "script": "verify_robust_all_weights.py",
+      "returncode": 0,
+      "stdout": "PASS: template sizes, intersecting property, and degree spectra\nPASS: degree tolerance targets 191, 192, 275, 276\nPASS: small-weight capacities and affine induction margins\nPASS: Schrijver avoidance and complementary-pair arithmetic\nBoolean base cases: replay separately with verify_robust.py\n",
+      "stderr": ""
+    },
+    {
+      "script": "verify_dual_limits.py",
+      "returncode": 0,
+      "stdout": "{\n  \"status\": \"verified\",\n  \"ground_sizes\": [\n    11,\n    32\n  ],\n  \"canonical_template_censuses\": 22,\n  \"scalar_feasible_parameter_triples\": 484,\n  \"mark_partition_instances\": 905,\n  \"marked_vertex_orbits\": 3505,\n  \"rows\": [\n    {\n      \"n\": 11,\n      \"E\": 1,\n      \"b\": 5,\n      \"scalar_feasible_c\": [\n        0,\n        5\n      ]\n    },\n    {\n      \"n\": 11,\n      \"E\": 2,\n      \"b\": 6,\n      \"scalar_feasible_c\": [\n        0,\n        4\n      ]\n    },\n    {\n      \"n\": 11,\n      \"E\": 3,\n      \"b\": 7,\n      \"scalar_feasible_c\": [\n        0,\n        1\n      ]\n    },\n    {\n      \"n\": 12,\n      \"E\": 1,\n      \"b\": 6,\n      \"scalar_feasible_c\": [\n        0,\n        6\n      ]\n    },\n    {\n      \"n\": 12,\n      \"E\": 2,\n      \"b\": 7,\n      \"scalar_feasible_c\": [\n        0,\n        6\n      ]\n    },\n    {\n      \"n\": 12,\n      \"E\": 3,\n      \"b\": 8,\n      \"scalar_feasible_c\": [\n        0,\n        4\n      ]\n    },\n    {\n      \"n\": 12,\n      \"E\": 4,\n      \"b\": 9,\n      \"scalar_feasible_c\": [\n        0,\n        1\n      ]\n    },\n    {\n      \"n\": 13,\n      \"E\": 1,\n      \"b\": 7,\n      \"scalar_feasible_c\": [\n        0,\n        7\n      ]\n    },\n    {\n      \"n\": 13,\n      \"E\": 2,\n      \"b\": 8,\n      \"scalar_feasible_c\": [\n        0,\n        8\n      ]\n    },\n    {\n      \"n\": 13,\n      \"E\": 3,\n      \"b\": 9,\n      \"scalar_feasible_c\": [\n        0,\n        5\n      ]\n    },\n    {\n      \"n\": 13,\n      \"E\": 4,\n      \"b\": 10,\n      \"scalar_feasible_c\": [\n        0,\n        2\n      ]\n    },\n    {\n      \"n\": 13,\n      \"E\": 5,\n      \"b\": 11,\n      \"scalar_feasible_c\": [\n        0,\n        0\n      ]\n    },\n    {\n      \"n\": 14,\n      \"E\": 1,\n      \"b\": 8,\n      \"scalar_feasible_c\": [\n        0,\n        8\n      ]\n    },\n    {\n      \"n\": 14,\n      \"E\": 2,\n      \"b\": 9,\n      \"scalar_feasible_c\": [\n        0,\n        9\n      ]\n    },\n    {\n      \"n\": 14,\n      \"E\": 3,\n      \"b\": 10,\n      \"scalar_feasible_c\": [\n        0,\n        6\n      ]\n    },\n    {\n      \"n\": 14,\n      \"E\": 4,\n      \"b\": 11,\n      \"scalar_feasible_c\": [\n        0,\n        3\n      ]\n    },\n    {\n      \"n\": 14,\n      \"E\": 5,\n      \"b\": 12,\n      \"scalar_feasible_c\": [\n        0,\n        0\n      ]\n    },\n    {\n      \"n\": 15,\n      \"E\": 1,\n      \"b\": 9,\n      \"scalar_feasible_c\": [\n        0,\n        9\n      ]\n    },\n    {\n      \"n\": 15,\n      \"E\": 2,\n      \"b\": 10,\n      \"scalar_feasible_c\": [\n        0,\n        10\n      ]\n    },\n    {\n      \"n\": 15,\n      \"E\": 3,\n      \"b\": 11,\n      \"scalar_feasible_c\": [\n        0,\n        6\n      ]\n    },\n    {\n      \"n\": 15,\n      \"E\": 4,\n      \"b\": 12,\n      \"scalar_feasible_c\": [\n        0,\n        3\n      ]\n    },\n    {\n      \"n\": 15,\n      \"E\": 5,\n      \"b\": 13,\n      \"scalar_feasible_c\": [\n        0,\n        0\n      ]\n    },\n    {\n      \"n\": 16,\n      \"E\": 1,\n      \"b\": 10,\n      \"scalar_feasible_c\": [\n        0,\n        10\n      ]\n    },\n    {\n      \"n\": 16,\n      \"E\": 2,\n      \"b\": 11,\n      \"scalar_feasible_c\": [\n        0,\n        10\n      ]\n    },\n    {\n      \"n\": 16,\n      \"E\": 3,\n      \"b\": 12,\n      \"scalar_feasible_c\": [\n        0,\n        6\n      ]\n    },\n    {\n      \"n\": 16,\n      \"E\": 4,\n      \"b\": 13,\n      \"scalar_feasible_c\": [\n        0,\n        3\n      ]\n    },\n    {\n      \"n\": 17,\n      \"E\": 1,\n      \"b\": 11,\n      \"scalar_feasible_c\": [\n        0,\n        11\n      ]\n    },\n    {\n      \"n\": 17,\n      \"E\": 2,\n      \"b\": 12,\n      \"scalar_feasible_c\": [\n        0,\n        10\n      ]\n    },\n    {\n      \"n\": 17,\n      \"E\": 3,\n      \"b\": 13,\n      \"scalar_feasible_c\": [\n        0,\n        6\n      ]\n    },\n    {\n      \"n\": 17,\n      \"E\": 4,\n      \"b\": 14,\n      \"scalar_feasible_c\": [\n        0,\n        2\n      ]\n    },\n    {\n      \"n\": 18,\n      \"E\": 1,\n      \"b\": 12,\n      \"scalar_feasible_c\": [\n        0,\n        12\n      ]\n    },\n    {\n      \"n\": 18,\n      \"E\": 2,\n      \"b\": 13,\n      \"scalar_feasible_c\": [\n        0,\n        11\n      ]\n    },\n    {\n      \"n\": 18,\n      \"E\": 3,\n      \"b\": 14,\n      \"scalar_feasible_c\": [\n        0,\n        6\n      ]\n    },\n    {\n      \"n\": 18,\n      \"E\": 4,\n      \"b\": 15,\n      \"scalar_feasible_c\": [\n        0,\n        2\n      ]\n    },\n    {\n      \"n\": 19,\n      \"E\": 1,\n      \"b\": 13,\n      \"scalar_feasible_c\": [\n        0,\n        13\n      ]\n    },\n    {\n      \"n\": 19,\n      \"E\": 2,\n      \"b\": 14,\n      \"scalar_feasible_c\": [\n        0,\n        10\n      ]\n    },\n    {\n      \"n\": 19,\n      \"E\": 3,\n      \"b\": 15,\n      \"scalar_feasible_c\": [\n        0,\n        6\n      ]\n    },\n    {\n      \"n\": 19,\n      \"E\": 4,\n      \"b\": 16,\n      \"scalar_feasible_c\": [\n        0,\n        1\n      ]\n    },\n    {\n      \"n\": 20,\n      \"E\": 1,\n      \"b\": 14,\n      \"scalar_feasible_c\": [\n        0,\n        14\n      ]\n    },\n    {\n      \"n\": 20,\n      \"E\": 2,\n      \"b\": 15,\n      \"scalar_feasible_c\": [\n        0,\n        10\n      ]\n    },\n    {\n      \"n\": 20,\n      \"E\": 3,\n      \"b\": 16,\n      \"scalar_feasible_c\": [\n        0,\n        5\n      ]\n    },\n    {\n      \"n\": 20,\n      \"E\": 4,\n      \"b\": 17,\n      \"scalar_feasible_c\": [\n        0,\n        0\n      ]\n    },\n    {\n      \"n\": 21,\n      \"E\": 1,\n      \"b\": 15,\n      \"scalar_feasible_c\": [\n        0,\n        15\n      ]\n    },\n    {\n      \"n\": 21,\n      \"E\": 2,\n      \"b\": 16,\n      \"scalar_feasible_c\": [\n        0,\n        9\n      ]\n    },\n    {\n      \"n\": 21,\n      \"E\": 3,\n      \"b\": 17,\n      \"scalar_feasible_c\": [\n        0,\n        4\n      ]\n    },\n    {\n      \"n\": 22,\n      \"E\": 1,\n      \"b\": 16,\n      \"scalar_feasible_c\": [\n        0,\n        14\n      ]\n    },\n    {\n      \"n\": 22,\n      \"E\": 2,\n      \"b\": 17,\n      \"scalar_feasible_c\": [\n        0,\n        9\n      ]\n    },\n    {\n      \"n\": 22,\n      \"E\": 3,\n      \"b\": 18,\n      \"scalar_feasible_c\": [\n        0,\n        3\n      ]\n    },\n    {\n      \"n\": 23,\n      \"E\": 1,\n      \"b\": 17,\n      \"scalar_feasible_c\": [\n        0,\n        14\n      ]\n    },\n    {\n      \"n\": 23,\n      \"E\": 2,\n      \"b\": 18,\n      \"scalar_feasible_c\": [\n        0,\n        8\n      ]\n    },\n    {\n      \"n\": 23,\n      \"E\": 3,\n      \"b\": 19,\n      \"scalar_feasible_c\": [\n        0,\n        2\n      ]\n    },\n    {\n      \"n\": 24,\n      \"E\": 1,\n      \"b\": 18,\n      \"scalar_feasible_c\": [\n        0,\n        13\n      ]\n    },\n    {\n      \"n\": 24,\n      \"E\": 2,\n      \"b\": 19,\n      \"scalar_feasible_c\": [\n        0,\n        7\n      ]\n    },\n    {\n      \"n\": 24,\n      \"E\": 3,\n      \"b\": 20,\n      \"scalar_feasible_c\": [\n        0,\n        0\n      ]\n    },\n    {\n      \"n\": 25,\n      \"E\": 1,\n      \"b\": 19,\n      \"scalar_feasible_c\": [\n        0,\n        12\n      ]\n    },\n    {\n      \"n\": 25,\n      \"E\": 2,\n      \"b\": 20,\n      \"scalar_feasible_c\": [\n        0,\n        5\n      ]\n    },\n    {\n      \"n\": 26,\n      \"E\": 1,\n      \"b\": 20,\n      \"scalar_feasible_c\": [\n        0,\n        11\n      ]\n    },\n    {\n      \"n\": 26,\n      \"E\": 2,\n      \"b\": 21,\n      \"scalar_feasible_c\": [\n        0,\n        4\n      ]\n    },\n    {\n      \"n\": 27,\n      \"E\": 1,\n      \"b\": 21,\n      \"scalar_feasible_c\": [\n        0,\n        10\n      ]\n    },\n    {\n      \"n\": 27,\n      \"E\": 2,\n      \"b\": 22,\n      \"scalar_feasible_c\": [\n        0,\n        2\n      ]\n    },\n    {\n      \"n\": 28,\n      \"E\": 1,\n      \"b\": 22,\n      \"scalar_feasible_c\": [\n        0,\n        8\n      ]\n    },\n    {\n      \"n\": 28,\n      \"E\": 2,\n      \"b\": 23,\n      \"scalar_feasible_c\": [\n        0,\n        1\n      ]\n    },\n    {\n      \"n\": 29,\n      \"E\": 1,\n      \"b\": 23,\n      \"scalar_feasible_c\": [\n        0,\n        7\n      ]\n    },\n    {\n      \"n\": 30,\n      \"E\": 1,\n      \"b\": 24,\n      \"scalar_feasible_c\": [\n        0,\n        5\n      ]\n    },\n    {\n      \"n\": 31,\n      \"E\": 1,\n      \"b\": 25,\n      \"scalar_feasible_c\": [\n        0,\n        3\n      ]\n    },\n    {\n      \"n\": 32,\n      \"E\": 1,\n      \"b\": 26,\n      \"scalar_feasible_c\": [\n        0,\n        1\n      ]\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "script": "verify_matching.py",
+      "returncode": 0,
+      "stdout": "10 80 384 5 survivors checked\n11 160 1920 4 survivors checked\n",
+      "stderr": ""
+    },
+    {
+      "script": "verify_pair_prices.py",
+      "returncode": 0,
+      "stdout": "57 support exclusions, minimum positive margin 116.\n",
+      "stderr": ""
+    },
+    {
+      "script": "verify_marked_pairs.py",
+      "returncode": 0,
+      "stdout": "17 3100 468\n18 11200 5398\n16: concentration and isolation inequalities checked\n",
+      "stderr": ""
+    },
+    {
+      "script": "verify_core.py",
+      "returncode": 0,
+      "stdout": "13 2 first projections requiring the second view; none remain\n14 11 first projections requiring the second view; none remain\n15 7 first projections requiring the second view; none remain\n16 0 first projections requiring the second view; none remain\n",
+      "stderr": ""
+    },
+    {
+      "script": "verify_frontier.py",
+      "returncode": 0,
+      "stdout": "13 2 first projections requiring the second view; none remain\n14 11 first projections requiring the second view; none remain\n15 7 first projections requiring the second view; none remain\n16 0 first projections requiring the second view; none remain\n17 3100 468\n18 11200 5398\n16: concentration and isolation inequalities checked\nVerified empty frontier for set size four.\n",
+      "stderr": ""
+    }
+  ]
+}

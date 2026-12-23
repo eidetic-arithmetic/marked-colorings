@@ -1,0 +1,67 @@
+'StahlRUP.checkProof_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+VERIFIED UNSAT: 1650 variables; 32984 input clauses; 11481 RUP additions; 10547 ignored deletions; final empty clause
+CASE n11-e1-exception-inside
+abab86f3b4e3ba6c667b7234a13343408b706aa1c2c12a7235c428fb1eb63784  formula.cnf
+4acc08f41f1d90ad9103152078bfe7a0e97ff9cc1b5dbbc3660a1a2d4cfb8f7c  proof.drup
+b602bd889ed7096dd7bfd61d088d94ae62a699a4ec26ac87399df64b7abc1d1b  proof.lrup
+ACCEPTED by sound Lean checker: 1650 variables, 32984 clauses, 11481 RUP additions
+VERIFIED UNSAT: 1650 variables; 32982 input clauses; 10987 RUP additions; 13065 ignored deletions; final empty clause
+CASE n11-e1-exception-outside
+ff4b420509f165c9af7c97765ef360d09e8e961611f0659aad18a7211db62507  formula.cnf
+3aa2dc34d4cef473070aaa10778fef8d6f5662f9ec3b055a7321984bacd6b227  proof.drup
+c153fc2ff2826167577ecf0df580553683d6dc62f9e4933b0d4741fa341531f6  proof.lrup
+ACCEPTED by sound Lean checker: 1650 variables, 32982 clauses, 10987 RUP additions
+VERIFIED UNSAT: 1650 variables; 32844 input clauses; 11000 RUP additions; 14395 ignored deletions; final empty clause
+CASE n11-e1-pair-core-inside
+1a99cdf5eb7993072c2a4a564f4ee69652cbf84be564d2bf90fd2d2978947739  formula.cnf
+851b415bb73686df73994bc7da6a205e8ae7d498546d663c5e1ce55811f6ced0  proof.drup
+16556fdf0ba036d0db220eab1dc73b33c1286af87c9cfcda2f37a93ecab71f03  proof.lrup
+ACCEPTED by sound Lean checker: 1650 variables, 32844 clauses, 11000 RUP additions
+VERIFIED UNSAT: 1650 variables; 32788 input clauses; 10005 RUP additions; 9961 ignored deletions; final empty clause
+CASE n11-e1-pair-core-outside
+7c5928328d0bc325e1493ca1ded1ec678b0f9d7e3413038acffcf5a0dd8a1d9e  formula.cnf
+2bab35cb997d4e5ee6954eac68337a06c60ddfea062130a4008903739b8cd742  proof.drup
+d58cc5e705def02789149b722003b68cbcb38c079d474a0e4faafa0c1c261057  proof.lrup
+ACCEPTED by sound Lean checker: 1650 variables, 32788 clauses, 10005 RUP additions
+VERIFIED UNSAT: 1650 variables; 32838 input clauses; 8560 RUP additions; 13756 ignored deletions; final empty clause
+CASE n11-e1-pair-hole-inside-00
+f718cc65827e1cf33a9834d1db02c8e1bde578285c460a185b3b0faa38622777  formula.cnf
+62dab79aaf20cea85d3947fea9917c3b0ba91e9eee8171f68d479a6b37a705a6  proof.drup
+487b7f40c62e10b016fbd79c368e7ff6d99193163fc9aff1fa03258d2ec7d9d0  proof.lrup
+ACCEPTED by sound Lean checker: 1650 variables, 32838 clauses, 8560 RUP additions
+VERIFIED UNSAT: 1650 variables; 32838 input clauses; 11579 RUP additions; 8612 ignored deletions; final empty clause
+CASE n11-e1-pair-hole-inside-01
+abf5cd8f42ab31adcf3fb5375b69515ddfae5f98cadbc92d6880b5ffa8907613  formula.cnf
+d69f2d6cf81f3bad65fc8a232c13732f3fe9f9fac99125b21339b08e4e63e82f  proof.drup
+7f99be26cd3fe63fef522e64b8e7943aa74efa4e83e62d582a5acda0f9ac1935  proof.lrup
+ACCEPTED by sound Lean checker: 1650 variables, 32838 clauses, 11579 RUP additions
+VERIFIED UNSAT: 1650 variables; 32840 input clauses; 8146 RUP additions; 10856 ignored deletions; final empty clause
+CASE n11-e1-pair-hole-inside-10
+396d09f2c4971cdc9cae93e91768a728088b9116652beb383808639c7ff11fe8  formula.cnf
+bd31d182f5208a45bdc43288aa0e0ae5e3352c7fd929f102fac07a3ba32a6b85  proof.drup
+8581d3e95ab74159206bfe675df24090b56571b4811816e805c14b7e4a738ba0  proof.lrup
+ACCEPTED by sound Lean checker: 1650 variables, 32840 clauses, 8146 RUP additions
+VERIFIED UNSAT: 1650 variables; 32838 input clauses; 9676 RUP additions; 10693 ignored deletions; final empty clause
+CASE n11-e1-pair-hole-inside-11
+c09402f52d721b4d05a265d12790bf3428e1ffa46a0b0667501034db8d070d3f  formula.cnf
+2575836daccde2e1117c62a2f2d5a66b9ea431829dc832a39cab8a8306c573fd  proof.drup
+4606114d70e36ce72762c73189e53fe85f628e7fb0b7aef208f2efad061143e9  proof.lrup
+ACCEPTED by sound Lean checker: 1650 variables, 32838 clauses, 9676 RUP additions
+VERIFIED UNSAT: 1650 variables; 32782 input clauses; 12341 RUP additions; 8247 ignored deletions; final empty clause
+CASE n11-e1-pair-hole-outside-00
+f49ce5912f221529280a9bcdfc78d2a9860c075c02237e2b382ab4bfb88a7e98  formula.cnf
+7c3b4445229388a7014b44b288dbbe7ff338ebe612053d3a654df5666021cbe9  proof.drup
+53d6988ee7fb253f9aae49c59e041e5a1e503e12cac323744a2b94e0bfc1348c  proof.lrup
+ACCEPTED by sound Lean checker: 1650 variables, 32782 clauses, 12341 RUP additions
+VERIFIED UNSAT: 1650 variables; 32782 input clauses; 8504 RUP additions; 9191 ignored deletions; final empty clause
+CASE n11-e1-pair-hole-outside-01
+81a53bb66d30a1c56fe74948ee4367342a0203def0c70894e332f2de858b3e70  formula.cnf
+ae7fa282bc2a6b8f762e2445d7481f1ab9bbd2ea42251b54eb065f3fed0461cb  proof.drup
+f6bca335f595204079cc1ab9a6f1e021c854d1fcfa3ae5f02977b31c218e6b53  proof.lrup
+ACCEPTED by sound Lean checker: 1650 variables, 32782 clauses, 8504 RUP additions
+VERIFIED UNSAT: 1650 variables; 32784 input clauses; 12116 RUP additions; 10058 ignored deletions; final empty clause
+CASE n11-e1-pair-hole-outside-10
+bde2134e03c4247fbefcb11cbf177d870a436dabb34abc49895f11122a4d2607  formula.cnf
+4e74980400e0aefb76bf441f59fd98820ef1d66c63b9e08ed8761ac1d16a2940  proof.drup
+42d7377921588ea9e68c0c0ef7a7c63d50a53d39d1ddd7fea96a41d781343c67  proof.lrup
+ACCEPTED by sound Lean checker: 1650 variables, 32784 clauses, 12116 RUP additions
