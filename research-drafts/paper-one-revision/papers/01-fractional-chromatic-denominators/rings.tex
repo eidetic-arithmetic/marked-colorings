@@ -1,0 +1,296 @@
+\section{Every fold at a prescribed fractional chromatic number}\label{ringsec}
+
+Fix coprime positive integers $p,k$ with $p>2k$. At fold $s$ the
+fractional bound is $\lceil ps/k\rceil$. We call the orders $kt$
+the \emph{grid}. Specifying a monoid of tight orders determines
+which grid orders attain the bound. It says nothing directly about
+the price between them.
+
+The construction for Theorem~\ref{rings} uses three circles of
+$p$ positions per input vertex, even when $p=2k+1$.
+A single graph realizes
+all the prices. The following stronger statement explains how it
+keeps the marked information. An $(n:s)$-coloring assigns $s$-sets
+of symbols from an $n$-element palette, disjoint on edges.
+
+\begin{thm}\label{threecircles}
+From a connected graph $F$ on $m\ge1$ vertices we can construct a
+connected graph $L$ on $3pm$ vertices, with two readings $X_v,Y_v$
+for each vertex $v$ of $F$, satisfying
+\[
+ \cf(L)\ge p/k,\qquad
+  1+\Delta(L)\le3p(1+\Delta(F)),\qquad
+  1+\operatorname{bw}(L)\le3p(1+\operatorname{bw}(F)).
+\]
+Here $\operatorname{bw}$ denotes bandwidth. Write a reading also
+for the set assigned there.
+\begin{enumerate}
+\item Every $(pt:kt)$-coloring of $L$ gives a $(3t:t)$-coloring
+$(C_v)$ of $F$ on a subpalette with
+\begin{equation}\label{matrixread}
+                    X_v\cap Y_w=C_v\cap C_w
+                         \quad\text{for all } v,w .
+\end{equation}
+Conversely every such coloring of $F$ lifts with these identities,
+up to a single injection of the palette.
+\item Every $(3t+1:t)$-coloring of $F$ lifts with the same identities
+to a $(pt+1:kt)$-coloring and, for every $0<r<k$, to a
+$(pt+\lceil pr/k\rceil:kt+r)$-coloring.
+\end{enumerate}
+\end{thm}
+
+\subsection{What a circle forces}
+
+Use the $p$ intervals $I_i=[i,i+k)$ in $\mathbb Z/p$ as vertices,
+adjacent when disjoint. Differences $k$ and $k+1$ are edges, giving
+connectivity. A symbol occurs on at most $k$ vertices. Indeed, given
+one occurrence at $i$, all others are among $i+j,i+j-k$ for
+$1\le j<k$, with at most one of each pair. At equality the positive
+choices form an initial segment, since a negative choice followed
+by a positive one gives difference $k+1$. Thus at equality the
+occurrences are precisely the intervals containing one fixed position.
+
+Counting occurrences proves $ps\le kn$ for an $(n:s)$-coloring.
+The same bound on independent sets gives $\cf\ge p/k$. In a
+$(pt:kt)$-coloring every symbol is at equality. Partition the symbols
+into \emph{bins} by the fixed position. Every vertex receives the
+union of the bins in its interval. Consecutive interval sizes agree,
+so bin sizes are invariant under translation by $k$. Coprimality
+gives exactly $t$ symbols in each bin.
+
+To copy the set of an interval vertex onto a vertex of another circle,
+join that other vertex to all neighbors of the interval vertex in its
+circle. At equality this forces the copy, since the disjoint intervals
+cover every position outside the original interval. In the other
+direction these edges are satisfied whenever the two sets agree.
+
+\subsection{Three circles and a tree}
+
+At each $v$ use three circles $A,A',B$. In $A,A'$ call positions
+$0,1,2$ active and the rest exterior. Copy corresponding intervals
+lying wholly in the exterior between $A$ and $A'$, and between
+the $A$ circles across each edge of $F$. These intervals cover the
+exterior, since $p-3\ge k$ except when $p=3,k=1$, where it is empty.
+Thus in a tight coloring the exterior union $O$ is common, leaving
+one active palette $P$ of $3t$ symbols.
+
+Use the intervals ending at $0$ inclusive and starting at $2$,
+respectively, as $X,Y'$ in $A$ and $X',Y$ in $A'$. In each circle
+these intervals are disjoint. Add the conflict $X'Y'$.
+Copy $X,Y$ from the intervals of $B$ starting at $1-k,0$, respectively.
+They overlap in exactly one bin. Consequently $|X\cap Y|=t$.
+
+Choose a rooted spanning tree of $F$. For each nonroot $v$ with
+parent $w$, add the conflict $X'_vY_w$. Finally add $X_vY_w$ for
+every ordered edge $vw$ of $F$. The conflicts and copies give
+connectivity, since every interval has a neighbor. Each vertex has
+neighbors only in its own block or blocks adjacent in $F$, yielding
+the degree and bandwidth estimates by listing the blocks consecutively.
+
+\begin{lem}\label{alignment}
+In a $(pt:kt)$-coloring all the $X_v$ and $X'_v$ have the same
+intersection with $O$.
+\end{lem}
+\begin{proof}
+If $p\ge2k+2$, the portion of the exterior outside a first reading
+is the string $3,\ldots,p-k$ of length $p-k-2\ge k$. Its union is
+determined by whole exterior intervals, common to all the circles
+$A,A'$. If $p=2k+1$, the exterior has $2(k-1)t$ symbols. The parts
+of $X_v,X'_v$ in it each have size $(k-1)t$ and both avoid $Y'_v$,
+which also occupies half. Similarly $X'_v,X'_w$ both avoid $Y_w$
+on every tree edge directed from $v$ to $w$. This proves the lemma.
+\end{proof}
+
+No exterior symbol can now belong to any $X_v\cap Y_w$, since $X'_w$
+avoids $Y_w$. Each reading at $v$ contains $t$ active symbols, and
+$|X_v\cap Y_v|=t$. Their active parts therefore agree in a set $C_v$.
+The ordered-edge conflicts give disjointness in $F$, proving the
+restriction in~\eqref{matrixread}.
+
+\paragraph{Intermediate readings on the check circle.}
+Let $Z_{v,j}$ be the vertex at position $-j$ of the check circle $B$
+at $v$, for $0\le j<k$. In every tight coloring,
+\begin{equation}\label{interpolation}
+        |X_w\cap Z_{v,j}|=jt+|C_w\cap C_v| .
+\end{equation}
+Indeed at $j=0$ we read $Y_v$, so the count is $|C_w\cap C_v|$.
+At $j=k-1$ we read $X_v$. This adds exactly $(k-1)t$ by
+Lemma~\ref{alignment}. Each step changes one bin of size $t$.
+Thus every step attains its largest possible increase.
+For example, at base $11/5$, if two input marks share four out
+of seven symbols, take $j=3$. The new marks share
+$3\cdot7+4=25$ out of $35$ symbols. The normalized overlap is $5/7$.
+
+\subsection{Paying for the spare symbol with a single transition}
+
+Write $s=kt+r$, $n=pt+a$. Use $(r,a)=(0,0)$ for a tight lift,
+$(0,1)$ for a spare, and $a=\lceil pr/k\rceil$ for $0<r<k$.
+In all cases $a<p$ and $pr\le ka$. Put
+\[
+   u_i=\left\lfloor\frac{ia+p-1-a}{p}\right\rfloor,\qquad
+   m_i=t+u_{i+1}-u_i.
+\]
+These cyclic bin sizes sum to $n$ because $u_{i+p}=u_i+a$.
+Every $k$ consecutive bins have total size at least
+$kt+\lfloor ka/p\rfloor\ge s$. The phase gives
+\[
+             m_0=t,\qquad m_1=t+d,\qquad m_2=t+e,
+              \qquad d=\mathbf1_{\{a>0\}},\quad 0\le e\le d .
+\]
+Thus any positive surplus supplies the extra symbol at the middle
+active bin. We can trim interval unions to $s$ symbols independently.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.85cm,y=.64cm,font=\small]
+\fill[ink!9] (4.03,-.42) rectangle (6.97,3.48);
+\foreach \i/\v/\b in {0/7/1,1/8/1,2/9/0,3/10/1,4/0/0,5/1/1,6/2/1,7/3/0,8/4/1,9/5/1,10/6/0}{
+ \node[font=\footnotesize] at (\i+.5,3.1) {$\v$};
+ \node[font=\footnotesize] at (\i+.5,2.36) {$\b$};
+}
+\node[anchor=east] at (-.12,3.1) {position};
+\node[anchor=east] at (-.12,2.36) {extra};
+\foreach \y/\lab in {1.12/A,0/A'}{
+ \draw[ink!72] (0,\y-.4) rectangle (11,\y+.4);
+ \foreach \i in {1,...,10} \draw[ink!60] (\i,\y-.4)--(\i,\y+.4);
+ \node[anchor=east] at (-.12,\y) {$\lab$};
+ \foreach \i in {0,1,2,3,7,8,9,10} \node[text=ink!65] at (\i+.5,\y) {$\cdot$};
+}
+\foreach \x/\y/\v in {4/1.12/C,5/1.12/D^+,6/1.12/W^+,4/0/D,5/0/E,6/0/C^+}
+ \node at (\x+.5,\y) {$\v$};
+\foreach \x/\a/\b in {0/X/X',6/Y'/Y}{
+ \draw[ink,thick] (\x,1.64)--(\x,1.82)--(\x+5,1.82)--(\x+5,1.64);
+ \node[fill=white,inner sep=1pt,text=ink] at (\x+2.5,1.82) {$\a$};
+ \draw[ink,thick] (\x,-.52)--(\x,-.70)--(\x+5,-.70)--(\x+5,-.52);
+ \node[fill=white,inner sep=1pt,text=ink] at (\x+2.5,-.70) {$\b$};
+}
+\end{tikzpicture}
+\caption{The two readings for $p=11$, $k=5$ and $r=3$. Seven extra
+symbols supply at least three in every five bins. The dots stand for
+common exterior bins. In this example $D^+=D\cup\{z\}$,
+$W^+=W\cup J$ and $C^+=C\cup J$, with $E=W\cup\{z\}$.
+The check circle measures $X\cap Y$.}\label{circlefig}
+\end{figure}
+
+Use fixed exterior bins and a common active palette consisting of
+the $3t+d$ input symbols and a disjoint set $J$ of $e$ symbols.
+At $v$ let $C=C_v$ be the given $t$-set. Choose a $t$-set $D$
+of input symbols avoiding both $C$ and the parent's set (just $C$
+at the root). This is possible because their union has size at
+most $2t$. Write the remaining input symbols as $E=W\sqcup Z$
+with $|W|=t$, $|Z|=d$. Use the following active bins in order,
+as illustrated in Figure~\ref{circlefig}.
+\[
+\begin{array}{c|ccc}
+  &0&1&2\\ \hline
+ A  &C&D\cup Z&W\cup J\\
+ A' &D&E&C\cup J
+\end{array}
+\]
+The first and last readings have disjoint exterior portions even
+before trimming. Hence the conflict $X'Y'$ sees $D$ against $W\cup J$,
+a tree conflict sees $D$ against the parent's set enlarged by $J$,
+and an ordered-edge conflict sees $C_v$ against $C_w\cup J$.
+All are disjoint. The edges copying the exterior hold even if the
+trimmings differ, since the full exterior interval unions agree.
+
+In $A$ and $A'$ retain every symbol of $C$ wherever present when
+trimming. This gives~\eqref{matrixread}. In $A$ the intervals starting
+at $1-k$ and $0$ still have intersection exactly $C$. Use a copy of
+this coloring for $B$, permuting its symbols to carry the two sets to
+$X,Y$. Such a permutation exists since the ordered pairs have sizes
+$s,s$ and intersection size $t$. This finishes Theorem~\ref{threecircles}.
+
+\begin{proof}[Proof of Theorem~\ref{rings}]
+Apply Theorem~\ref{threecircles} to the connected degree-four graph
+with prices $3t+\mathbf1_{\{t\notin S\}}$. A positive order in $S$
+gives the desired fractional chromatic number. On the grid the
+restriction detects precisely the missing orders and the spare
+lift pays for them. Between grid points the second lift attains
+the fractional lower bound, including when $t=0$.
+\end{proof}
+
+\subsection{The entire joint law}
+
+For each independent set $J$ of $L$ record the binary matrix
+$M_J(v,w)=\mathbf1_{\{X_v,Y_w\in J\}}$. For each independent
+set $I$ of $F$ use $M_I(v,w)=\mathbf1_{\{v,w\in I\}}$.
+The two laws below are finite measures, of total masses $p/k$ and
+$3$, respectively. Let $\delta_0$ be unit mass on the zero matrix.
+
+\begin{cor}\label{matrixlaw}
+As $\lambda$ ranges over weight-$p/k$ colorings of $L$, and $\mu$
+over weight-three colorings of $F$ covering every vertex exactly
+once, the sets of attainable measures on the two sides of
+\[
+          k\sum_J\lambda_J\delta_{M_J}
+           = \sum_I\mu_I\delta_{M_I}+(p-3)\delta_0
+\]
+are equal. In particular choose $Y_a$ as anchor and $X_{b_i}$ as
+outputs. If $\nu$ ranges over the corresponding anchor laws on
+the input $(a,b_i)$, then the output laws are exactly
+\[
+            \frac1k\,\nu+\left(1-\frac1k\right)\delta_{\varnothing},
+\]
+where the last atom is the all-false pattern.
+At fold $kt$ on $pt$ symbols the anchor words are obtained by
+inserting $(k-1)t$ all-false letters anywhere in the input words
+on $3t$ symbols at fold $t$. The count vectors are unchanged.
+\end{cor}
+\begin{proof}
+Every vertex of $L$ has unit coverage at weight $p/k$. Indeed,
+summing the coverages on any circle gives at most $k(p/k)=p$.
+Thus the generating multisets of Theorem~\ref{image-test} on both
+sides are literal folds. At each grid time,~\eqref{matrixread}
+preserves the complete binary matrix for every symbol of the
+smaller palette. The other $(p-3)t$ symbols have zero matrix.
+Division by $t$ gives the displayed identity, and convex combinations
+give it in both directions for all real colorings.
+
+On the anchor, the $t$ symbols belonging to $C_a$ retain all of
+their output memberships. Every other anchor symbol has none.
+One can place the old letters at arbitrary positions by extending
+their labeling to a bijection of the anchor. This proves the word
+and count statements. In the real identity read column $a$ and
+restrict to the rows $b_i$. Every nonempty pattern has its mass
+divided by $k$, and the two anchor laws both have total one.
+\end{proof}
+
+\subsection{Last gaps at a rational slope}
+
+Call $t$ a last grid gap when $kt$ fails to be tight and every $ku$
+with $u>t$ is tight. This uses grid time $t$, while the price sequence
+itself is indexed by physical orders $s$.
+
+\begin{cor}\label{rationalgap}
+For fixed reduced $p/k>2$, the largest finite last grid gap among
+graphs of order exactly $N$ with $\cf=p/k$ has logarithm
+$\Theta_{p,k}(N\log N)$. This holds even for connected graphs
+of maximum degree at most $15p-1$. One can take examples in which,
+for all $d>0$ and $w\ge0$,
+\[
+ \bigl[\ \chi_{s+d}=\chi_s+w\ \text{for all }s\ge T\ \bigr]
+       \quad\Longleftrightarrow\quad
+             T>kt\ \text{ and }\ kw=pd.
+\]
+\end{cor}
+\begin{proof}
+For the upper bound, tightness at $k(t+1)$ and $k(t+2)$ gives $g\mid k$
+in Theorem~\ref{period}, hence $kt<(2^N+1)N^N$.
+
+For the lower bound take the example of Theorem~\ref{onset} on
+$\lfloor N/(3p)\rfloor$ vertices with $q$ sufficiently large that
+$\log q=\Omega_p(N\log N)$. Apply Theorem~\ref{threecircles}.
+The last grid gap is $t=q(q-1)-1$. To attain $N$ exactly, choose a
+vertex of the input of degree at most two, available in the padding
+of Theorem~\ref{onset}. Duplicate a vertex of its check circle as
+many times as needed, using independent copies with the original
+neighbors. All these neighbors lie in the same block, so they have
+degree at most $9p-1$ before the addition and gain fewer than $3p$.
+Projection and inclusion preserve every price.
+
+After $kt$ every price is $\lceil ps/k\rceil$. An eventual shift
+has $kw=pd$ by Theorem~\ref{period}, hence $k\mid d$. It works
+at every order after $kt$ and fails at $kt$, where the price
+has the extra unit.
+\end{proof}

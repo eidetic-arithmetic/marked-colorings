@@ -1,0 +1,63 @@
+\subsection{Every integer count on two marks}
+
+The interval and the set of tight folds do not in general
+determine the possible overlaps. For a graph of price $8/3$
+let $\mathcal R(G;X,Y)$ consist of pairs $(m,z)$ for which
+there is a $3m$-fold coloring from $8m$ symbols with exactly
+$z$ symbols common to the lists at $X,Y$. The pair $(0,0)$
+is included.
+
+\begin{customthm}{W$''$}[The entire intersection table]\label{pairtable}
+A set $S$ occurs as $\mathcal R(G;X,Y)$ on a finite graph
+of price $8/3$ if and only if it is a nonzero finitely
+generated additive submonoid of
+\[
+                 \{(m,z)\in\mathbb N^2:0\le z\le 3m\}.
+\]
+Every such $S$ occurs under all the graph and coverage
+restrictions of Theorem~\ref{balance}. In this realization
+two prescribed lists extend precisely when their pair
+$(m,z)$ belongs to $S$, and
+\[
+       \mathcal I(G;X,Y)
+        =\operatorname{conv}\{a/(3p):(p,a)\in T\}
+\]
+for any finite generating set $T$ of nonzero pairs.
+One can take any order
+\[
+      N\ge63+175\left(155+
+              \sum_{(p,a)\in T}(4237+804\lceil\log_2 p\rceil)\right).
+\]
+Conversely, if $G+XY$ has treewidth at most $w$ and $G$ has
+order $N$, each essential pair $(m,z)$ satisfies $3m\le CQ$
+with $C,Q$ as in Theorem~\ref{delay}. Here essential means
+nonzero and not a sum of two nonzero members of $S$.
+\end{customthm}
+
+Thus at fixed width bound $w\ge3$ and with a bounded number of
+essential pairs, the cost is $\Theta(1+\log M)$, where $M$
+is their largest first coordinate. For the lower bound one
+can always use $w+1$ after adding the edge. The construction
+stores the remaining scale and count in the distribution of
+one list over three parts of the palette. Both counts may
+change in the same step.
+
+\begin{cor}[The first exception]\label{latecount}
+Fix $L=3r+1$ with $r\ge0$. At price $8/3$ suppose the first
+scale $m$ admitting an overlap count not divisible by three
+is $L$. The minimum order at any fixed width bound $w\ge3$
+is $\Theta_w(1+\log L)$. The upper bound still holds with
+$\mathcal I(G;X,Y)=[0,1]$, all multiples of three tight,
+and the graph and coverage properties of Theorem~\ref{balance}.
+\end{cor}
+\begin{proof}
+The first exceptional pair is essential. Conversely take
+\[
+                       (1,0),\quad (1,3),\quad (L,L).
+\]
+The first two give every count divisible by three in the
+full range. Up to scale $L$ the only additional pair is
+$(L,L)$, with normalized mass $1/3$ (Figure~\ref{figlate}).
+\end{proof}
+
+\input{rangefig}

@@ -1,0 +1,450 @@
+\section{Dividing by an arbitrary integer at eight thirds}\label{balancesec}
+
+Take $3m$ colors per list from a palette of $8m$. Write
+$[A,B]=|A\cap B|$, using a vertex also for its list.
+Our goal is a lower bound of $\lceil xm/q\rceil$ for all $m$,
+with a single graph depending on $x,q$. At each step of the
+calculation we must be able to fill in the lists
+on the given symbols. Even the three pair counts of three
+lists do not determine their triple intersection.
+
+\subsection{Rules in a triangle}
+
+A rule on three boundary lists specifies a necessary condition
+on every coloring and a sufficient condition for extending the
+given lists. The conditions may differ. The empty rule requires
+nothing. At cost one we may impose on any side a lower or
+an upper bound $cm$, $c\in\{0,1,2,3\}$. The bound is
+necessary, and equality suffices for this test. In particular
+we can require disjointness. Also at cost one we may insert a
+vertex in the triangle, with its own list, and use three rules
+on the resulting faces, paying their costs as well. In either
+direction this amounts to an existential quantifier on the
+new list and a conjunction of the corresponding conditions.
+Permuting the corners, weakening the necessary condition, and
+strengthening the sufficient condition are free.
+
+We first do arithmetic with these operations, then realize
+the rules by graphs. Composing rules on $X,U,V$ and $X,V,W$
+to eliminate $V$ costs one insertion in $X,U,W$, leaving
+the third face empty.
+
+\begin{lem}[Addition]\label{balanceadd}
+In a triangle $D,A,W$ one can use a rule on $A,D,U$ at
+additional cost $14$, imposing
+\[
+         2z\ge x+y,\qquad x=[A,D],\quad y=[A,U],\quad z=[D,W].
+\]
+If $m\le z\le2m$, $z\le x\le z+m$, and $2z=x+y$, then for
+any prescribed $A,D$ one can choose $U,W$ with the indicated
+counts and attain equality in all added tests. This suffices
+whenever the input rule extends for every $U$ with $[A,U]=y$.
+\end{lem}
+\begin{proof}
+Insert $V$ in $D,A,W$ and $U$ in $D,A,V$. Require
+\[
+       [A,V]\le m,\quad [D,U]\ge m,\quad
+       [U,V]\le m,\quad [A,W]\ge2m .
+\]
+In $D,U,V$ insert $F$ disjoint from $U,V$ with $[F,D]\ge2m$.
+In $D,V,W$ insert $E$ disjoint from all three corners.
+This uses four insertions and ten tests. The triangle $A,D,U$
+is free for the input (Figure~\ref{balancefig}).
+
+By $F$, at most $m$ members of $D$ lie in $U\cup V$.
+By $E$, $|D\cup V|\le5m$ and hence $[D,V]\ge m$.
+Consequently $D\cap U=D\cap V=U\cap V$ is a block $T$
+of size $m$. Write $D_0,U_0,V_0$ for the three disjoint
+remainders. Also $W\subseteq D\cup V$. Put $a=[A,T]$ and
+$v=[A,V_0]$. Then $2m-z\le v\le m-a$, giving
+\[
+                 x+y\le 3m-v+a\le 4m-2v\le 2z .
+\]
+
+For the converse split the palette according to the table.
+\[
+\begin{array}{c|rrrrr}
+\toprule
+ &T&D_0&U_0&V_0&\text{rest}\\
+\midrule
+\text{size}&m&2m&2m&2m&m\\
+\text{members of }A&z-m&m+x-z&m+z-x&2m-z&0\\
+\bottomrule
+\end{array}
+\]
+All entries fit. The first two columns have total size $3m$
+with $x$ members of $A$, so the partition can be made for
+the given $A,D$. Take $F$ to be $D_0$ together with the rest,
+and $E$ to be $U_0$ together with the rest. For $W$ take $z$
+members of $A\cap D$, all of $A\cap V_0$, and $m$ further
+members of $V_0$. At least $z\ge m$ are available.
+\end{proof}
+
+\input{balancefig}
+
+\subsection{Comparisons with prescribed ends}
+
+Fix $X$ and write $u=[X,U]$, $v=[X,V]$. The following
+sum tests each cost five. In the first two use disjoint $U,V$
+and insert $H$ in $X,U,V$.
+\begin{itemize}
+\item To require $u+v\ge2m$, use lower bounds $2m,m,2m$
+on $[H,U],[H,V],[H,X]$. Thus $H\subseteq U\cup V$.
+At equality with $u\le2m$ and $v\le m$, include all of
+$X\cap(U\cup V)$ and fill to the first two quotas.
+\item For $u+v\le S$, $S\in\{2m,3m\}$, use upper bounds
+$m,0$ on $[H,U],[H,V]$ and the lower bound $4m-S$ on
+$[H,X]$. All $2m$ symbols outside $U\cup V$ must belong
+to $H$, so $[H,X]\le 3m-u-v+m$. At equality with $u\ge m$,
+complete $H$ with $m$ members of $X\cap U$.
+\item To require $u+v\ge3m$, impose $[U,V]\le m$ and
+insert a vertex disjoint from $X,U,V$. Then $|U\cup V|=5m$
+and $X\subseteq U\cup V$. At equality with $m\le u,v\le2m$,
+either $U$ or $V$ may be prescribed. Split $X$ between the
+lists and let their outside portions share exactly $m$ symbols.
+\end{itemize}
+
+\begin{lem}[Transport]\label{balanceline}
+There is a rule on $X,U,V$ of cost $23$ giving $v\ge u$
+and extending every triple at $v=u\in[m,2m]$.
+\end{lem}
+\begin{proof}
+Use four successive tests with sum $2m$, alternately upper
+and lower, starting with upper. In each test put the list
+at the even position first. Each two steps give a nondecreasing
+count. At equality use $u$ at even positions and $2m-u$ at
+odd positions. Each consecutive pair must be disjoint.
+
+Work separately in $X$ and its complement. The sizes at
+even and odd positions sum to $2m$ inside and $4m$ outside,
+leaving $m$ spare in each region. Each even set has size at
+most $2m$ in its region. From the first set replace up to
+$m$ of its elements by missing members of the last set so
+that at most $m$ replacements remain. Use this intermediate
+set at position two. Consecutive even sets now have union
+small enough to choose the intervening odd set outside both.
+Reuniting the regions gives the required lists. There are
+three insertions beyond the four tests.
+\end{proof}
+
+Thus, by inserting $W$ and applying transport to $[D,W]$,
+the addition of Lemma~\ref{balanceadd} can terminate at
+\emph{any} prescribed output list having the required count.
+The total added cost is $14+1+23=38$.
+
+\subsection{Where to put the rounding error}
+
+A lower bound $L$ on a side is required to extend every pair
+at equality, with the third list arbitrary. We call the bound
+\emph{strong} if every pair meeting in at least $L$ places
+extends. We will use the following two elementary facts.
+\begin{itemize}
+\item Given $X$ and a list of count $u$ against $X$, we may
+choose a disjoint list of count $v$ precisely when
+$m\le u+v\le3m$, for $0\le u,v\le3m$. The two regions
+$X$ and its complement have sizes $3m$ and $5m$.
+\item A lower bound $L\le2m$ gives a strong bound $L+m$ at
+extra cost eight. Use the shift of Figure~\ref{dyadfig}.
+In the output triangle insert $A$, in $P,Q,A$ insert $C$,
+and in $P,A,C$ insert $B$. Require $A,C$ disjoint from both
+$P,Q$ and $B$ disjoint from $C$. Since $[A,B]\ge L$, at
+least $3m+L$ symbols are outside $P\cup Q$. Conversely, if
+$[P,Q]\ge m+L$, choose $A,C$ there with $[A,C]=3m-L$.
+Outside $C$ take $B$ containing $A\setminus C$. Then
+$[A,B]=L$ exactly. In particular a strong test for $m$
+costs nine, starting with a lower test for zero.
+\end{itemize}
+
+Fix an anchor $X$ and use the word count for intersection
+with $X$. Consider a rule on $X,Y,U$. At input count at
+least $m+a$ let $m+b$ be a lower bound on the output count
+of $U$. The rule need only extend all triples at the two
+specified counts for those $a,b$ at which we seek to fill it.
+
+\begin{lem}[One rounded step]\label{balancedigit}
+For $h=0$ allow $e=0,1$, and for $h=1$ allow $e=-1,0,1$.
+At additional cost at most $90$, using the rule once, one
+can require the output count $m+v$ on a new side $XZ$ to satisfy
+\[
+                       2v\ge b+ha+em
+\]
+at input count at least $m+a$. For integers $a,b,v\in[0,m]$
+with slack zero or one, the new rule extends every triple at
+counts $m+a,m+v$ provided the old rule extends every triple
+at counts $m+a,m+b$.
+\end{lem}
+\begin{proof}
+A test in $U,R,W$ of cost five gives
+\[
+              R\cap W=\varnothing,\qquad U\subseteq R\cup W .
+\]
+Require disjointness of $R,W$ and insert $H$ disjoint from
+$U,W$ with $[H,R]\le m$. Then $H$ takes all $2m$ symbols
+outside $R\cup W$. Conversely, under the two displayed
+conditions the test extends if $|R\setminus U|\ge m$,
+by completing $H$ from this difference.
+
+We use this test in two ways. First, to increase an output
+by $m$, go from the output of count $u$ to $R$ by an upper
+sum of $2m$, then from $R$ to $W$ by the test with $U=X$.
+This forces $[X,W]\ge m+u$. For $u\in[m,2m]$ use counts
+$u,2m-u,m+u$ in order. Starting at either end, successive
+disjoint choices fill the tests. The extra cost including
+composition is twelve.
+
+Second, we may subtract at most $m-a$ from an output.
+Insert $R$ in $X,Y,W$, then $U$ in $X,R,W$, then $V$ in
+$X,R,U$. Use the upper sum of $2m$ on $Y,R$ and the lower
+sum of $2m$ on $V,R$, with anchor $X$ in both. This gives
+$r=[X,R]\le m-a$ and $[X,V]\ge m+a$. Use the given rule on
+$X,V,U$ and the containment test on $U,R,W$. Thus, writing
+$u=[X,U]$ and $w=[X,W]$, we have $w\ge u-r$. This costs
+$3+3\cdot5=18$.
+
+At input equality take $r=m-a$, $V=Y$, and choose $R$
+disjoint from $Y$. We may fill at any nonnegative $w$ with
+\[
+          m\le r+w\le3m,\qquad u\le r+w\le u+2m ,
+\]
+if the given rule fills at $u$. Indeed choose $W$ disjoint
+from $R$, then reserve $m$ members of $R\setminus X$.
+The remaining $5m$ places of $R\cup W$ include $r+w$ in
+$X$ and $5m-r-w$ outside it. We can take $U$ there with
+count $u$, leaving the reserved places for the test.
+
+The following table gives the steps before the final division.
+A plus sign means an increase by $m$. Subtraction uses the
+second operation. The last column gives the count $w'$ used
+on extension, with $\epsilon=2v-b-ha-em\in\{0,1\}$.
+\[
+\begin{array}{cc|ccc|l}
+\toprule
+h&e&\text{before}&\text{subtract}&\text{after}&w'\\
+\midrule
+0&0&&&&m+b\\
+0&1&+&&&2m+b\\
+1&-1&&r&&a+b+\epsilon\\
+1&0&+&r&&m+a+b\\
+1&1&+&r&+&2m+a+b\\
+\bottomrule
+\end{array}
+\]
+For $e=-1$ the extra place is available since $u=m+b\le2m$
+and $r+w=u+\epsilon$. In the last two rows $r+w=u=2m+b$
+before any final increase. In the last row $a+b\le m$,
+so that increase is allowed. We only need to choose the list
+of count $w'$, and can therefore use the last increase starting
+from the preceding list.
+
+In all rows the necessary bound is $w'\ge m+b+ha+em$.
+On extension $m\le w'\le3m$ and $m+2v-w'$ is zero or one.
+Use the transported addition with $D=X$ and first count $w'$.
+Require the second count to be at least $m$ by the strong
+test. This gives $2(m+v)\ge w'+m$ as required. To fill, use
+second count $2(m+v)-w'$, either $m$ or $m+1$.
+Indeed $m+v\le w'\le2m+v$, including $v=0$.
+Lemma~\ref{balanceadd} and transport supply any prescribed
+output $Z$. This last step costs $1+38+9=48$. The total
+extra cost is at most $48+18+2\cdot12$.
+\end{proof}
+
+\subsection{A calculation that works on every palette}
+
+Let $0<p\le q$ be integers. For an integer $a\ge0$ put
+$\delta=pm-qa$. On extension we will always use
+$a=\lfloor pm/q\rfloor$, so that $0\le\delta<q$.
+It is essential to have a necessary bound also when $a$
+is too large.
+
+\begin{lem}[Binary coefficients]\label{balancemult}
+Take $B=2^i$, $0\le c<B$, $0\le r<q$, all integral, with
+$Br\equiv cp\bmod q$. A rule of cost at most $1+90i$ imposes
+\[
+        [X,Y]\ge m+a\ \Longrightarrow\
+        [X,Z]\ge m+f(a),\qquad
+        f(a)=\frac{Brm-c\delta}{Bq}.
+\]
+At $a=\lfloor pm/q\rfloor$ it extends every triple with
+counts $m+a,m+\lceil f(a)\rceil$.
+\end{lem}
+\begin{proof}
+At the input for extension $-1<f(a)\le m$, so its ceiling
+lies in $[0,m]$. At $B=1$ the congruence forces $r=c=0$.
+Use a single lower test for $m$. For a target $2B,c',r'$
+write $c'=c+hB$ with $0\le c<B$ and $h=0,1$. Choose $r$
+as the least nonnegative residue of $2r'-hp$ modulo $q$.
+Then $Br\equiv cp\bmod q$ and
+\[
+                    r+eq=2r'-hp
+\]
+for one of the digits of Lemma~\ref{balancedigit}.
+As $\delta+qa=pm$, the new expression is
+$f'(a)=(f(a)+ha+em)/2$. Apply that lemma, taking $b=f(a)$
+for the necessary inequality. On extension use $b=\lceil f(a)\rceil$.
+The identity
+\[
+          \left\lceil\frac{\lceil z\rceil+j}{2}\right\rceil
+               =\left\lceil\frac{z+j}{2}\right\rceil
+                    \quad(j\in\mathbb Z)
+\]
+gives precisely the allowed slack for $v=\lceil f'(a)\rceil$.
+\end{proof}
+
+\begin{lem}[Closing the inequality]\label{balancegap}
+One can impose $[X,Y]\le m+\lfloor pm/q\rfloor$ and extend
+every pair at equality at cost at most $3+90\lfloor\log_2 q\rfloor$.
+\end{lem}
+\begin{proof}
+Use $B\le q<2B$, $c=q-B$ and $r=q-p$ in the last lemma.
+The congruence holds and
+\[
+                         f(a)=m-a-\delta/B.
+\]
+Insert $Z$ and require $Y,Z$ disjoint. If $[X,Y]=m+a$ with
+$a\ge0$, then $2m+a+f(a)\le3m$, hence $\delta\ge0$.
+A count below $m$ already satisfies the bound. At equality
+$\lceil f(a)\rceil\le m-a$. Choose $Z$ disjoint from $Y$
+with count $m+\lceil f(a)\rceil$ and apply the lemma.
+The two counts need not add up to $3m$.
+\end{proof}
+
+\begin{lem}[All lower bounds]\label{balancebounds}
+Let $t=\lceil\log_2 q\rceil$. For every integer $x$ in $[0,3q]$
+the bound $L_x=\lceil xm/q\rceil$ has a strong test of cost
+at most $29+90t$.
+\end{lem}
+\begin{proof}
+For $q\le x<2q$ take $p=2q-x$ and use the preceding upper
+bound on a list paired with $X$. Impose a lower sum of $3m$
+with the desired pair. The counts at equality are $3m-L_x$
+and $L_x$, both in $[m,2m]$, so the lower sum supplies the
+needed list. This costs at most $9+90t$ with the insertion.
+For $2q$ use a single test.
+
+A bound $L_{x+q}$ in series with $2m$ gives $L_x$ at one
+extra insertion, since $L_{x+q}=L_x+m$. At equality the middle
+list takes all common symbols and fills to the two quotas in
+the differences. Series also preserves strength. Given at
+least $L_x$ common symbols, select $L_x$ of them and extend
+that selection on the two sides to $L_{x+q}$ and $2m$ symbols.
+Their union fits in a middle list. Applying the ordinary
+version for $x<q$ gives all lower bounds up to $2m$ at cost
+at most $11+90t$.
+
+Shift once to make the bounds for $q\le x\le3q$ strong.
+For $x<q$ shift $L_x$ and put it in series with the strong
+bound $2m$ obtained by shifting the single test for $m$.
+This costs at most $11+90t+8+9+1$.
+\end{proof}
+
+To impose $xm\le q[X,Y]\le ym$, insert $L$ disjoint from
+$Y$. Use strong bounds $L_x,L_{3q-y}$ on $X,Y$ and $X,L$,
+in the faces $X,Y,L$ and $X,T,L$ if $T$ is the third corner.
+For extension include all of $X\setminus Y$ in $L$ and fill
+outside $Y$. This costs at most $60+180t$. In particular,
+the rounding at the two ends is independent.
+
+\subsection{Keeping the degree bounded}
+
+\begin{lem}[Installation]\label{balanceplace}
+Given a rule of cost $\ell$ on $X,Y,W$ and
+$N\ge63+175\ell$, there is a graph on $N$ vertices with
+these corners and a fourth vertex $Z$. Every coloring at the
+specified scales satisfies the necessary condition and $X=Z$
+as lists. Every triple satisfying the sufficient condition
+extends with $X=Z$. The marks $X,Y$ are nonadjacent.
+With or without the edge $XY$, the graph is planar and
+$2$-connected, has treewidth at most three, and has maximum
+degree at most $78$.
+\end{lem}
+\begin{proof}
+Start with a plane triangle $X,Y,Z$, insert $W$, and use the
+face $X,Y,W$. The triangle sides and the three connections at
+every insertion are temporary. Each carries a path of length
+four, allowing any two lists by the walk test. Each side test
+is an additional attachment on the indicated segment. Request
+also the lower bound $3m$ on $XZ$.
+
+For a lower bound $cm$ the four cases $c=0,1,2,3$ use
+at most seven internal vertices. For $1$ take a two-edge
+path, for $2$ take the join of Lemma~\ref{halfjoin}, for
+$3$ shift the join, and for $0$ put the path and the join
+in series. These are the operations of Section~\ref{dyadsec}
+with list size three and palette size eight at scale one.
+For an upper bound $cm$ on $P,Q$, add a vertex $R$ adjacent
+to $Q$ and impose the lower bound $(3-c)m$ on $P,R$.
+At equality take $R$ outside $Q$ containing $P\setminus Q$.
+This includes the case $c=0$. Every attachment costs at most
+eight internal vertices and contributes at most five neighbors
+at either end. As in Section~\ref{dyadsec}, its completion
+by the terminal edge is $2$-connected, and the interior
+degrees are at most ten.
+
+We describe how to prevent a corner from being used arbitrarily
+often. Before each side test or insertion, replace the three
+corners in succession by fresh copies. To copy one corner insert
+a point in the triangle and impose the full lower bound between
+it and that corner. Continue inside the triangle formed by the
+new point and the other two corners. This preserves both directions
+of the rule. The three copies use six additional operations.
+Thus there are at most $7\ell$ new points and $21\ell$
+attachments in the rule, counting at most three per operation.
+
+Inductively allow four incidences with attachments at each old
+corner and fifteen at internal points. Before the copies, the
+test and its continuation would use at most five incidences per
+corner. An insertion with three children would use at most
+$1+2\cdot4=9$ at a corner and $3+3\cdot4=15$ at the center.
+Replacing one corner costs two incidences there, one for the
+path and one for the copy test, and one extra at each retained
+corner. The old corners therefore use at most four each.
+A copied point uses at most $9+2+4=15$, including its own
+creation and at most two subsequent replacements of other
+corners. The six starting paths and the test on $XZ$ fit
+within fifteen at every starting point as well.
+
+The temporary triangulation has bags of size at most four,
+adding the new vertex to the three corners at each insertion.
+Apply the drawing, decomposition, and edge replacement arguments
+of Section~\ref{dyadsec}. Several attachments on one segment
+can be inserted in succession, retaining that segment until the
+last insertion. All their interiors are disjoint. One can keep
+$XY$ for the joined graph. The degree is at most $15\cdot5$
+before the final path and edge. With at least three new vertices
+to spare, a last path from $X$ to $Y$ fills out the order,
+with degree at most $78$ even in the joined graph. The required
+order is at most
+\[
+           4+7\ell+8(7+21\ell)+3=63+175\ell .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{balance}]
+Impose $[Y,W]\ge3m$ and insert $T$ in $X,Y,W$ as in
+Figure~\ref{balancefig}. Use the visible interval on $X,Y$
+in $X,Y,T$. In $X,W,T$ test the remaining intervals one by
+one. At each step insert $U$, test the next interval on $X,U$
+in $X,W,U$, and continue in $X,T,U$, renaming the corners.
+A hidden test asks only for some integer in $3mJ_i$, since
+given $X$ we can choose $U$ with any count from zero to $3m$.
+The untested corners are arbitrary. Thus the necessary and
+sufficient conditions agree on the original lists. With
+\[
+                  \ell=1+\sum_{i=0}^l (61+180t_i)
+\]
+Lemma~\ref{balanceplace} gives the stated order and graph
+bounds.
+
+When $m$ is a common multiple of the $q_i$, both visible
+endpoints are attained. At every scale $m$ the copies on
+$XZ$ and $YW$ have full overlap. Lemma~\ref{dyadtrim}
+therefore gives price $8/3$ and coverage one on both marks
+at every optimum. As in Theorem~\ref{dyad}, this price
+excludes width two. At a rational optimum, clear denominators
+and trim all other lists. The two marked lists are unchanged,
+so their joint mass lies in $J_0$. The extreme values are
+attained by rational optima, and convex combinations give
+the whole interval. Finally every tight fold has the form $3m$
+by integrality of its palette size. Our test at this very
+scale gives the assertion about all tight folds.
+\end{proof}

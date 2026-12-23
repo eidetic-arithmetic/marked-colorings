@@ -1,0 +1,166 @@
+\subsection{The full exponent at logarithmic girth}
+
+A uniform replacement of every vertex as in
+Theorem~\ref{girth} charges for girth at every vertex.
+A different accounting lets us reach girth of order $\log N$
+and retain the full exponent $N\log N$. We use $M_p$ from
+Section~\ref{girthsec}.
+
+\begin{customthm}{AD}[Replacing a specified set]\label{canopy}
+Let $p/k>2$ be reduced, $g\ge0$, and let $R$ have a nonempty
+set $S$ of vertices such that $R-S$ has girth at least $g$.
+Suppose every vertex outside $S$ has degree at most $b$ in $R$.
+Put $D=\max(1,b)+M_p$. There is a graph of girth at least $g$,
+maximum degree at most $D$, and order at most
+\[
+ |V(R)|+8p^2\left(|S|(D+1)^g+\sum_{v\in S}\deg_R v\right).
+\]
+It has a representative for every old vertex and a separate
+edge for every old edge. For $F\subseteq R$ spanning, retain
+the edges for $F$ and all internal edges, giving $H_F$.
+The following hold simultaneously.
+\begin{enumerate}
+\item[(a)] Connectivity of $F$ implies connectivity of $H_F$.
+We have $\cf(H_F)\ge p/k$, with equality precisely when
+$\cf(F)\le p/k$.
+\item[(b)] If $kn\ge ps$, every $s$-fold coloring of $F$ on
+$n$ symbols extends on the representatives. At equality the
+restrictions are exactly those colorings.
+\item[(c)] At weight $p/k$ the full joint laws on the
+representatives are precisely the fractional colorings of $F$
+at that weight with coverage one on $S$. This includes the
+masses of all patterns, even the empty pattern.
+\end{enumerate}
+\end{customthm}
+
+At price three a small set $S$ can supply a common palette to a
+large number of paths. These paths will compare counts on
+the palette. The arithmetic uses $r$ addresses but only
+$O(\sqrt r)$ shared variables. This is where we gain room
+for the girth.
+
+\begin{customthm}{AE}[A strict rise at logarithmic girth]\label{radix}
+For $N\ge(12\,000\,000)^2$ there is a connected $N$-vertex
+graph $G$ with a nonedge $xy$ and a positive integer $q$ such that
+\[
+ \Delta(G+xy)\le90\,899,\qquad
+ \operatorname{girth}(G+xy)\ge\lfloor\log_{90898^4}N\rfloor,
+ \qquad \log q\ge\frac{N\log N}{24\,000\,000}.
+\]
+We have $\cf(G)=3$. Its tight folds are the multiples of $q$.
+In every optimum the mass of classes containing both $x$ and $y$
+is $1/q$. Consequently
+\[
+  3<\cf(G+xy)\le3+1/q,\qquad
+  \operatorname{den}(\cf(G+xy))\ge q .
+\]
+\end{customthm}
+
+So the two orders of growth in Theorem~\ref{numdenom}
+hold simultaneously at bounded degree and logarithmic girth.
+An extra copy of the arithmetic controls what a spare symbol
+can do.
+
+\begin{customthm}{AF}[The first price change]\label{guard}
+For $N\ge(120\,000\,000)^2$ we may require all the conclusions
+of Theorem~\ref{radix}, with degree bound $90\,901$, girth at least
+$\lfloor\log_{90900^4}N\rfloor$, and
+$240\,000\,000\log q\ge N\log N$, together with
+\[
+ \chi_s(G)=3s+\mathbf1_{\{q\nmid s\}}\quad(s\ge1),
+ \qquad \chi_s(G+xy)=3s+1\quad(1\le s\le q).
+\]
+On $3s$ symbols a pair of $s$-sets $A,B$ extends at $x,y$
+exactly when $q|A\cap B|=s$. With one more symbol every
+pair extends through fold $q$.
+\end{customthm}
+
+\subsection{A change at exactly one fold}
+
+The price difference in Theorem~\ref{guard} first appears
+at $q$. Since the fractional prices differ, it eventually
+grows without bound. Can the price difference disappear
+immediately and never return?
+
+\begin{customthm}{AG}[One exceptional fold]\label{solo}
+For $N\ge(60\,000\,000)^2$ there is a connected $N$-vertex
+graph $G$ with vertex-disjoint nonedges $e,f$ and an odd
+integer $q>1$ such that
+\[
+ \Delta(G+e+f)\le90\,901,\qquad
+ \operatorname{girth}(G+e+f)\ge\lfloor\log_{90900^4}N\rfloor,
+ \qquad \log q\ge\frac{N\log N}{120\,000\,000}.
+\]
+All four graphs have fractional chromatic number three and
+first tight fold two. For every positive $s$,
+\[
+\begin{aligned}
+ \chi_s(G)=\chi_s(G+e)=\chi_s(G+f)
+       &=3s+\mathbf1_{\{s\text{ odd},\,s<q\}},\\
+ \chi_s(G+e+f)&=\chi_s(G)+\mathbf1_{\{s=q\}}.
+\end{aligned}
+\]
+On the ends of $f$ every prescribed pair of $s$-sets extends in
+$G$ on every palette of size at least $\chi_s(G)$. In $G+e$
+the same assertion holds with a single exception. Disjoint
+$q$-sets on $3q$ symbols never extend.
+\end{customthm}
+
+Thus each edge separately preserves every minimum price.
+Together they cost one symbol at one fold. The two switches
+of Theorem~\ref{delayed} preserve an entire optimal face
+in the first edit. Here the first edit removes a tight
+coloring, and we determine every later answer.
+
+\subsection{What each construction keeps}
+
+Table~\ref{keeps} compares the lower bounds for the reduced
+denominator of $\cf(G+xy)$, obtained by adding one edge $xy$
+to a connected graph $G$ on $N$ vertices, as the restrictions
+on the graph change. The restrictions hold for both $G$ and
+$G+xy$. A dash means that the theorem makes no claim. Over all
+graphs, $\log\sd(N)\le\frac12N\log N$ (Lemma~\ref{rational}).
+At treewidth at most $w$, $\log\operatorname{den}\le C_wN$
+(Proposition~\ref{treewidth}).
+
+\begin{table}[ht]\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+ & $\cf(G)$ & Class & $\Delta$ & Girth & Lower bound \\
+\midrule
+A & $3$ & --- & $4$ & --- & $\log\operatorname{den}\ge N\log N/19\,200\,000$\\
+\ref{planar-superexp} & $3$ & planar & $4$ & --- & $\log\operatorname{den}=\Omega(N\log N)$\\
+P & $9/4$ & planar, $2$-connected & $3$ & $\ge8$ & $\log\operatorname{den}\ge cN\log N$\\
+Q & $2+\frac1{3h+1}$ & planar, $2$-connected & $3$ & $\ge4h+4$ & $\log\operatorname{den}\ge\frac{(N/M)\log(N/M)}{32C}$\\
+T & $2+\frac1{3j}$ & apex, $2$-connected & $5$ off the apex & $6j+1$ & $\log(\operatorname{den}/g)\ge\frac12(A-3\log2)$\\
+\ref{growing} & any $\frac pk>2$ & --- & bounded & $\to\infty$ & $\log\operatorname{den}=\Omega(N(\log N)^{\varepsilon})$\\
+AE & $3$ & --- & $90\,899$ & $\ge\lfloor\log_{90898^4}N\rfloor$ & $\log\operatorname{den}\ge N\log N/24\,000\,000$\\
+AF & $3$ & --- & $90\,901$ & $\ge\lfloor\log_{90900^4}N\rfloor$ & $\log\operatorname{den}\ge N\log N/240\,000\,000$\\
+U & $8/3$ & planar, $2$-connected, width $3$ & $9$ & --- & $\log\operatorname{den}\ge\lfloor N/20\rfloor\log2$\\
+--- & $2+\frac1r$ & width $\le2$ & --- & $2r+1$ & $\operatorname{den}=r\le(N-1)/2$\\
+\bottomrule
+\end{tabular}
+\caption{Lower bounds for $\operatorname{den}\cf(G+xy)$ under the
+restrictions of each theorem. Width means treewidth.}\label{keeps}
+\end{table}
+
+The rows hold for all sufficiently large $N$. Explicitly,
+A needs $N\ge(9\,600\,000)^2$, AE needs $N\ge(12\,000\,000)^2$,
+and AF needs $N\ge(120\,000\,000)^2$. In Q, $M=(9h+1)(2h+1)$
+and $C$ is an absolute constant. In T, the girth parameter is
+$j\in\{g-1,g\}$, $M=\lfloor N/g\rfloor$, and $A=M\log M/(384C)$,
+and part~(a) of that theorem gives a matching upper bound.
+In Corollary~\ref{growing} the degree bound depends only on the
+base and $\varepsilon<1$ is fixed. In U, $Q\ge2^{\lfloor N/20\rfloor}$
+and the ceiling formulas hold at every fold. The last row is
+the formula $\chi_k=2k+\lceil k/r\rceil$ of Section~\ref{twosec}.
+
+Three constructions keep logarithmic girth and bounded degree
+with base three, and they answer different questions. In AE the
+fractional value rises. In AF the integral prices of the two
+graphs first differ at fold $q$, and they differ at all large
+folds, since the fractional values differ. In AG the fractional
+value does not change and the prices differ at fold $q$ alone,
+with $\log q\ge N\log N/120\,000\,000$ for $N\ge(60\,000\,000)^2$.
+Theorems~\ref{dials} and~\ref{parityone} prescribe $q$.

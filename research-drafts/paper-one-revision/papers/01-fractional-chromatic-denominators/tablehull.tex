@@ -1,0 +1,100 @@
+\section{The cost of preserving a real interval}\label{tablehullsec}
+
+An event of a fractional coloring is \emph{read on} $C$ if
+membership of $I$ in the event depends only on $I\cap C$.
+An integer cover of scale $q$ is a multiset of independent
+sets in which every vertex occurs at least $q$ times. It is
+optimal if it consists of $q\cf(G)$ sets. Its normalized
+event masses are the counts divided by $q$.
+
+\begin{thm}[Simultaneous local observations]\label{tablehull}
+Let $G$ have $N\ge1$ vertices and let $H$ be a spanning
+supergraph of treewidth at most $w$. Take a family of events,
+each read on some clique of $H$. The vectors of their masses in
+optimal fractional colorings of $G$ form the convex hull of the
+normalized vectors from optimal integer covers of $G$ with
+\[
+          1\le q,\qquad q^2\le
+          L_w(N):=2^{2\cdot 2^w(N-1)}(2^w+1)^N .
+\]
+In particular every extreme vector is realized by such a cover.
+For arbitrary events on any $G$ the same conclusions hold
+with $N^N$ in place of $L_w(N)$.
+\end{thm}
+\begin{proof}
+Use a tree decomposition of $H$, contracting nested adjacent bags
+as in Proposition~\ref{treewidth}. Every clique is contained in
+a bag. Indeed, root the tree, and for each vertex in the clique
+take the highest bag containing it. A deepest of these bags
+contains the whole clique, since each other vertex shares a bag
+with its vertex and occurs on the path from its own highest bag
+to that common bag.
+
+Use the local equations of Proposition~\ref{treewidth}, testing
+independence only in $G$. A given optimum restricts to an
+optimal array of bag weights and nonnegative coverage slacks.
+The optimal arrays form a bounded face, since every bag total
+equals the optimum and the weights determine the slacks.
+They are convex combinations of arrays whose positive columns
+are linearly independent. Indeed, along any dependence supported
+there, small steps of both signs preserve feasibility. They
+preserve the objective by optimality. Moving both ways to the
+first zero expresses the array as a combination of two with
+smaller support.
+
+For independent columns choose a nonsingular square subsystem.
+The row estimate of Proposition~\ref{nice-treewidth} gives
+an absolute determinant $q\le\sqrt{L_w(N)}$, since the row
+counts there use only bag and separator sizes. Clear the
+array by $q$ and align integer rows down the tree as in
+Lemma~\ref{dyadtree}. Keep every occurrence, including surplus
+coverage. This preserves all the observations simultaneously,
+because each event can be read in one of the bags. Trimming
+could change an event. Conversely each normalized cover is an
+optimum and the image is convex, proving equality. An extreme
+point of a convex hull belongs to the generating set.
+
+For arbitrary events take the original covering equations with
+a surplus variable at each vertex. Use the same argument on
+the optimal face, now before any projection. The independent
+columns come from a matrix with $N$ rows and entries in
+$\{0,1,-1\}$. Hadamard's inequality bounds the absolute
+determinant by $N^{N/2}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{intervalcost}]
+Apply Theorem~\ref{tablehull} to the single event $X,Y\in I$.
+Each endpoint of the interval is an extreme observation.
+Multiplying the two clearing factors gives a common denominator
+$d'\le N^N$. If the graph has width at most $h$, add $X$ to
+every bag to accommodate $H=G+XY$. Then
+\[
+           d'\le L_{h+1}(N)\le2^{3\cdot 2^{h+1}N} ,
+\]
+using $2^a\ge a+1$ with $a=2^{h+1}$. This bounds the least
+common denominator as well. At any fixed width it proves the
+logarithmic lower bound on the order.
+
+For endpoints $u/d,v/d$ in $[0,1]$ use Theorem~\ref{balance}
+with $x=3u$, $y=3v$, $q=d$, and $t=\lceil\log_2 d\rceil$.
+This proves the matching upper bound. For the conversion one
+can take $t=N\lceil\log_2 N\rceil$ or, given width $h$,
+$t=3\cdot2^{h+1}N$. At price $8/3$ the first tight fold
+$s$ of the input is at most $2^t$ in either case. Indeed
+a clearing factor for even one extreme point gives a cover
+that can be trimmed at its own fold. By the compatibility
+theorem proved below, preserving $s$ and the least shift
+adds only $O(1+\log s)$ vertices. Theorem~\ref{period} then
+preserves all eventual shifts.
+
+Finally, take $p=8$, $k=3$ in Theorem~\ref{band}. At every
+large $N$ choose $q$ with $\log q\ge c N\log N$ so that
+the construction for $1/q$ and $L=q$ fits at order $N$.
+This is possible by taking $c$ sufficiently small, since
+$D(\lceil\exp(cN\log N)\rceil)=O(cN)$ as $N$ grows for fixed
+$c>0$, with an absolute implied constant. The resulting graph
+is connected, of maximum degree at most $240$, and its interval
+is $\{1/q\}$. On any other graph with this interval the same
+event is fixed, so Lemma~\ref{dyadtree} forces order
+$\Omega_w(N\log N)$ at width at most $w$, regardless of price.
+\end{proof}

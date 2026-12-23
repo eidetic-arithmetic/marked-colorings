@@ -1,0 +1,57 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=.237cm,y=.237cm,baseline=(current bounding box.center)]
+\coordinate (A) at (0,0);
+\coordinate (B) at (12,0);
+\coordinate (P) at (6,3);
+\coordinate (Q) at (6,9);
+\draw[ink!55,densely dashed] (A)--(B);
+\draw[ink,line width=.7pt] (A)--(P)--(B)--(Q)--(A) (P)--(Q);
+\foreach \j in {3,5,7,9} \fill[ink] (6,\j) circle (1.55pt);
+\foreach \j in {A,B} \filldraw[fill=white,draw=ink,line width=.85pt] (\j) circle (2.1pt);
+\node[below] at (A) {$A_0$};
+\node[below] at (B) {$B_0$};
+\node[above] at (Q) {\small $P_1$};
+\node[below] at (P) {\small $P_0$};
+\end{tikzpicture}\hspace{.45cm}
+\begin{tikzpicture}[x=.052cm,y=.052cm,baseline=(current bounding box.center)]
+\foreach \j/\u/\v in {0/0/0,1/120/0,2/60/60,3/60/-60,4/90/0,5/30/0,
+   6/30/30,7/30/-30,8/90/30,9/90/-30,10/105/6,11/105/-6,12/105/2,13/105/-2,
+   14/39/33,15/51/27,16/43/31,17/47/29,18/39/-33,19/51/-27,20/43/-31,21/47/-29}
+   \coordinate (v\j) at (\u,\v);
+\draw[ink!55,densely dashed] (v2)--(v3);
+\draw[ink,line width=.7pt] (v0)--(v2)--(v1)--(v3)--cycle (v0)--(v5) (v2)--(v4)--(v3);
+\foreach \u/\v/\p/\q in {1/4/10/11,2/5/14/15,3/5/18/19}{
+   \draw[ink,line width=.65pt] (v\u)--(v\p)--(v\v)--(v\q)--cycle (v\p)--(v\q);
+}
+\foreach \j in {6,7,8,9,14,15,16,17,18,19,20,21} \fill[ink] (v\j) circle (1.5pt);
+\foreach \j in {10,...,13} \fill[ink] (v\j) circle (1.5pt);
+\foreach \j in {0,1,2,3} \filldraw[fill=white,draw=ink,line width=.9pt] (v\j) circle (2.35pt);
+\foreach \j in {4,5} \fill[ink] (v\j) circle (1.85pt);
+\node[left=2pt] at (v0) {$A$};
+\node[right=2pt] at (v1) {$B$};
+\node[above=2pt] at (v2) {$C$};
+\node[below=2pt] at (v3) {$D$};
+\node[left=2pt] at (v4) {$E$};
+\node[right=2pt] at (v5) {$F$};
+\end{tikzpicture}\hspace{.45cm}
+\begin{tikzpicture}[x=.128cm,y=.128cm,baseline=(current bounding box.center)]
+\coordinate (A) at (0,0);
+\coordinate (Z) at (12,0);
+\coordinate (B) at (24,0);
+\draw[ink,line width=.7pt] (A)--(6,3)--(Z)--(6,-3)--cycle (6,3)--(6,-3);
+\draw[ink,line width=.7pt] (Z)--(15,4)--(18,6)--(21,4)--(B);
+\draw[ink,line width=.95pt,densely dotted] (Z)--(B);
+\foreach \j in {-3,-1,1,3} \fill[ink] (6,\j) circle (1.28pt);
+\foreach \i/\j in {15/4,18/6,21/4} \fill[ink] (\i,\j) circle (1.5pt);
+\foreach \j in {A,Z,B} \filldraw[fill=white,draw=ink,line width=.85pt] (\j) circle (2.1pt);
+\node[below=2pt] at (A) {$A_t$};
+\node[below=2pt] at (B) {$B_t$};
+\node[below=2pt] at (Z) {$Z$};
+\end{tikzpicture}
+\caption{The initial join, a single block, and the last join with
+a path of length four. A dashed segment is free for the next
+insertion. The dotted segment is the edge that changes the price.
+In the middle drawing the four solid sides each have a vertex
+at the midpoint.}\label{halffig}
+\end{figure}

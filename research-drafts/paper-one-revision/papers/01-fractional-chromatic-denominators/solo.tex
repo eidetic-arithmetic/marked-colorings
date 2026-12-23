@@ -1,0 +1,97 @@
+\section{Two edges and one exceptional fold}\label{solosec}
+
+A strict fractional increase puts a limit on the first fold at
+which the price changes. For an isolated disagreement the two
+fractional values are the same. We first give a bound covering
+both situations.
+
+\begin{prop}[A finite test for comparing prices]\label{solobound}
+Let $G$ have $N\ge1$ vertices, and let $J$ be any finite graph.
+For $a,b\in\mathbb R$ the inequality
+\[
+                    \chi_s(J)\le a\chi_s(G)+bs
+\]
+holds at every positive fold if it holds through
+$H_N=(2^N+1)\lfloor N^{N/2}\rfloor$.
+If $\cf(G)<\cf(J)$, some $s$ with $1\le s\le N^{N/2}$
+already satisfies $\chi_s(G)<\chi_s(J)$.
+\end{prop}
+\begin{proof}
+Split a minimum palette of $G$ by Theorem~\ref{atoms}(a).
+Every nonempty part has positive fold and is itself minimum,
+since a cheaper replacement would lower the original price.
+The folds add and the prices of $G$ add exactly. Apply the
+inequality on each part and use subadditivity for $J$.
+For a strict fractional increase, clear the denominator of
+the whole solution in Lemma~\ref{rational}. Its fold $s$
+satisfies $\chi_s(G)=s\cf(G)<s\cf(J)\le\chi_s(J)$.
+\end{proof}
+
+\subsection{Paying for a single occurrence}
+
+\begin{proof}[Proof of Theorem~\ref{solo}]
+Choose $r,q$ by Lemmas~\ref{radixlemma} and~\ref{radixbudget}
+with $C=15\,000\,000$ and $d=8$. In particular $q>1$ is odd.
+Use the register on a selected set $A$ of the $s$ positions.
+Split the rest into $D,E$ by a second bit. Use two more bits
+$X,Y$ with respective optional edges $f,e$. Let $b$ be the
+register output on $A$. The requirements at a tight palette are
+\[
+                 |D|=|E|,\qquad
+                 |A\land b|\le |D|+|X|+|Y|.
+\]
+There is no restriction on where $X,Y$ occur. In particular
+disjointness at $e$ is exactly $|Y|=0$.
+
+We implement these conditions with one further bit $Z$
+whose edge is always present in the four graphs. For every
+row of the register include the term $\neg A$, intersect
+each old term with $A$, and add a copy of $Z$ per old term.
+Impose both $|D|\le|E|+|Z|$ and $|E|\le|D|+|Z|$, and keep
+the last inequality above. At $3s$ names the bit $Z$ is empty,
+so the selected sublist satisfies precisely the register rows.
+
+Write $k=|A\land b|$, $l=|D|=|E|$, and $z=|X|$. The equations are
+\begin{equation}\label{soloformula}
+                s=qk+2l,\qquad k\le l+z+|Y| .
+\end{equation}
+Every even fold accepts every $0\le z\le s$, even with $Y$
+empty, by taking $k=0$. An odd fold must have $k\ge1$ and
+$s\ge q$. At $s=q$ we must take $k=1,l=0$. With $Y$ available,
+one occurrence suffices for every $z$. With $Y$ empty we need
+$z\ge1$. Finally at any odd $s>q$, one copy of the register and
+$l=(s-q)/2\ge1$ permit every $z$ with $Y$ empty. In all these
+fillings assign $X$ on any $z$ positions.
+
+\input{solofig}
+
+At fold one temporarily open the edge for $Z$. Use $A,Y$ empty,
+$Z$ everywhere, and either value of $X$. The register rows hold
+because of $\neg A$ and the balance inequalities because of $Z$.
+Close its edge by replacing the common name at its second end
+alone with a fourth name. This leaves the other two pairs
+untouched. For an odd fold $s$, append a tight coloring at
+the even fold $s-1$. Every $z$ from zero to $s$ is a sum of an
+allowed count at one and one at $s-1$. Thus every count is
+available with a spare at every fold, including with $Y$ empty.
+Permuting names proves the claimed test for prescribed lists.
+
+Inserting $f$ asks for $z=0$. Formula~\eqref{soloformula} and
+the one-spare construction give exactly the four price sequences
+in the theorem. Each graph has price at least three and a tight
+coloring at fold two. Fold one costs four in each graph.
+
+For the cost there are $4m+7$ bits. The register rows now cost
+at most $4\cdot4000r$. Each predicate in the three remaining
+inequalities uses at most two bits. After complementing the
+left side, the first two rows cost at most $3(3\cdot4)+1$
+each and the third at most $3(4\cdot4)+1$. Thus
+$T\le16000r+123$, $B=8m+17$, and $B(D_8+1)^g\le25r$.
+By~\eqref{branchcharge} the order is at most $Cr$. Attach a path
+as in Section~\ref{radixsec} to reach $N$ in all four settings.
+\end{proof}
+
+The first disagreement can therefore have logarithm of order
+$N\log N$ even if there is never a second disagreement. In the
+construction the last nonzero price excess over $3s$ moves from
+$q-2$ to $q$. Both sequences have eventual shift one.

@@ -1,0 +1,27 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=2.35cm,y=1.04cm,font=\small,
+  bit/.style={circle,draw=ink,fill=ink!6,inner sep=2.2pt,minimum size=22pt},
+  tail/.style={dashed,draw=ink!75},base/.style={text=ink,font=\small}]
+  \foreach \i in {0,...,4} \node[bit] (f\i) at (\i,0) {$F_{\i}$};
+  \foreach \i/\j in {1/0,2/1,3/2,4/3}{
+    \node[bit] (u\i) at (\i,-1.1) {$U_{\i}$};
+    \node[bit] (l\i) at (\i,-2.2) {$L_{\i}$};
+    \draw[ink,thick] (f\j)--(f\i)--(u\i)--(l\i);
+    \draw[tail] (u\i)--++(-.33,0) node[left,base] {$P$};
+    \draw[tail] (l\i)--++(-.33,0) node[left,base] {$Q$};
+    \draw[tail] (l\i)--++(0,-.57) node[below,base] {$\overline{T}_{\i}$};
+  }
+  \draw[tail] (f0)--++(-.30,.50) node[above,base] {$Q$}
+    (f0)--++(.30,.50) node[above,base] {$R$}
+    (f4)--++(0,.50) node[above,base] {$P$};
+  \foreach \i/\a in {1/R,2/P,3/R}
+    \node[above=1pt,base] at (f\i.north) {$S_{\i}=\a$};
+\end{tikzpicture}
+\caption{One row of four terms. Solid edges form a tree.
+Dashed lines lead to the common vertices. Here $\overline T_i$
+denotes the list of opposite literals, one edge per literal.
+The sector avoided by a proposed parent alternates along the path.
+The final contact with $P$ tests the sum against $s$.}
+\label{figbranch}
+\end{figure}

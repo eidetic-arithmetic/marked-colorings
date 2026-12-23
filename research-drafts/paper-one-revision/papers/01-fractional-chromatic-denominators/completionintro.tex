@@ -1,0 +1,61 @@
+\subsection{Completion and permanent extension}
+
+How many copies of a partial coloring buy an integral completion?
+Give each vertex $v$ an integer demand $d_v\ge0$. Prescribe the
+membership of each of $n$ symbols on the marks, meeting the marked
+demands. To complete the coloring, extend each symbol to an
+independent set so that $v$ receives exactly $d_v$ symbols. A
+fractional completion may split a symbol into pieces of total
+mass one, each retaining its membership on all marks. Taking
+$r$ copies repeats the symbols and multiplies every demand by $r$.
+
+Put $B_j=\lfloor\sqrt{j^j}\rfloor$ for $j\ge1$ and $B_0=1$.
+
+\begin{mainthm}[Completion on the remaining vertices]\label{completion}
+Let $u$ be the number of unmarked vertices. The following are equivalent.
+\begin{enumerate}
+\item[(a)] A fractional completion exists.
+\item[(b)] Some $q$ copies with $1\le q\le B_u$ have an integral completion.
+\item[(c)] For some integers $r,e\ge0$ with $r>e B_u$, the $r$ copies
+have an integral completion with $e$ additional symbols unused on the marks.
+\end{enumerate}
+In (a) one can take at most $n+u$ pieces altogether, with a common
+denominator at most $B_u$. For any $q>1$, the least $u$ allowing $q$
+as the first positive number of integrally completable copies is
+$\Theta(D(q))$, even with a single prescribed singleton, three
+symbols, unit demands, and connected graphs of maximum degree four.
+\end{mainthm}
+
+The bound has no dependence on the number of marked vertices or on
+their demands. Its application to Theorem~\ref{laws} separates a
+property of a desired family from a property of a particular graph.
+Say that marks are \emph{free through $kL$} if every assignment in
+Theorem~\ref{laws}(b) strictly above the line extends through that fold.
+Call them \emph{permanently free} if this holds for all $L$.
+
+\begin{mainthm}[Permanent extension]\label{permanent}
+Fix $p/k>2$ in lowest terms.
+\begin{enumerate}
+\item[(a)] In Theorem~\ref{laws} one can make all settings permanently
+free on one graph if and only if the all-switch law polytope is the
+entire polytope of nonnegative real tables of total $p/k$ with every
+marginal one. Equivalently, there is a single positive integer $d$
+with $d\mathcal H_{p,k}(M)\subseteq\mathcal M_J$.
+If this fails, the minimum order for freedom through $kL$ is
+$\Theta(D(L))$ for the fixed family, base, and girth.
+\item[(b)] On any given graph with $m$ distinct marks and $u$ other
+vertices, permanent freedom is equivalent to freedom through
+\[
+                   k(2^m+1)B_{m+1}B_u .
+\]
+It suffices at fold $s$ to test palettes of size at most
+$\max\{ms,\lfloor ps/k\rfloor+1\}$.
+\end{enumerate}
+Thus if freedom holds through $kL$ and fails later on an $N$-vertex
+graph, then $L^2<(4(N+1))^{N+1}$. The order of growth
+$\log L=\Theta(N\log N)$ is attained with just two marks.
+\end{mainthm}
+
+The two dimensions in (b) add to $N+1$. One determinant finds a
+small table on the marks inside a large assignment. The other
+finds a small number of copies that the remaining vertices can use.

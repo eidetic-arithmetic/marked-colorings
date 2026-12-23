@@ -1,0 +1,277 @@
+\section{Prescribing a price and an overlap at width three}\label{dyadsec}
+
+\subsection{A single tight fold for all fixed events}
+
+An event is any set of independent sets. The mass of an event
+in a fractional coloring is the sum of their weights. We call
+the event fixed if this mass is constant on the optimal face.
+
+\begin{lem}[Integer tables on a tree]\label{dyadtree}
+For every graph on $N\ge1$ vertices of treewidth at most $w$,
+there is a tight fold $D$ with
+\[
+                   1\le D\le 2^{2^w(N-1)}(2^w+1)^{N/2}.
+\]
+Every fixed event has mass an integer multiple of $1/D$.
+\end{lem}
+\begin{proof}
+In Proposition~\ref{nice-treewidth} take the absolute determinant
+$D$ of the nonsingular subsystem for a basic optimum. Cramer's
+rule clears \emph{all} bag entries by $D$. Each bag now gives
+a list of $D\cf(G)$ independent sets, with repetitions. Along
+each tree edge the numbers of occurrences of each intersection
+pattern agree. Starting at the root, permute the list at each
+child to agree with its parent entry by entry on their intersection.
+
+For each index, membership of any vertex agrees wherever it is
+recorded, by connectedness of its bags. The resulting set is
+independent since each edge lies in a bag. Every vertex occurs
+at least $D$ times. Trim each vertex to $D$ occurrences. This
+gives the claimed tight fold, and its normalization witnesses
+the assertion about all fixed events at once. No bag has to
+contain the vertices defining an event.
+\end{proof}
+
+We will force an event using exact lists. The definition of
+fractional coloring permits surplus coverage, so we also need
+the reverse passage.
+
+\begin{lem}[Trimming at a fixed weight]\label{dyadtrim}
+Take distinct vertices $X,Y$ and positive integers $n,k$.
+Suppose every $mk$-fold coloring on $mn$ symbols gives overlap
+$mx$ on $X,Y$, for all positive integers $m$. In every fractional
+coloring of weight $n/k$ the joint mass is $x/k$. If $x>0$,
+both coverages are one. If a coloring of this weight exists
+and any vertex has coverage one throughout the slice of this
+weight, then $\cf(G)=n/k$.
+\end{lem}
+\begin{proof}
+Each extremum of a coverage or a joint mass on a nonempty slice
+occurs at a rational coloring, by compactness and rationality of
+the polytope. Multiply such a coloring by a common denominator
+$mk$. Its lists have at least $mk$ symbols each. Every choice of
+trimmings to size $mk$ gives the same overlap $mx$. When $x=0$,
+any common symbol could have been retained in both trimmings.
+When $x>0$, fix one trimmed list. If the other original list has
+surplus, it has a symbol outside the fixed list. Trim without
+that symbol, then exchange a common symbol for it. This changes
+the overlap, a contradiction. Thus both lists were tight. The
+extrema give the real assertions. Finally one could raise a
+cheaper coloring to the specified weight by adding mass to
+the singleton of the given vertex, violating tightness.
+\end{proof}
+
+\subsection{Four operations on lower bounds}
+
+Use the parameters of Theorem~\ref{dyad} and put
+\[
+ s=(3q-p)2^u,\qquad r=(3p-8q)2^u,\qquad a=4s,\qquad e=4r.
+\]
+We have $s\ge1$, $44r\le s$, and $\gcd(s,r)=2^u$ since
+$3s+r=q2^u$ and $8s+3r=p2^u$. Thus $k=3a+e$ and $n=8a+3e$
+as in~\eqref{halfnorm}.
+
+A graph with two terminals \emph{represents} $x$ if, at every
+positive multiple $mk,mn$ of the fold and palette size, its
+terminal overlap is at least $mx$ and every prescribed pair
+with overlap $mx$ extends. We charge just the vertices other
+than the two terminals. The following table gives costs in
+addition to those of the inputs.
+\[
+\begin{array}{llllr}
+\toprule
+ &\text{inputs}&\text{output}&\text{condition}&\text{cost}\\
+\midrule
+ \text{join}&\text{none}&2a&&4\\
+ \text{shift}&x&x+a&x+a\le k&3\\
+ \text{series}&x,y&x+y-k&x+y\ge k&1\\
+ \text{half}&x&y=(x+a-5e)/2&x\ge a,\ a\le y\le2a-2e&20\\
+\bottomrule
+\end{array}
+\]
+All outputs must be integers. We give the checks at scale one.
+Multiplying the counts throughout by $m$ gives the general case.
+
+The join is Lemma~\ref{halfjoin}. For a shift of $A,B$ add $C$
+adjacent to $B$ and two terminals $P,Q$ each adjacent to both
+$A,C$ (Figure~\ref{dyadfig}). Since $|A\cap C|\le k-x$ and
+\[
+        |A\cap C|+|P\cap Q|\ge4k-n,
+\]
+we obtain $|P\cap Q|\ge x+a$. For equality start with input
+overlap $x$ and choose $C$ outside $B$ containing $A\setminus B$.
+Now $(A\cup C)^c$ has size $2k-x-a$ and can be the union of
+two $k$-sets meeting in $x+a$ places. A permutation matches
+any prescribed output pair.
+
+For series, identify one terminal of each input to form a
+middle vertex. The two required intersections in its list
+overlap in at least $z=x+y-k$ places. Conversely when the
+outer lists meet in $z$ places, take their intersection and
+$x-z,y-z$ exclusive symbols respectively for the middle list.
+
+For the last operation use the block of Lemma~\ref{halfblock}
+with the input at $A,B$. Inequality~\eqref{halfstep} gives the
+lower bound. For equality we sometimes need $x>2a$. In the
+table of that lemma set $v=y-a$, $b=e$, and $z=v+e$.
+Then $z\le a-e$. The lower sum is at most $a$, and the upper
+sum is at least $a+3e+2z=2y-a+5e=x$. The rest of the argument
+there applies unchanged.
+
+\input{dyadfig}
+
+\subsection{Two binary choices in one average}
+
+\begin{lem}[All integer counts]\label{dyadgrid}
+Every integer $x\in[0,k]$ can be represented at cost at most
+$592+360t$.
+\end{lem}
+\begin{proof}
+Shifting $x$ and putting the result in series with the join
+subtracts $e$ at cost eight whenever $e\le x\le2a+e$. Start
+at $2a$, subtract $e$, and halve to obtain $3a/2-3e$.
+Optionally shift, halve, and optionally subtract $e$. With
+$b,c\in\{0,1\}$ the two choices give
+\[
+       T_{bc}=5a/4+b\,a/2-(4+c)e,\qquad L_{bc}=T_{bc}-6e ,
+\]
+where the second expression uses six further subtractions.
+The costs are at most $63$ and $111$ respectively.
+
+Given a previously obtained $X$ between the extreme $L$ values,
+shift both $X$ and a fresh $T_{bc}$ and put them in series.
+The result is $X+T_{bc}-a-e$. Halving gives
+\[
+                            (X+L_{bc})/2.
+\]
+Indeed $a\le X\le2a$, $a+e\le T_{bc}\le2a$, and the mean is
+between $a$ and $2a-2e$, using $44e\le a$. The construction
+uses only one copy of $X$ and at most $90$ additional vertices.
+
+For $W=2^h$ we can therefore obtain every integer of the form
+\begin{equation}\label{dyadbits}
+       X=5s-40r+\frac{2s i-4r j}{W},
+       \qquad i,j\in\{0,\ldots,W\},
+\end{equation}
+at cost at most $111+90h$. When $W=1$ these are the four
+$L$ values. Otherwise write $i=i_0+bW/2$, $j=j_0+cW/2$
+with $0\le i_0,j_0\le W/2$. The predecessor for denominator
+$W/2$ is $2X-L_{bc}$, an integer. This proves the induction.
+
+Choose $W=2^{2t+2}\ge4s^2$. We get every integer in
+$[5s-40r,7s-40r]$. For the right endpoint use $i=W,j=0$.
+Otherwise put $D=X-5s+40r$ and choose $0\le j<s$ with
+\[
+                       s\mid (W/4)D+rj .
+\]
+This is possible since $\gcd(s,r)=2^u$ divides $W/4$.
+Taking $i=2((W/4)D+rj)/s$ gives~\eqref{dyadbits}. We have
+$i\le W$ since $D\le2s-1$ and $4rj\le W$.
+
+Take two numbers in this interval and put them in series.
+Allow a shift on the first input, then on both inputs, then
+on both inputs and the output. With $\ell=0,1,2,3$ shifts
+the four resulting intervals are
+\[
+         [(\ell-\tfrac12)a-21e,(\ell+\tfrac12)a-21e]
+                    \ \cap\ [0,k].
+\]
+Every integer in each interval occurs, since sums of integer
+intervals have no gaps. The input shifts fit, and with three
+shifts the value before the last shift is nonnegative.
+The intervals touch and cover $[0,k]$ by $44e\le a$.
+The total cost is at most $2(111+90(2t+2))+10=592+360t$.
+\end{proof}
+
+\subsection{Closing the two bounds}
+
+\begin{proof}[Proof of Theorem~\ref{dyad}]
+Start with three vertices $X,Y,Z$ and just the edge $YZ$. Put
+representations of $x$ on $XY$ and $k-x$ on $XZ$. Their lower
+bounds at scale $m$ sum to $mk$. Since $Y,Z$ are disjoint,
+both are equalities. To attain them, choose disjoint lists
+$Y,Z$, take $x$ symbols of the first and $k-x$ of the second
+for $X$, and extend on both sides. Lemma~\ref{dyadtrim} fixes
+the two masses at weight $n/k$. At least one is positive, so
+$X$ is tight and the weight is optimal.
+
+We detail the geometry because an arbitrary combination of
+the four operations is needed. Start with a triangle, keeping
+a temporary edge wherever a representation will be inserted.
+Each operation has a drawing with the output terminals at
+the two horizontal extremes, with the segment between them
+free, and with temporary edges for its inputs. See
+Figures~\ref{halffig} and~\ref{dyadfig}. Series uses two sides
+of a triangle. Replace each temporary edge by its drawing
+using the compression argument of Section~\ref{halfsec}.
+The outer segment $XY$ can be restored. The same insertion
+works with bags of size at most four. Attach the output bag
+at a bag containing the temporary edge. Use the bags from
+Section~\ref{halfsec} for a join or a block, $P,Q,A,C$ and
+$A,B,C$ for a shift, and a single bag of three for series.
+
+Completing each operation by its output edge, with all input
+edges present, gives a $2$-connected graph. For the block
+this holds even without the extra edges. For the shift the
+cycle $P,A,Q,C$ has the path $A,B,C$ added. Replacing an edge
+by such a graph with its output edge removed preserves
+$2$-connectivity. If an endpoint is deleted, both surviving
+parts are connected at the other endpoint. If a different
+vertex is deleted, the untouched part still connects the
+ends, and each component of the affected part reaches an end.
+Here we use that a $2$-connected graph stays connected on
+deleting one edge.
+
+Each terminal contributes at most five neighbors. A series
+identification therefore gives degree at most ten, and the
+input vertices of a shift or a block also have at most ten
+neighbors after insertion. To limit the degree of $X$,
+whenever a requested bound $y$ on either side is at least $a$,
+first represent $y-a$ and end with a shift. This adds at most
+three vertices and gives only two neighbors of $X$ on that side.
+At least one side qualifies. Thus $X$ has degree at most seven,
+and $Y,Z$ at most six.
+
+So far we have used at most $3+2(595+360t)$ vertices.
+Use the remaining vertices, at least three, in the interior
+of a path from $X$ to $Y$ beside the free segment. This
+preserves the degree bound even with $XY$ added. The bags
+for a path and the same insertion argument work in either
+setting. In particular the path imposes no condition, since
+twice the spare count $(2a+e)$ is at least $k$. Finally
+$5/2<\cf(G)<3$ excludes width two by the walk test, also
+excluding it for the supergraph.
+\end{proof}
+
+\begin{cor}[Cost of each rational overlap]\label{dyadcost}
+At any fixed treewidth bound at least three, the minimum order
+forcing a reduced overlap $j/d\in[0,1]$ on distinct marks is
+$\Theta(1+\log d)$, uniformly in the fraction. Under all the
+graph restrictions of Theorem~\ref{dyad}, every order
+$N\ge6956+720\lceil\log_2 d\rceil$ works.
+\end{cor}
+\begin{proof}
+The lower bound is Lemma~\ref{dyadtree}. Take
+$p=1080d+1$, $q=405d$, $u=0$, and $x=4\cdot405j$.
+Since $3p-8q=3$ and $3\nmid p$, the price is reduced. It equals
+$8/3+1/(405d)$, and $3q-p=135d-1\le2^8d$.
+\end{proof}
+
+\begin{cor}[Exponential period at a fixed price]\label{dyadperiod}
+If $\gcd(x,k)=1$ in Theorem~\ref{dyad}, the tight folds are
+exactly the multiples of $k$, and the least positive eventual
+shift of $\chi_s$ with constant increment is $k$.
+At price $8/3$, on every order $N\ge1196+720u$, one can
+prescribe both the first tight fold and the least such shift
+to be $12\cdot2^u$. At any fixed width bound at least three
+the two maxima at this price are $\exp(\Theta(N))$.
+\end{cor}
+\begin{proof}
+A tight fold $s$ normalizes to an optimal coloring, so its
+intersection count is $sx/k$, an integer. Conversely fold $k$
+works, hence so do its multiples. Apply Theorem~\ref{period}
+to their gcd. Take $p=8$, $q=3$, $x=1$, and $t=u$. For the
+lower bounds choose $u=\lfloor(N-1196)/720\rfloor$.
+Lemma~\ref{dyadtree} bounds the first tight fold from above
+and thus also the gcd.
+\end{proof}

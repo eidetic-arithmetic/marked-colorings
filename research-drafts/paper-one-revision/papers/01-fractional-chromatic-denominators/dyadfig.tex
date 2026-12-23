@@ -1,0 +1,60 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=.226cm,y=.226cm,baseline=(current bounding box.center)]
+\foreach \j/\u/\v in {P/0/0,Q/12/0,A/6/3,B/6/6,C/6/9}
+  \coordinate (\j) at (\u,\v);
+\draw[ink,line width=.75pt] (P)--(A)--(Q)--(C)--cycle (B)--(C);
+\draw[ink!65,densely dashed,thick] (A)--(B);
+\foreach \j in {P,Q,A,B} \filldraw[fill=white,draw=ink,thick] (\j) circle (2.05pt);
+\fill[ink] (C) circle (1.6pt);
+\node[left] at (P) {$P$};
+\node[right] at (Q) {$Q$};
+\node[below] at (A) {$A$};
+\node[left=1pt] at (B) {$B$};
+\node[above] at (C) {$C$};
+\end{tikzpicture}\hspace{.22cm}%
+\begin{tikzpicture}[x=.023cm,y=.023cm,baseline=(current bounding box.center)]
+\foreach \j/\u/\v in {C/0/0,D/240/0,A/120/80,B/120/160,E/120/240,F/120/40}
+  \coordinate (\j) at (\u,\v);
+\draw[ink,line width=.7pt] (C)--(A)--(D)--(B)--cycle (C)--(E)--(D) (A)--(F);
+\draw[ink!65,densely dashed,thick] (A)--(B);
+\foreach \i/\j in {60/40,180/40,60/80,180/80} \fill[ink] (\i,\j) circle (1.6pt);
+\foreach \i/\j/\x/\y in {B/E/120/200,C/F/60/20,D/F/180/20}{
+   \begin{scope}[shift={(\x,\y)}]
+   \ifnum\y=200
+      \draw[ink,line width=.7pt] (\i)--(-6,0)--(\j)--(6,0)--cycle (-6,0)--(6,0);
+      \foreach \r in {-6,-2,2,6} \fill[ink] (\r,0) circle (.96pt);
+   \else
+      \draw[ink,line width=.7pt] (\i)--(0,-6)--(\j)--(0,6)--cycle (0,-6)--(0,6);
+      \foreach \r in {-6,-2,2,6} \fill[ink] (0,\r) circle (.96pt);
+   \fi
+   \end{scope}
+}
+\foreach \j in {A,B,C,D} \filldraw[fill=white,draw=ink,thick] (\j) circle (2.05pt);
+\foreach \j in {E,F} \fill[ink] (\j) circle (1.7pt);
+\node[left] at (C) {$C$};
+\node[right] at (D) {$D$};
+\node[above] at (E) {$E$};
+\node[below] at (F) {$F$};
+\node[above left=2pt] at (A) {$A$};
+\node[above left=2pt] at (B) {$B$};
+\end{tikzpicture}\hspace{.22cm}%
+\begin{tikzpicture}[x=.232cm,y=.232cm,baseline=(current bounding box.center)]
+\coordinate (X) at (0,0);
+\coordinate (Y) at (12,0);
+\coordinate (Z) at (6,7);
+\draw[ink!65,thick,densely dashed] (Y)--node[above] {$x$} (X)--node[left=2pt] {$k-x$} (Z);
+\draw[ink,line width=.7pt] (Z)--(Y)--(9,-3)--(6,-4)--(3,-3)--(X);
+\foreach \i/\j in {3/-3,6/-4,9/-3} \fill[ink] (\i,\j) circle (1.6pt);
+\foreach \j in {X,Y} \filldraw[fill=white,draw=ink,thick] (\j) circle (2.05pt);
+\fill[ink] (Z) circle (1.6pt);
+\node[left] at (X) {$X$};
+\node[right] at (Y) {$Y$};
+\node[above] at (Z) {$Z$};
+\end{tikzpicture}
+\caption{A shift, the halving block drawn with its output on
+the outside, and the final triangle with a path. Replace each
+dashed segment by the drawing for the indicated input. In
+the triangle the solid edge $YZ$ makes the two lower bounds
+equalities.}\label{dyadfig}
+\end{figure}

@@ -1,0 +1,971 @@
+\section{Introduction}\label{intro}
+How much can one edge change a fractional chromatic number?
+Two vertices may share all their colors in every optimum, yet
+forbidding any shared color may increase the optimum by
+only $\exp(-\Omega(N\log N))$ on $N$ vertices. Since a small
+positive increase from an integer requires a large denominator,
+this also gives examples for the denominator problem.
+The same order of change occurs at a different base, $9/4$,
+even on $2$-connected planar graphs of maximum degree three
+and girth at least eight (Theorem~\ref{subcubic}). Moving
+the base closer to two permits any prescribed lower bound on
+the girth (Theorem~\ref{ladder}). Outside the plane we can
+attain the full exponent with bounded degree and logarithmic
+girth (Theorem~\ref{radix}). We can even isolate a single
+superexponentially late fold as the only place where an edge
+increases the minimum palette size (Theorem~\ref{solo}).
+In fact we can prescribe the fold and require a whole matching
+to trigger the change. A parity condition then excludes half
+the corners of a cube of intersection counts, while leaving
+every proper projection full (Theorems~\ref{parity} and~\ref{parityone}).
+
+The key is to prescribe what colors do at a few marked vertices.
+At weight three a triangle partitions the color classes into three
+parts of unit mass. One part can carry a probability space, and
+the two others can enforce equations between probabilities without
+imposing pointwise equalities. The same construction with $3s$
+named colors computes with integer counts. We develop both versions
+together. They lead to an exact description of which colorings of
+the marks extend, and of the cost of requiring a particular extension.
+
+\subsection{The denominator problem}
+For a finite simple graph $G$ let $\mathcal I(G)$ be its independent sets. A fractional coloring is a vector $\lambda\ge0$ indexed by $\mathcal I(G)$ with $\sum_{I\ni v}\lambda_I\ge1$ at every vertex $v$; its weight is $\sum_I\lambda_I$. The least weight is the fractional chromatic number $\cf(G)$. It is the optimum of a linear program over the independent sets, so it is attained and rational, and the colorings of weight $\cf(G)$ are called optimal; see \cite{SU} for the theory of fractional colorings and \cite{GLS} for its polyhedral setting through the stable-set polytope. Let $\sd(N)$ be the largest reduced denominator of $\cf(G)$ over graphs $G$ on $N$ vertices. Throughout, $\Delta(G)$ is the maximum degree of $G$ and $\lfloor\cdot\rfloor$ the integer part.
+
+Erd\H{o}s asked (see \cite{Bonamy,XZ}) whether $\cf(G)$ always has a denominator at most the number of vertices. Chv\'atal, Garey, and Johnson \cite{CGJ} answered this in the negative with a superpolynomial lower bound on $\sd(N)$. They also proved $\sd(N)\le N^{N/2}$ by Cramer's rule and Hadamard's inequality, and Alon, Tuza, and Voigt \cite{ATV} sharpened the upper bound to $2^{-N}(N+1)^{(N+1)/2}$. The first exponential lower bound is due to Fisher \cite{Denom}, who iterated the Mycielski construction using the formula of Larsen, Propp, and Ullman \cite{LPU}. Bonamy, Hylasov\'a, Kaiser, and Sereni \cite{Bonamy} proved $\limsup_N\sd(N)^{1/N}\ge\sqrt2$, and Xu and Zhu \cite{XZ} improved this to $\limsup_N\sd(N)^{1/N}\ge3^{1/3}$ while lowering the upper bound by a lower-order factor. So far $\log\sd(N)$ was known to lie between a linear function of $N$ and $(\frac12+o(1))N\log N$.
+
+\begin{mainthm}\label{numdenom}
+$\log\sd(N)=\Theta(N\log N)$, and the smallest positive change of $\cf$ caused by adding one edge to a graph on $N$ vertices is $\exp(-\Theta(N\log N))$. Both orders can be attained simultaneously by adding an edge $ab$ to a graph with $\cf=3$, with maximum degree at most four after the edge is added. In the original graph every optimal fractional coloring can be required to give unit mass to classes containing both $a$ and $b$.
+\end{mainthm}
+
+\paragraph{Constants.} The upper bound $\log\sd(N)\le\frac12N\log N$, and with it the lower bound $N^{-N}$ on every positive change, is Hadamard's inequality, as in \cite{CGJ} (Lemma~\ref{rational}); \cite{ATV,XZ} sharpen it by lower-order factors. The lower bound is $\log\sd(N)\ge cN\log N$ for some absolute $c>0$. A conservative explicit value, even with the unit mass requirement, is $1/19{,}200{,}000$ for $N\ge(9{,}600{,}000)^2$ (Section~\ref{assembly}). Theorem~\ref{numdenom} therefore settles the order of $\log\sd(N)$ but not its leading constant, and whether $\log\sd(N)/(N\log N)$ converges remains open. The theorem is purely asymptotic. For practical values of $N$, the earlier exponential constructions give larger lower bounds.
+
+\paragraph{Compulsory events.} The proof rests on controlling which joint frequencies the optimal colorings of a graph are forced to carry. For disjoint vertex sets $A,B$ and a fractional coloring $\lambda$ let
+\[
+  E_{A,B}(\lambda)\;=\sum_{I\cap A\ne\varnothing\ne I\cap B}\lambda_I
+\]
+be the mass of the event that a color class meets both $A$ and $B$. Write $F(G)$ for the set of optimal fractional colorings, which is a polytope, the optimal face of the linear program. Call the event \emph{compulsory} if $E_{A,B}$ is positive on all of $F(G)$. Joining every vertex of $A$ to every vertex of $B$ forbids the event. If it is compulsory, this raises $\cf$ strictly, and by at most the least mass of the event over $F(G)$ (Lemma~\ref{veto}). This suggests a route to large denominators. Force an event of tiny positive mass on the entire optimal face, then forbid it with an edge. The veto changes the optimal value, so its denominator must be large. There is a second route. We can prescribe the mass in advance, even at one, and supply a coloring of almost the same weight that avoids the event altogether. These two ways of making a small change are separated in Theorems~\ref{scale} and~\ref{strongforcing}.
+
+\begin{customthm}{A$'$}[Exact forcing]\label{scale}
+For $q\ge1$ put $D(q)=1+\log(q+1)/\log(2+\log(q+1))$. For every reduced fraction $p/q\in[0,1]$, there is a connected graph $G$ on $O(D(q))$ vertices with $\cf(G)=3$, every vertex on a triangle, and two distinct degree-two vertices $a,b$ such that
+\begin{enumerate}
+\item[(a)] every optimal fractional coloring has $E_{\{a\},\{b\}}=p/q$,
+\item[(b)] an integral optimal coloring exists at scale $s$ exactly when $q$ divides $s$, and
+\item[(c)] $G$ and $G+ab$ have maximum degree at most four.
+\end{enumerate}
+For $p>0$, the pair $ab$ is a non-edge of $G$, $3<\cf(G+ab)\le3+p/q$, and every positive denominator $d$ of $\cf(G+ab)$ satisfies $pd\ge q$. The size order $D(q)$ is necessary for (a) alone, even without restrictions on the graph.
+\end{customthm}
+
+\paragraph{The first optimal fold.}
+An \emph{$s$-fold coloring} assigns each vertex exactly $s$ symbols from a common palette, with disjoint sets at adjacent vertices. For any graph, write $q_*(G)$ for the least positive integer $s$ for which an $s$-fold coloring uses exactly $s\cf(G)$ symbols. Even with no marks prescribed, the minimum number of vertices needed to achieve $q_*(G)=q$ has order $D(q)$ as $q$ grows. Indeed, for any $N$-vertex graph, clear the common denominator $d$ of an optimal coloring from Lemma~\ref{rational}. This gives a $d$-fold coloring after trimming any excess coverage. Thus $q_*(G)^2\le d^2\le N^N$, which gives the lower bound by the same inversion as in Theorem~\ref{scale}. Conversely the graph for $1/q$ in that theorem achieves $q_*(G)=q$, with exactly the multiples of $q$ optimal. Its fractional chromatic number is the integer three, regardless of $q$.
+
+The increase caused by forbidding a compulsory event can be far smaller than its mass. Write $\chi_s(G)$ for the minimum palette size of an $s$-fold coloring.
+
+\begin{customthm}{A$''$}[Forcing and the cost of an extra symbol]\label{strongforcing}
+For any reduced $p/q\in[0,1]$ and integer $L\ge1$, the conclusions of Theorem~\ref{scale} hold on $O(D(q)+D(L))$ vertices with the following additional property. For $1\le s\le L$ and $0\le z\le s$ the minimum palette of an $s$-fold coloring with exactly $z$ symbols shared by $a$ and $b$ has size
+\[
+                       3s+\mathbf1_{\{qz\ne ps\}}.
+\]
+This order of growth is necessary, even without a degree bound. If $p>0$ then $3<\cf(G+ab)\le3+1/L$. With $L=q$, the same graph satisfies $\chi_s(G)=3s+\mathbf1_{\{q\nmid s\}}$ for \emph{every} $s\ge1$.
+\end{customthm}
+
+Take $p=q=1$. On the entire optimal face, each positive class contains both marks or neither. Yet a single extra symbol suffices to make the marks disjoint at every fold through $L$. The graph has order $O(D(L))$. At $L=10^{100}$, for example, joining this pair raises the fractional chromatic number by at most $10^{-100}$.
+
+\subsection{Counts of random trials}
+To control these masses we represent distributions on Boolean assignments. A \emph{trial system} has a finite set $W$ of \emph{wires}, a list of \emph{triples} of literals $(w,a)\in W\times\{0,1\}$, and a list of \emph{equalities}, pairs of wires. A \emph{trial} is an assignment $\sigma:W\to\{0,1\}$ for which exactly one literal of every triple is true, where $(w,a)$ is true if $\sigma(w)=a$. Literals may repeat within a triple. A probability distribution $\nu$ on trials \emph{satisfies} the system if $\nu(w)=\nu(w')$ for every equality $\{w,w'\}$, where $\nu(w)$ is the probability that $w$ is true. A list of $s$ trials satisfies it if the two wires of every equality are true equally often in the list. For an integer $s\ge1$, call a multiset of $\cf(G)\,s$ independent sets of $G$ covering every vertex at least $s$ times an \emph{integral optimal coloring at scale $s$}.
+
+\begin{mainthm}[Transfer of distributions and lists]\label{mainB}
+For a trial system with $n$ wires, $c$ triples, and any number of equalities there is a connected graph $G$ on at most $27+142n+99c$ vertices with singleton marks $A$ and $B_w$ ($w\in W$), where $A\cap B_w=\varnothing$. Every vertex lies on a triangle and every marked vertex has degree two. Both $G$ and each $G+A\times B_w$ have maximum degree at most four. Write $E_w=E_{A,B_w}$. For each class meeting $A$ read the bit of wire $w$ as one exactly when the class meets $B_w$.
+\begin{enumerate}
+\item[(a)] The laws of the resulting bit vectors under fractional colorings $\lambda$ of weight three are exactly the distributions $\nu$ satisfying the system. In particular $E_w(\lambda)=\nu(w)$. Whenever these sets are nonempty, $\cf(G)=3$.
+\item[(b)] For every $s\ge1$, name the $s$ symbols on $A$ in an $s$-fold coloring with $3s$ symbols. The resulting lists of bit vectors are exactly the lists of $s$ trials satisfying the system. Thus the event counts are exactly the wire counts of those lists.
+\end{enumerate}
+\end{mainthm}
+The same graph works at every scale. In (b), either type of witness certifies $\cf(G)=3$. Since every vertex lies in a triangle, a multiset of $3s$ independent sets with coverage at least $s$ has coverage exactly $s$ everywhere. Even a lattice point in the dilation by $s$ of the marginal image in (a) must pass a second test to occur in (b). It must come from a list of exactly $s$ trials. Equal counts leave the coupling free. Two equally frequent wires can disagree in every trial. Neither the base $3$ nor the degree $4$ can be lowered (Proposition~\ref{sharp}). For fixed $b\ge3$ the same transfer holds with $b$ in place of $3$, a linear size bound depending on $b$, marked degree $b-1$, and maximum degree at most $b-1+\lceil\sqrt b\rceil$. For $b=4$ the bound is five and is best possible.
+
+\paragraph{Probabilistic satisfiability.} A distribution on trials is a probabilistic model in the sense of Nilsson's probabilistic logic \cite{Nilsson}. Deciding whether prescribed probabilities have such a model is probabilistic satisfiability, which Georgakopoulos, Kavvadias, and Papadimitriou \cite{GKP} write as a linear system with one unknown per truth assignment and show to be NP-complete. The realizable probability vectors form Pitowsky's correlation polytopes \cite{Pitowsky}, whose defining inequalities are Boole's ``conditions of possible experience'' \cite{Hailperin}. Theorem~\ref{mainB} represents the sets of attainable probabilities as marked projections of optimal faces, and by~(b) it preserves the attainable counts in both directions. The marked quantity $E_w$ is a joint event of the coloring but a marginal probability, $\nu(w)$, of the trials.
+
+\subsection{Two applications}
+\paragraph{Polytopes as projected optimal faces.} Seen through finitely many marked events, the optimal face of a graph can take the shape of any rational polytope in the unit cube, lattice points included. Only this projection is prescribed; the face itself, with one coordinate per independent set, is not controlled beyond its image.
+
+With marks $A=\{a\}$ and $B_i=\{b_i\}$, write $\kappa_s(z)$ for the minimum palette size when $a$ and $b_i$ must have exactly $z_i$ symbols in common for every $i$. Set $\kappa_s(z)=+\infty$ if this is impossible. A \emph{rounding} of $y\in\mathbb R^m$ chooses $\lfloor y_i\rfloor$ or $\lceil y_i\rceil$ independently in each coordinate.
+
+\begin{mainthm}[Polytopes as projected optimal faces]\label{markuniversal}
+Let $K\in\mathbb Z^{R\times m}$ and $c\in\mathbb Z^R$ define a nonempty polytope $P=\{x\in\mathbb R^m:Kx\le c\}$ contained in $[0,1]^m$. For a row $\rho$ let $L_\rho\ge1$ be the number of binary digits of $\sum_i|K_{\rho i}|+|c_\rho|$ (with one digit for zero), and put $b_\rho=\sum_i\operatorname{popcount}(|K_{\rho i}|)+\operatorname{popcount}(|c_\rho|)$, where $\operatorname{popcount}$ counts the nonzero binary digits of a nonnegative integer. There is a connected graph $G$ with $\cf(G)=3$, every vertex on a triangle, and distinct degree-two singleton marks $A,B_1,\dots,B_m$ such that $\Delta(G)\le4$ and $\Delta(G+A\times B_i)\le4$ for all $i$. Write $E=(E_{A,B_1},\dots,E_{A,B_m})$. Then
+\begin{enumerate}
+\item[(a)] $E(F(G))=P$.
+\item[(b)] For every integer $s\ge1$, the event-count vectors of integral optimal colorings at scale $s$ are exactly the points of $sP\cap\mathbb Z^m$.
+\item[(c)] $G$ has at most $33\bigl(12+6m+5421\sum_\rho(b_\rho+L_\rho)\bigr)$ vertices.
+\item[(d)] For every integer $s\ge1$, every $x\in P$, and every rounding $z$ of $sx$,
+\[
+ \kappa_s(z)=3s+\mathbf 1_{\{z\notin sP\}}.
+\]
+\end{enumerate}
+\end{mainthm}
+
+One graph realizes the lattice points of every dilation, the points counted in Ehrhart theory \cite{Ehrhart,BR}. Part~(d) also determines the price of \emph{leaving} the polytope by rounding. For $P=[\frac13,\frac23]$ at scale $5$, the optimal palette of size $15$ realizes counts $2$ and $3$. Rounding the two endpoints outward gives counts $1$ and $4$, each with minimum palette $16$. In higher dimensions a single extra symbol can pay for arbitrarily many simultaneous changes. For $P=\{(\frac12,\ldots,\frac12)\}$ and $s$ odd, all $2^m$ choices cost exactly $3s+1$.
+
+Representations of this kind are not new. De Loera and Onn \cite{Transport} showed that every rational polytope is polynomial-time representable as a slim three-way transportation polytope, and they call this a universality theorem. Their representation is an isomorphism: the transportation polytope has the facial structure of $P$, so that every linear and integer program becomes a transportation program. They also obtained bitransportation programs whose feasible solutions must have arbitrarily large prescribed denominators. Theorem~\ref{markuniversal} differs in its representing object, the optimal face of the fractional-coloring program of a graph with $\cf=3$ and $\Delta\le4$, and it is weaker in form. The map $E$ is a projection, so many optimal colorings map to each point of $P$ and (a) is neither an affine nor a combinatorial equivalence; and (b) realizes the lattice points of each $sP$ as images of integral optimal colorings, with no bijection between the two. In the language of extended formulations \cite{Yannakakis}, $F(G)$ is an extension of $P$. It lives in one coordinate per independent set and is cut out by exponentially many nonnegativity constraints, however, so Theorem~\ref{markuniversal} says nothing about extension complexity in the usual sense of counting inequalities. We speak of a representation rather than of universality, both because the representation is not an isomorphism and to avoid confusion with Mn\"ev's universality theorem \cite{Mnev}, which concerns the realization spaces of oriented matroids and polytopes.
+
+The integral part has an algebraic form, proved in Section~\ref{semisec}: a monoid of bounded frequency vectors is finitely generated exactly when it is the monoid of marked counts of the integral optimal colorings of a graph with $\cf=3$ and $\Delta\le4$ (Corollary~\ref{semifreq}). A missing lattice point of its cone also costs exactly one extra symbol. With the marks forgotten, we can prescribe any nonzero additive submonoid of $\mathbb N_0$ as the set of folds at which no extra symbol is needed.
+
+\paragraph{Exact forcing.} Theorem~\ref{scale} concerns the one-point polytopes $\{p/q\}$, and Theorem~\ref{numdenom} follows from the case $p=1$. Theorem~\ref{markuniversal} gives a graph for this polytope too, but it gives a size bound of order $\log q$. On $N$ vertices this would yield only $\log\sd(N)=\Omega(N)$, the order already known. Theorem~\ref{scale} saves the factor $\log\log q$, which accounts for the difference between $\Omega(N)$ and $\Omega(N\log N)$. The saving comes from the Walsh matrix $W$ of order $r$, for which $W^2=rI$: two passes through $W$ multiply by $r$, and a trial that reads a single address tests one entry of each row.
+
+\subsection{How much of a coloring is already optimal?}
+
+Suppose an $s$-fold coloring uses just one symbol above the fractional bound. How many of its symbols can we keep, without changing any of their memberships, to obtain a coloring attaining the bound? A \emph{part} of the palette is a subset of symbols whose restriction is a $t$-fold coloring for some common $t\ge0$. A part is \emph{tight} if it has size $t\cf(G)$. The empty part is tight. A nonempty palette with no proper nonempty part is an \emph{atom}.
+
+\begin{mainthm}[Indecomposable palettes]\label{atoms}
+For $N\ge1$ put $H_N=(2^N+1)\lfloor N^{N/2}\rfloor$.
+\begin{enumerate}
+\item[(a)] Every palette of every fold of an $N$-vertex graph splits into parts of size at most $H_N$. If $\cf(G)=a/q$, an $s$-fold coloring on $p$ symbols has a tight part obtained by deleting at most $(qp-as)H_N$ symbols.
+\item[(b)] For every sufficiently large $N$ there is a connected $N$-vertex graph with $\cf=3$, maximum degree at most four, and every vertex on a triangle, for which $Q=q_*(G)$ satisfies $\log(Q-1)=\Omega(N\log N)$. At every fold $1\le s\le Q$, \emph{every} minimum palette is an atom. At each $1\le s<Q$ its size is $3s+1$.
+\end{enumerate}
+\end{mainthm}
+
+Thus at one symbol of excess over $3s$, the largest possible number of symbols that must be deleted to reach a tight part is $\exp(\Theta(N\log N))$. Even on a three-colorable graph, a palette one symbol above the minimum may require deleting every symbol. Take the compulsory pair of mass one in Theorem~\ref{strongforcing} and a coloring making that pair disjoint. Every part retains disjointness.
+
+\paragraph{The last gap.} The minimum palette can first settle into its eventual pattern at a superexponentially late order, even when $\cf=3$ and all sufficiently large orders admit palettes on $3s$ symbols. The largest finite last exception on $N$ vertices is $\exp(\Theta(N\log N))$. Theorems~\ref{period} and~\ref{onset} give a sharp bound on the start of the recurrence and realize equality at degree four.\par
+
+\subsection{An edge invisible at optimum}
+
+Can two graphs with exactly the same optimal face be distinguished by a
+single additional edge? We compare their weight functions on the common
+set of all vertex subsets, with zero on sets that are not independent.
+One can require agreement also on the actual sets of symbols prescribed
+at the two ends of the additional edge, through a long range of folds.
+
+\begin{mainthm}[The first distinguishing palette]\label{delayed}
+For every sufficiently large $N$ there is a connected $N$-vertex graph
+$H$ with two vertex-disjoint nonedges $e,f$ and an integer $k$ with
+$\log(k-1)=\Omega(N\log N)$ having the following properties.
+Every vertex lies in a triangle and $\Delta(H+e+f)\le4$.
+\begin{enumerate}
+\item[(a)] $H$ and $H+e$ have fractional chromatic number three and
+admit ordinary three-colorings. Their full optimal faces coincide.
+At every $s$, their $s$-fold colorings on $3s$ symbols coincide on
+the entire vertex set. The ends of $f$ always receive the same set.
+\item[(b)] For every $s<k$, on every palette, the same pairs of
+prescribed $s$-sets occur at the ends of $f$ in both graphs.
+At $s=k$ the only difference consists of the disjoint pairs on
+$3k+1$ symbols. All occur in $H$ and none in $H+e$.
+\item[(c)] Both $H+f$ and $H+e+f$ have $\chi_s=3s+1$ for $1\le s<k$.
+At $k$ their prices are $3k+1$ and $3k+2$, respectively.
+Writing their fractional chromatic numbers as $3+y$ and $3+x$ in
+this order, we have
+\[
+         0<\tfrac23 x\le y\le\frac{x}{1+x}<x\le\frac1{k-1}.
+\]
+\end{enumerate}
+\end{mainthm}
+Thus the same two graphs that agree on the full optimal face give
+different answers to a single edge test. Both answers have reduced
+denominator at least $k-1$. Section~\ref{finint} gives a matching
+upper bound in logarithmic order for tests of marked sets against
+an arbitrary target graph.
+
+\subsection{Changing the fractional chromatic number}
+
+An integer base leaves open what happens between successive
+integer multiples of a prescribed denominator. The following
+price formula holds at every order on the same graph.
+
+\begin{mainthm}[Prices at a rational slope]\label{rings}
+Let $p,k$ be coprime positive integers with $p>2k$. For every
+nonzero additive submonoid $S\subseteq\mathbb N$ containing zero
+there is a connected graph $L$ of maximum degree at most $15p-1$
+with $\cf(L)=p/k$ and
+\[
+       \chi_s(L)=\left\lceil\frac{ps}{k}\right\rceil+
+         \mathbf1_{\{k\mid s,\ s/k\notin S\}}
+                    \qquad(s\ge0).
+\]
+\end{mainthm}
+
+The conversion from base three takes $3p$ vertices per input
+vertex. It preserves every pairwise intersection of the input sets
+as an intersection of two marked sets, with one common labeling of
+symbols for all pairs (Theorem~\ref{threecircles}).
+
+The spare symbol in this construction has another use. A pair of
+vertices can have a specified overlap in every optimum, yet accept
+\emph{all} overlaps at the least integer price strictly above the
+fractional bound. The resulting one-edge phenomenon holds on both
+sides of three.
+
+\begin{mainthm}[The price of a prescribed overlap]\label{band}
+Fix reduced $p/k>2$. For every reduced $u/v\in[0,1]$ and $L\ge1$
+there is a connected graph $G$ with $\cf(G)=p/k$ and distinct
+nonadjacent vertices $a,b$ such that $\Delta(G+ab)\le30p+1$.
+Every optimum covers each vertex exactly once and gives the event
+$a,b\in I$ mass $u/v$. Put $m_s=\lceil ps/k\rceil$.
+\begin{enumerate}
+\item[(a)] At every fold $s\ge1$,
+$\chi_s(G)=m_s+\mathbf1_{\{k\mid s,\ v\nmid s\}}$.
+\item[(b)] At every $1\le s\le kL$ and $0\le z\le s$, the minimum
+palette with exactly $z$ symbols shared at $a,b$ is
+\[
+                 m_s+\mathbf1_{\{k\mid s,\ vz\ne us\}} .
+\]
+\item[(c)] For $u>0$,
+$0<\cf(G+ab)-p/k\le1/(kL)$ and every denominator of $\cf(G+ab)$
+is at least $L$.
+\end{enumerate}
+The least order is $\Theta_{p,k}(D(v)+D(L))$.
+Every order above a constant times this quantity is possible.
+\end{mainthm}
+
+For example, take $p/k=11/5$, $u/v=5/7$, and $L=7$.
+At fold five all six counts cost twelve. At fold six all seven
+cost fourteen. At fold $35$ only the count $25$ costs $77$,
+and all other counts cost $78$. At every fixed rational base
+above two, a single edge can produce a positive rise of size
+$\exp(-\Theta_{p,k}(N\log N))$ even starting from unit overlap
+(Corollary~\ref{rationalrise}).
+
+\subsection{Planar realizations}
+The conclusions about distributions, integral lists, polytopes,
+monoids, and one extra symbol remain true on plane graphs of maximum
+degree four. A common host with a matching of selectable edges suffices
+for every input graph on a given set of labels. It has optimal order
+of growth even if one asks only which pairs can agree in an ordinary
+three-coloring (Theorems~\ref{board-host} and~\ref{planar-universal}).
+For fractions alone we obtain a different cost. With $O(h)$ vertices,
+one fixed pair of terminals realizes every rational overlap of
+denominator below $2^h$ in the unit interval. The full host has
+bounded pathwidth, and the same drawing accommodates the added
+terminal edge (Theorem~\ref{striphost}).
+
+\input{diagramintro}
+\input{girthintro}
+\input{productintro}
+\input{completionintro}
+\input{acrossintro}
+\input{twointro}
+\input{thetaintr}
+\input{ladderintro}
+\input{excessintro}
+\input{stretchintro}
+\input{spokesintro}
+\input{halfintro}
+\input{dyadintro}
+\input{balanceintro}
+\input{rangeintro}
+\input{coinsintro}
+\input{fanintro}
+\input{canopyintro}
+\input{dialsintro}
+\input{trayintro}
+\input{amplifierintro}
+
+\subsection{Guide to the proofs}\label{guide}
+
+For the denominator bound, start with the veto and determinant
+lemmas in Sections~\ref{tables} and~\ref{ratsec}. The three sectors
+in Section~\ref{sectors} turn probability constraints into graphs.
+The first part of Section~\ref{universal} supplies count arithmetic.
+Section~\ref{forcing} uses it to force one fraction, and
+Section~\ref{assembly} gives the asymptotic bounds, including the
+planar construction.
+
+For integral costs, Sections~\ref{universal}--\ref{periodsec}
+develop rounding, witnesses, and periodicity. Section~\ref{ringsec}
+changes the base. Sections~\ref{sec:board} and~\ref{diagramsec}
+realize simultaneous tests in the plane.
+
+For complete laws, Section~\ref{girthsec} removes short cycles,
+Section~\ref{girthhost} supplies the switches, and
+Section~\ref{products} computes all tight colorings of a product.
+The completion theorem in Section~\ref{completionsec} explains
+how many folds suffice for a test of permanent extension.
+Section~\ref{acrosssec} gives the least spectrum at all prices
+and the sharp joint cost of a prescribed range and a matching
+of tests. Section~\ref{twosec} classifies the maximal spectra
+on two marks and gives the exact cost at treewidth two.
+Section~\ref{thetasec} uses a four-list extension test to
+transfer the planar bound to degree three. Its two-edge gluing
+law removes the need for isolated vertices.
+Section~\ref{laddersec} carries prescribed color sets through
+ladders of alternating rung lengths to obtain arbitrary girth.
+Section~\ref{excesssec} compresses paths and bounds the number
+of spare symbols by the cycle rank and the number of marks.
+Section~\ref{stretchsec} treats all odd subdivisions at once,
+first at integral budgets and then at the fractional optimum.
+Section~\ref{spokesec} separates two colorings at a common
+vertex and compares adjacent lengths to measure the exact
+order of the contribution beyond the girth.
+Section~\ref{halfsec} gives the sharp treewidth threshold by
+iterating a four-list inequality. Section~\ref{ampsec} attains
+every reduced denominator at base three by doubling the number
+of permitted exchanges. A matching then chooses the denominator
+on a single graph. Section~\ref{dyadsec}
+combines it with a congruence to prescribe both the price
+and the intersection count. Section~\ref{balancesec} places each
+rounding error in one of two lists, allowing exact tests of
+rational intervals on all palettes at a fixed price. Section~\ref{tablehullsec}
+bounds the denominators of extreme observations and gives the
+sharp cost of conversion to width three. Section~\ref{gapsec}
+uses the same local counts to bound the start of the price
+recurrence and shows how to delay it with two hidden intervals.
+Section~\ref{routesec} constructs the entire set of tight folds
+by prescribing the distance along each part of a path.
+Section~\ref{rangesec} uses a common exchange to control
+two running counts, giving the entire intersection table.
+Section~\ref{coinssec} shares operations across a set of
+generators and counts all possible answers at bounded width.
+Section~\ref{fansec} runs the two subtractions of the
+Euclidean algorithm on sets of pairs to obtain the sharp
+cost of an entire table.
+
+Section~\ref{canopysec} charges for girth only at a set of
+shared vertices. Section~\ref{radixsec} uses two halves of
+an address and two Walsh transforms to reach the full exponent
+at logarithmic girth. Section~\ref{solosec} isolates the effect
+of a single edge at exactly one fold. Section~\ref{dialssec}
+allows that fold to be prescribed by storing a digit table
+in a common sample. Section~\ref{traysec} reuses this sample
+at several marks and gives a finite test for freedom with one
+spare symbol. Section~\ref{paritysec} passes from one pair
+to a matching and determines which tight folds can be lost.
+
+\contentsgroup{Colorings, arithmetic, and optimal faces}
+\section{Clique tables and the veto lemma}\label{tables}
+
+\begin{lem}[Veto]\label{veto}
+Let $A,B$ be disjoint vertex sets of $G$, and let $G'$ be $G$ with every vertex of $A$ joined to every vertex of $B$.
+\begin{enumerate}
+\item[(a)] For every fractional coloring $\lambda$ of $G$, $\cf(G')\le\sum_I\lambda_I+E_{A,B}(\lambda)$.
+\item[(b)] If $E_{A,B}(\lambda)>0$ for every optimal coloring $\lambda$ of $G$, then $\cf(G')>\cf(G)$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) Replace each independent set $I$ that meets both $A$ and $B$ by the two sets $I\cap B$ and $I\setminus B$, each with weight $\lambda_I$. Both are independent in $G'$, coverage is preserved, and the weight grows by exactly $E_{A,B}(\lambda)$. (b) Every fractional coloring of $G'$ is one of $G$, so $\cf(G')\ge\cf(G)$. As for every graph, the optimum of $G'$ is attained. If $\cf(G')=\cf(G)$, an optimal coloring of $G'$ would be an optimal coloring of $G$ with event mass $0$, since no independent set of $G'$ meets both $A$ and $B$.
+\end{proof}
+
+\begin{lem}[One edge at a time]\label{oneedge}
+If $G\le G'$ on the same vertex set and $\cf(G)\le\theta<\cf(G')$, then some $H$ with $G\le H$ and some non-edge $e$ of $H$ with $H+e\le G'$ satisfy $\cf(H)\le\theta<\cf(H+e)$.
+\end{lem}
+\begin{proof}
+Add the missing edges of $G'$ to $G$ one at a time and stop at the first graph whose value exceeds $\theta$.
+\end{proof}
+
+The upper bound in Lemma~\ref{veto}(a) can be strict. In the six-vertex path, partitioned into its three disjoint edges, mark vertices $1$ and $5$. At weight $2$ the ends of each edge use complementary sets of colors, so vertices $1$ and $5$ always agree, and the least event mass is $1$. Adding the edge $15$ gives a five-cycle with a pendant vertex, whose fractional chromatic number is $5/2<2+1$.
+
+\begin{dfn}\label{tabledef}
+A \emph{table system} with tables of size $b\ge1$ consists of a finite nonempty set $T$ of tables and a graph on the entries $T\times\{1,\dots,b\}$ in which each table is a clique. A \emph{selection} picks one entry from each table, and it is \emph{consistent} if its entries are pairwise non-adjacent. A probability distribution $\mu$ on consistent selections is \emph{balanced} if every entry is selected with probability exactly $1/b$.
+\end{dfn}
+
+\begin{lem}\label{tablelemma}
+Let $G$ be the graph of a nonempty table system with tables of size $b\ge1$. Then $\cf(G)\ge b$. The fractional colorings of weight $b$ are exactly the vectors $b\mu$ for balanced distributions $\mu$, viewed as weights on the independent sets formed by consistent selections. In particular $\cf(G)=b$ if and only if a balanced distribution exists, and then $E_{A,B}(b\mu)=b\,\mu(\text{the selection meets }A\text{ and }B)$.
+\end{lem}
+\begin{proof}
+For a table $t$ and a fractional coloring $\lambda$, $b\le\sum_{v\in t}\sum_{I\ni v}\lambda_I=\sum_I\lambda_I|I\cap t|\le\sum_I\lambda_I$, since an independent set meets a clique at most once. At weight $b$ equality holds throughout: every independent set of positive weight meets every table, so it is a consistent selection, and every vertex is covered exactly once. Thus $\lambda/b$ is a balanced distribution. Conversely $b\mu$ covers each entry exactly once and has weight $b$.
+\end{proof}
+
+Conflicts between tables are easier to describe through labels. In a \emph{labeled} table system each entry $(t,i)$ carries a label $\ell(t,i)$ in a finite set $\Lambda$, and two entries of different tables $t\ne t'$ are adjacent exactly when a given relation $\mathrm{bad}(t,\alpha,t',\alpha')$ holds between their tables and labels. Let $\mathrm{mult}_t(\alpha)$ be the number of entries of $t$ with label $\alpha$. A \emph{label assignment} is a map $\psi:T\to\Lambda$; it is consistent if no two of its values are bad. A distribution $\eta$ on consistent label assignments is \emph{feasible} if $\eta(\psi(t)=\alpha)=\mathrm{mult}_t(\alpha)/b$ for every $t$ and $\alpha$.
+
+\begin{lem}\label{labellemma}
+Balanced distributions push forward to feasible distributions, and every feasible distribution is the push-forward of a balanced one. If $A$ consists of the entries of a table $t_A$ with labels in $S_A$, and similarly for $B$, then $\mu(\text{meets }A\text{ and }B)=\eta\bigl(\psi(t_A)\in S_A,\ \psi(t_B)\in S_B\bigr)$ for $\eta$ the push-forward of $\mu$.
+\end{lem}
+\begin{proof}
+The push-forward of a consistent selection is consistent, and its one-table marginals are the label multiplicities divided by $b$. Conversely, given $\eta$, choose a label assignment from $\eta$ and then, independently for every table, an entry uniformly among the entries carrying the chosen label. Every entry is selected with probability $(\mathrm{mult}_t(\alpha)/b)\cdot(1/\mathrm{mult}_t(\alpha))=1/b$. Marked events depend only on labels.
+\end{proof}
+
+\section{A denominator bound}\label{ratsec}
+The following bound is that of \cite{CGJ}; \cite{ATV,XZ} improve it by lower-order factors. It is an instance of the standard bounds on the sizes of vertices of rational polyhedra and of optimal values of rational linear programs \cite[Ch.~10]{Schrijver}: an optimal basic solution solves a nonsingular square subsystem, so Cramer's rule bounds its denominators by a subdeterminant of the constraint matrix. What is specific to fractional colorings is that this subsystem is a $0/1$ matrix of order at most $N$, so Hadamard's inequality bounds the determinant by $N^{N/2}$. We give the short self-contained proof that is verified formally.
+
+Both uses of linear programming in this paper rest on one step.
+
+\begin{lem}[Ratio test]\label{ratiotest}
+Let $a_\rho+\tau b_\rho$, for $\rho$ in a finite set, be affine functions of $\tau\in\mathbb R$ with $a_\rho\ge0$, call $\rho$ \emph{tight} if $a_\rho=0$, and suppose that $b_\rho=0$ for every tight $\rho$ and $b_\rho<0$ for some $\rho$. Then there is $\tau^*>0$ with $a_\rho+\tau^*b_\rho\ge0$ for all $\rho$ such that strictly fewer functions are nonzero at $\tau^*$ than at $0$.
+\end{lem}
+\begin{proof}
+Take $\tau^*=\min\{a_\rho/(-b_\rho):b_\rho<0\}$, attained at some $\rho_0$. Then $a_{\rho_0}>0$, since $\rho_0$ is not tight, so $\tau^*>0$. Functions with $b_\rho\ge0$ stay nonnegative, the others by the choice of $\tau^*$. Tight functions stay zero because $b_\rho=0$, and $\rho_0$ becomes zero.
+\end{proof}
+
+\begin{lem}\label{rational}
+For every graph $G$ on $N$ vertices, $\cf(G)=p/q$ with integers $p$ and $1\le q\le N^{N/2}$.
+\end{lem}
+\begin{proof}
+Fractional colorings may be taken as weights on all vertex subsets, vanishing off independent sets. Among optimal colorings choose $\lambda$ minimizing $\Phi(\lambda)=|\mathrm{supp}\,\lambda|+|\{v:\sum_{I\ni v}\lambda_I>1\}|$. Call a vertex tight if its coverage is $1$.
+
+We claim that the indicator vectors of the sets in the support, restricted to the tight vertices, are linearly independent. Otherwise there is a nonzero $d$ supported on $\mathrm{supp}\,\lambda$ with $\sum_{I\ni v}d_I=0$ at every tight $v$; replacing $d$ by $-d$ if necessary, $\sum_Id_I\le0$. Then $d$ has a negative coordinate, since otherwise $\sum_Id_I>0$. Apply Lemma~\ref{ratiotest} to the functions $\lambda_I+\tau d_I$ and $\sum_{I\ni v}(\lambda_I+\tau d_I)-1$. Their tight members are the weights outside the support and the tight vertices, on which $d$ vanishes, and $\Phi(\lambda)$ is the number of members that are not tight. So $\lambda+\tau^*d$ is a fractional coloring, its weight is at most that of $\lambda$, so it is optimal, and it has smaller $\Phi$, a contradiction.
+
+So the support has $k\le N$ elements and some $k$ tight vertices give a nonsingular $k\times k$ matrix $M$ with entries in $\{0,1\}$ and $M\lambda_{\mathrm{supp}}=\mathbf 1$. From $\operatorname{adj}(M)M=\det(M)I$ we get $\det(M)\,\lambda_{\mathrm{supp}}=\operatorname{adj}(M)\mathbf 1\in\mathbb Z^k$. Hence $\cf(G)=p/|\det M|$ with $p\in\mathbb Z$. By Hadamard's inequality $|\det M|\le\prod_i\|M_i\|_2$, and every row of $M$ has norm at most $\sqrt k$, so $|\det M|\le k^{k/2}\le N^{N/2}$.
+\end{proof}
+The potential $\Phi$ replaces the usual small-perturbation argument: a single step of the ratio test lowers it, whether a weight vanishes or a constraint becomes tight. The same step, applied to the rows of a polytope, gives its rational points in the proof of Theorem~\ref{markuniversal}.
+
+\section{Three sectors}\label{sectors}
+This section proves Theorem~\ref{mainB} in two steps. Proposition~\ref{core} gives a graph with all its properties except the bound on the degree, and Section~\ref{degree} then spreads the edges. First replace the list of equalities by a spanning forest of its equivalence classes. This does not change the feasible distributions or lists of trials, and leaves at most $n-1$ equalities if $n\ge1$ (none if $n=0$).
+
+\begin{prop}[Transfer without a degree bound]\label{core}
+Let a trial system have $n$ wires and $c$ triples. There are a graph $G_0$ on $3+6n+3c$ vertices, a vertex $\alpha$, and a vertex $\beta_w\ne\alpha$ for every wire $w$ such that parts (a) and (b) of Theorem~\ref{mainB} hold for $G_0$, with $\{\alpha\}$ in place of $A$ and $\{\beta_w\}$ in place of $B_w$.
+\end{prop}
+
+\subsection{The construction}
+The graph is a table system with tables of size $3$. One table, the \emph{anchor}, divides the colorings into three sectors of equal mass. Balance forces each wire to be true equally often in all three sectors, so different constraints can be imposed in different sectors.
+
+\paragraph{The tables.} The entries of a table are numbered by $\mathbb Z/3$, and the \emph{value} of a table under a selection is the index of its selected entry. The tables are the anchor $R$, two \emph{rows} $X_x^0$ and $X_x^1$ for every wire $x$, and a \emph{selector} $S_\tau$ for every triple $\tau$. We will arrange that in the sector $R=r$ a wire with truth value $\xi$ has the row values
+\begin{equation}\label{rows}
+ X_x^0=r+\xi,\qquad X_x^1=r+1-\xi .
+\end{equation}
+So $X_x^a=r$ if $\xi=a$, and $X_x^a=r+1$ otherwise. The conflicts are as follows. Conflicts between two entries of one table are omitted, since these are adjacent anyway.
+\begin{enumerate}
+\item[(i)] $R=r$ conflicts with $X_x^a=r+2$, for all $r$, $x$ and $a$.
+\item[(ii)] $X_x^0$ and $X_x^1$ conflict on equal values.
+\item[(iii)] For a triple with literals $(w_0,a_0),(w_1,a_1),(w_2,a_2)$ and $i\ne j$, $X_{w_i}^{a_i}=0$ conflicts with $X_{w_j}^{1-a_j}=1$.
+\item[(iv)] For the same triple $\tau$ and every $j$, $S_\tau=j$ conflicts with $X_{w_j}^{1-a_j}=0$.
+\item[(v)] Choose one representative in each connected component of the graph of equalities. Write $u(w)$ for the representative of $w$. For each $w$ and $a\in\{0,1\}$ let $X_w^a=1$ conflict with $X_{u(w)}^a=2$.
+\end{enumerate}
+The marks are the entry $\alpha=(R,0)$ and, for a wire $w$, the entry $\beta_w=(X_w^0,1)$. There are $1+2n+c$ tables, hence $3+6n+3c$ vertices.
+
+\paragraph{Tests in one sector.} Conflicts (i) and (ii) hold exactly when the rows have the form \eqref{rows}: the two rows of $x$ avoid $r+2$ and differ, so they are $r$ and $r+1$ in one of the two orders. Now fix a sector $t$ and two literals $(x,a)$ and $(y,b)$, and consider a conflict between $X_x^a=t$ and $X_y^{1-b}=t+1$. By \eqref{rows} the first value occurs only in the sectors $t$ and $t-1$, and the second only in the sectors $t+1$ and $t$. So the conflict has an effect only in sector $t$, where $X_x^a=t$ means that $(x,a)$ is true and $X_y^{1-b}=t+1$ means that $(y,b)$ is true:
+\begin{equation}\label{forbid}
+ \text{the conflict forbids exactly that $r=t$ and both literals are true.}
+\end{equation}
+If the two entries lie in one table, then $x=y$ and $a=1-b$, and the two literals are never both true. Conflicts (iii) are of this kind with $t=0$. Conflicts (v) are of this kind with $t=1$ for the literals $(w,a),(w',1-a)$. Thus (v) says that the wires in each equality class agree in sector $1$.
+
+\begin{proof}[Proof of Proposition~\ref{core}]
+By Lemma~\ref{tablelemma} the fractional colorings of weight $3$ are the vectors $3\mu$ for balanced distributions $\mu$ on consistent selections, and $E_w(3\mu)=3\,\mu(R=0,\ X_w^0=1)$. By \eqref{rows} this event says that $R=0$ and $w$ is true.
+
+\emph{Soundness.} Let $\mu$ be balanced. For a wire $x$ let $\mu_r(x)$ be the probability that $R=r$ and $x$ is true. By \eqref{rows}, $X_x^0=r$ holds if $R=r$ and $x$ is false, or if $R=r-1$ and $x$ is true. Both $R=r$ and $X_x^0=r$ have probability $\frac13$, so
+\[
+ \tfrac13=\bigl(\tfrac13-\mu_r(x)\bigr)+\mu_{r-1}(x).
+\]
+Hence $\mu_0(x)=\mu_1(x)=\mu_2(x)$. In sector $1$, conflicts (v) rule out both disagreements of $w$ with $u(w)$ by~\eqref{forbid}. For an equality $\{w,w'\}$ we have $u(w)=u(w')$, so
+\[
+ \mu_0(w)=\mu_1(w)=\mu_1(w')=\mu_0(w').
+\]
+Let $\nu$ be the distribution of the truth values of the wires conditioned on $R=0$. Then $\nu(w)=3\mu_0(w)=E_w(3\mu)$, and $\nu$ respects every equality. It remains to see that it is carried by trials. In sector $0$, conflicts (iii) forbid two true literals in a triple. If $S_\tau=j$, conflict (iv) excludes $X_{w_j}^{1-a_j}=0$, which by \eqref{rows} would mean that the $j$-th literal is false. So the $j$-th literal is true, and exactly one literal is true.
+
+\emph{Completeness.} Let trials $\sigma_o$ with weights $p_o\ge0$ of total $\omega$ be given, in which the wires of every equality have equal weight. Since all wires in a component have the same true weight, we can use the following coupling. Repeat every trial in each of the three sectors $r$, with the same weight. Give wire $w$ the value $\sigma_o(w)$ in sectors $0$ and $2$, and the value $\sigma_o(u(w))$ in sector $1$. Define the rows by \eqref{rows}, and put $S_\tau=j+r$ where $j$ is the index of the true literal of $\tau$ in the original trial $\sigma_o$. The middle sector need not itself satisfy the triples: neither conflict family (iii) nor (iv) has any effect there.
+
+These selections are consistent. This is clear for (i) and (ii), and for (iii) and (v) it follows from \eqref{forbid}. For (iv), suppose that $S_\tau=i$ and $X_{w_i}^{1-a_i}=0$. The row value lies in $\{r,r+1\}$, so $r\ne1$. If $r=0$, then $i=j$ is the index of the true literal, and \eqref{rows} gives the row value $1$. If $r=2$, then $i=j+2\ne j$, so the $i$-th literal is false and \eqref{rows} gives the row value $2$. Both contradict the value $0$.
+
+Every entry of every table receives total weight $\omega$. For the anchor, selectors, and rows this would hold trial by trial if the original truth values were used in every sector, because the values would run through $\mathbb Z/3$. Replacing $w$ by $u(w)$ in sector $1$ leaves the total weight at each row entry unchanged, since their total true weights agree by transitivity of the given equalities. The event $R=0$, $X_w^0=1$ has the total weight of the trials in which $w$ is true.
+
+With $p_o=\nu(o)/3$ for a distribution $\nu$ satisfying the system, this is a balanced distribution, and $E_w=\nu(w)$. This proves (a), since $\cf(G)\ge3$ always and $\cf(G)=3$ as soon as a balanced distribution exists. With $p_o=1$ for a list of $s$ trials, it is a list of $3s$ consistent selections that contains every entry exactly $s$ times, that is, an integral optimal coloring at scale $s$.
+
+For the reverse implication, count copies of supported independent sets with multiplicity. Saturation of the anchor leaves exactly $s$ copies in sector zero. The soundness proof reads a trial from each one. The equations $\mu_0(w)=\mu_1(w)=\mu_2(w)$, multiplied by $3s$, give the required equalities of integer counts. The event at $w$ counts exactly the retained copies with $w$ true.
+\end{proof}
+
+\subsection{Bounded degree}\label{degree}
+\input{degree}
+
+\begin{proof}[Proof of Theorem~\ref{mainB}]
+Combine Proposition~\ref{core} with Lemma~\ref{spread}, choosing the first endpoint root for each singleton mark. The two endpoint roots of a chain have identical indicators on all supported weight-three independent sets, so using both instead would give the same events, and even the complete join of two endpoint pairs would preserve the degree bound. Every row has an edge to the anchor triangle, and every selector triangle has an edge to a row. Each chain is connected, each of its vertices lies on a triangle since the old degrees are positive, and every old edge connects its two chains.
+\end{proof}
+
+To see explicitly why the entire law survives, take any real function $k$ of the $n$ bits. On independent sets use the value zero off the anchor and $k$ of the displayed bits on the anchor. The sum of this function against a weight-three coloring equals $\mathbb E_\nu k$. Indeed the anchor classes are precisely the selections with $R=0$, of total weight one, and each reads its own assignment by \eqref{rows}. The reverse construction places one such selection over each trial with its original mass. The first roots retain the indicators of all these entries simultaneously. Taking indicators of individual assignments recovers the law. With integer multiplicities the same argument labels the $s$ copies at the anchor, in any order.
+
+\subsection{The constants are sharp}
+\paragraph{The smallest forced half.} Take wires $x,y,f$, the triples $(x,y,f)$ and $(f,f,\lnot f)$, and the equality $\{x,y\}$. The second triple makes $f$ false, so the first says that exactly one of $x,y$ is true. They are true equally often, so $\nu(x)=\frac12$ for every distribution satisfying the system. Proposition~\ref{core} gives a graph on $27$ vertices with $\cf=3$ in which every optimal coloring has $E_x=\frac12$. The two wires are equally frequent although they disagree in every trial.
+
+\begin{prop}[Least base and degree]\label{sharp}
+Let $b$ be an integer and $G$ a graph with $\cf(G)=b$, and let $A,B$ be vertex sets with $E_{A,B}(\lambda)=\frac12$ for every optimal coloring $\lambda$. Then $b\ge3$ and $\Delta(G)>b$. In particular $\Delta(G)\ge4$. The pairs $(b,\Delta)=(3,4)$ and $(4,5)$ both occur with singleton marks, even with the degree bound imposed after joining them.
+\end{prop}
+\begin{proof}
+Apply the degree-bounded transfer to the example above. The degree bounds are four and $4-1+\lceil\sqrt4\rceil=5$, respectively. The lower bound below makes both equalities exact. For the rest it is enough to show that, if $b\le2$ or $\Delta(G)\le b$, then $G$ has a proper $b$-coloring. Its color classes form an optimal coloring in which every event mass is an integer, a contradiction.
+
+If $b\le1$, then $G$ has no edges and the claim is clear. Let $b=2$, let $\lambda$ have weight $2$, and let $uv$ be an edge. The sets containing $u$ and those containing $v$ are different and have weight at least $1$ each, so every set of positive weight contains $u$ or $v$. Hence any set $I$ of positive weight contains exactly one end of every edge, and $I$ and its complement are the classes of a proper $2$-coloring. Finally let $b\ge3$ and $\Delta(G)\le b$. A clique on $b+1$ vertices would give $\cf(G)\ge b+1$, so Brooks' theorem \cite{Brooks} gives a proper $b$-coloring.
+\end{proof}
+
+\paragraph{A complexity consequence.}\label{complexity}
+Even for connected graphs of maximum degree at most four in which every vertex lies on a triangle, deciding $\cf(G)\le3$ (equivalently, $\cf(G)=3$) is NP-complete. More strongly, it is NP-hard to distinguish $\chi(G)=3$ from $\cf(G)>3$, where $\chi$ is the ordinary chromatic number. To see this, take a one-in-three satisfiability instance, which is NP-complete by Schaefer \cite{Schaefer}, as a trial system with no frequency equalities. The graph of Theorem~\ref{mainB} has linear size and can be constructed in polynomial time by listing the tables, conflicts, and incidence chains. It contains triangles and is connected: each row touches the anchor, each selector touches the rows, and spreading replaces each vertex by a connected chain and retains an edge for each old edge. A satisfying assignment is a list of one trial; part~(b) of the theorem gives three independent sets covering the vertices, hence a proper three-coloring. Conversely, a fractional coloring of weight three gives a distribution on satisfying assignments by part~(a), and thus at least one such assignment. Membership in NP follows from Lemma~\ref{rational}: an optimal coloring has at most $N$ supported sets with a common denominator at most $N^{N/2}$. Its nonnegative numerators are at most three times that denominator in a yes-instance, so the sets and weights form a polynomial-length, polynomial-time verifiable certificate. The degree bound for this decision problem is sharp: for connected graphs of maximum degree at most three Brooks' theorem leaves only $K_4$ with $\cf(G)>3$. This consequence uses no frequency forcing.
+
+\section{Polytopes as projections of optimal faces}\label{universal}
+A \emph{count program} at scale $s$ has variables valued in $[0,s]$ and relations $u=v$, $u+v=w$, $u=s$, and $u=0$. A solution may be real or natural. Theorem~\ref{mainB} realizes count programs almost directly, and we then write a polytope as a count program of linear size.
+
+\begin{lem}[Count programs]\label{progsys}
+For a count program with $v$ variables, $q$ equalities, $a$ additions, and $z$ pins there is a trial system with one wire for every variable such that: (a) if $\nu$ satisfies the system, then $u\mapsto\nu(u)$ is a solution at scale $1$; (b) every natural solution at scale $s$ is the vector of counts of some list of $s$ trials satisfying the system. The graph $G_0$ of Proposition~\ref{core} for this system has $12+6v+21a+3z$ vertices. The degree-four graph has at most $268+142v+525a+99z$ vertices.
+\end{lem}
+\begin{proof}
+Add a wire $f$ with the triple $(f,f,\lnot f)$, which makes it false. An equality of variables is an equality of wires. The pins $u=s$, and $u=0$ are the triples $(u,f,f)$ and $(\lnot u,f,f)$. For an addition $u+v=w$ take three fresh wires $u',v',w'$, equate them with $u,v,w$, and add the triple $(u',v',\lnot w')$. It says that $u'$ and $v'$ are never both true and that $w'$ is true exactly when one of them is. This gives (a), because $\nu(w')=\nu(u')+\nu(v')$.
+
+For (b) let the wire of a variable $u$ be true in the first $u$ of the $s$ trials. In an addition let $u'$ be true in the first $u$ trials, $v'$ in the next $v$, and $w'$ in the first $w=u+v\le s$. All triples and equalities hold. Fresh wires belong to a single addition, so different additions do not constrain each other.
+
+The system has $v+1+3a$ wires, $1+z+a$ triples, and $q+3a$ equalities. Substitution into Proposition~\ref{core} and Theorem~\ref{mainB} gives the two bounds.
+\end{proof}
+
+\begin{lem}[Sums]\label{sums}
+An equality $\sum_{i\le p}u_{f(i)}=\sum_{j\le q}u_{g(j)}$ of two lists of variables is imposed by a count program with $O(pq)$ further variables. It is sound for real solutions, and every natural solution of the equality extends to a natural solution of the program.
+\end{lem}
+\begin{proof}
+Introduce a $p\times q$ array with partial sums along rows and along columns, all as count variables, with the row totals equal to the $u_{f(i)}$ and the column totals equal to the $u_{g(j)}$. Soundness is summation. For completeness, two families of natural numbers with equal sums are the margins of the natural matrix of overlaps of their two decompositions of $\{1,\dots,\sum_iu_{f(i)}\}$ into consecutive blocks. Every entry and partial sum is at most a single $u$, hence at most $s$.
+\end{proof}
+For this section we use Lemma~\ref{sums} for lists of four variables, padding with zeros as needed. Each such equation uses $48$ further variables, $16$ equalities, and $24$ additions.
+
+\paragraph{One inequality.} Consider a single inequality $\sum_iK_ix_i\le c$, keep only the variables with $K_i\ne0$, and write $a^+$ and $a^-$ for the positive and negative parts of an integer $a$. Put $M=\sum_i|K_i|+|c|$, let $L\ge1$ be its number of binary digits, and let $\ell=L+1$ for $M>0$ and $\ell=1$ for $M=0$, so that $2M<2^\ell$. Let $b$ be the total number of ones in the binary expansions of the $|K_i|$ and of $|c|$. At scale $s$ the inequality says that for some $\sigma\ge0$
+\begin{equation}\label{twosides}
+ \sum_iK_i^+x_i+c^-s+\sigma\;=\;\sum_iK_i^-x_i+c^+s .
+\end{equation}
+Each side becomes $\ell$ lists of variables, one for each binary position. A coefficient $a$ times a count $u$ puts $u$ into the list of position $j$ whenever the $j$-th binary digit of $a$ is $1$. The slack $\sigma=\sum_{j<\ell}2^jv_j$ is given by digit variables $v_j$, and puts $v_j$ into the list of position $j$. The two sides together have $b+\ell$ entries.
+
+We add each side one position at a time, starting with the lowest (Figure~\ref{fig:adder}). The list of position $j$ is first extended by the carries from position $j-1$. Its entries are then added two at a time to a running digit $d$, which starts at the last entry if their number is odd and at $0$ if it is even: two entries $x,y$ are replaced by a new running digit $d'$ and a carry $e$ with
+\begin{equation}\label{adder}
+ x+y+d=d'+2e .
+\end{equation}
+The final running digit is the digit $P_j$ of the left side or $P'_j$ of the right side, and the carries pass to position $j+1$. The carries out of the top position are pinned to $0$. A list of $h$ entries uses $\lfloor h/2\rfloor$ adders and passes on as many carries. If a side has $N_0$ entries and uses $h_1$ adders, its lists therefore have $N_0+h_1$ entries in all, or fewer, and $h_1\le\frac12(N_0+h_1)$, so $h_1\le N_0$. Together the two sides use at most $b+\ell$ adders. The order of the additions depends only on the coefficients.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[e/.style={draw,rounded corners=2pt,minimum width=7.5mm,minimum height=6mm,inner sep=2pt,font=\small},a/.style={draw,fill=black!8,minimum width=15mm,minimum height=9mm,font=\small},v/.style={font=\scriptsize,ink},>=stealth]
+\node[font=\small,anchor=east] at (-0.5,2) {position $j$};
+\foreach \x/\i/\b in {0.6/1/1,2.1/2/0,4.1/3/1,5.6/4/1,7.6/5/1}{\node[e] (x\i) at (\x,2) {$x_\i$};\node[v,anchor=south] at (x\i.north) {\b};}
+\node[a] (A) at (1.35,0.3) {adder};
+\node[a] (B) at (4.85,0.3) {adder};
+\draw[->] (x1.south)--(x1.south|-A.north);
+\draw[->] (x2.south)--(x2.south|-A.north);
+\draw[->] (x3.south)--(x3.south|-B.north);
+\draw[->] (x4.south)--(x4.south|-B.north);
+\draw[->] (x5.south)|-node[pos=0.75,above,font=\scriptsize]{digit}(B.east);
+\draw[->] (B.west)--node[above,font=\scriptsize]{digit}node[below,v]{1}(A.east);
+\node[e] (P) at (-1.1,0.3) {$P_j$};
+\draw[->] (A.west)--node[above,font=\scriptsize]{digit}node[below,v]{0}(P.east);
+\node[font=\small,anchor=east] at (-0.5,-1.6) {position $j+1$};
+\node[e] (c1) at (1.35,-1.6) {$e_1$};
+\node[e] (c2) at (4.85,-1.6) {$e_2$};
+\draw[->] (A.south)--node[right,font=\scriptsize]{carry}node[left,v]{1}(c1.north);
+\draw[->] (B.south)--node[right,font=\scriptsize]{carry}node[left,v]{1}(c2.north);
+\node[font=\small] at (7.7,-1.6) {$\cdots$ and its own entries};
+\end{tikzpicture}
+\caption{Adding up a list of five entries at position $j$. The running digit starts at $x_5$. Each adder takes two entries and the running digit, and returns a new running digit and a carry by \eqref{adder}. The last running digit is $P_j$, and the carries join the list of position $j+1$. The small numbers give one trial in which the five entries sum to $4=0+2\cdot2$. In the program every wire carries the number of trials in which its bit is $1$.}\label{fig:adder}
+\end{figure}
+
+
+The two results are compared with signed carries $C_j=C_j^+-C_j^-$, where $C_0^\pm=C_\ell^\pm=0$ and
+\begin{equation}\label{compare}
+ P_j+C^+_j+2C^-_{j+1}=P'_j+C^-_j+2C^+_{j+1}\qquad(0\le j<\ell).
+\end{equation}
+All variables are counts in $[0,s]$. Equations \eqref{adder} and \eqref{compare} equate sums of at most four variables. For several inequalities take one such program for each, sharing only the variables $x_1,\dots,x_m$.
+
+\begin{lem}[The polytope program]\label{binprog}
+Every real solution at scale $s$ satisfies $Kx\le cs$. Every natural $z\in[0,s]^m$ with $Kz\le cs$ extends to a natural solution. The graph $G_0$ for this program has at most $12+6m+5421\sum_\rho(b_\rho+L_\rho)$ vertices.
+\end{lem}
+\begin{proof}
+It is enough to treat one inequality, because the programs of different inequalities share only the coordinates.
+
+\emph{Soundness.} Give an entry of position $j$ the weight $2^j$. By \eqref{adder} an adder at position $j$ leaves the weighted sum of all entries and running digits unchanged, since the carry moves to position $j+1$. The carries out of the top position are zero. So $\sum_j2^jP_j$ is the left side of \eqref{twosides} and $\sum_j2^jP'_j$ is the right side. Multiply \eqref{compare} by $2^j$ and sum over $j$. The signed carries telescope and vanish at both ends, which gives $\sum_j2^jP_j=\sum_j2^jP'_j$. So \eqref{twosides} holds with $\sigma\ge0$.
+
+\emph{Completeness.} We add in each of $s$ trials separately and then count. In trial $t\in\{1,\dots,s\}$ let the term with coefficient $a$ and count $u$ contribute the integer $a$ if $t\le u$ and $0$ otherwise, so that each of its entries is $1$ or $0$. The slack $\sigma$ satisfies $0\le\sigma\le Ms$, so it is a sum of $s$ integers in $[0,M]$, and we let the $t$-th of them, written in binary, give the entries $v_j$ in trial $t$. Every adder then receives three bits, and the new digit and the carry are the two binary digits of their sum. In every trial the weighted sum of a side is at most $2M<2^\ell$, so there is no carry out of the top position, and the final digits are the binary digits of that sum. Let every variable count the trials in which its bit is $1$. Equation~\eqref{adder} then holds, because it holds in every trial.
+
+The numbers $P_j-P'_j$ lie in $[-s,s]$, and $\sum_j2^j(P_j-P'_j)=0$ by \eqref{twosides}. Individual trials can contribute unequal amounts to the two sides, which is why we compare the totals by signed carries. Put $C_j=-\sum_{j\le j'<\ell}2^{j'-j}(P_{j'}-P'_{j'})$. These are integers with $C_0=C_\ell=0$ and $C_j+P_j-P'_j=2C_{j+1}$, and by induction on $j$ this recurrence gives $|C_j|\le s$. Their positive and negative parts solve \eqref{compare}. Lemma~\ref{sums} supplies the remaining variables.
+
+\emph{Size.} For bookkeeping charge a program with $v$ variables, $q$ equalities, $a$ additions, and $z$ pins
+\[
+ 12+6v+6q+39a+3z .
+\]
+By Lemma~\ref{progsys} this dominates the order of $G_0$. Suppose the row has $k$ nonzero coefficients. Each of the at most $b+\ell$ equations~\eqref{adder} and $\ell$ equations~\eqref{compare} incurs a charge of $6\cdot48+6\cdot16+39\cdot24=1320$ for its private variables and relations. Apart from these, count $k$ inputs, two constants, $\ell$ slack digits, at most $2(b+\ell)$ running digits and carries, and $2(\ell+1)$ signed-carry variables. A charge of nine per variable covers all zero pins. Allowing three more for the full pin gives a row bound of
+\[
+  51+9k+1338b+2685\ell\le 5421(b+L),
+\]
+since $k\le b$ and $\ell\le2L$. Summing these bounds and charging $12+6m$ for the shared system gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{markuniversal}(a)--(c)]
+Take the program of Lemma~\ref{binprog}, the trial system of Lemma~\ref{progsys} and the graph $G$ of Theorem~\ref{mainB}, with $B_i=B_{x_i}$. The degree bounds are those of Theorem~\ref{mainB}. Part~(c) follows from Lemmas~\ref{binprog} and~\ref{spread}, since spreading multiplies the order by at most $33$.
+
+\emph{Real soundness.} A coloring of weight $3$ gives a distribution $\nu$ satisfying the system with $E_i=\nu(x_i)$. By Lemma~\ref{progsys}(a) and Lemma~\ref{binprog} at scale $1$, $KE\le c$.
+
+\emph{Integral part.} Let $z\in sP\cap\mathbb Z^m$, so $0\le z\le s$. By Lemmas~\ref{binprog} and~\ref{progsys}(b) there are $s$ trials satisfying the system in which $x_i$ is true $z_i$ times, and Theorem~\ref{mainB}(b) gives an integral coloring at scale $s$ with event counts $z$. Conversely an integral optimal coloring at scale $s$, divided by $s$, has weight $3$, so its event vector lies in $sP$ by real soundness.
+
+\emph{Real completeness.} Every point of a bounded polytope $\{Kx\le c\}$ with integer data is a convex combination of rational points of it. To see this, induct on the number of non-tight rows. If the tight rows span the dual space, the point solves a nonsingular integer system and is rational by the adjugate formula, as in Lemma~\ref{rational}. Otherwise some nonzero direction $z$ is orthogonal to all tight rows. Boundedness gives a row that decreases along $z$, and one along $-z$, so Lemma~\ref{ratiotest}, applied to the slacks in both senses, writes the point as a convex combination of two points of the polytope with fewer non-tight rows. A rational point $z/s$ of $P$ is the image of an integral coloring divided by $s$, and convex combinations of colorings of weight $3$ are colorings of weight $3$ with linear event masses. Since $P$ is nonempty, a coloring of weight $3$ exists, and $\cf(G)=3$.
+
+The coordinate variables are distinct. Spreading puts all marks in distinct chains, each on a triangle. At weight $3s$ every vertex of such a triangle belongs to exactly $s$ classes. Thus a multiset as in (b) gives an $s$-fold coloring with the same marked counts, by trimming surplus occurrences away from the marks. Conversely, the symbol classes of an $s$-fold coloring with $3s$ symbols give just such a multiset. Fewer symbols are impossible by the triangle bound.
+\end{proof}
+
+\subsection{One spare symbol}\label{spare}
+\begin{proof}[Proof of Theorem~\ref{markuniversal}(d)]
+We first give a repair argument for an arbitrary trial system. Suppose $s$ trials satisfy the triples and give wire $w$ a count $N_w$. The equalities may fail. Suppose there is an integer target $T_w$ for each wire, constant on each equality component, with
+\[
+ N_w\le T_w\le\min(s,N_w+d).
+\]
+We will realize all counts $N_w$ with $3s+d$ symbols.
+
+Make the three selections per trial from the proof of Proposition~\ref{core}, changing the middle sector alone. In this sector set $w$ true on the first $T_w$ trials. As before, every selector reads the true literal of its \emph{original} trial and adds the sector index. Thus the selections remain consistent, since only the middle sector checks equalities and it imposes no triple tests.
+
+If the original bits were used throughout, rotation would give each table entry exactly $s$ symbols. For wire $w$ the change moves $\delta_w=T_w-N_w$ occurrences from value $1$ to value $2$ in row zero and from value $2$ to value $1$ in row one. All shortfalls therefore lie in the set
+\[
+ J=\{(X_w^0,1),(X_w^1,2):w\in W\}.
+\]
+This set is independent. It avoids the anchor and selectors, meets each row once, and gives paired rows distinct values. Conflicts of type (iii) require a zero. Those of type (v) join different values in the same row type, whereas the two values in $J$ have opposite row types.
+
+For $1\le j\le d$, give the $j$th spare symbol to both entries of $J$ for every $w$ with $\delta_w\ge j$. The anchor and every marked row entry now have exactly $s$ symbols. Trim surplus symbols from other entries. The joint counts stay at $N_w$ since the anchor uses no spare symbol. Pull back to the degree-four graph by the homomorphism in Lemma~\ref{spread}.
+
+For the polytope, take a coloring over $x$ from part~(a). Read the count program by Lemma~\ref{progsys} and multiply by $s$. We now have a real solution above $sx$. For each variable of value $u$, choose either integer rounding, using the prescribed $z_i$ at the outputs. Set the corresponding wire true on that many initial trials. Every wire representing this variable, including all its private copies, gets target $\lceil u\rceil$. The false wire has target zero. Equalities have equal targets and pins are integral.
+
+For an addition $u+v=w$, give the private input wires disjoint consecutive blocks of lengths $\lfloor u\rfloor$ and $\lceil v\rceil$. Give the output copy their union. Its length
+\[
+ \lfloor u\rfloor+\lceil v\rceil=\lceil w-(u-\lfloor u\rfloor)\rceil
+     \in\{\lfloor w\rfloor,\lceil w\rceil\}
+\]
+is at most $s$, even for $w=s$. Each private triple holds and all counts are at most one below their targets. Apply the repair with $d=1$. Part~(b) decides exactly when the spare symbol is necessary.
+\end{proof}
+
+\subsection{Moving all the counts at once}\label{moving}
+
+\begin{prop}\label{lipschitz}
+On the graphs of Theorem~\ref{markuniversal} and Corollary~\ref{semifreq}, the function $\kappa_s$ is finite on $\{0,\ldots,s\}^m$ and
+\[
+ |\kappa_s(z)-\kappa_s(w)|\le\|z-w\|_\infty.
+\]
+For the corresponding real image $P$, this gives
+\[
+ \kappa_s(z)\le 3s+1+\lfloor\operatorname{dist}_\infty(z,sP)\rfloor .
+\]
+\end{prop}
+\begin{proof}
+The first inequality needs only the geometry of the marks. Distinct chains have disjoint first-root triangles, with no edges between these triangles. In particular the closed neighborhoods of the $b_i$ are disjoint, avoid $a$, and have no edges between them. Start from any $s$-fold coloring and add one unused symbol to the palette.
+
+To reduce a positive count by one, replace a shared symbol at $b_i$ by the unused symbol. To increase a count below $s$ by one, choose a symbol at $a$ missing from $b_i$. Replace it wherever it occurs among the neighbors of $b_i$ by the unused symbol, then give it to $b_i$ in exchange for a symbol absent from $a$. The neighbors being changed form an independent set since they shared the chosen symbol. All operations at distinct marks may therefore use the same new symbol simultaneously.
+
+Iterate, moving each count one step toward its target whenever it differs. This proves finiteness by starting, for instance, with private symbols at every vertex. Starting with a minimum palette and reversing the roles of $z,w$ proves the inequality. Finally round a closest point of $sP$ toward $z$ in each coordinate. Its rounding costs at most $3s+1$ by Theorem~\ref{markuniversal}(d) or Corollary~\ref{semifreq}(b), and the remaining maximum distance is the integer part of the original distance.
+\end{proof}
+
+\section{Monoids of frequencies}\label{semisec}
+\begin{cor}\label{semifreq}
+Let $\mathcal M\subseteq\mathbb N_0\times\mathbb N_0^m$ be a nonzero additive monoid such that $z_i\le s$ for every $(s,z)\in\mathcal M$. Put
+\[
+ P=\operatorname{conv}\{z/s:(s,z)\in\mathcal M,\ s>0\}.
+\]
+Then $\mathcal M$ is finitely generated if and only if there is a graph with the connectivity, triangles, degree bounds, and marks of Theorem~\ref{markuniversal} such that $\cf(G)=3$, $E(F(G))=P$, and for all $s\ge1$,
+\begin{enumerate}
+\item[(a)] $\kappa_s(z)=3s$ if and only if $(s,z)\in\mathcal M$,
+\item[(b)] $\kappa_s(z)=3s+\mathbf1_{\{(s,z)\notin\mathcal M\}}$ for every rounding $z$ of every point of $sP$.
+\end{enumerate}
+In particular, if $D$ is any nonzero additive submonoid of $\mathbb N_0$, a connected graph of maximum degree at most four with every vertex on a triangle and $\cf=3$ has $s$-fold chromatic numbers
+\[
+ \chi_s(G)=3s+\mathbf1_{\{s\notin D\}}\qquad(s\ge1).
+\]
+If $D\ne\mathbb N_0$, the maximum degree must be at least four.
+\end{cor}
+
+Corollary~\ref{semifreq} describes the image of the colorings
+under selected joint events. Different colorings can have the same
+image. Theorem~\ref{laws} retains the full membership pattern on
+the marks, including the number of symbols unused there.
+
+Finitely generated monoids of this kind are affine semigroups in the sense of combinatorial commutative algebra \cite{MS}; for a rational polytope $P\subseteq[0,1]^m$ the pairs $(s,z)$ with $z\in sP\cap\mathbb Z^m$ form one, the \emph{Ehrhart monoid} of $P$. It consists of the lattice points of the cone over $\{1\}\times P$, graded by $s$, and its degree-$s$ part $sP\cap\mathbb Z^m$ is counted by the Ehrhart quasi-polynomial of $P$ \cite{Ehrhart,BR}. Theorem~\ref{markuniversal}(b) realizes the Ehrhart monoid of $P$ directly, at every scale at once. It does not rely on an integer decomposition property \cite{CHHH}, under which, for an integral polytope $P$, every lattice point of $sP$ is a sum of $s$ lattice points of $P$. Ehrhart monoids are saturated: they contain every lattice point of their cone. Corollary~\ref{semifreq} reaches further, to finitely generated monoids that are not saturated, by forgetting some of the marks; the example below is one.
+
+\begin{proof}[Proof of Corollary~\ref{semifreq}]
+If $\mathcal M$ is generated by finitely many $(d_j,u_j)$, the generators with $d_j=0$ are zero, and the others define the polytope of $(x,t)$ with $t\ge0$, $\sum_jd_jt_j=1$ and $x=\sum_ju_jt_j$. It is nonempty and lies in the unit cube, because $x_i=\sum_ju_{ji}t_j\le\sum_jd_jt_j=1$. The projection on $x$ is $P$. Indeed $x$ is a convex combination of $u_j/d_j$ with coefficients $d_jt_j$, all such combinations occur, and every positive-degree slope is such a combination. Apply Theorem~\ref{markuniversal} and keep only the marks of $x$. At scale $s$ the integer points have $t_j\in\mathbb N_0$ with $\sum_jd_jt_j=s$ and $x=\sum_ju_jt_j$, which are exactly the elements of $\mathcal M$ of degree $s$; scale $0$ gives $0$. To obtain (b), lift the point before rounding it and round the auxiliary coordinates arbitrarily. Part~(d) of the theorem gives the upper bound, and (a) decides whether the spare symbol is necessary.
+
+Conversely the vectors $(s,\lambda,\text{slack})$ of natural numbers with $\sum_I\lambda_I=3s$, $\sum_{I\ni v}\lambda_I=s+\text{slack}_v$ and $\lambda_I=0$ off independent sets form a monoid closed under subtracting a smaller member. Such a monoid is generated by its minimal nonzero elements, which form an antichain and are finite by Dickson's lemma \cite{Dickson}. Its image under the linear map $(s,\lambda)\mapsto(s,E(\lambda))$ is $\mathcal M$. In fact the triangle condition forces every slack to vanish.
+
+For $m=0$ the only count vector is the empty vector. Every nonzero additive submonoid $D$ of $\mathbb N_0$ is generated by its least positive member $d$ and the least element in each residue class modulo $d$ that it meets. Apply (b) with $\mathcal M=D$ to get the displayed formula. If $D$ is proper then $1\notin D$, so $\chi_1(G)=4$. A subcubic graph with $\cf=3$ is three-colorable by the argument of Proposition~\ref{sharp}.
+\end{proof}
+
+\paragraph{What survives at higher bases.}
+For every integer $b\ge3$, the same marked monoid and real projection occur at base $b$ on a connected graph of maximum degree at most $b-1+\lceil\sqrt b\rceil$, with every vertex in a $b$-clique. On the rounding cells the formula becomes
+\[
+ \kappa_s(z)=bs+\mathbf1_{\{(s,z)\notin\mathcal M\}}.
+\]
+Indeed, the transfer at the end of Section~\ref{degree} preserves the real and tight integral data. For the upper bound with an extra symbol, extend the old fold by giving each new clique vertex $s$ private symbols, then pull it back under the homomorphism of Lemma~\ref{square}. For the lower bound each $b$-clique uses $bs$ symbols, and equality would give a tight realization. In particular $\chi_s=bs+\mathbf1_{\{s\notin D\}}$ is attainable under these same bounds. For proper $D$, Brooks' theorem again gives the lower bound $b+1$ on the maximum degree, attained at bases three and four.
+
+The following example shows that Corollary~\ref{semifreq} covers monoids that are not saturated. Take the generators $(1,0,0)$, $(1,1,1)$, $(2,0,2)$, $(2,2,0)$ and $(3,1,0)$. Their cone has the full square as its degree-one section, their difference group is $\mathbb Z^3$ (without $(3,1,0)$ it would be the sublattice of index $2$ on which the last two coordinates have an even sum), and each single mark takes every value from $0$ to $s$ at every scale $s$, using only the first two generators. Yet $(1,1,0)$ is missing. So $\mathcal M$ is not saturated, and in particular it is not the Ehrhart monoid of any polytope, although Corollary~\ref{semifreq} realizes it. For the graph that realizes $\mathcal M$, each marked count takes every value from $0$ to $s$ at every scale $s$, and $\kappa_1(1,0)=4$ although $(1,0)$ is a vertex of $P$.
+
+\section{Exact forcing}\label{forcing}
+This section proves Theorem~\ref{scale}. The lower bound on the size is Lemma~\ref{rational}'s argument applied to the event mass instead of the weight.
+
+\input{forcing}
+\input{horizon}
+\input{corners}
+\input{packing}
+\input{finite}
+\input{switch}
+\input{periods}
+\input{rings}
+\input{intervals}
+
+\contentsgroup{Denominators and planar constructions}
+\section{Denominators and one-edge perturbations}\label{assembly}
+\begin{proof}[Proof of Theorem~\ref{numdenom}]
+By Lemma~\ref{rational} every graph on $N$ vertices has a denominator at most $N^{N/2}$, so $\log\sd(N)\le\frac12N\log N$, and two distinct values with such denominators differ by at least $N^{-N}$. For the other two bounds apply Theorem~\ref{strongforcing} with $p=q=1$ and $L=\lfloor\exp(cN\log N)\rfloor$ for a sufficiently small absolute $c>0$. The graph fits on $N$ vertices by the estimate on $D(L)$. Pad with isolated vertices. Any optimum restricts to one of the same weight on the original graph by intersecting its classes with that graph, preserving the joint mass. The same padding preserves the optimum after the veto. The increase lies in $(0,1/L]$, so the new denominator is at least $L$.
+
+Here are explicit parameters. The size estimates for the two trial systems and the transfer, with the counts detailed in the formal proof of \texttt{Direct.scale\_forcing}, give at most
+\[
+             175{,}392{,}000\,D(q)+1{,}188{,}000\,r
+\]
+vertices for mass $p/q$ and $L=r^{r-1}$. Take any $0<p\le q$ with $350{,}784{,}000\,D(q)\le N$. Choose the largest power of two $r$ with $2{,}400{,}000\,r\le N$. For $N\ge(9{,}600{,}000)^2$ this permits $q=1$ and yields $r\ge4$. The graph fits, and $r>N/4{,}800{,}000$ gives
+\[
+   \log L=(r-1)\log r\ge \frac{N\log N}{19{,}200{,}000}.
+\]
+In particular the estimate holds uniformly even for prescribed fractions varying with $N$ under the displayed size restriction.
+\end{proof}
+
+The base $3$ and the degree $4$ are best possible here as well, in the following sense.
+
+\begin{lem}[Degree gap]\label{degreegap}
+Let $d\ge3$ and let $G$ have maximum degree at most $d$. Then $\cf(G)\le d$ or $\cf(G)\ge d+1$. In particular, if $\cf(G)=3<\cf(G+e)<4$, then $\Delta(G+e)\ge4$.
+\end{lem}
+King, Lu, and Peng \cite{KLP} classify the connected graphs with $\cf(G)\ge\Delta(G)$; the lemma needs only Brooks' theorem.
+\begin{proof}
+If $G$ contains a clique on $d+1$ vertices, then $\cf(G)\ge d+1$. Otherwise Brooks' theorem \cite{Brooks} gives a proper $d$-coloring, and its color classes form a fractional coloring of weight at most $d$.
+\end{proof}
+Among integer bases, $3$ is the least from which one edge can cause so small a rise. From $\cf(G)=1$ the rise is $1$. If $\cf(G)=2<\cf(G+e)$, then $G+e$ contains an odd cycle, so the rise is at least $2/N$.
+
+
+\subsection{Bounded treewidth}\label{treewidthsec}
+The lower bounds in Theorem~\ref{numdenom} require unbounded treewidth. A local marginal formulation gives a stronger determinant bound when the bags of a tree decomposition are small.
+
+\begin{prop}\label{treewidth}
+For every fixed integer $t\ge0$ there is a constant $C_t>0$ such that every graph $G$ on $N\ge1$ vertices of treewidth at most $t$ satisfies
+\[
+ \operatorname{den}(\cf(G))\le \exp(C_t N).
+\]
+In particular, if $e$ is a non-edge and $\cf(G+e)>\cf(G)$, the increase is at least $\exp(-(C_t+C_{t+1})N)$.
+\end{prop}
+\begin{proof}
+Take a tree decomposition with bags of size at most $t+1$. Contract an edge whenever one of its bags is contained in the other; this preserves the tree-decomposition properties. Root the resulting tree at a nonempty bag. Each non-root bag contains a vertex absent from its parent, and by the connectedness of the bags containing any vertex, that vertex is introduced at only one bag. Thus there are at most $N$ bags.
+
+For each bag $B$ and each independent subset $S\subseteq B$, introduce a nonnegative weight $z_{B,S}$. For an edge of the decomposition tree joining $B$ and $D$, and every independent subset $U$ of $B\cap D$, impose
+\[
+ \sum_{S:S\cap D=U}z_{B,S}=\sum_{T:T\cap B=U}z_{D,T}.
+\]
+These equations imply that the total weight of each bag is the same, say $z$. For each vertex $v$ choose any bag $B(v)$ containing it and impose
+\[
+ \sum_{S\ni v}z_{B(v),S}\ge1 .
+\]
+Minimize the sum of the weights of the root bag. Fractional colorings give feasible local weights by restriction of independent sets.
+
+Conversely, for feasible weights $z\ge1$, normalize all bag weights by $z$. Sample a root subset from its marginal distribution. Given the subset chosen at a parent bag, sample the child subset from its marginal distribution conditional on the prescribed subset of their intersection. The consistency equations ensure that a parent intersection drawn with positive probability has a positive matching marginal at the child. Induction gives the prescribed marginal in every bag and agreement on all adjacent intersections. The running-intersection property therefore gives a well-defined subset of vertices, independent because each graph edge lies in a bag. Multiplying its distribution by $z$ gives a fractional coloring with the specified coverages and total weight. Hence the local LP has optimum $\cf(G)$.
+
+There are at most $N2^{t+1}$ local weights and $N$ coverage slacks after conversion to equality form in nonnegative variables. Every constraint row has entries in $\{-1,0,1\}$ and at most $2^{t+2}+1$ nonzero entries. An optimum is attained at a basic feasible solution: for instance, take an optimal solution of minimum support, whose supported columns must be independent by the ratio-test argument of Lemma~\ref{rational}. (All equality constraints remain fixed along a column dependence, and one may reverse its sign to make the objective nonincreasing and ensure a coordinate decreases.) Choose a nonsingular square subsystem on those columns. Its order is at most $(2^{t+1}+1)N$, and by Hadamard its determinant is at most
+\[
+ (2^{t+2}+1)^{(2^{t+1}+1)N/2}.
+\]
+All root weights have a common denominator dividing this determinant by the adjugate formula, and so does their sum. This gives the asserted bound, with $C_t=\tfrac12(2^{t+1}+1)\log(2^{t+2}+1)$.
+
+Adding one endpoint of a new edge to every bag gives a decomposition of $G+e$ of width at most $t+1$. Two distinct reduced fractions differ by at least the reciprocal of the product of their denominators, proving the second claim.
+\end{proof}
+
+\input{planar}
+\input{board}
+\input{strip}
+\input{diagrams}
+\contentsgroup{Prescribing colors and extending lists}
+\input{girth}
+\input{girthhost}
+\input{products}
+\input{completion}
+\input{across}
+\input{two}
+\contentsgroup{Degree, paths, and girth}
+\input{theta}
+\input{ladder}
+\input{excess}
+\input{stretch}
+\input{spokes}
+\contentsgroup{Treewidth and the arithmetic of overlaps}
+\input{halves}
+\input{amplifier}
+\input{keyboard}
+\input{dyad}
+\input{balance}
+\input{tablehull}
+\input{gap}
+\input{route}
+\input{range}
+\input{coins}
+\input{fan}
+\contentsgroup{Logarithmic girth and one exceptional fold}
+\input{canopy}
+\input{radix}
+\input{solo}
+\input{dials}
+\input{tray}
+\input{parity}
+
+\contentsgroup{Proofs and further directions}
+\section{Formal verification and questions}\label{formal}
+\subsection*{Formal statements}
+The Lean~4.36.0 library \cite{Lean} uses
+Mathlib~v4.36.0 \cite{Mathlib}. Its proof map
+(\texttt{PROOF-AUDIT.md}) links each numbered statement to the
+relevant declarations. For an asymptotic order the formalization
+typically gives explicit inequalities, with universal bounds and
+families of witnesses in separate declarations. For example, the
+unit-overlap case of Theorem~\ref{numdenom} uses
+\texttt{Direct.unit\_rise}, whereas the planar bound uses
+\texttt{PlanarSuperexpEndToEnd.planar\_superexp\_deg4\_end\_to\_end}.
+Theorem~\ref{subcubic} is \texttt{Theta.subcubic}. Its local
+ingredients include \texttt{Theta.window\_iff},
+\texttt{Theta.signal\_exact}, \texttt{Theta.lift}, and
+\texttt{Two.two\_edges}. All planar constructions use straight
+segments in $\mathbb R^2$.
+
+Theorem~\ref{ladder} is \texttt{Ladder.arbitrary\_girth}.
+The uniform estimate for the exponent is \texttt{Ladder.uniform}.
+The named list condition in \texttt{Ladder.prescription}
+works at every price. The exact tests at the threshold concern
+the feasible folds (\texttt{Ladder.fold\_iff}) and the minimum
+replication of an input coloring (\texttt{Ladder.replication}).
+
+For Theorem~\ref{excess}, \texttt{Excess.small\_optimum}
+gives the integral optimum and \texttt{Excess.attain} the
+lower bound at prescribed order. The entire spectrum uses
+\texttt{Excess.finite\_generators} and \texttt{Excess.sharp}.
+The drawing argument in \texttt{Sweep.plane} gives the estimate
+used in \texttt{Sweep.log\_price} and \texttt{Sweep.rise}.
+
+For Theorem~\ref{stretch}, see \texttt{Stretch.law},
+\texttt{Stretch.Law.orientation}, and \texttt{Stretch.uniform}.
+The two integral laws are \texttt{Stretch.integer} and
+\texttt{Stretch.replicate}. The exact formula on complete graphs
+is \texttt{Stretch.Clique.formula}.
+
+For Theorem~\ref{spokes}, \texttt{Balls.upper} and
+\texttt{Spokes.target} give the logarithmic estimates.
+The two settings at the chosen length are recorded in
+\texttt{Spokes.Output} and \texttt{Spokes.Output.cycles}.
+The difference inequality is \texttt{Spokes.difference}.
+The ball deletion bound \texttt{Balls.rank} uses distances
+in the original graph.
+
+For Theorem~\ref{halves}, \texttt{Halves.threshold} gives both
+integral and fractional prices, the order, and the structural
+properties. The integer table and both directions of extension
+are in \texttt{Halves.table}, \texttt{Halves.backward}, and
+\texttt{Halves.forward}. The drawing and decomposition are
+assembled by \texttt{Seam.plane} and \texttt{Seam.width}.
+
+The exact list test and both rows of Theorem~\ref{amplifier}
+are combined in \texttt{Amplifier.synthesis}.
+See \texttt{Amplifier.double} for the comparison,
+\texttt{Amplifier.split\_double} for the simultaneous extension
+through the splitter, and \texttt{Amplifier.Fits.binary}
+for the size bounds.
+For Theorem~\ref{keys} see \texttt{Keyboard.interval} for the ten
+choices, \texttt{Keyboard.apply\_step} for arbitrary settings,
+and \texttt{Keyboard.universal} for the simultaneous result.
+
+For Theorem~\ref{dyad}, \texttt{Dyad.window} constructs the
+graph, and \texttt{Dyad.Pin.both} gives its two sets of graph
+properties. The arithmetic and the real passage use
+\texttt{Dyad.reduced\_count} and \texttt{FixedTrim.Forced.event}.
+For the period see \texttt{Dyad.fixed\_price}, and for the
+common upper bound see \texttt{Tree.tight\_fold}.
+
+For Theorem~\ref{balance}, see \texttt{Rounded.realize},
+\texttt{Rounded.Window.both}, and \texttt{Rounded.named}.
+The rounding step and binary expansion are
+\texttt{Rounded.calc\_fill} and \texttt{Rounded.multiply}.
+The drawing and its incidence bound use
+\texttt{Balance.Scheme.host}. Theorem~\ref{intervalcost}
+uses \texttt{Tree.hull}, \texttt{Tree.global\_hull},
+\texttt{Tree.transfer\_lower}, \texttt{Rounded.copy\_any},
+and \texttt{Rounded.copy\_width}. For the classification in
+Theorem~\ref{compatibility} see \texttt{Rounded.classify}
+and \texttt{Rounded.two\_generators}. The delay bounds in
+Theorem~\ref{delay} use \texttt{Tree.tree\_pieces},
+\texttt{Tree.stable}, and \texttt{Rounded.long\_delay}.
+For the strict extension beyond independent intervals,
+see \texttt{Quota.strict}. Theorem~\ref{monoids} is
+\texttt{Exchange.classify}. The geodesic and divisibility
+steps are \texttt{Exchange.Link.add} and
+\texttt{Exchange.divisor}. The costs are in
+\texttt{Exchange.prescribe} and \texttt{Exchange.lower}.
+
+For Theorem~\ref{pairtable}, \texttt{Tree.records} splits
+all the local observations at once. For the construction
+see \texttt{Wide.path\_rule}, \texttt{Wide.equal\_rule},
+\texttt{Twin.binary}, \texttt{Wide.advance}, and
+\texttt{Wide.graph}. The classification and transfer are
+\texttt{Wide.classify} and \texttt{Wide.transfer}.
+For Corollary~\ref{latecount} see \texttt{Wide.sharp}
+and \texttt{Wide.small}.
+
+For Theorem~\ref{sharedfolds}, \texttt{Coins.Mode.shear}
+adds the multiplicity, \texttt{Coins.test} counts the tree,
+and \texttt{Coins.shared} installs the resulting test.
+See \texttt{Shape.count} for the encoding,
+\texttt{Shape.folds} for the matching obstruction, and
+\texttt{Shape.independent} and \texttt{Shape.rare} for
+Theorem~\ref{rectangle}. In Theorem~\ref{fanlaw},
+\texttt{Fan.Test.left} and \texttt{Fan.Test.right} implement
+the two substitutions. For the weighted cost use
+\texttt{Fan.build\_tree} and \texttt{Fan.score\_bound}.
+The graph, matching obstruction, and quadratic bound are
+\texttt{Fan.graph}, \texttt{Fan.sharp}, and \texttt{Fan.window}.
+
+The graph in Theorem~\ref{canopy} is constructed in
+\texttt{Canopy.build}. Its real law is given by
+\texttt{Canopy.Machine.all\_laws}. For the path calculation
+see \texttt{Branch.Contacts.Reads.check}. The full set of
+switches is supplied by \texttt{Branch.Book.realize}.
+
+The main bounds at logarithmic girth are
+\texttt{Radix.logarithmic} for Theorem~\ref{radix} and
+\texttt{Guard.logarithmic} for Theorem~\ref{guard}. In
+Theorem~\ref{solo} the construction is \texttt{Solo.logarithmic}.
+Use \texttt{Solo.Edits.named} for the prescribed sets and
+\texttt{Solo.Edits.square} for the four price sequences.
+In Theorem~\ref{dials} see \texttt{Dials.encode} for the integer
+ray, \texttt{Dials.graph} for its realization, and
+\texttt{Dials.edits} for the prescribed exception. The special
+case with unit overlap is \texttt{Dials.unit\_overlap}.
+For Theorems~\ref{tray} and~\ref{traydiagram} see
+\texttt{Tray.graph} and \texttt{Tray.characterize}.
+The cutoff for a spare symbol is \texttt{Tray.forever}.
+For Theorems~\ref{parity} and~\ref{parityone} see
+\texttt{Parity.classify}, \texttt{Parity.table},
+\texttt{Parity.one}, and \texttt{Parity.common\_iff}.
+
+The library includes both the arithmetic for Theorem~\ref{scale}
+and a direct Walsh construction of large denominators. For the
+entire law, start with \texttt{Direct.law\_iff} and
+\texttt{Direct.word\_iff} for Theorem~\ref{mainB}, and
+\texttt{Tables.characterization} and
+\texttt{Tables.Setting.named} for Theorem~\ref{laws}.
+For several prices see \texttt{Tables.Across.Input.envelope}
+and \texttt{Tables.Across.representation}. The joint order
+bounds use \texttt{Shared.host} and \texttt{Shared.HasProgram.lower}.
+For the maximal spectra, \texttt{Two.exact\_frontier} and
+\texttt{Two.budget\_frontier} use the presence of an odd closed
+walk. The order of the three parameters is characterized by
+\texttt{Two.Parameters.inclusion}.
+The only axioms in the dependency audit are propositional
+extensionality, classical choice, and quotient soundness.
+Historical statements, comparisons with the literature, and
+complexity-class terminology are outside the formalization.
+
+
+\subsection*{Questions}
+Does $\log\sd(N)/(N\log N)$ converge? The upper limit is at most
+$\tfrac12$. Does restricting the graphs to be planar and of maximum
+degree three change the upper limit?
+
+How does girth affect the best exponent in the plane?
+Theorem~\ref{ladder} uses $O(g^2)$ vertices per input vertex
+for girth $g$. Corollary~\ref{planerank} gives an upper bound of
+order $\log N+(N/g)\log(2+N/g)$. Can one achieve a lower bound of order
+$(N/g)\log(N/g)$ on the logarithm of the denominator,
+uniformly for $N/g$ sufficiently large? Theorem~\ref{spokes}
+achieves this order if one vertex may be deleted to obtain
+a planar graph.
+
+What is the cost of a table on three marks? Specifying
+the four intersection counts (three pairs and the triple)
+determines the full histogram at a given scale. Which
+finitely generated monoids of these records occur at
+price $8/3$ in the plane, or at bounded width? Can one
+share subtractions on more than two amounts?
+
+Can one attain the two minima in Theorem~\ref{amplifier}
+simultaneously? In a planar graph of treewidth three and
+maximum degree four, can every value $3+1/q$ be attained
+on $O(1+\log q)$ vertices? Can the entire named test be
+retained at that cost?
+
+Which individual fractions are expensive in the plane?
+Theorem~\ref{striphost} gives logarithmic cost in the denominator
+for all fractions. Theorem~\ref{planar-superexp} attains the
+smaller order $D(q)$ on a special sequence. Can one give an explicit
+sequence of reduced $p/q$ requiring $\Omega(\log q)$ vertices even
+when the graph may be chosen separately for each fraction?
+
+What is the least degree for the transfer of Theorem~\ref{mainB}
+at integer bases $b\ge5$? The bounds are $b+1$ and
+$b-1+\lceil\sqrt b\rceil$. Must the excess over $b$ grow?
+
+How small can the degree be in Theorems~\ref{radix}
+and~\ref{parityone}? Can the full exponent at logarithmic girth
+be attained at degree four?

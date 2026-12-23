@@ -1,0 +1,126 @@
+\subsection{All overlaps at the next integer price}\label{bandsec}
+
+We prove Theorem~\ref{band}. Write $n_s=\lfloor ps/k\rfloor+1$.
+This equals $m_s$ off the grid and $m_s+1$ on it. We shall join
+graphs in series by identifying the last mark of one with the
+first mark of the next. The minimum palette size of a vertex sum
+is the larger of the two minima. Indeed we can enlarge either
+palette with unused symbols and then permute symbols at the one
+common vertex. A chain of such sums is connected when its links are,
+and if the two marks of each link are distinct, each vertex lies
+in at most two links.
+
+\paragraph{Prescribing the count at equality.}
+Write $ku/v=j+c/d$, with $0\le j<k$ integral and $0\le c/d\le1$
+reduced. At $u=v$ take $j=k-1$ and $c=d=1$.
+Then $d\mid v$, and $d\mid t$ if and only if $v\mid kt$.
+Apply Theorem~\ref{strongforcing} to $c/d$ through $\max(d,L)$
+and apply Theorem~\ref{threecircles} to that graph. If its old
+marks were $w,w'$, use $X_w,Z_{w',j}$. At every tight fold $kt$
+the count is $jt+ct/d$ by~\eqref{interpolation}. The input
+has price $3t$ when $d\mid t$ and $3t+1$ otherwise, so the resulting
+unmarked prices are already those of part (a).
+
+\paragraph{Moving the second mark.}
+We use two kinds of links. Both have unmarked price $m_s$ at every
+fold, and the sets on their two marks agree at equality on the grid.
+Write $s=kt+r$, $0\le r<k$. On $n_s$ symbols at $1\le s\le kL$
+the first link allows every exchange distance from $0$ to $t$,
+and the second allows $0$ and $1$. Here the distance between
+$s$-sets $U,V$ is $|U\setminus V|$. Realizing one pair at a given
+distance realizes all such pairs by permutations.
+
+For the first link use the same construction as above with input
+mass one and interval $L$, now reading $X_w,X_{w'}$. The input
+has an ordinary three-coloring. The two readings agree in a tight
+coloring by Lemma~\ref{alignment}. To obtain distance $i\le t$,
+take an input coloring on $3t+1$ symbols with overlap $t-i$.
+For $t=0$ use empty sets. In the lift to $n_s$ symbols the raw
+interval of $X_v$ consists of $C_v$ and a common exterior of size
+at least $s-t$. Keep the same $s-t$ exterior symbols in every
+$X_v$ along with $C_v$. The interval starting at zero has no
+exterior symbols in common with this one, so the check circle
+can still be supplied as in Theorem~\ref{threecircles}.
+Thus the distance between the readings is exactly $i$.
+
+For the second link duplicate one vertex of a single circle, with
+the same neighbors and no edge between the copies. At equality the
+copy is forced by the neighboring intervals. On $n_s$ symbols the
+raw intervals of the balanced construction have $kn_s>ps$ incidences
+in total. Rotate the bins so an interval with at least $s+1$ symbols
+is at the duplicated position. Its two copies can keep identical
+$s$-sets or differ by one exchange.
+
+Append $k$ links of each kind in series at $Z_{w',j}$ and use the
+far end as the new second mark. On $n_s$ symbols start with any
+coloring of the first graph. Choose a target $s$-set with the
+desired intersection with $X_w$, possible since $n_s\ge2s$.
+Exchange symbols toward it in the successive links. The total
+capacity is $k(t+1)\ge s$, so every target is reached. On the grid
+at $m_s$ symbols all these links transmit the original set without
+change. This proves (a) and (b), including the lower bounds.
+
+Every vertex belongs to the image of a circle. Thus at weight
+$p/k$ all coverages are one. The grid identity $vz=us$
+now gives the mass $u/v$ in every optimum by the finite decomposition
+in Theorem~\ref{image-test}. If $u>0$, forbidding this event raises
+the value strictly. The choice $z=0$ at fold $kL$ shows that the
+new value is at most $(pL+1)/(kL)$. Any fraction with denominator
+$d'$ strictly above $p/k$ differs from it by at least $1/(kd')$,
+so $d'\ge L$.
+
+\paragraph{Order and sharpness.}
+The first graph uses $O(p(D(v)+D(L)))$ vertices. The links use
+$O(pkD(L))$ in total. Each block has maximum degree at most $15p$,
+so the asserted degree bound holds. To increase the order by any
+$m\ge p$, append a chain of circles with duplicated vertices.
+A circle with $i$ extra copies of one vertex, $1\le i\le p$, adds
+$p+i-1$ vertices when attached at the original vertex. Read one
+of its copies. The construction transmits equal sets at every
+palette in use and forces agreement at equality. Thus one can add
+any number in $[p,2p-1]$, followed by as many increments of $p$
+as needed.
+
+Conversely the common denominator bound in Lemma~\ref{rational}
+gives $v^2\le N^N$. For $u>0$ part (c) gives $L^2\le N^N$ as well.
+For $u=0$ identify the two marks. No optimal coloring can then
+persist since agreement would imply positive overlap. More precisely,
+a tight fold of the identified graph would pull back to one with
+equal sets. The count $kL$ supplies such agreement on $pL+1$
+symbols, giving the same denominator estimate for the identified
+graph. Only the two endpoint counts at the last fold were needed.
+Inverting the two bounds gives $D(v)+D(L)\le8N$.
+
+\begin{cor}\label{rationalrise}
+Fix reduced $p/k>2$. For every sufficiently large $N$ there is
+an $L\ge N$ with
+\[
+             \log L\ge\frac{N\log N}{120\,000\,000\,000\,pk}
+\]
+such that for every reduced $u/v\in[0,1]$ with $v\le L$ there is a
+graph of order exactly $N$ satisfying Theorem~\ref{band} at this $L$.
+In particular at any fixed positive mass, even one, the least
+positive rise from $p/k$ has order $\exp(-\Theta_{p,k}(N\log N))$.
+If $p<3k$, both graphs are triangle-free. For $p=2k+1$ even
+$G+ab$ has no odd closed walk of length less than $2k+1$.
+\end{cor}
+\begin{proof}
+The explicit budgets above and in Theorem~\ref{strongforcing}
+suffice whenever
+\[
+ N\ge 570\,000\,000\,p(D(v)+D(L))+580\,000\,000\,pkD(L)+p.
+\]
+For $v\le L$ the right side is at most $1\,800\,000\,000\,pkD(L+1)$.
+Put $C=15\,000\,000\,000\,pk$, take the largest power of two
+$r\le N/C$, and set $L=r^{r-1}$. Since $(L+1)^2\le(2r)^{2r}$,
+$D(L+1)\le8r$. For $N\ge(4C)^2$ we have $r>N/(2C)$,
+$\log r\ge\frac12\log N$, and $r-1\ge r/2$. These give the claimed
+estimate and $L\ge N$. The reverse bound on positive rises follows
+from Lemma~\ref{rational} and separation of rational numbers.
+
+On $pL+1$ symbols at fold $kL$ a triangle requires at least $3kL$
+symbols. When $p=2k+1$, each two-edge walk can change at most $L+1$
+symbols, since its endpoint sets both avoid the middle set.
+An odd closed walk of length $2m+1$ therefore requires
+$m(L+1)\ge kL$. For $L\ge k$ this gives $m\ge k$.
+\end{proof}

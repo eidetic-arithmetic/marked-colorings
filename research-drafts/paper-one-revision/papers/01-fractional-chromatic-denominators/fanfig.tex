@@ -1,0 +1,48 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=.45cm,y=.45cm,font=\small]
+\definecolor{warmfan}{HTML}{A13F17}
+\path[fill=ink!7] (.5,.5)--(11.5,.5)--(.5,11.5)--cycle;
+\path[fill=ink!17] (.5,.5)--(11.5,.5)--(8.5,3.5)--(3.5,3.5)
+       --(3.5,8.5)--(.5,11.5)--cycle;
+\draw[ink,->] (0,0)--(12.2,0) node[right] {$a$};
+\draw[ink,->] (0,0)--(0,12.2) node[above] {$b$};
+\draw[ink!55,dashed] (3.5,.5)--(3.5,8.5) (0.5,3.5)--(8.5,3.5);
+\foreach \a in {1,...,11}{
+  \pgfmathtruncatemacro{\endrow}{12-\a}
+  \foreach \b in {1,...,\endrow}{
+    \draw[fill=white,ink!60] (\a,\b) circle[radius=1.65pt];
+    \ifnum\a<4 \fill[ink] (\a,\b) circle[radius=1.9pt];
+    \else\ifnum\b<4 \fill[ink] (\a,\b) circle[radius=1.9pt];\fi\fi
+  }
+}
+\foreach \t in {1,3,5,7,9,11}{
+  \node[below=1pt] at (\t,0) {\t};
+  \node[left=1pt] at (0,\t) {\t};
+}
+\draw[warmfan,very thick] (1,1)--(2,1)--(2,5)--(7,5);
+\foreach \a/\b in {1/1,2/1,2/3,2/5,7/5}{
+  \draw[white,fill=warmfan] (\a,\b) circle[radius=3pt];
+}
+\node[ink] at (7.8,8.7) {$a+b\le12$};
+\node[anchor=west] at (14,5.9) {%
+\begin{tabular}{@{}cccc@{}}
+\toprule
+weights & amounts & $au+bv$ & step\\
+$(a,b)$ & $(u,v)$ & &\\
+\midrule
+$(1,1)$ & $(5,7)$ & $5+7$ & $u<v$\\
+$(2,1)$ & $(5,2)$ & $10+2$ & $v<u$\\
+$(2,3)$ & $(3,2)$ & $6+6$ & $v<u$\\
+$(2,5)$ & $(1,2)$ & $2+10$ & $u<v$\\
+\textcolor{warmfan}{$(7,5)$} & $(1,1)$ & $7+5$ & stop\\
+\bottomrule
+\end{tabular}};
+\end{tikzpicture}
+\caption{Weights for $M=12$, $d=2$. The dark points in the
+two strips are the active pairs. Each child of a fixed parent
+keeps one coordinate and increases the other by it. The colored
+path follows $(5,7)$ until both weights exceed three. The table
+shows how the amounts decrease while the weighted sum stays fixed.}
+\label{figfan}
+\end{figure}

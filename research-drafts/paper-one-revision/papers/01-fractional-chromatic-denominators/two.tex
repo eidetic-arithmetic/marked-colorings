@@ -1,0 +1,309 @@
+\section{Maximal spectra and exact costs on two marks}\label{twosec}
+
+There are two parts to the proof of Theorem~\ref{maximal}. An odd
+closed walk through the two marks supplies three necessary inequalities
+in any graph. The converse uses a graph built from one cycle and a path.
+We first explain why walks suffice in a wider class, even when all
+vertex demands and pair constraints vary independently.
+
+\subsection{Simultaneous intersection intervals}
+
+Fix a palette of $n$ symbols. Require lists $X_i$ of sizes $d_i$,
+where $0\le d_i\le n$. On any number of edges $ij$ of $G$, prescribe
+integer intervals
+\[
+                     l_{ij}\le |X_i\cap X_j|\le u_{ij}.
+\]
+Intersect each with the natural interval
+$[\max(0,d_i+d_j-n),\min(d_i,d_j)]$ and reject an empty result.
+Use the natural interval everywhere else, including on pairs
+outside $G$. For each pair put in two steps, positive and negative,
+of respective lengths
+\[
+              d_i+d_j-2l_{ij},\qquad n-d_i-d_j+2u_{ij}.
+\]
+They bound the Hamming distances from $X_i$ to $X_j$ and to its
+complement. A route adds lengths and multiplies signs. Allow the
+empty positive route. Let $P_{ij},Q_{ij}$ be the shortest positive
+and negative lengths. They are ordinary distances on two copies of
+the vertex set, with negative steps changing copies.
+
+\begin{thm}[Signed paths]\label{signedpaths}
+Suppose $G$ has treewidth at most two. The lists exist exactly when
+every negative closed route has length at least $n$. Subject to that
+condition, any assignment on a subset of one bag of a width two
+decomposition extends on its original symbols exactly when it has
+the required sizes and
+\[
+               n-Q_{ij}\le |X_i\mathbin{\triangle} X_j|\le P_{ij}
+\]
+on all assigned pairs. If adding $ij$ preserves width two, the
+possible values of $z=|X_i\cap X_j|$ are all integers satisfying
+\[
+       d_i+d_j-P_{ij}\le 2z\le d_i+d_j+Q_{ij}-n.
+\]
+Feasibility after multiplying the palette size, demands, and bounds by
+any one positive integer implies feasibility before multiplication.
+\end{thm}
+
+For prescribed pair counts, the integrality question is closely
+related to Sullivant's normality theorem for binary graph models
+\cite{Sullivant}. We give a direct argument that works with intervals,
+leaves the fill edges free, and retains the actual lists in a root bag.
+
+\begin{proof}
+Hamming distance satisfies the triangle inequality and is invariant
+under simultaneous complementation. This proves necessity. The
+parity of a positive route is $d_i+d_j$ modulo two, and for a
+negative route it is $n+d_i+d_j$. In particular both endpoints of
+every distance interval have the required parity. They are in the
+natural range, since the direct steps give the natural bounds
+and $P_{ij}+Q_{ij}\ge n$.
+
+Take two old lists at distance $d$ in their interval. To add one
+new list, let its distance intervals to them be $[l,u]$ and $[h,v]$.
+Passing through the new vertex with the four choices of signs gives
+\[
+       l-v\le d,\qquad h-u\le d,\qquad d\le u+v,\qquad d+l+h\le 2n.
+\]
+Choose
+\[
+              x=\max(l,d-v,h-d),\qquad y=\max(h,d-x,x-d).
+\]
+Comparing terms gives $x\le\min(u,d+v,2n-d-h)$ and
+$y\le\min(v,d+x,2n-d-x)$. The parities agree within each maximum.
+Thus $d,x,y$ satisfy the three triangle inequalities and have
+sum at most $2n$.
+
+To see integrality directly, let the old sizes be $a,b$, their
+overlap $w$, and the new size $c$. Put $e=(a+c-x)/2$ and
+$f=(b+c-y)/2$. The triple overlap $t$ may be any integer between
+\[
+    \max(0,w+e-a,w+f-b,e+f-c)
+      \quad\text{and}\quad
+    \min(w,e,f,n-a-b-c+w+e+f).
+\]
+Indeed, comparing each lower bound with each upper bound gives
+the pairwise natural ranges, the triangle inequalities, and the
+perimeter bound just proved. Select $t,e-t,f-t,c-e-f+t$ symbols
+from the intersection, the two differences, and the exterior of
+the old lists. With one old list use it twice. With none, take any
+list of the required size.
+
+Complete the prescribed part of a root bag and grow a connected
+subtree of completed bags. Every old vertex in the next bag is
+in its parent, by the connectedness condition on a decomposition.
+The construction therefore applies until all bags are complete.
+A pair can be put together in a bag by using a decomposition after
+adding that pair. Each permitted integer $z$ gives actual lists
+by the natural bounds. Finally, all the route lengths and the
+threshold $n$ scale by the same factor, proving the last assertion.
+\end{proof}
+
+\subsection{Ordinary edges and one optimal fold}
+
+Give every vertex demand $s$ on $2s+\delta$ symbols, with
+$\delta\ge0$. Each ordinary edge requires disjointness. The unmarked
+case below belongs to the theory of fractional coloring and
+homomorphisms of series-parallel graphs \cite{GX,BFN}. We retain
+the boundary condition on two specified lists at every price.
+
+\begin{prop}[Walk test]\label{walktest}
+In a graph of treewidth at most two an $s$-fold coloring exists
+exactly when $s\le m\delta$ for every closed walk of length $2m+1$.
+Suppose $G+ij$ also has treewidth at most two. Two lists of size
+$s$ at $i,j$, with overlap $z$, extend exactly when the preceding
+test holds and
+\begin{align*}
+   s-z&\le m\delta &&\text{for every $ij$ walk of length $2m$},\\
+     z&\le m\delta &&\text{for every $ij$ walk of length $2m+1$}.
+\end{align*}
+\end{prop}
+\begin{proof}
+An ordinary edge contributes a negative step of length $\delta$.
+The other bounds from the list sizes are at least $2s$ for a
+positive step and at least $2s+\delta$ for a negative one. A route
+using a size bound cannot improve these universal bounds. In
+particular, if it uses a positive size bound and has negative sign,
+it also contains a negative step of length at least $\delta$.
+Every remaining route comes from a walk and has length $\delta$
+times the number of edges. Apply Theorem~\ref{signedpaths} and use
+the distance $2(s-z)$. The inequalities are necessary in any
+graph, regardless of width.
+\end{proof}
+
+Suppose there is an edge. For a graph of treewidth at most two
+with no odd cycle, $\chi_s=2s$ and $\cf=2$. Otherwise a shortest
+odd closed walk is a cycle, since a repeated vertex would split
+it into two shorter closed walks, one odd. If this length is $2r+1$,
+the proposition gives
+\begin{equation}\label{oddprice}
+    \chi_s=2s+\lceil s/r\rceil,\qquad
+    \cf=2+1/r,\qquad
+    \chi_s=s\cf\ \Longleftrightarrow\ r\mid s.
+\end{equation}
+This extends the linear bound of Proposition~\ref{outerplanar-linear}
+to all graphs of treewidth at most two.
+
+\begin{thm}[Recovery from the first optimum]\label{onerecord}
+Suppose the shortest odd cycle has length $2r+1$ and $G+ij$ has
+treewidth at most two. Let $L,U$ be the smallest and largest
+overlap at fold $r$ on $2r+1$ symbols. At every fold $s$ on
+$2s+\delta$ symbols the exact test is~\eqref{threebudgets} with
+$a=r-L$ and $b=U$. For distinct marks $L<r$ and
+\[
+     \chi_s(G+ij)=2s+\left\lceil\frac{s}{r-L}\right\rceil,
+     \qquad
+     \cf(G+ij)-\cf(G)=\frac{L}{r(r-L)}.
+\]
+\end{thm}
+\begin{proof}
+Every even walk between the marks has half-length at least $r-L$.
+If $L>0$, rejection of $L-1$ can only come from an even walk. It
+must have half-length exactly $r-L$. When $L=0$ the corresponding
+inequality follows from $s\le r\delta$. The odd walks give the bound
+$U$ in the same way by testing $U+1$ when $U<r$. This proves
+recovery. Set $z=0$ to join distinct marks. A coloring with all
+vertices different exists on some palette, so $r-L>0$. The
+minimum price and its fractional slope follow immediately.
+\end{proof}
+
+\subsection{Rigidity and equality in the cost bound}
+
+\begin{prop}[Location and cost of a forced overlap]\label{cyclecost}
+Under the assumptions of Theorem~\ref{onerecord}, let $0<z<r$.
+The following are equivalent.
+\begin{enumerate}
+\item[(a)] Every optimal fractional coloring gives the marked pair
+mass $z/r$.
+\item[(b)] At fold $r$ on $2r+1$ symbols only the overlap $z$ occurs.
+\item[(c)] A shortest odd cycle passes through the marks, with
+arcs of lengths $2(r-z)$ and $2z+1$.
+\end{enumerate}
+More generally, in any graph of treewidth at most two, if the
+total mass of any fixed collection of independent sets is a constant
+$p/q$ on the optimal face, in lowest terms with $q>1$, the order
+is at least $2q+1$. Equality forces $G\cong C_{2q+1}$. For every
+$0<p<q$ this cycle attains the bound on two single vertices,
+with pathwidth at most two even after adding the marked edge.
+\end{prop}
+\begin{proof}
+Normalize a fold by $r$ to see that (a) implies (b).
+The two walks supplied in the proof of Theorem~\ref{onerecord}
+for $L=U=z$ concatenate, after one reversal, to a shortest odd
+closed walk. This gives (c).
+
+For (c) implies (a) allow excess coverage. In a fractional coloring
+of weight $2+t$ let $A_v$ be the event that a class contains $v$.
+Over two consecutive edges the endpoint events avoid the middle
+event, so their union has mass at most $1+t$. Each has mass at
+least one. In either direction the mass lost is therefore at
+most $t$. Over $2m$ edges the joint mass is at least either
+endpoint mass minus $mt$. Over $2m+1$ edges it is at most $mt$,
+by applying the even bound and then using the last disjointness.
+At $t=1/r$ the two arcs in (c) force joint mass $z/r$ and force
+unit coverage at both marks.
+
+For the general lower bound, a graph with no odd cycle has an
+optimal coloring at fold one, including the edgeless case.
+Otherwise~\eqref{oddprice} supplies an optimal fold of order $r$,
+where $2r+1$ is the shortest odd cycle length. Every event
+mass in its normalization is a multiple of $1/r$, so $q\mid r$.
+Equality in the order bound leaves room only for this cycle.
+A chord would give a shorter odd cycle. Conversely, take the two
+arcs in (c) with $r=q$ and $z=p$. A path of bags consisting
+of the first mark and successive pairs along the remaining
+path covers the cycle together with any chord at this mark.
+\end{proof}
+
+In particular the general lower bound requires no width condition
+on the marked edge. For the location statement such a condition
+enters in passing from walks to realizations.
+
+\subsection{An odd walk through both marks}
+
+\begin{lem}\label{spanningwalk}
+Let $G$ be connected with $N$ vertices and shortest odd cycle
+length $2r+1$. There are walks between any two marks of lengths
+$2a'$ and $2b'+1$ such that $r+a'+b'+1=N$. In particular, if
+overlaps $x,y$ are realized at folds $s,t$ on $2s+\delta,2t+\epsilon$
+symbols, respectively, then
+\[
+          s-x\le a'\delta,\qquad y\le b'\epsilon .
+\]
+\end{lem}
+\begin{proof}
+Start with a shortest odd cycle. As long as a vertex remains
+unvisited, choose an edge from a visited vertex to an unvisited
+one and insert a two-step detour there. This gives a closed walk
+of length $2N-2r-1$. Cut at the two marks. One segment is even
+and one is odd. Reverse one of them and use the necessary walk
+inequalities.
+\end{proof}
+
+\begin{thm}[Exact cost of an overlap interval]\label{tailcost}
+For $r\ge1$ and $0\le L\le U\le r$, the smallest connected graph
+with spectrum~\eqref{threebudgets} for $a=r-L$ and $b=U$ has
+\[
+                         2r+1+U-L
+\]
+vertices. Coincident marks are allowed for $L=U=r$. The upper
+bound holds with maximum degree three and treewidth two even
+after adding the marked edge. The lower bound holds without
+either restriction.
+\end{thm}
+\begin{proof}
+The spectrum excludes a coloring at fold one on two symbols,
+so the graph has a shortest odd cycle, say of length $2m+1$.
+Apply Lemma~\ref{spanningwalk} to the overlaps $L,U$ at fold $r$
+on $2r+1$ symbols. We have $m\ge r$ by the odd cycle bound and
+\[
+              N=m+1+a'+b'\ge m+1+r-L+U.
+\]
+
+For the construction, start with a cycle of length $2r+1$.
+A single prescribed value $L=U$ at the first optimum is obtained
+by taking the two arcs of lengths $2(r-L)$ and $2L+1$. The
+endpoints $L=0,r$ correspond to adjacent and coincident marks.
+For $L<U$ first realize the shorter interval $[r-U,r-L-1]$
+and then move the first mark to a new leaf adjacent to it.
+If the old overlap is $w$, the new overlap $z$ is possible
+precisely when
+\[
+                    w+z\le s\le w+z+\delta .
+\]
+Indeed choose $z$ symbols of the second list outside the old
+first list, then $s-z$ outside the union of the two old lists.
+At fold $r$ and $\delta=1$ the choices $r-w$ and $r-w-1$ give
+exactly the desired interval. The shortest odd cycle is unchanged.
+Apply Theorem~\ref{onerecord} to get every other price.
+
+The old pair is distinct whenever a leaf is needed. Each mark
+has degree at most two before the join, and an old mark gains
+only one edge on becoming an internal vertex. Attach a new bag
+containing the old pair and the new leaf to a bag containing
+the old pair. This covers the new joining edge. Each step has
+used exactly one vertex.
+\end{proof}
+
+\input{tailfig}
+
+\begin{proof}[Proof of Theorem~\ref{maximal}]
+Given any connected nonbipartite graph, take $r,a',b'$ from
+Lemma~\ref{spanningwalk}. The start and end of the even walk
+are distinct, so $a'>0$. Since $2r+1\le N$, we have $r\le a'+b'$.
+Set $a=\min(r,a')$ and $b=\min(r,b')$. The walk bounds and
+$s\le r\delta$ give containment in~\eqref{threebudgets} with
+$r+a+b+1\le N$. Theorem~\ref{tailcost} realizes this larger
+spectrum. While there is unused budget increase $a$ or $b$ by
+one if it is below $r$. If $a=b=r$, increase $r$ by one.
+Each step preserves all required inequalities on the parameters
+and enlarges the spectrum.
+
+Finally, inclusion among the displayed spectra is exactly
+coordinatewise order on $(r,a,b)$. Sufficiency follows from the
+inequalities. For necessity take $\delta=1$. The points
+$(s,z)=(r,r-a)$ and $(r,b)$ recover $r,a,b$ as the maxima
+of $s,s-z,z$. Two comparable triples with the same sum must
+be equal. This proves both maximality and completeness.
+\end{proof}

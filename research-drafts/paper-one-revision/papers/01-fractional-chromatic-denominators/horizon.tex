@@ -1,0 +1,55 @@
+\subsection{A prescribed interval of folds}\label{interval}
+
+An optimal coloring can force two vertices to share every symbol. We show that a single extra symbol can make their symbol sets disjoint, even at an exceptionally large fold. The construction works with all the readings of a trial system at once.
+
+\begin{thm}[Arbitrary counts with one spare symbol]\label{boxthm}
+Let a trial system on $n$ wires and $c$ triples admit a satisfying distribution. Write $M$ for its pairs $(s,z)$ of list lengths and count vectors. For each $L\ge1$ there is a graph as in Theorem~\ref{mainB}, now on $O(1+n+c+D(L))$ vertices, retaining the entire law and all lists of trials at optimum. For $1\le s\le L$ and \emph{every} $z\in\{0,\ldots,s\}^n$ we have
+\[
+  \kappa_s(z)=3s+\mathbf1_{\{(s,z)\notin M\}}.
+\]
+At $3s+1$ symbols in this interval one may even prescribe the entire bit vector on each of the $s$ named symbols at the anchor, with no restrictions. For longer folds, if $(s_0,z_0)\in M$, $s=s_0+d$, and $0\le z-z_0\le d\mathbf1$, then $\kappa_s(z)\le3s+\lceil d/L\rceil$.
+\end{thm}
+
+\begin{proof}
+Choose a power of two $r\ge4$ with $L<r^r$ and $r\le12D(L)$, as in the proof of Theorem~\ref{scale}. We need a small trial system with two counts $u$ and $B$. At zero frequency of $u$, the frequency of $B$ must vanish. There must be a single trial with both bits zero satisfying all count equalities. Yet at any fold $1\le s<r^r$ we want the counts
+\[
+                          u=1,\qquad B=s.
+\]
+These are requirements on the system before a final equality forces $u=0$.
+
+Use the Walsh construction above with adjustable digits. In place of the fixed digit table put
+\[
+ C_0=0,\quad C_{j+1}\le C_j+u\quad(0\le j<r),\qquad
+ e_i\le C_r\quad(1\le i\le r),\qquad f\le C_r .
+\]
+Use a nonnegative slack count for each inequality. Impose
+\[
+ h_0=0,\qquad h_i=rh_{i-1}+e_i\quad(1\le i\le r),\qquad B=h_r+f .
+\]
+As before, process $h_0,\ldots,h_{r-2}$ together and double $h_{r-1}$ repeatedly for the last multiplication. Orthogonality used no condition on the source of the digits. The size is $O(r)$. At $u=0$ nonnegativity forces all caps, digits, prefixes, and $B$ to vanish. This choice with the unused tag gives the single inactive trial.
+
+For $u=1$ take $C_j=\min(j,s)$. If $s<r$, take $f=s$ and zero digits. Otherwise take $f=0$ and the $r$ base-$r$ digits of $s$, with leading zeros. In both cases all slacks are at most $s$. The same estimate $r(r-1)\sum_{j=0}^{r-2}h_j\le s$ as before ensures that the register data fit. This proves the required assertions.
+
+Keep all old triples. Introduce a common bit $g$ of count $B$. For each old wire $x$ impose four disjoint Boolean sums on each trial,
+\[
+ x=a_x+c_x,\qquad y_x=a_x+d_x,\qquad
+ g=c_x+i_x,\qquad g=d_x+j_x.
+\]
+Each sum is one exactly-one triple, with the result negated. Compare the $a_x$ in place of the old wires in every old count equality. Read the $y_x$ as outputs. Finally, take a fresh bit $F$ with triple $(F,F,\neg F)$, and compare its count to $u$. This is its only comparison.
+
+In any satisfying distribution we have $u=0$, hence $B=0$. On the support, $g=0$ implies $x=a_x=y_x$ for all $x$. Conversely every satisfying distribution or list lifts by taking the inactive trial in the new system, copying each $x$ into $a_x$ and $y_x$, and setting the remaining new bits in the display to zero. Theorem~\ref{mainB} gives both exact correspondences at the stated cost.
+
+Now take $1\le s\le L$ and use the list with $u=1$ and $B=s$. Set $g=1$ on every trial. Repeat any legal old trial, which exists by feasibility. Set $a_x=0$, $c_x=x$, and $d_x=y_x$, with the two remainders determined by $g$. At each position set all $y_x$ to the prescribed bits. For a request specifying only counts, take the first $z_x$ positions for wire $x$. All comparisons hold except the one between $F$ and $u$. Raise the target of $F$ from zero to one. The repair in Section~\ref{spare} leaves the anchor symbol of each trial and all its output memberships unchanged. This gives the requested patterns with $3s+1$ symbols. A triangle requires at least $3s$, which proves the formula.
+
+For the last assertion, split the $d$ remaining trials into $\lceil d/L\rceil$ parts of size at most $L$. For each coordinate distribute its remaining count among the parts up to their sizes. Use disjoint palettes for the parts and the initial tight list.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{strongforcing}]
+Apply Theorem~\ref{boxthm} to the system in the proof of Theorem~\ref{scale}. For $q\le3$ one may simply form successive multiples of one count up to $q$, pin the last to full, and read the $p$th. There is a length-$q$ list with count $p$. At any tight fold $s$, normalization forces $qz=ps$. Conversely this equality implies $q\mid s$, so repetition gives the required tight coloring. At $s\le L$ choose the other counts arbitrarily when using the spare symbol.
+
+For $p>0$ the veto lemma gives strict increase. At $s=L$ choose $z=0$. The two sets of symbols are disjoint, so this very coloring works after the edge is added. Thus $\cf(G+ab)\le3+1/L$. Every positive denominator of this number is at least $L$.
+
+For the lower bound, Theorem~\ref{scale} gives $q^2\le N^N$ on $N$ vertices. When $p>0$ the preceding denominator bound gives $L^2\le N^N$ as well. When $p=0$, identify the marks instead. They are nonadjacent since the count $L$ is possible at fold $L$. This count forces identical symbol sets at the two marks, so the identified graph has fractional chromatic number at most $3+1/L$. Its fractional chromatic number is greater than three. Indeed, any coloring of the identified graph pulls back with the same weight, and at weight three the pullback would have common event of mass at least one. This again gives $L^2\le N^N$. The lower bounds apply regardless of degree.
+
+Finally take $L=q$. Write $s=kq+d$ with $0\le d<q$. Combine $k$ tight lists with a palette of size $3d+1$ for a positive remainder. This proves the assertion about the ordinary fold number.
+\end{proof}

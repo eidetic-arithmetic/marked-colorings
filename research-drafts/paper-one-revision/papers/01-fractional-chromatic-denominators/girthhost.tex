@@ -1,0 +1,127 @@
+\section{A matching of tests at a rational price}\label{girthhost}
+
+Fix relatively prime $p,k$ with $p>2k$. The line $kn=ps$ meets
+the integer lattice at $(n,s)=(pt,kt)$. We first give a host that
+uses the same marks for every graph on the label set. This will let us
+choose a product of graphs for its arithmetic alone.
+
+\begin{thm}[A universal graph at large girth]\label{farhost}
+For $m,g,L\ge1$ there is a graph with $m$ labeled tips and one
+optional edge for each unordered pair of labels. The optional
+edges form a matching disjoint from the tips. For any graph $F$
+on the labels, activate the edges indexed by $E(F)$, obtaining $H_F$.
+The following assertions hold simultaneously.
+\begin{enumerate}
+\item[(a)] $H_F$ is connected if $F$ is connected. It has girth
+at least $g$ and degree bounded in terms of $p$ alone, even with
+any one edge between tips added. The tips form an independent set.
+\item[(b)] At $kn=ps$ the possible named assignments on the tips
+are precisely the $(n:s)$-colorings of $F$. Every vertex of $H_F$
+has exact coverage even for covers by a multiset of $pt$ classes
+at positive fold $kt$. At weight $p/k$ the laws on the tips
+are the full laws on $F$ with unit coverage everywhere.
+\item[(c)] For $kn\ge ps$ every $(n:s)$-coloring of $F$ extends.
+For $kn>ps$ and $1\le s\le kL$, every assignment of $s$-sets
+extends. For $kn<ps$ there is no coloring.
+\end{enumerate}
+The order is $O_{p,k,g}(m^2+mD(L))$. In particular a quadratic
+host suffices through $L=\exp(\Omega_{p,k,g}(m\log m))$.
+\end{thm}
+
+This first construction pays separately for each label.
+Theorem~\ref{shared} shares the cost of the interval, replacing
+$mD(L)$ by $D(L)$, and connects the graph in every setting.
+
+\begin{proof}
+\emph{Separated copies of a set.}
+Apply Lemma~\ref{sparse-links} to the $p$-circle of
+Section~\ref{ringsec} with $D=p$, $q=p+1$, and $h=m+1$.
+In the fiber of position zero choose $m+1$ separated ports.
+The resulting connected graph $Q$ has order $O_{p,g}(m+1)$
+and degree at most $pM_{p+1}$. At weight $p/k$ every vertex
+has unit coverage by Theorem~\ref{girth}, since the circle
+has that property by the sum of its coverage inequalities.
+At equality all ports receive identical sets. Conversely for $kn\ge ps$
+any prescribed $s$-set can be assigned to all of them. Pull back a
+balanced circle coloring and permute the palette.
+
+Take one copy of $Q$ per label, reserving one port as a tip
+and indexing the others by all possible partners. Place a single
+edge from the port for $y$ at $x$ to the port for $x$ at $y$
+when $xy\in E(F)$. These edges and one additional edge between
+tips form a matching. A cycle leaving a copy must traverse a path
+in some copy between distinct ports, so its length exceeds $g$.
+This already gives (a), (b), and extension from $F$ at all
+$kn\ge ps$. We justify the real assertion below.
+
+\smallskip\noindent\emph{Independent choices immediately above the line.}
+Fix a total order on the labels. At each label use two copies of $Q$,
+one for edges going to larger labels and one for edges going to
+smaller labels. In each copy use the reserved port to attach one
+terminal of a graph $R$ from Theorem~\ref{girthband} with
+$u=v=1$ and horizon $L$. Identify the two remaining terminals
+of the two copies of $R$ as the tip. All identifications are vertex
+sums within a single label. Distances between the external ports
+and from any external port to the tip are at least $g$.
+Thus the cycle argument still applies. The degree increases by
+at most the sum of two bounds depending only on $p$, plus one.
+The order follows from $|R|=O_{p,k,g}(D(L))$.
+
+At equality the two sets on $R$ coincide. For every $kn\ge ps$
+one can still give both ends the same prescribed set. Indeed, write
+$s=kt+r$, $0\le r<k$. Use equality at $kt$ and, for $r>0$,
+use full overlap at the next price $\lceil pr/k\rceil$. The sum
+of these palettes has size $\lceil ps/k\rceil$. Pad and permute.
+This proves extension from any coloring of $F$.
+
+Now suppose $kn>ps$ and $1\le s\le kL$. Give all ports going
+up the order a fixed $s$-set and all those going down a fixed
+disjoint $s$-set. This works even with every optional edge present.
+At each tip prescribe any $s$-set. The graphs $R$ permit every
+pair of $s$-sets at their ends at the least integer price strictly
+above $ps/k$. Indeed the overlap determines the pair up to a
+permutation. Padding gives the claim on every larger palette.
+
+\smallskip\noindent\emph{Exact coverage and laws.}
+Every vertex is in a copy of $Q$ or $R$. Restriction of a
+fractional coloring to each copy keeps its weight, counting also
+the empty class. This gives the lower bound and exact coverage at
+equality. Normalizing a multiset by $kt$ proves exactness there too.
+Consequently, at equality the switched edges test disjointness
+of the actual tip sets. Conversely the extensions just constructed
+preserve all names. On either side a fractional coloring with
+exact coverage at weight $p/k$ is a convex combination of rational
+ones with the same equalities. Clearing denominators reduces each
+of them to the named statement, and taking mixtures proves (b).
+\end{proof}
+
+Here is an immediate use beyond the finite horizon.
+For a nonempty label set,
+\[
+ \cf(H_F)=p/k\quad\Longleftrightarrow\quad \cf(F)\le p/k.
+\]
+Indeed a coloring of $F$ of weight at most $p/k$ can be trimmed
+and padded to a rational exact cover of that weight by starting
+from a rational optimum. Also, at every $s$ with
+$ps/k\le\chi_s(F)\le ps/k+1$ we have $\chi_s(H_F)=\chi_s(F)$.
+An improvement could only be on the line, where restriction is exact.
+The same argument applies to a minimum with any prescribed vector
+of pair counts in that window.
+
+\begin{prop}[Cost of pair tests]\label{farlower}
+Let $G$ be a fixed graph with optional edges drawn from $J$, with
+fixed tips indexed by a finite set $V$. Suppose that for every graph
+$F$ on $V$ some setting gives the right yes or no answer to every
+question whether two tips can share a symbol in a $(p:k)$-coloring
+of $F$. If $T$ on $V$ has a $(p:k)$-coloring with an unused symbol,
+then $|E(J)|\ge |E(T)|$. In particular a matching requires
+at least $2\lfloor |V|^2/4\rfloor$ vertices.
+\end{prop}
+
+\begin{proof}
+Use every spanning subgraph of $T$. At a missing pair give both ends
+the spare symbol, dropping one of their original symbols. Thus the
+answers recover exactly the subgraph. There must be at least
+$2^{|E(T)|}$ settings. For the last claim take a balanced complete
+bipartite graph and use $2k<p$ symbols.
+\end{proof}

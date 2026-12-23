@@ -1,0 +1,310 @@
+\section{Alternating rungs and prescribed girth}\label{laddersec}
+
+Fix $h\ge1$ and abbreviate
+\[
+ t=2h+1,\qquad r=3h+1,\qquad b=2+\frac1r=\frac{3t}{r}.
+\]
+Let $G$ be a nonempty graph of maximum degree at most four.
+Give each vertex two paths of length $6h$, called the rails.
+Join their vertices at equal positions $j=0,\ldots,6h$ by paths
+with new internal vertices. The rung at position $j$ is
+\emph{short}, of length $2h$, for even $j$ and \emph{long},
+of length $4h+1$, for odd $j$. At each vertex use the four
+corners of the ladder for the incident edges in any injective
+assignment. The graph so obtained is denoted by $H$. As in
+Section~\ref{thetasec}, we call the edges between ladders
+external. Deleting any set of input edges deletes exactly the
+corresponding external edges.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.83cm,y=1cm,
+  plain/.style={circle,fill=black,inner sep=1.45pt},
+  port/.style={circle,draw=ink,fill=white,line width=1.15pt,inner sep=2.5pt}]
+\foreach \j in {0,2,...,12}{
+  \draw[ink,thick] (\j,0)--(\j,2.7);
+  \foreach \i in {1,2,3}
+    \node[circle,fill=ink,inner sep=1.85pt] at (\j,{2.7*\i/4}) {};
+}
+\foreach \j in {1,3,...,11}{
+  \draw[black!60] (\j,0)--(\j,2.7);
+  \foreach \i in {1,...,8} \node[plain] at (\j,{.3*\i}) {};
+}
+\foreach \y in {0,2.7}{
+  \draw[thick] (0,\y)--(12,\y);
+  \foreach \j in {1,...,11} \node[plain] at (\j,\y) {};
+  \draw[ink,dashed] (-.9,\y)--(0,\y) (12,\y)--(12.9,\y);
+  \node[port] at (0,\y) {};
+  \node[port] at (12,\y) {};
+}
+\foreach \j/\i in {0/0,2/1,4/2,6/3,8/4,10/5,12/6}{
+  \node[above=4pt,font=\small] at (\j,2.7) {$S\cup X_{\i}$};
+  \node[below=4pt,font=\small] at (\j,0) {$S\cup Y_{\i}$};
+}
+\end{tikzpicture}
+\caption{The ladder for $h=2$. Each dark rung has four edges
+and each light rung has nine. The two lists on a dark rung
+intersect in $S$. From one dark rung to the next a batch of
+symbols may change on either rail. The four open circles accept
+the external edges.}
+\label{ladderfig}
+\end{figure}
+
+\begin{lem}[Geometry of the ladders]\label{laddergeom}
+The order of $H$ is $M|V(G)|$, with $M=(9h+1)(2h+1)$.
+It has maximum degree at most three, girth at least $4h+4$,
+and odd girth $6h+3$. Connectivity is preserved. If $G$ is
+connected and has no bridge, $H$ is $2$-connected.
+For plane $G$ the assignment can be chosen to give one
+straight-line drawing for all spanning subgraphs.
+\end{lem}
+
+\begin{proof}
+Count the vertices of $(3h+1)$ short and $3h$ long rungs.
+The rail interiors have degree three, the rung interiors
+degree two, and each corner gains at most one edge.
+A cycle in a ladder uses at least two complete rungs.
+Two short rungs require at least four rail edges, and a short
+and a long rung require at least two. An odd cycle must use
+a long rung since each rail edge changes the parity of the
+position. Two consecutive rungs give length $6h+3$.
+A cycle with external edges projects to a closed trail of
+at least three edges in $G$. Distinct corners of a ladder
+are at distance at least $2h$ within it. The cycle therefore
+has length at least $3(2h+1)$.
+
+Each ladder is connected and remains so after a single vertex
+deletion. One rail remains intact, and the surviving pieces of
+the affected rung can reach it via neighboring rungs.
+At most one external edge is lost, giving the connectivity
+statements.
+
+Use the disks and cyclically ordered ports of
+Lemma~\ref{thetageom}. Draw the rails on opposite sides of
+the convex quadrilateral of ports, equally subdivided. Draw
+the rungs as subdivided straight chords between corresponding
+points. Distinct chords have nonalternating ends on the boundary,
+and their interiors are disjoint. The remaining edges are the
+same clipped segments as in Lemma~\ref{thetageom}.
+\end{proof}
+
+\subsection{What the short rungs remember}
+
+Use $m=2k+\delta$ symbols at fold $k$. In any one ladder
+let $S_i$ be the intersection of the endpoint lists of the
+short rung at position $2i$. Let $T_i$ be the set of symbols in
+neither endpoint list of the long rung at position $2i+1$.
+
+\begin{lem}[Propagation]\label{propagate}
+For $0\le i<3h$ we have
+\[
+ |S_i|,|S_{i+1}|\ge k-h\delta,\qquad
+ S_i\cup S_{i+1}\subseteq T_i,\qquad |T_i|\le t\delta .
+\]
+In particular $k\le r\delta$. At equality all these sets in the
+ladder coincide. In general, for $0\le i\le3h$,
+\[
+ |S_0\setminus S_i|\le i(r\delta-k).
+\]
+\end{lem}
+
+\begin{proof}
+The even walk bound gives the first inequality, and the two rail
+edges from each short rung give the inclusion. The endpoint lists
+of the long rung overlap in at most $2h\delta$ symbols by the
+odd walk bound. Their exterior has size at most $(2h+1)\delta$.
+Thus $|S_j\setminus S_{j+1}|$ is at most
+$t\delta-(k-h\delta)$ at each step. Sum these losses.
+\end{proof}
+
+\subsection{Exchange with a fixed intersection}
+
+Fix an integer $\sigma$ satisfying
+\begin{equation}\label{signalrange}
+  k-h\delta\le\sigma\le\min(k,t\delta)
+\end{equation}
+and a set $S$ of $\sigma$ symbols. Put $a=k-\sigma$.
+A \emph{state} is an ordered pair $(X,Y)$ of disjoint $a$-sets
+outside $S$. It represents the two lists $S\cup X,S\cup Y$
+on the ends of a short rung. These extend over the rung by
+the even walk test, since $a\le h\delta$.
+
+\begin{lem}[Independent end states]\label{ladderexchange}
+Any two states can be prescribed on the first and last rungs
+of one ladder, with $S_i=S$ throughout.
+\end{lem}
+
+\begin{proof}
+An exchange changes one of $X,Y$ by replacing up to $\delta$
+of its symbols, leaving a state. We may replace zero symbols.
+First we show how to carry out an exchange between successive
+short rungs.
+
+Each end of the intervening long rung must avoid the two
+successive lists on its rail. Their union has size at most
+$k+\delta$, so the candidate palette for that end has size
+at least $k$. The two candidate palettes together cover
+everything outside $S$. Indeed, the changing extra set stays
+disjoint from the fixed one. The union therefore has size
+\[
+ m-\sigma\ge 2k-2h\delta.
+\]
+Take private symbols first as in Lemma~\ref{fourports}.
+We can choose two $k$-sets with overlap at most $2h\delta$.
+The odd walk test fills the long rung.
+
+Now let $(X',Y')$ be the target. Mark up to $\delta$ elements
+of $X'\setminus X$, taking a full batch whenever possible.
+First exchange the marked elements of $Y$ for unused unmarked
+symbols. The spare set has size
+$m-\sigma-2a=\sigma+\delta$. If $j$ marked elements belong
+to $Y$, at most $\delta-j$ marked elements are in the spare
+set. There are at least $j$ possible replacements.
+Next put all marked elements into $X$, discarding only
+elements outside $X'$. After $h$ pairs of exchanges $X=X'$.
+With this set fixed, change $Y$ to $Y'$ in $h$ further
+exchanges. The $3h$ long rungs suffice.
+\end{proof}
+
+We need a list assignment on the corners, where the two ends
+of each external edge must coordinate their choices. We give
+the short kernel argument in the form needed here, following
+the method of Galvin~\cite{Galvin}.
+
+\begin{lem}[Two matchings]\label{twomatch}
+Suppose the edges of a finite graph are the union of two
+matchings. If each vertex has a list of at least $2a$ symbols,
+one can select $a$ symbols from each list, disjoint at adjacent
+vertices.
+\end{lem}
+
+\begin{proof}
+Keep any repeated edge in just one matching. Every cycle
+alternates between the matchings. Fix a bipartition into black
+and white vertices. Orient one matching from black to white
+and the other from white to black. Every vertex has at most
+one outneighbor.
+
+Process the symbols one at a time. In the digraph induced by
+vertices still needing symbols and allowed to take the current
+symbol, choose an independent set $K$ such that every vertex
+outside $K$ has an outgoing edge to $K$. Here is one way to
+find it. For a set $Y$ of white vertices let $B(Y)$ consist of
+the black vertices with no edge directed into $Y$. Define $W(X)$
+symmetrically. Since $B\circ W$ preserves inclusion, iteration
+from the empty set gives a fixed point $X$. Then
+$K=X\cup W(X)$ has the required properties.
+
+Give the current symbol to all vertices in $K$. A vertex
+still unsatisfied at the end has missed more than $a$ symbols
+of its list. Each missed symbol was given to an outneighbor
+of that vertex. There is at most one such neighbor, and it
+received at most $a$ symbols.
+\end{proof}
+
+\begin{thm}[Exact prescription on the same symbols]\label{ladderexact}
+On the given $m=2k+\delta$ symbols, prescribe a set $S(v)$
+of size $\sigma$ for each vertex $v$ of $G$. There is a
+$k$-fold coloring of $H$ in which every short rung at $v$
+has intersection $S(v)$ if and only if \eqref{signalrange}
+holds and the sets $S(v)$ are disjoint along every edge of $G$.
+
+At fold $rd$ on $3td$ symbols, all short intersections at a
+vertex necessarily agree. Their joint assignments are exactly
+the $td$-fold colorings of $G$ on those same symbols.
+In particular, an $s$-fold coloring of $G$ on $3s$ symbols
+lifts at base $b$ on $z$ copies of its alphabet, with all copies
+of each list recovered, precisely when $t\mid zs$. The least
+positive $z$ is $t/\gcd(t,s)$.
+\end{thm}
+
+\begin{proof}
+Necessity follows from Lemma~\ref{propagate} and the external
+edges. For sufficiency pair the two corners on each end rung.
+These pairs and the external edges form two matchings.
+At a corner of $v$ used for $vw$, allow all symbols outside
+$S(v)\cup S(w)$. At a spare corner exclude only $S(v)$.
+Each available set has size at least
+$m-2\sigma=2a+\delta$. Apply Lemma~\ref{twomatch} to select
+the $a$ extra symbols at each corner. They give valid end states
+and satisfy all external constraints. Lemma~\ref{ladderexchange}
+fills every ladder.
+
+At $k=rd$ and $m=3td$ we have $\delta=d$. Equality in
+Lemma~\ref{propagate} forces the common signal of size $td$.
+Conversely the prescription just proved realizes every such
+assignment. Since $3t=2r+1$, every integral palette at price
+$b$ has these sizes for some $d$. Replicating the original
+coloring $z$ times requires $zs=td$ and this condition suffices.
+\end{proof}
+
+\subsection{Prices and one external edge}
+
+\begin{thm}[Price transfer]\label{ladderprice}
+Let $c=\cf(G)$ and $A=h(9h+4)$. Then
+\[
+ \max\left(b,2+\frac{rc-2}{Ac+1}\right)
+ \le\cf(H)\le
+ \max\left(b,\frac{tc}{hc+1}\right).
+\]
+In particular $\cf(H)=b$ exactly when $c\le3$.
+If $c=3+\epsilon$ for $\epsilon>0$, then
+\[
+ \frac{t\epsilon}{r(Ac+1)}
+ \le \cf(H)-b
+ \le \frac{t\epsilon}{r(r+h\epsilon)} .
+\]
+\end{thm}
+
+\begin{proof}
+Choose an optimal fold $k$ of $H$ on $m=2k+\delta$ symbols.
+Lemma~\ref{propagate} gives $m/k\ge b$. At each ladder the
+intersection $S_0\cap S_{3h}$ occurs at all four corners.
+Its size is at least
+\[
+ k-h\delta-3h(r\delta-k)=rk-A\delta.
+\]
+If positive, taking this many symbols at each ladder yields
+a coloring of $G$. Thus $c(rk-A\delta)\le 2k+\delta$,
+also when the left side is nonpositive. Rearranging gives
+the second lower bound.
+
+For the upper bound take an optimal $s$-fold coloring of $G$,
+padding to $n=3s$ symbols if $c<3$. Take $t$ copies of each
+symbol and prescribe the replicated lists as signals. Choose
+\[
+ m=tn,\qquad k=s+hn,\qquad\delta=n-2s.
+\]
+Then $m=2k+\delta$ and $k-h\delta=ts\le t\delta$.
+Theorem~\ref{ladderexact} applies with $\sigma=ts$.
+The resulting ratio $tn/(s+hn)$ gives the upper bound.
+The two expressions agree at $c=3$. Subtracting $b$ gives the
+displayed estimates for positive $\epsilon$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ladder}]
+Use the graph at order $m$ from the proof of
+Theorem~\ref{subcubic}, with the same constant $C$.
+The same minimality argument gives $G,G+uv$ on at most $m$
+vertices, each connected without bridges, with
+$\cf(G)\le3$ and $0<\cf(G+uv)-3\le e^{-R}$.
+
+Choose the corner assignment for $G+uv$ in
+Lemma~\ref{laddergeom} and keep it for $G$. By
+Theorem~\ref{ladderprice} the rise from $b$ is positive
+and at most $e^{-R}/r$, since $t\le r$.
+
+At least $M$ vertices remain in the budget. Add them on
+a new path parallel to the edge between the first and second
+internal vertices of a long rung, retaining the old edge.
+The drawing, degree, and vertex deletion arguments are as in
+Theorem~\ref{subcubic}. Since $M\ge6h+2$, no shorter cycle
+is introduced. The old edge is on a cycle of length $6h+3$,
+so the other $6h+2$ edges give an even walk between its ends.
+Again either parity of the path admits a retraction. This leaves
+both fractional optima unchanged. A positive difference from
+$b$ at denominator $q$ is at least $1/(rq)$, giving $\log q\ge R$.
+
+Finally $m\ge(4C)^2$ implies $1\le N/M\le2m\le m^2$.
+Hence $(N/M)\log(N/M)\le4m\log m$, as required.
+\end{proof}

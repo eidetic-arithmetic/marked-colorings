@@ -1,0 +1,62 @@
+\subsection{Prescribing the denominator at bounded width}
+
+For a prescribed denominator we can ask for the least possible
+positive rise from three, and for the price of each individual
+exchange of colors at the marks. Both requirements have the
+same logarithmic cost at fixed width.
+
+\begin{customthm}{AM}[Every denominator above three]\label{amplifier}
+Let $q\ge1$ be an integer. There is a graph $G$ with a nonedge
+$ab$ such that two prescribed $s$-sets $A,B$ from a palette of
+size $m$ extend at $a,b$ to an $s$-fold coloring exactly when
+\[
+               m\ \ge\ 3s+\left\lceil\frac{|A\setminus B|}{q}\right\rceil .
+\]
+Consequently $\chi_s(G)=3s$, $\chi_s(G+ab)=3s+\lceil s/q\rceil$,
+and the fractional values are $3$ and $3+1/q$.
+Both graphs are $2$-connected and planar. Each row below gives
+simultaneous upper bounds valid for both graphs.
+\[
+\begin{array}{c|ccc}
+\text{order}&\text{treewidth}&\text{pathwidth}&\text{maximum degree}\\ \hline
+ 4+14\lfloor\log_2 q\rfloor&3&4&5\\
+ 4+21\lfloor\log_2 q\rfloor&4&5&4
+\end{array}
+\]
+For any fixed treewidth bound the order $1+\log q$ is best
+possible, even if only the larger fractional value is prescribed.
+That value requires treewidth at least three, and for $q>1$
+it also requires maximum degree at least four.
+\end{customthm}
+
+The construction uses spare colors twice. Each permits a local
+exchange, and a comparison of three lists lets the next pair
+use an entire previous allowance twice. Controlling the errors
+in a copy of a list is essential for the second row.
+
+One can choose the denominator after drawing the graph.
+The choices need only a matching, and every setting still has
+an exact price.
+
+\begin{customthm}{AN}[A full interval on one graph]\label{keys}
+For each integer $h\ge0$ there is a graph on $9+56h$ vertices
+with marks $a,b$ and a matching of $10h+1$ optional edges
+away from the marks. For every subset of these edges there is
+a positive integer $q$ for which the price test of
+Theorem~\ref{amplifier} holds at every fold. The set of values
+is exactly
+\[
+                           1\le q\le 21\cdot2^h-19 .
+\]
+Adding more of the edges can only decrease $q$. The edge $ab$
+can itself be added independently. All graphs are $2$-connected,
+of treewidth at most three, pathwidth at most four, and maximum
+degree at most five. One straight-line plane drawing works for all.
+\end{customthm}
+
+For example, two repetitions give all sixty-five values on
+one graph of order $121$. Both the number of matching edges
+and the order needed to include all $q\le M$ are
+$\Theta(1+\log M)$ as $M$ grows. Indeed $k$ switches give at
+most $2^k$ settings and use $2k$ vertices, and
+$h=\lfloor\log_2 M\rfloor$ suffices.

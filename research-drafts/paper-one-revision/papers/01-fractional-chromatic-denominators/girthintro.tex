@@ -1,0 +1,42 @@
+\subsection{How much depends on short cycles?}
+
+The constructions so far use many triangles or short odd cycles.
+There is a way to remove every cycle up to any specified length.
+It also preserves a whole polytope that does not refer to a
+chosen optimum.
+
+\begin{mainthm}[Sparse realization at large girth]\label{girth}
+Let $R$ be a graph of maximum degree at most $D$ with a proper
+$q$-coloring, $q\ge2$. For every $g\ge1$ there is a graph $H$
+of girth at least $g$ on $V(R)\times[n]$ projecting to $R$, where
+$n=\exp(O_{D,q}(g))$ and $\Delta(H)=O_q(D)$. For each spanning
+subgraph $S\subseteq R$ retain just the edges over $S$, obtaining
+$H_S$. The following hold for every $S$.
+\begin{enumerate}
+\item[(a)] Averaging the coordinates over each fiber maps
+$\operatorname{STAB}(H_S)$ onto $\operatorname{STAB}(S)$.
+Fractional coloring prices agree for every demand vector on $S$
+repeated on the fibers.
+\item[(b)] If every minimum solution for those demands covers
+$v$ exactly, every positive class of every minimum solution
+upstairs contains the whole fiber at $v$ or none of it. If all
+vertices have this property, pullback identifies the entire
+optimal faces, including the integer points in every dilation.
+\item[(c)] For ordinary unit demands, under the last hypothesis,
+$\chi_s(H_S)=\chi_s(S)$ at every $s$ with
+$\chi_s(S)\le s\cf(S)+1$.
+\end{enumerate}
+\end{mainthm}
+
+In particular the conclusions of Theorem~\ref{band}, with a
+degree bound depending only on $p$, hold at any fixed girth,
+including after the marked edge is added. The cost constants
+may depend on the girth. Even with girth tending to infinity,
+for any $0<\varepsilon<1$ we obtain all sufficiently large
+orders $N$ with
+\[
+ \log\operatorname{den}(\cf(G+ab))
+       =\Omega_{p,k}\bigl(N(\log N)^\varepsilon\bigr)
+\]
+at every fixed rational base $p/k>2$, with compulsory unit overlap,
+connectedness, and bounded degree (Corollary~\ref{growing}).

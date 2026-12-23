@@ -1,0 +1,379 @@
+\section{Sharing subtractions in the entire table}\label{fansec}
+
+Theorem~\ref{sharedfolds} handles a set of integers by
+carrying one more integer, the number of summands. We now
+have a set of \emph{pairs}. A third independent integer
+would be awkward to store in one triangle. Instead we
+choose the digit from the ordering of the two coordinates.
+The resulting tree can have long unary paths. We will
+stop it using the weights of the two coordinates.
+
+\subsection{Two amounts in a triangle}
+
+Use the operations of Section~\ref{balancesec}. In a triangle
+$X,A,B$ write
+\[
+             l=d(X,A),\qquad r=d(X,B),\qquad t=d(A,B).
+\]
+Here $r$ denotes a distance locally. A test for an additive
+monoid $S\subseteq\mathbb N^2$ must force
+\[
+                 l=r+x,\qquad t=x+y,\qquad (x,y)\in S
+                 \tag{T}
+\]
+and extend every given triple satisfying (T) in the range
+\[
+                         m+t\le l\le2m.                   \tag{U}
+\]
+In particular $t\le m$ and $r\ge m$. There is no hypothesis
+on the triple intersection.
+
+\begin{lem}[Amounts]\label{fanamount}
+The zero monoid costs one. A single nonzero generator
+$(a,b)$ with $a+b\le2^i$ costs at most $1716+402i$.
+Two tests of costs $n,j$ yield a test for the sum of their
+monoids at cost $n+j+149$.
+\end{lem}
+\begin{proof}
+For zero impose $A=B$. For the generator impose
+$d(A,B)=(a+b)h$ and $[X,B]=[X,A]+ah$ using
+Lemma~\ref{widechange}. In (U) we have $h\le t\le m$.
+
+For addition insert $C$ on a geodesic $A,C,B$ and use
+the tests on $X,A,C$ and $X,C,B$. The equations add.
+Conversely let $(x,y)=(x_1,y_1)+(x_2,y_2)$ be a desired
+split. Put $h=|X\cap(A\setminus B)|$. Then
+$|X\cap(B\setminus A)|=h+x$, so $h\le y$.
+Split $h=h_1+h_2$ with $0\le h_i\le y_i$. Exchange
+$x_1+y_1$ symbols of $A\setminus B$ for as many of
+$B\setminus A$, removing $h_1$ members of $X$ and inserting
+$h_1+x_1$. The complement counts needed are $x_1+y_1-h_1$
+and $y_1-h_1$, available since the corresponding totals are
+$x+y-h$ and $y-h$. This gives $C$. Both new triangles satisfy
+(U) since $d(X,C)=l-x_1\ge m+x_2+y_2$.
+\end{proof}
+
+\subsection{Changing the length of one side}
+
+\begin{lem}[One exchange]\label{fanone}
+Let $a=d(P,Q)$, $b=d(P,R)$, and $c=d(Q,R)$. Choose
+one of the ranges $0\le a\le m$ and $m\le a\le2m$.
+At cost $805$ one can replace $Q$ by $W$, keeping
+$d(P,W)=a$, and impose either of the following changes.
+The conditions on the right suffice for extension in the
+chosen range.
+\[
+\begin{array}{l@{\qquad}l}
+ d(W,R)=c+a & c\le b,\quad c+a\le3m,\quad 2a+b+c\le8m,\\[2pt]
+ d(W,R)=c-a & c\ge a+|a-b|.
+\end{array}
+\]
+The remaining face $P,W,R$ is available for any further test.
+\end{lem}
+\begin{proof}
+We need an equilateral test for $P,Q,W$.
+The small range was treated in Lemma~\ref{coinshear}.
+For the upper range first make a rule on $A,B,C$ forcing
+all distances equal and extending from any two lists $A,B$
+at distance $u\in[m,2m]$.
+
+Insert $D$ between $A,B$, with $d(A,D)=m$, and require
+$d(C,A)=d(C,D)$. In $B,C,D$ insert $E$ between $C,B$
+and between $C,D$, with $d(C,E)=m$. Require $B,D,E$
+equilateral by the small test. The three original lengths
+are all $m+d(B,D)$. To fill, take $C$ to consist of
+$A\cap B$ and $u$ new symbols. The union has size
+$3m+2u\le8m$. Replace $m$ private symbols of $A$ and
+$m$ private symbols of $C$ by the same $m$ private symbols
+of $B$ to get $D,E$, respectively. The small test sees
+$u-m$, and the equality test sees $u\le2m$. This costs
+$3\cdot148+4+34+103+2=587$.
+
+Now insert such a $C$ on the side $P,Q$ inside $P,Q,W$,
+and compare its distances to $P,Q$ with those of $W$
+on the other two faces. By Lemma~\ref{wideequal} this costs
+$587+1+2\cdot34=656$ and extends any prescribed equilateral
+triple in the upper range.
+
+Insert $W$ in $P,Q,R$ with the chosen equilateral test and
+a geodesic in $Q,R,W$ in the appropriate order. This costs
+at most $656+1+148$. It remains to find $W$ for the
+extension. We exchange $a$ symbols between regions $S,T$,
+matching the number of members of $P$. In a region of
+size $s\ge a$ with $h$ such members the possible numbers are
+all integers from $\max(0,a+h-s)$ to $\min(a,h)$.
+
+For the increase take $S=Q\cap R$, $T=(Q\cup R)^{\rm c}$.
+Their sizes are $3m-c,5m-c$. If $S$ has $h$ members of
+$P$, then $T$ has $h+a+b-3m$. The two integer intervals
+meet by $c\le b$ and $2a+b+c\le8m$. For the decrease use
+$S=Q\setminus R$, $T=R\setminus Q$. The sizes are both $c$
+and the two counts differ by $|a-b|$. Thus $c-a\ge |a-b|$
+suffices. In each case the exchange has the required effect.
+\end{proof}
+
+\begin{lem}[Two subtractions]\label{fantwo}
+From a test of cost $n$ for $S$, tests for the images of
+$S$ under
+\[
+               (x,y)\mapsto(x,x+y),\qquad
+               (x,y)\mapsto(x+y,y)
+\]
+cost at most $n+1610$ and $n+3220$, respectively.
+\end{lem}
+\begin{proof}
+Let $(x,y)$ now denote the amounts at the entrance to the
+new test. When $x\le y$, change the third length
+\[
+                 t\ \longrightarrow\ t+r\
+                      \longrightarrow\ t+r-l=y ,
+\]
+retaining $l,r$. The old amounts are $(x,y-x)$.
+Indeed the equations of the two moves and of the old test
+force this relation, so they force $x\le y$ as well.
+
+For extension the moves even work for $t=p+x$,
+$0\le x\le p$, $l=r+x$, and $m+p\le l\le2m$.
+Both $r,l$ are in the upper range of Lemma~\ref{fanone}.
+For the increase we have $t\le l$, $t+r=p+l\le3m$,
+and $2r+l+t\le7m$. For the decrease we need $t+r\ge l+x$,
+which follows from $p\ge x$. The remaining triangle has
+third length $p$ and satisfies (U).
+
+When $y\le x$, use four moves
+\[
+\begin{aligned}
+      (l,r,t)&\longrightarrow(l-t,r,t)
+           \longrightarrow(l-t,r,l)\\
+       &\longrightarrow(l-t,r,x)
+           \longrightarrow(l-y,r,x).
+\end{aligned}
+\]
+The old amounts are $(x-y,y)$. Each arrow imposes an
+equality, so reading the four equations in reverse forces
+the claimed image. For extension first subtract $t$ from
+$l$, possible since $l\ge r\ge t$ and $t\le m$. The
+middle moves use both upper lengths $l-t=r-y$ and $r$.
+For the increase $t\le r$, $t+(l-t)=l\le2m$, and
+$2(l-t)+r+t\le7m$. For the decrease $l\ge r+y$ follows
+from $x\ge y$. Finally add $x$ to $l-t$, possible since
+$l-t\le r$, $x\le m$, and $l-y\le2m$. The resulting
+triangle satisfies (U) since $l-y\ge m+x$. Each move
+leaves one face for the next, so the old test is used once.
+\end{proof}
+
+\subsection{Three sectors}
+
+We connect (T) to the two visible lists before counting
+the operations. Split the generators $(p,a)$ into three
+parts and change coordinates as follows.
+\[
+\begin{array}{c|c|cc|c}
+  &\text{condition}&x&y&(p,a)\\ \hline
+ \text{low}&a<p&p-a&a&(x+y,y)\\
+ \text{middle}&p\le a\le 2p&a-p&2p-a&(x+y,2x+y)\\
+ \text{high}&2p<a&a-2p&3p-a&(x+y,3x+2y)
+\end{array}
+\]
+Every change is additive and $x+y=p$ throughout.
+
+\begin{lem}[Combining sectors]\label{fanthree}
+Given tests of type \textup{(T)} for the three monoids
+in the new coordinates, one obtains the rule on $X,Y,T$
+for the remaining record in Section~\ref{rangesec}
+at an additional cost of at most $5965$.
+\end{lem}
+\begin{proof}
+Recall that with disjoint $X,Y$ the list $T$ represents
+$(s,z)$ by having
+\[
+                       m+z-s,\quad m+2s-z,\quad m-s
+\]
+symbols in $X$, in $Y$, and outside both. For necessity
+we impose the two overlap equations. For sufficiency we
+assume disjointness.
+
+\paragraph{The low sector.}
+Remove its whole contribution $(p,y)$, where $p=x+y$.
+The three counts must change by $(x,-p-x,p)$.
+Insert $U$ giving the remaining record, and test the rest
+in $X,Y,U$. Impose the geodesic $Y,T,U$ and in $X,T,U$
+require
+\[
+    d(T,U)=p+x,\qquad d(X,T)=d(X,U)+x,\qquad
+                    (x,y)\text{ in the low monoid}.
+\]
+These equations suffice for necessity. Conversely $p\le m$
+and all three new counts fit their parts by validity of
+the remaining record. Nest the old and new subsets in
+each part. Their exchange has length $p+x$ and loses
+exactly that many symbols from $Y$.
+
+To obtain the last test in $X,T,U$, write $l=d(X,T)$.
+Insert $H$ between $X,T$ and between $X,U$. In $H,T,U$
+insert $K$ with $H$ between $K,T$ and between $K,U$.
+Both moves preserve the difference between the two anchored
+distances. Use the first two moves of Lemma~\ref{fantwo}
+in $K,T,U$ to reduce the third length from $p+x$ to $p$,
+then test the amounts $(x,y)$. This forces the desired
+equations. We can always arrange $d(K,T)=2m$ for extension.
+
+Indeed if $l\ge2m$, exchange $l-2m$ symbols of $X$ outside
+$T\cup U$ for as many in $(T\cap U)\setminus X$, giving
+$H=K$. Each region has size at least $l-d(T,U)\ge l-2m$.
+If $l\le2m$, put $H=X$. Remove $2m-l$ members of
+$X\cap T\cap U$ and replace them by new symbols to get $K$.
+At most $p$ members of $X$ lie in $T\setminus U$, since
+$X$ gains $x$ in the exchange. Thus the common part has
+size at least $3m-l-p$. The union has size at most
+$3m+l+p+x\le5m+l$, leaving enough new symbols.
+These choices give all four geodesics. The cost beyond
+the low test is
+\[
+               2(1+2\cdot148)+1610+148+1=2353 .
+\]
+The high sector uses the same construction with $X,Y$
+interchanged and the contribution reflected by
+$a\mapsto3p-a$.
+
+\paragraph{The middle sector.}
+The remaining contribution is $(s,s+x)$ with $s=x+y$.
+We need $[X,T]=m+x$ and $[Y,T]=m+y$. Insert $W$ with
+$X,Y$ disjoint, $W\subseteq X\cup Y$, and
+$d(X,W)=2m$, $d(Y,W)=m$. Require the geodesic $Y,W,T$.
+For extension take $m$ members of $X\cap T$ and $2m$
+members of $Y$ including $Y\cap T$. Now $X,W,T$ has
+lengths $(2m,2m-x,m-y)$.
+
+In this face insert $D$ disjoint from $W$ with
+$T\subseteq W\cup D$ and $d(X,D)=2m$. The required $D$
+can be filled starting with $T\setminus W$, of size
+$m-y$, with $x$ symbols in $X$. Add $m-x$ symbols of
+$X$ outside $W\cup T$ and $m+s$ symbols outside all three
+lists. The two regions have sizes $2m-x$ and $2m+s$.
+Now $d(D,T)=2m+y$. Subtract $d(X,T)=2m-x$ from this
+length, keeping the other two fixed, by Lemma~\ref{fanone}.
+The result $(2m,2m-x,s)$ satisfies (U). Use the middle
+test there. Conversely its two amounts force
+$d(X,T)=2m-x$ and $d(D,T)=2m+y$, hence both original
+overlaps. The added cost is at most
+\[
+             (149+4)+148+1+(149+2)+1+805=1259 .
+\]
+The three costs sum to $5965$.
+\end{proof}
+
+\subsection{The cost of the tree}
+
+\begin{lem}[Stopping by weight]\label{fanweight}
+Let $T$ be a set of $k$ nonzero pairs $(u,v)$ with
+$u+v\le M$. For every $d\in\mathbb N$ a test of type
+\textup{(T)} for their monoid costs at most
+\[
+       301+(2300+402d)k+12812M\lfloor M/2^d\rfloor .
+\]
+\end{lem}
+\begin{proof}
+Set $B=2300+402d$ and $D=\lfloor M/2^d\rfloor$.
+For any group with both coordinates at most $2^d$, use
+the individual tests of Lemma~\ref{fanamount}, starting
+with the zero monoid. The cost is at most one plus $B$
+per generator, since $1716+402(d+1)+149\le B$.
+
+Treat each axis as a separate group. On the remaining
+positive pairs keep weights $(a,b)$ such that
+\[
+                            au+bv\le M .
+\]
+Start at $(1,1)$. Call a pair of positive weights active if
+$a+b\le M$ and $\min(a,b)\le D$. At an inactive pair,
+every remaining generator has both coordinates at most
+$2^d$, so we stop. At an active pair treat the diagonal
+$u=v$ separately. Send $u<v$ to $(u,v-u)$ at weights
+$(a+b,b)$ and $v<u$ to $(u-v,v)$ at weights $(a,a+b)$.
+These preserve the weighted sum. Weights increase in sum,
+so the recursion terminates (Figure~\ref{figfan}).
+
+\input{fanfig}
+
+Apply Lemma~\ref{fantwo} to the two child tests and join
+the results to the diagonal test. This is exact since the
+monoid of a union is the sum of the monoids of its parts.
+Each generator is charged just once. Allow an initial
+one at the root. The extra cost at each active node apart
+from its diagonal generators is bounded by
+\[
+                  1610+3220+2\cdot149+2\le5200 ,
+\]
+including an initial one for each additional group.
+The two child maps are injective, have disjoint images
+distinguished by the larger coordinate, and miss the root.
+Thus no weight pair occurs twice. There are at most $2MD$
+active pairs, in two rectangles of width $D$.
+
+It remains to pay for the large diagonal generators and
+the two axes. For $1\le s\le M$ put
+\[
+        H_s=\lfloor M/s\rfloor,\qquad
+        E_s=\max(0,\lceil\log_2 H_s\rceil-d).
+\]
+At sum $s=a+b$ the diagonal contains at most $H_s$
+generators, each with both coordinates at most $H_s$.
+Pay $402E_s$ extra per generator, by the individual bound
+with $d+E_s$ in place of $d$. Since there are at most $s$
+pairs of weights of sum $s$, the surcharge divided by $402$
+is at most
+\[
+     \sum_{s=1}^M s H_s E_s
+                \le M\sum_{s=1}^M E_s\le 2MD .
+\]
+For the last inequality count $E_s$ by levels. Its
+$j$th unit, starting at $j=0$, requires $H_s>2^{d+j}$,
+which occurs for at most $\lfloor D/2^j\rfloor$ indices.
+Each axis adds at most $M E_1\le2MD$ in the same units.
+Finally the three initial groups and their two joins cost
+$3+2\cdot149=301$. The coefficient of $MD$ is
+$2\cdot5200+6\cdot402=12812$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fanlaw}]
+Use Lemma~\ref{fanweight} in each of the three sectors.
+The total number of input pairs is at most $r$, and
+$M\lfloor M/2^d\rfloor\le r$. Use Lemma~\ref{fanthree} and
+the final insertion, copy, and containment of
+Section~\ref{rangesec}. The cost in operations is at most
+\[
+          3\cdot301+5965+151+
+             (2300+402d+3\cdot12812)r .
+\]
+This gives the stated bound by Lemma~\ref{balanceplace}.
+The proof of the remaining properties in
+Theorem~\ref{pairtable} applies without change.
+
+Take $d$ least with $M^2\le r2^d$. For $M\ge2$ put
+\[
+       L=\lfloor M/2\rfloor,\qquad s=\min(r,L^2),
+                 \qquad e=\max(1,d-3).
+\]
+Then $M\le3L$, so $r\le9s$, and $1+d\le5e$. Also
+$s2^e\le3L^2$. This is immediate if $e=1$ and otherwise
+follows from $4s2^e\le r2^{d-1}<M^2\le9L^2$.
+There are at least $2^{se}$ different selections of $s$
+points in the rectangle by the block argument of
+Section~\ref{coinssec}. Each generated monoid meets the
+rectangle in exactly that selection, since a sum of two
+generators is already past the window. The number of
+patterns seen on graphs of order at most $N$ is bounded
+by Theorem~\ref{rectangle}. Under the displayed hypothesis
+of Theorem~\ref{fanlaw} its exponent is less than $se$,
+as required. This proves the order estimate since $1+d$
+is comparable to $1+\log(M^2/r)$. In the bounded cases
+the marks already require positive order.
+
+For the last claim use all the nonzero pairs through
+scale $3L+1$ in the proof of Theorem~\ref{rectangle}.
+There are at most $(3L+2)(9L+4)$ such pairs. The upper
+construction only needs a bound on their number and
+$M^2\le r2^d$. Thus we may take $M=3L+1$, $d=0$, and
+$r=(3L+2)(9L+4)$, proving the quadratic cost.
+\end{proof}

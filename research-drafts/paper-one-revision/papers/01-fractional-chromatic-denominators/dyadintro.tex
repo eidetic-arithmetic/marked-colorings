@@ -1,0 +1,41 @@
+\subsection{Prescribing a price and a marked overlap}
+
+The width-three construction can choose the price throughout
+a whole interval. It can also choose an overlap in steps much
+smaller than the reciprocal of the price denominator.
+
+\begin{mainthm}[Price and overlap]\label{dyad}
+Let $p/q$ be reduced, with
+\[
+           \frac83\le\frac pq\le\frac{355}{133}
+                      =\frac83+\frac1{399}.
+\]
+Take integers $u,t\ge0$ with $(3q-p)2^u\le2^t$. Put
+$k=4q\,2^u$ and $n=4p\,2^u$. For every integer $0\le x\le k$
+and every $N\ge1196+720t$ there is a graph $G$ on $N$ vertices
+with distinct nonadjacent marks $X,Y$ such that
+\begin{itemize}
+\item $G$ and $G+XY$ are $2$-connected and planar, both of
+treewidth exactly three and maximum degree at most ten,
+\item $\cf(G)=p/q$ and $\chi_k(G)=n$, and
+\item in every optimal fractional coloring the mass on classes
+containing both marks is $x/k$. The coverage of $X$ is one,
+as is that of $Y$ if $x>0$.
+\end{itemize}
+In particular every $mk$-fold coloring on $mn$ symbols has
+overlap $mx$, for every positive integer $m$.
+\end{mainthm}
+
+At each fixed price in the interval these overlaps are dense
+in $[0,1]$. Allowing the price to vary realizes every rational
+overlap of reduced denominator $d$ at cost $\Theta(1+\log d)$.
+For interior fractions the cost at width two is $2d+1$.
+Even at the single price $8/3$, both the first tight fold and
+the least eventual period of the prices can grow exponentially
+with $N$ (Corollary~\ref{dyadperiod}).
+
+The central step is an average with two binary choices.
+One changes the contribution from $3q-p$, the other that
+from $3p-8q$. A congruence makes the final count an integer.
+Reading the averages backwards then makes every intermediate
+count an integer on the very same palette.

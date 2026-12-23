@@ -1,0 +1,33 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1.08cm,y=.72cm,font=\small]
+\definecolor{solowarm}{HTML}{A44316}
+\path[fill=solowarm!9] (-.44,-.56) rectangle (.44,2.43);
+\foreach \i in {-4,-3,...,4}{
+  \draw[ink!20] (\i,-.15)--(\i,2.18);
+  \ifnum\i=0
+    \node[solowarm,below] at (0,-.52) {$q$};
+  \else
+    \ifnum\i<0
+      \node[below] at (\i,-.52) {$q\i$};
+    \else
+      \node[below] at (\i,-.52) {$q+\i$};
+    \fi
+  \fi
+}
+\node[anchor=east] at (-4.32,2) {$G,\ G+e,\ G+f$};
+\node[anchor=east] at (-4.32,.35) {$G+e+f$};
+\foreach \y in {2,.35}{
+  \foreach \i in {-4,-2} \fill[ink] (\i,\y) circle (3.3pt);
+  \foreach \i in {-3,-1,1,2,3,4} \draw[ink,fill=white,thick] (\i,\y) circle (3.3pt);
+}
+\draw[ink,fill=white,thick] (0,2) circle (3.3pt);
+\fill[solowarm] (0,.35) circle (3.6pt);
+\draw[solowarm,->,thick] (0,1.63)--(0,.74);
+\end{tikzpicture}
+\caption{The prices around the first admissible odd fold $q$.
+An open circle means $3s$ symbols suffice. A filled circle means
+$3s+1$ are necessary. At $q$ the selected part uses every position.
+At $q+2$ one position in each of $D,E$ restores the missing choice.}
+\label{figsolo}
+\end{figure}

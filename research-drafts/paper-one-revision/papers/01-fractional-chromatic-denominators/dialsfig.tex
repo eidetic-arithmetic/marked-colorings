@@ -1,0 +1,36 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=.80cm,y=.72cm,font=\small]
+\definecolor{copper}{HTML}{9A431E}
+\node[anchor=east] at (0,3.1) {address};
+\node[anchor=east] at (0,2.4) {$x_i$};
+\node[anchor=east] at (0,1.7) {$y_i$};
+\node[anchor=east] at (0,1) {$D_i$};
+\foreach \i/\x/\y in {0/0/20,1/1/18,2/6/30,3/25/32}{
+  \pgfmathsetmacro{\p}{1.25*\i+.75}
+  \node at (\p,3.1) {$\i$};
+  \node at (\p,2.4) {$\x$};
+  \path[fill=ink!11] (\p-.60,1.38) rectangle (\p+.60,2.02);
+  \node[ink] at (\p,1.7) {$\y$};
+  \node at (\p,1) {$\i$};
+}
+\draw[ink!60] (.12,2.75)--(5.12,2.75);
+\draw[ink,->] (5.2,1.7)--(6.15,1.7);
+\node[anchor=west,ink] at (6.2,1.7) {$100+D_3=103$};
+\node[anchor=west,copper] at (6.2,1) {$D_1=1$};
+\node[anchor=west] at (6.2,2.75) {$413=(12131)_4$};
+\foreach \i in {0,1,2,3}{
+  \path[fill=ink!11,draw=ink] (3*\i,-.54) rectangle (3*\i+3,.28);
+  \node[ink] at (3*\i+1.5,-.13) {$103$};
+}
+\path[fill=copper] (12,-.54) rectangle (12.029,.28);
+\draw[->,copper] (13.12,.73)--(12.05,.07);
+\node[anchor=west,copper] at (13.06,.8) {$1$};
+\node[anchor=east] at (0,-.13) {output};
+\end{tikzpicture}
+\caption{A full output with $r=4$, $c=s=413$, and $t=1$.
+The two uses of digit $1$ read the same cell. The first four
+tags occupy $32+100+6+1=139$ positions. On a second set of bits
+the four equal cells and the last unit occupy all $413$ positions.}
+\label{figdials}
+\end{figure}

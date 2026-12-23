@@ -1,0 +1,295 @@
+\section{Subcubic planar graphs of girth eight}\label{thetasec}
+
+The change of base in Theorem~\ref{subcubic} comes from three
+paths of lengths $4,4,5$ with common endpoints $P,Q$. Write $T$
+for this graph. In order from $P$ to $Q$, call the internal vertices
+of the two short paths $L_i,M_i,R_i$, for $i=0,1$. Four vertices
+of degree two, the \emph{ports} $L_0,R_0,R_1,L_1$, occur in that
+order on the outer cycle. We will use the same letter for a vertex
+and its list of symbols when the coloring is clear.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,thick,
+  hub/.style={circle,fill=ink,inner sep=2.4pt},
+  port/.style={circle,fill=white,draw=ink,line width=1.1pt,inner sep=2.7pt},
+  inner/.style={circle,fill=black,inner sep=1.9pt}]
+\draw (0,0) -- (1.1,1) -- (3,1) -- (4.9,1) -- (6,0)
+      -- (4.9,-1) -- (3,-1) -- (1.1,-1) -- cycle;
+\draw (0,0) -- (6,0);
+\foreach \x in {1.2,2.4,3.6,4.8} \node[inner] at (\x,0) {};
+\node[hub,label=left:$P$] at (0,0) {};
+\node[hub,label=right:$Q$] at (6,0) {};
+\foreach \x/\name/\dx in {1.1/L/-0.52,4.9/R/0.52}{
+ \draw[ink,dashed] (\x,1) -- ++(\dx,0.47);
+ \draw[ink,dashed] (\x,-1) -- ++(\dx,-0.47);
+ \node[port,label=above:$\name_0$] at (\x,1) {};
+ \node[port,label=below:$\name_1$] at (\x,-1) {};
+}
+\node[inner,label=above:$M_0$] at (3,1) {};
+\node[inner,label=below:$M_1$] at (3,-1) {};
+\begin{scope}[shift={(8.1,0)},x=0.44cm]
+\foreach \i/\name in {0/L_0,1/R_0,2/L_1,3/R_1}{
+ \pgfmathsetmacro{\y}{0.58-0.48*\i}
+ \node[anchor=east] at (0,\y) {$\name$};
+ \fill[ink!23] (0,\y-0.15) rectangle (3,\y+0.15);
+ \draw[black!60,thin] (0,\y-0.15) rectangle (9,\y+0.15);
+}
+\foreach \i/\j in {0/3,1/5,2/4,3/6}{
+ \pgfmathsetmacro{\y}{0.58-0.48*\i}
+ \fill[ink] (\j,\y-0.14) rectangle (\j+1,\y+0.14);
+}
+\node at (1.5,1.06) {$3d$};
+\node at (6,1.06) {$6d$};
+\draw[thin] (0,0.86) -- (0,0.79) -- (3,0.79) -- (3,0.86);
+\draw[thin] (3,0.86) -- (3,0.79) -- (9,0.79) -- (9,0.86);
+\end{scope}
+\end{tikzpicture}
+\caption{The twelve vertices of $T$ and one possible pattern at
+fold $4d$ on $9d$ symbols. The four open circles carry the same
+$3d$ symbols in light blue. Each has an additional $d$ symbols
+in dark blue. Dashed lines indicate available incidences.}
+\label{thetafig}
+\end{figure}
+
+\subsection{The four lists}
+
+Take a palette of $m=2k+\delta$ symbols, with $\delta\ge0$.
+Denote the intersection of all four port lists by $S$.
+
+\begin{lem}[Four prescribed ports]\label{fourports}
+Four $k$-sets extend to a $k$-fold coloring of $T$ if and only if
+each consecutive pair in cyclic order has union of size at most
+$k+\delta$, and
+\begin{equation}\label{hubspace}
+   |(L_0\cup L_1)\cap(R_0\cup R_1)|\le3\delta.
+\end{equation}
+In every extension
+\[
+       k\le4\delta,\qquad |S|\ge 2k-5\delta=12k-5m .
+\]
+At $k=4\delta$ the two sets $L_i\cap R_i$ coincide with $S$ and
+have size $3\delta$.
+\end{lem}
+
+\begin{proof}
+The consecutive pairs have common neighbors $M_0,Q,M_1,P$.
+The five-edge path gives $|P\cap Q|\le2\delta$ by
+Proposition~\ref{walktest}. At most $3\delta$ symbols therefore
+lie outside $P\cup Q$. These must accommodate the entire set in
+\eqref{hubspace}.
+
+Conversely, the two lists $M_i$ can be filled from the respective
+complements. The candidates for $P$ and $Q$ are the complements
+of $L_0\cup L_1$ and $R_0\cup R_1$. Each has at least $k$
+symbols, and their union has at least $2k-2\delta$. We can take
+$k$ from each with overlap at most $2\delta$. Indeed, taking
+private symbols first, then taking the common symbols in opposite
+orders, gives the minimum overlap, the positive part of $2k$
+minus the size of the union. The walk test now fills the five-edge
+path. Adding the edge between the ends of this path gives a cycle,
+so the width condition in the test holds.
+
+Each $L_i\cap R_i$ has size at least $k-\delta$, and their union
+lies in the set in \eqref{hubspace}. This gives $k-\delta\le3\delta$
+and $|S|\ge2(k-\delta)-3\delta$. At equality in the first bound
+both sets fill their union.
+\end{proof}
+
+\subsection{Simultaneous replacement}
+
+Given a graph $G$ of maximum degree at most four, assign the
+incidences at each vertex to distinct ports of its own copy of $T$.
+Replace each edge by a single edge between the assigned ports.
+Call the result $T(G)$, with the assignment understood. Retain
+that assignment on all spanning subgraphs.
+
+\begin{lem}[Geometry and degree]\label{thetageom}
+The order is $12|V(G)|$, the maximum degree is at most three,
+and the girth is at least eight. Connectivity is preserved.
+If $G$ is planar, one assignment and one straight-line drawing
+suffice for all its spanning subgraphs. Deleting any set of
+edges of $G$ deletes just the corresponding edges of $T(G)$.
+\end{lem}
+
+\begin{proof}
+The degrees and connectivity follow from the construction.
+A cycle within one copy has length eight or nine. A cycle using
+external edges projects to a nonempty closed trail of a simple
+graph, of length at least three. Between successive external
+edges it uses at least two internal edges, since the ports are
+independent.
+
+For the drawing, put small disjoint disks of one positive radius
+around the old vertices, avoiding all nonincident edges. Mark
+the points where the incident segments leave each disk. The rays
+are distinct. Complete the marked points arbitrarily to four
+points on the circle. These give a strictly convex quadrilateral.
+Place the ports at the corners in cyclic order and bisect the
+four sides with the appropriate vertices $M_0,Q,M_1,P$.
+Subdivide the chord $PQ$ into five equal segments. Its interior
+is strictly on the inner side of each of the four supporting
+lines. Outside the disks keep exactly the intervening portions
+of the old edges. Two edges formerly incident to the same vertex
+are now separated, and each remaining portion meets a disk only
+at its own port. Deleting edges uses the same drawing.
+\end{proof}
+
+\begin{thm}[Transfer at nine quarters]\label{thetatransfer}
+If $G$ is nonempty and $c=\cf(G)$, then
+\begin{equation}\label{bracket}
+ \max\left\{\frac94,\frac{12c}{5c+1}\right\}
+ \le \cf(T(G))\le
+ \max\left\{\frac94,\frac{3c}{c+1}\right\}.
+\end{equation}
+In particular $\cf(T(G))=9/4$ exactly when $c\le3$.
+For a $4s$-fold coloring on $9s$ symbols the intersections $S_v$
+form a $3s$-fold coloring of $G$ on that same palette. Conversely,
+every $s$-fold coloring of $G$ on $3s$ symbols lifts to such a
+coloring of $T(G)$ with each $S_v$ consisting of three copies of
+the original list. Three is the least positive replication factor
+that works for all these lists and all folds.
+\end{thm}
+
+\begin{proof}
+From any $k$-fold coloring of $T(G)$ on $m$ symbols,
+Lemma~\ref{fourports} gives $9k\le4m$ and a list of at least
+$12k-5m$ symbols at every old vertex. These lists are disjoint
+on old edges. Hence $c(12k-5m)\le m$, by trimming if the coefficient
+is positive. Apply both bounds at an optimal fold. The lemma also
+gives the exact intersection size at $m/k=9/4$.
+
+For the reverse direction, let $X_v$ be an $s$-fold coloring of
+$G$ on $n\ge3s$ symbols. Take three copies of each symbol. We will
+use
+\[
+      m=3n,\qquad k=n+s,\qquad
+      \delta=n-2s,\qquad k-\delta=3s .
+\]
+Label each port by one of the three copy indices. We need distinct
+labels at the ends of each external edge and at any two ports on
+opposite sides of the same copy of $T$.
+
+Give the two left ports at each vertex a common label.
+The old edges meeting left ports at both ends form a graph
+of maximum degree at most two. A greedy three-coloring gives
+the required left labels. Each right port may use either of the
+two other labels at its vertex. An external edge with one end
+still unassigned has at least one choice. If both ends are
+unassigned, start at either end. This works independently for
+every edge because each port has at most one external neighbor.
+
+Give every port at $v$ all three copies of $X_v$. At an edge
+$vw$, add the copy bearing the port's label of each of the
+$\delta$ symbols outside $X_v\cup X_w$. At an unused port take
+the indicated copy of any $\delta$ symbols outside $X_v$.
+The external edges are respected. Any two lists at $v$ together
+use at most $3s+2\delta=k+\delta$ symbols. The set in
+\eqref{hubspace} is exactly the three copies of $X_v$, since
+opposite sides have distinct labels. Its size $3s$ is at most
+$3\delta$. Lemma~\ref{fourports} fills every copy.
+
+Starting from an optimal fold of $G$, pad to $3s$ symbols if
+necessary. The new ratio is $9/4$ if $c\le3$, and $3c/(c+1)$
+otherwise. Finally, every integral coloring at $9/4$ has fold
+$4s$ for some integer $s$, and its intersection sizes are
+multiples of three. Starting from a singleton list proves the
+replication claim.
+\end{proof}
+
+At an old price $3+\epsilon$, $\epsilon>0$, the new excess above
+$9/4$ lies in
+\begin{equation}\label{thetarise}
+ \left[\frac{3\epsilon}{4(16+5\epsilon)},
+       \frac{3\epsilon}{4(4+\epsilon)}\right].
+\end{equation}
+The two expressions in \eqref{bracket} agree at three. This is
+enough to transfer a small strict increase, even if the two
+readings $L_i\cap R_i$ of an old vertex disagree above the optimum.
+
+\subsection{Cuts and the exact vertex count}
+
+We use a separate consequence of the two-mark description. It is
+valid for arbitrary graphs on the two sides of the cut.
+
+\begin{lem}[Two crossing edges]\label{twocut}
+Take two disjoint graphs with prescribed $s$-fold colorings on
+$2s+\delta$ symbols. Add two edges between them. The two ends on
+either side may coincide. Write $z,w$ for the overlaps of the
+ends on the two sides. A permutation of the symbols on one side
+makes both edges legal exactly when $|z-w|\le\delta$.
+\end{lem}
+
+\begin{proof}
+Write $A,B$ and $C,D$ for the two pairs of lists and $AC,BD$
+for the constraints. The intersection of either pair must fit
+outside the union of the other. This gives $z\le w+\delta$ and
+$w\le z+\delta$.
+
+Conversely, let $h=\max(z,w)$. Take $C'$ to consist of $s-h$
+symbols in $B\setminus A$ and $h$ outside $A\cup B$. This fits
+since $z\le h\le z+\delta$. Take $D'$ to consist of $w$ symbols
+in $C'\setminus B$ and $s-w$ outside $B\cup C'$. The two regions
+have sizes $h$ and $s+\delta-h$, and $w\le h\le w+\delta$.
+Thus $C',D'$ have the required overlap and respect both
+constraints. The four membership counts agree with those for
+$C,D$, so a single permutation gives the required assignment.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{subcubic}]
+Start with the plane degree-four graph and edge of
+Theorem~\ref{planar-superexp} at order $m=\lfloor N/12\rfloor-1$.
+In the graph after the addition take a smallest induced subgraph
+with value above three. It contains both ends of the added edge.
+Call it $G+uv$. We have $\cf(G)\le3$, and the excess of $G+uv$
+above three did not increase under restriction.
+
+Every nontrivial cut of $G+uv$ has at least three edges.
+Otherwise the two sides each admit a coloring at three by
+minimality. Pass to a common fold by replication and pad the
+palettes if needed. Lemma~\ref{twocut} glues the two sides
+because $\delta=s$. For a cut with fewer edges repeat a constraint
+or dispense with it. This contradicts the choice of $G+uv$.
+Consequently every nontrivial cut of $G$ has at least two edges.
+
+Apply Lemma~\ref{thetageom} to $G+uv$ and keep the same assignment
+for $G$. The two outputs differ by one edge $ab$. Each copy of
+$T$ remains connected after deletion of any one vertex. Such a
+deletion also removes at most one external edge. The cut bounds
+therefore give $2$-connectivity in both settings.
+
+There are at least twelve spare vertices. Put all of them on a
+new path between the first two internal vertices of the five-edge
+path in one copy of $T$. Keep the edge between them. They had
+degree two, and every new cycle using the path is long enough.
+After deletion of a vertex every surviving piece of the new path
+still reaches an old endpoint. Both graphs remain $2$-connected.
+
+For a straight-line drawing, take the midpoint of the retained
+edge. Each half of that edge is disjoint from every old edge
+nonincident to its own endpoint. These finitely many positive
+distances allow the midpoint to move a little, avoiding all lines
+through two old vertices. The two new segments thus meet each
+other only at the displaced point and meet the old drawing only
+at their respective endpoints. Subdivide one new segment to reach
+the required order. Use this drawing also before the switch.
+
+The added path retracts onto the old graph in both settings. An
+odd length is obtained by alternating on the retained edge.
+For an even length start with the other eight edges of a nine-cycle
+through it, then use backtracking. Every old coloring extends by
+pullback and every new coloring restricts.
+
+Write $H,H+ab$ for the resulting graphs on $N$ vertices.
+Theorem~\ref{thetatransfer} gives $\cf(H)=9/4$. By
+\eqref{thetarise}, four times the positive increase is at most
+the old excess above three. For clarity, if $C\ge2$ is the
+linear order bound in Theorem~\ref{planar-superexp}, the largest
+power $r$ of two with $Cr\le m$ satisfies $r>m/(2C)$.
+For $m\ge(4C)^2$ this gives $r-1\ge m/(4C)$ and
+$\log r\ge(\log m)/2$. Thus the old excess is at most
+$\exp(-m\log m/(8C))$. Since $N\le24m$ and $N\le m^2$, we
+may take $c=1/(384C)$ for $N\ge12((4C)^2+1)$.
+Finally a rational with denominator $d$ strictly above $9/4$
+differs from it by at least $1/(4d)$. This proves the last bound.
+\end{proof}

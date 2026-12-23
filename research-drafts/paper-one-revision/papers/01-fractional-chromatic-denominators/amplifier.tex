@@ -1,0 +1,208 @@
+\section{Every denominator at a pair of marks}\label{ampsec}
+
+Use $3s+\delta$ symbols and write
+$d(A,B)=|A\setminus B|$ for $s$-sets. Think of $d$ as the
+number of replacements needed to turn one list into the other.
+We will maintain the following property of two exposed vertices.
+For every $s$ and $\delta$, two lists extend there if and only if
+\[
+                         d(A,B)\le q\delta .
+\]
+Call $q$ the allowance of the pair. All our graphs contain a
+triangle, so smaller palettes need no separate test. At the tips
+of a diamond the allowance is one. Indeed, two adjacent common
+neighbors need $2s$ symbols outside $A\cup B$, and the available
+number is $2s+\delta-d(A,B)$.
+
+\subsection{Comparison and doubling}
+
+\begin{lem}\label{ampcompare}
+For given lists $A,B,U$, add two vertices $R,S$, the triangle
+$URS$, and the edges $AR,BS$. Extension is equivalent to
+\[
+                        |(A\cap B)\setminus U|\le\delta .
+\]
+\end{lem}
+\begin{proof}
+The indicated symbols miss all three vertices of the triangle.
+Conversely choose $S$ outside $B\cup U$ containing
+$A\setminus(B\cup U)$. There are at least $s$ symbols available.
+Then $|A\setminus(U\cup S)|\le\delta$, leaving room for $R$
+outside $A\cup U\cup S$.
+\end{proof}
+
+\input{amplifierfig}
+
+Consider the lower part of Figure~\ref{ampfig}, up to the output
+$A,Z$. For the moment use separate vertices $B_1$ and $B_2$
+in the two roles of $B$. Use the comparison of
+Lemma~\ref{ampcompare} on $A,B_1,U$, a triangle $B_2HP$ with
+edge $PZ$, and the comparison on $H,Z,U$ with auxiliaries $T,V$.
+
+\begin{lem}\label{ampdouble}
+Every extension satisfies
+\[
+          d(A,Z)\le d(A,B_1)+d(A,B_2)+3\delta .
+\]
+When $B_1=B_2=B$, any three lists with
+$d(B,Z)\le d(A,B)+3\delta$ extend. Thus the passage from
+$A,B$ to $A,Z$ takes allowance $q$ to $2q+3$.
+\end{lem}
+\begin{proof}
+The first comparison gives $|U\setminus A|\le d(A,B_1)+\delta$.
+Of the symbols of $Z$ outside $B_2$, at most $\delta$ miss $H$
+by the triangle, and at most $\delta$ in $H$ miss $U$ by the
+second comparison. Count $Z\setminus A$ first in $B_2$, then
+outside it, to get the bound.
+
+For the converse put $x=d(A,B)$, $y=d(B,Z)$, and $t_+=\max(t,0)$.
+Choose $U$ containing at least
+\[
+         (s-x-\delta)_+\ \text{members of } A\cap B,\qquad
+         (y-2\delta)_+\ \text{members of } Z\setminus B .
+\]
+The requests are disjoint and their sizes sum to at most $s$
+since $y\le x+3\delta$. To make $H$, start with $Z\setminus B$.
+Discard up to $\delta$ symbols outside $U$, as many as possible.
+At most $\delta$ outside $U$ remain. Fill to size $s$ outside
+$B\cup Z$. Now at most $\delta$ symbols of $Z$ miss $B\cup H$,
+so there is room for $P$ outside $B\cup H\cup Z$.
+Both comparisons extend.
+
+Finally, given $d(A,Z)\le(2q+3)\delta$, choose $B$ on a shortest
+sequence of replacements from $A$ to $Z$ after
+$\min\{d(A,Z),q\delta\}$ replacements. This gives both the
+incoming bound and the sufficient inequality just proved.
+\end{proof}
+
+\begin{lem}\label{ampunit}
+From a pair $X,Y$ of allowance $q$, add the triangle $YCD$
+and a vertex $W$ joined to $X,D$. Then $C,W$ have allowance
+$q+1$ and both have degree two.
+\end{lem}
+\begin{proof}
+At most $\delta$ symbols of $W$ miss the triangle, and
+$|W\cap Y|\le d(X,Y)$. Conversely suppose $d(C,W)=t\le(q+1)\delta$.
+Choose $D$ outside $C\cup W$. Among the $s+\delta$ symbols
+outside $C\cup D$ exactly $t$ are in $W$. Thus we can choose
+$Y$ there using exactly $(t-\delta)_+$ symbols of $W$.
+Keep $Y\setminus W$ and fill outside $W$ to make $X$.
+\end{proof}
+
+Apply the unit step to $X=A,Y=Z$ after doubling.
+This gives $q\mapsto 2q+4$ on eleven new vertices. At the
+start of a step each input has degree two. The step costs
+two more incident edges at $A$ and three at $B$.
+
+\subsection{When both uses of a list move}
+
+Use $S_8$ of Proposition~\ref{planar-deg4} at $B$, as in
+Figure~\ref{ampfig}. Identify $q_0$ with $B$ and put
+$B_1=p_0$, $B_2=r_0$. The behavior with spare symbols is
+particularly simple on the diagonal.
+
+\begin{lem}\label{ampbranch}
+In $S_8$ both $d(B,B_1)$ and $d(B,B_2)$ are at most $2\delta$.
+Conversely any prescription $B_1=B_2=B'$ with $d(B,B')\le2\delta$
+extends. With this substitution the full step takes $q$ to
+$2q+8$ on eighteen new vertices.
+\end{lem}
+\begin{proof}
+Count $B$ in the triangle $c_0c'_0p_0$. It misses $c'_0$ and
+$s_2$. The diamond with tips $c_0,s_2$ gives $d(c_0,s_2)\le\delta$,
+so at most $\delta$ symbols of $B$ are in $c_0$, and at most
+$\delta$ miss the triangle. For $r_0$ use the triangle $s_1s_2r_0$
+and the diamond with tips $s_1,c'_0$.
+
+For the converse put $B'$ also at $s_0$. Partition the exterior
+of $B'$ into lists of size $s$ for $s_1,c_0$ and a reserve of
+size $\delta$. Distribute $B\setminus B'$ over the first two lists
+with at most $\delta$ symbols in each. Copy $s_1$ to $c'_0$
+and $c_0$ to $s_2$, replacing the members of $B$ in each copy
+by reserve symbols. The copies need not avoid one another.
+This respects every edge.
+
+Thus $d(A,B_i)\le(q+2)\delta$ for each $i$, giving allowance
+at most $2q+7$ before the unit step. To attain the whole range
+use a shortest sequence from $A$ to $Z$. Take $B$ after $q\delta$
+replacements and $B'$ after $(q+2)\delta$, stopping at $Z$
+if necessary. Apply the diagonal extension and
+Lemma~\ref{ampdouble}. The unit step adds one.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{amplifier}]
+Write $c=4$ or $8$ for the constant in $q\mapsto 2q+c$,
+and $b=14$ or $21$ for the corresponding cost including
+one further unit step. For $q<2^{h+1}$ we use at most $4+bh$
+vertices. Start with the diamond if $h=0$. For $q<c+2$
+use $q-1$ unit steps, costing $4+3(q-1)$ vertices in all.
+This fits for $h\ge2$, and for $h=1$ we have $q\le3$.
+Otherwise first construct the positive allowance
+$\lfloor(q-c)/2\rfloor<2^h$, then double and, if needed,
+apply a unit step. Take $h=\lfloor\log_2 q\rfloor$.
+
+The resulting allowance is exactly the named test in the
+theorem. Equal lists attain $3s$, and disjoint lists require
+and suffice for $3s+\lceil s/q\rceil$. In particular at $s=q$
+the fractional lower bounds given by the tests are attained.
+
+\paragraph{Plane drawings and connectivity.}
+Use the pairs at entry and exit as temporary edges for gluing.
+The unit step fits in a disk along the input edge $XY$.
+Figure~\ref{ampfig} gives the two longer insertions.
+A piece can be drawn in a sufficiently thin triangle on the
+old temporary edge and the edge erased, as in
+Section~\ref{halfsec}. This includes a straight segment for
+the new temporary edge. Only the last one need ever be kept.
+Degrees follow by counting at the two inputs. In $S_8$ all
+three terminals start at degree two. At most two further
+edges are used at each, counting the incoming edges at $B$.
+
+With the input edge but without the output edge, every piece
+is $2$-connected. For the unit step start with the cycle
+$XYCDWX$. In the short step start with $ARSBHPZDWA$.
+In the longer step replace $SBH$ there by
+$Sp_0c'_0Bs_2r_0H$, then add the paths $p_0c_0s_1r_0$
+and $c_0s_0s_1$. In both cases add $RUS$, $UTVZ$, and $ZCD$.
+Joining two such graphs and omitting their common edge
+preserves $2$-connectivity. After a deletion away from the
+pair the untouched side supplies a detour, and after a deletion
+at the pair both sides contain the surviving vertex.
+
+\paragraph{Widths.}
+For treewidth, with both temporary edges present, eliminate
+vertices in the following orders, completing the remaining
+neighbors to a clique at each deletion. Leave the input pair.
+\[
+\begin{array}{r@{\quad}l}
+\text{unit}& C,D,W\\
+\text{short}& R,S,H,P,V,T,U,C,D,W,Z\\
+\text{long}& R,S,H,P,V,T,C,D,W,Z,U,s_0,s_1,s_2,c_0,c'_0,p_0,r_0 .
+\end{array}
+\]
+There are at most three remaining neighbors in the first two
+rows and at most four in the last. These orders apply from the
+last piece back to the diamond.
+
+For pathwidth go forward. Start with a bag for the diamond.
+For each piece keep the input pair at entry. Introduce one
+vertex per bag in the indicated order, dropping earlier vertices
+when they have no later neighbor. Keep the output pair through
+the last bag.
+\[
+\begin{array}{r@{\quad}l}
+\text{unit}& W,C,D\\
+\text{short}& U,R,S,W,H,P,Z,T,V,C,D\\
+\text{long}& U,R,S,p_0,W,s_2,c'_0,c_0,s_0,s_1,r_0,Z,H,P,T,V,C,D .
+\end{array}
+\]
+The bags have size at most four, five, and six, respectively.
+Concatenation works since the identified vertices are present
+on both sides of the join.
+
+Finally $3+1/q$ has reduced denominator $q$, so
+Proposition~\ref{treewidth} gives the order lower bound.
+Every graph of treewidth at most two admits a three-coloring
+by the walk test at fold one. For $q>1$ the value lies in the
+gap $(3,4)$ excluded at degree three by Brooks' theorem.
+\end{proof}

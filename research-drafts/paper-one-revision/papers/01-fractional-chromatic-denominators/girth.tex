@@ -1,0 +1,287 @@
+\section{Optimal faces at large girth}\label{girthsec}
+
+We use $\operatorname{STAB}(R)$ for the convex hull of the incidence
+vectors of independent sets, including the empty set. A demand $b_v$
+at $v$ replaces the lower bound one in the coverage constraint by
+$b_v$. The girth of a forest is taken to be infinite.
+
+\subsection{A sparse replacement for complete links}
+
+If every edge of $R$ were replaced by a complete bipartite graph,
+the nonempty fibers of any independent set would form an independent
+set in $R$. For large girth we will require this only of
+\emph{large} fibers. We must still account for the small ones.
+The second inequality in~\eqref{cutcondition} does this even
+when one fiber contains a single point.
+
+Fix $q\ge2$, and set
+\[
+ \begin{aligned}
+ b&=2q+1,& c&=\left\lceil\log_2\bigl(36q^2(4q)^b\bigr)\right\rceil,\\
+ d&=b+4qc,& M_q&=8q^3d+qd .
+ \end{aligned}
+\]
+
+\begin{lem}[Sparse links]\label{sparse-links}
+Let $\Delta(R)\le D$, and let $g,h\ge1$ be integers.
+Put $r=h(DM_q+1)^g$ and $n=8qr$. There is a graph $H$
+on $V(R)\times[n]$ projecting homomorphically to $R$, of
+maximum degree at most $DM_q$ and girth at least $g$.
+In each fiber one can choose $h$ vertices at mutual distances
+greater than $g$. For every ordered edge $ij$ of $R$ there is
+an edge between any nonempty set $A$ in fiber $i$ and any
+set $B$ in fiber $j$ satisfying
+\begin{equation}\label{cutcondition}
+                 2q|B|\ge n,\qquad n-|B|\le 2q|A|.
+\end{equation}
+The same assertions hold on retaining just the links of any
+spanning subgraph $S$ and using the ordered edges of $S$.
+If $S$ is connected with at least two vertices, $H_S$ is connected.
+\end{lem}
+
+\begin{proof}
+Add the links over the edges of $R$ one pair of fibers at a time.
+At a pair, each point in either fiber makes $d$ requests for a
+neighbor in each of the two fibers. Requests within a fiber are
+auxiliary and the corresponding edges will be discarded.
+Process requests in any fixed order. Forbid points that have already
+received $8q^3d$ requests in this pair, and points at distance at most
+$g$ from the source in the \emph{whole} graph built so far.
+Choose uniformly among all other points of the target fiber and
+insert the edge immediately.
+
+At most $q^2nd$ requests are processed for this pair, since $q\ge2$.
+Thus at most $r$ points have reached the incoming cap. Each point has
+at most $qd$ outgoing requests, so this pair adds degree at most
+$M_q$. Even during the construction each point is incident with
+links for at most $D$ pairs. The ball of radius $g$ has at most
+$(DM_q+1)^g\le r$ points, by taking steps that move or stay still.
+At least $n-2r$ choices therefore remain. The new edge cannot
+complete a short cycle. Deleting auxiliary edges preserves the bounds.
+
+For this pair fix an ordered edge and $A,B$ as in the lemma, and
+write $m=|A|$. Of the choices at each of the $md$ requests from
+$A$ toward the other fiber, at least $2r$ lie in $B$. At most
+$2qm$ choices can miss $B$. The conditional chance of missing,
+for \emph{every} prior history, is at most
+\[
+     \rho_m=\min\left(\frac{4qm}{n},\,1-\frac1{4q}\right).
+\]
+Hence the probability of missing at all these requests is at most
+\[
+ \rho_m^{md}
+ \le \bigl((4qm/n)^b\,2^{-c}\bigr)^m
+ \le (m/n)^{|A|+|W|}(36q^2)^{-m},\qquad W=[n]\setminus B .
+\]
+Here $(1-1/(4q))^{4q}\le e^{-1}<1/2$ and $|W|\le2qm$.
+For fixed $m$ the sum of $(m/n)^{|A|+|W|}$ over even
+\emph{all} pairs of subsets of $[n]$ is
+$(1+m/n)^{2n}\le e^{2m}\le9^m$.
+Over at most $q^2$ ordered pairs of labels the total failure
+probability is at most $\sum_{m=1}^n4^{-m}<1$.
+Equivalently, keep a sum over the cuts still missed, giving each
+the product of its bounds for the remaining requests. At each step
+the average of the new sums is at most the old sum. Choose a child
+with sum below one. At the end the sum counts missed cuts.
+Thus the construction can proceed to the next pair.
+
+The distance assertion follows by greedily excluding one ball per
+selected point in a fiber. Restricting to $S$ only removes edges
+over pairs no longer tested.
+
+For connectivity fix a point and two adjacent fibers. Let $a$ and
+$b'$ be the numbers of reachable points in them. If $a>0$ and
+$2b'\le n$, then $a<b'$. Otherwise the reachable points in
+the first and the unreachable ones in the second would satisfy
+\eqref{cutcondition}. In particular, starting anywhere in the
+first fiber one reaches more than half of it. Indeed, if at most
+half is reached, then either the same is true on the other side,
+forcing $0<a<b'<a$, or the reverse inequality $b'<a$ is impossible.
+Any two such reachable sets intersect. Each adjacent pair has a link,
+so a connected base of order at least two gives a connected graph.
+\end{proof}
+
+\subsection{An integral schedule for one independent set}
+
+Fix a spanning subgraph $S$, an independent set $I$ of $H_S$ and a
+proper $q$-coloring of $S$, with colors $0,\ldots,q-1$. Let $a_v$
+be the number of points of $I$ in the fiber at $v$. Say $v$ is large
+when $2qa_v\ge n$, and small otherwise.
+
+\begin{lem}[Simultaneous improvement]\label{boost}
+There are $n$ independent sets of $S$ in which each $v$ occurs
+exactly $a_v$ times. There are also $n$ independent sets in which
+the counts are simultaneously
+\[
+       a'_v=\begin{cases}
+          2a_v & \text{if $v$ is small},\\
+          \min(n,a_v+1)&\text{if $v$ is large}.
+       \end{cases}
+\]
+In particular all partially occupied fibers improve strictly.
+\end{lem}
+\begin{proof}
+Use slots $0,\ldots,n-1$. Give each large vertex the last $a'_v$
+slots. Large vertices form an independent set by~\eqref{cutcondition}.
+Give a small vertex $u$ of color $i$ the slots
+$qj+i$ for $0\le j<2a_u$. Adjacent small vertices use distinct
+residues. For $a_u>0$ and a large neighbor $v$,
+\[
+                          2qa_u<n-a_v
+\]
+by~\eqref{cutcondition}. Thus all slots at $u$ are below
+$2qa_u\le n-a'_v$. Each slot gives an independent set. Remove
+unwanted occurrences for the first assertion.
+\end{proof}
+
+\begin{cor}[Stability]\label{stability}
+Give the base vertices nonnegative weights and put the weight of
+each vertex on every point of its fiber. If the maximum weight in
+$S$ is $\alpha$, the maximum in $H_S$ is $n\alpha$. For $I$ of
+weight $n\alpha-\delta$, let $T$ be the full preimage of the large
+vertices. Then
+\[
+             w(I\setminus T)\le\delta,\qquad
+             w(T\setminus I)\le2\delta .
+\]
+For positive weights every maximum set is a full preimage. With unit
+weights $|I\mathbin\triangle T|\le3\delta$, and $T$ is maximum
+when $2\delta<n$.
+\end{cor}
+\begin{proof}
+Any independent set pulls back, and the total weight in the second
+schedule is at most $n\alpha$. It pays for $I$ and a second time
+for all points outside $T$. Since $w(T)\le n\alpha$, this proves
+both estimates. For unit weights $|T|\ge n\alpha-2\delta$ and
+$|T|$ is a multiple of $n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{girth}]
+Use Lemma~\ref{sparse-links} with $h=1$. The first schedule
+expresses the fiber averages of an incidence vector as the average
+of $n$ incidence vectors downstairs. Take convex combinations.
+Every incidence vector downstairs lifts by taking its full preimage.
+This proves the assertion on stable-set polytopes, also if we restrict
+before projection to vectors constant on each fiber.
+
+Replace a class of weight $t$ by its scheduled classes with weights
+$t/n$. The resulting coverage at each vertex is the average of the
+coverages on its fiber. Thus demands constant on fibers give equal
+optima, by pullback in the other direction. Use the second schedule
+in a minimum solution. A partially occupied fiber in any positive
+class would give strict surplus at that base vertex. This proves
+unanimity wherever coverage is forced to be exact. When this holds
+everywhere, each positive class is a full preimage. Its base set
+is independent, since every adjacent pair of fibers has a link.
+Reading any one representative per fiber gives the inverse to
+pullback. These two maps just rename class coordinates, with zero
+on the unused coordinates upstairs, so they identify the integer
+points of all dilations.
+
+For any $s$-fold coloring on $t$ symbols the first schedule, used
+separately on each class, gives an $ns$-fold coloring downstairs
+on $nt$ symbols. At equality $t=s\cf(S)$ with unit demands and all
+vertices tight, we can keep the actual symbols. Indeed division by
+$s>0$ gives an optimum, hence unanimity in each class. Now
+\[
+                   s\cf(S)\le\chi_s(H_S)\le\chi_s(S).
+\]
+If the right side is at most $s\cf(S)+1$, strict improvement would
+require equality on the left, giving the same price downstairs.
+\end{proof}
+
+\subsection{One physical edge and every sufficiently large order}
+
+A whole link can reproduce an added edge with the exact new
+fractional price. We want to add just one edge. Theorem~\ref{girth}(b)
+will give the obstruction at equality, and the upper bounds will
+come from the original palettes.
+
+Fix $p/k$ as in Theorem~\ref{band}. Use $D=30p$, $q=D+1$,
+$A=DM_q$ and $n=8q(A+1)^g$. The required proper coloring exists
+greedily. Write
+\[
+ B=570\,000\,000p\bigl(D(v)+D(L)\bigr)+580\,000\,000pkD(L),
+\]
+where $D(\cdot)$ is the size function of Theorem~\ref{scale}.
+
+\begin{thm}[Price intervals at large girth]\label{girthband}
+For $N\ge 2pn^2$ and $N\ge2n(B+p)$ all conclusions about
+coverages, masses, and prices in Theorem~\ref{band} hold on a
+connected graph of order $N$, with maximum degree at most $2A+1$
+and girth at least $g$ even after adding $ab$.
+\end{thm}
+\begin{proof}
+Start with the graph of Theorem~\ref{band} on $m\ge B+p$ vertices.
+Use Lemma~\ref{sparse-links} with $h=1$, and choose a representative
+of the first mark and then one in the other fiber at distance
+greater than $g$ from it. This is possible by the same ball bound.
+Adding their edge preserves the girth. Before the addition, every
+vertex has exact coverage in every optimum by Theorem~\ref{girth}
+and the fact that each fiber has average one. The full optimal face
+pulls back, giving the prescribed overlap. The unmarked prices
+are at most one above the fractional bound downstairs and are
+therefore unchanged. All marked upper bounds lift. Each marked
+lower bound follows either from the fractional price or from the
+exact agreement on tight palettes, which preserves the count.
+The veto and the upper bound at fold $kL$ give the one-edge claims.
+
+For the order adjustment perform the same construction on the
+circle of disjoint $k$-arcs on $p$ positions with the same $D,q,g$.
+The resulting graph on $pn$ vertices is connected, is tight
+everywhere at weight $p/k$, and admits a coloring at every price
+$\lceil ps/k\rceil$, by the circle construction and pullback.
+Attach such a graph by identifying one vertex with an old one.
+A coloring of the old graph, whenever its price is at least
+$\lceil ps/k\rceil$, extends on the same palette by permuting
+symbols at the joint. Restriction gives all lower bounds.
+A fractional coloring at weight $p/k$ restricts at this weight
+on each side, so exact coverage persists everywhere.
+No cycle can use both sides. Form a chain, always taking a fresh
+vertex of the last piece for the next joint. The degree before
+adding the marked edge is at most $2A$.
+
+Take $t=n-(N\bmod n)$ and $m=\lfloor N/n\rfloor+1-tp$. Then
+\[
+              N=mn+t(pn-1),\qquad N\le2mn,
+\]
+since $t\le n$ and $N\ge2pn^2$. Thus $m\ge B+p$, and $t$
+attachments give the required order.
+\end{proof}
+
+\begin{cor}[Growing girth]\label{growing}
+Put $C=15\,000\,000\,000\,pk$. If
+$N\ge\max\{2pn^2,2n(4C)^2\}$, a single horizon $L$ with
+\[
+     \log L\ge \frac{N\log N}{480\,000\,000\,000\,pk n}
+\]
+works in the conclusion of Theorem~\ref{girthband} for every
+reduced $u/v\in[0,1]$ with $v\le L$, allowing the graph to depend
+on the fraction. In particular for any fixed $0<\varepsilon<1$
+and all sufficiently large $N$ one can take
+\[
+ \begin{aligned}
+ g&=\left\lfloor\frac{(1-\varepsilon)\log\log N}{\log(A+1)}\right\rfloor,\\
+ \log L&\ge\frac{N(\log N)^\varepsilon}{3\,840\,000\,000\,000\,pk q}.
+ \end{aligned}
+\]
+For every $u>0$ the new fractional chromatic number has reduced
+denominator at least $L$, and
+$0<\cf(G+ab)-p/k\le1/(kL)$.
+\end{cor}
+\begin{proof}
+Use $m,t$ as in the preceding proof. Since $2mn\ge N\ge 2pn^2$
+and $p\ge3$, we have $m\ge2n$, hence $m^2\ge N$.
+Apply Corollary~\ref{rationalrise} at $m\ge(4C)^2$, then make
+the same replacements and attachments. The first bound follows
+from $m\ge N/(2n)$ and $\log m\ge\frac12\log N$.
+For the stated growing $g$ we have $n\le8q(\log N)^{1-\varepsilon}$,
+so the size hypotheses hold eventually and substitution gives
+the second bound. The separation of $p/k$ and a strictly larger
+rational of denominator $d$ is at least $1/(kd)$.
+\end{proof}
+
+Thus the sharp logarithmic order for denominators holds at every
+fixed girth. With girth tending to infinity we still obtain
+superexponential denominators at a degree bound independent of the
+girth.

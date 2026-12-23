@@ -1,0 +1,119 @@
+\subsection{Choosing the denominator on one graph}\label{keyssec}
+
+We next make the steps optional. A switch is a single missing
+edge, present when on. In each step use input order $X,Y$ and
+output order $W,C$. The first input can carry a previous switch.
+The second input must be free.
+
+\begin{lem}\label{keymoves}
+There are three steps with the following allowances, using
+one switch each.
+\[
+\begin{array}{c|cc|c}
+  \text{step}&\text{off}&\text{on}&\text{new vertices}\\ \hline
+  B&2q+4&1&11\\
+  R&q+1&1&3\\
+  T&q+2&q+1&6
+\end{array}
+\]
+The second output is free in each case, and both outputs
+are free after $T$.
+\end{lem}
+\begin{proof}
+For $R$ use the unit step with switch $YW$. When on, $Y,D$
+are adjacent common neighbors of $W,C$. Given $d(C,W)\le\delta$,
+choose $Y,D$ outside $C\cup W$ and put $X=Y$. For $B$ use
+the short step with the same change to its final unit step,
+so the switch is $ZW$ in Figure~\ref{ampfig}.
+
+For $T$ start with the unit step and make $YD$ optional.
+Add a diamond with tips $D,E$, shared neighbors $U,V$,
+and one further edge $YE$. When on, the old rule still works
+since we can take $E=D$. When off, the constraint on $Y,D$
+is exactly $|Y\cap D|\le\delta$. Indeed $E$ avoids $Y$
+and has distance at most $\delta$ from $D$. Conversely
+replace the members of $Y\cap D$ in $D$ by symbols
+outside $Y\cup D$.
+
+Now $C$ avoids $Y,D$ and at most $2\delta$ symbols miss all
+three. Since $W$ avoids $D$ and uses at most $q\delta$ symbols
+of $Y$, we obtain $d(C,W)\le(q+2)\delta$. Conversely put
+$t=d(C,W)$ and assume this bound. Choose $D$ outside $C\cup W$.
+Among the $s+\delta$ symbols outside $C\cup D$, exactly $t$
+are in $W$. We may also use up to $\delta$ symbols of $D$
+in $Y$. Thus we can choose $Y$ outside $C$ meeting $W$ in only
+$(t-2\delta)_+$ symbols. Keep $Y\setminus W$ and fill outside
+$W$ to obtain $X$. This meets the incoming test. The switches
+$YW,ZW,YD$ in their respective steps avoid $X,C$, and the last
+also avoids $W$.
+\end{proof}
+
+\begin{lem}\label{keyinterval}
+Suppose the available allowances are all integers from $2$
+through $M\ge2$. The ten steps
+\[
+                      BTT\qquad RTT\qquad RT\qquad RT
+\]
+give exactly the interval from $2$ through $2M+19$.
+\end{lem}
+\begin{proof}
+Call a $B$ or $R$ with its switch on a reset. If the last reset
+is in group four, three, two, or one, the respective intervals are
+\[
+         [2,3],\qquad[4,6],\qquad[7,11],\qquad[10,16].
+\]
+They come from adding either one or two in each remaining $T$
+and one in each remaining $R$. With no reset an input $q$
+gives every integer in $[2q+13,2q+19]$ by the six independent
+choices at $T$. The first such interval begins at seventeen,
+and successive intervals overlap.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{keys}]
+Start with a diamond followed by one ordinary unit step.
+This gives allowance two on seven vertices. Apply
+Lemma~\ref{keyinterval} $h$ times, at a cost of $56$ vertices
+and ten switches per repetition. The upper endpoint plus
+nineteen doubles each time and starts at twenty-one.
+
+At the final pair $a,b$ add two common neighbors with a switch
+between them. A common neighbor alone is always possible, since
+the union of two lists leaves at least $s$ symbols. With the
+switch on we obtain exactly allowance one. All switches are
+disjoint by the output conditions of Lemma~\ref{keymoves}.
+The order of the allowances follows by containment of the
+extension sets. At $\delta=1$, the greatest $s$ permitting
+disjoint lists is exactly $q$.
+
+\paragraph{One drawing and two extreme settings.}
+Check connectivity with all switches off. For $T$, include the
+temporary input edge and take the cycle $XYCDWX$, the path
+$YEUD$, and the vertex $V$ joined to $D,E,U$. This piece
+remains connected upon deleting any vertex. The other two
+steps were handled in Theorem~\ref{amplifier}. The two last
+common neighbors each have two old neighbors.
+
+For the other restrictions include every switch and the final
+edge $ab$. Draw $R$ with $D$ inside the triangle $YCW$,
+including the temporary output edge. Use this arrangement at
+$Z$ in $B$. In $T$ place the diamond along $YD$ on the side
+away from $C$, with the path $YEUD$ returning to $D$. The
+last diamond fits along the temporary pair. These drawings
+give one plane graph containing all the settings.
+
+Each $B,R$ begins at two vertices of degree two. A reset
+edge brings $W$ to degree three and raises $Y$ in $R$, or
+$Z$ in $B$, to degree at most five. The next step is $T$.
+It adds just one edge at $X$, three at $Y$, and uses at most
+five at an internal vertex. Both its outputs have degree two.
+The last diamond and the closing edge add three at each mark.
+
+The extra edge in $B$ or $R$ lies in a bag in each of the
+earlier decompositions. In $T$ eliminate $C,W,E,U,V,D$ in that
+order with both temporary edges present. At most three neighbors
+remain at every deletion after completion. For the path
+decomposition introduce $W,E,U,V,D,C$, again retaining the
+outputs and dropping any other vertex with no later neighbor.
+This uses at most five vertices per bag. The last four vertices
+$a,b$ and their two common neighbors fit in one bag.
+\end{proof}

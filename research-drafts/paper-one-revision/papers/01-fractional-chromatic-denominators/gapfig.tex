@@ -1,0 +1,28 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=.79cm,y=.58cm,font=\small]
+\fill[ink!17] (0,0)--(14,7)--(14,7.77778)--cycle;
+\draw[ink!65,->] (0,-.05)--(0,8.45) node[left] {$z$};
+\draw[ink!65,->] (-.1,0)--(14.9,0) node[right] {$k$};
+\draw[ink,thick] (0,0)--(14,7);
+\draw[ink,thick] (0,0)--(14,7.77778);
+\foreach \x in {0,...,14}{
+  \foreach \y in {0,...,8}
+   {\fill[ink!36] (\x,\y) circle[radius=.72pt];}
+  \node[below] at (\x,-.05) {\footnotesize $\x$};
+}
+\foreach \y in {1,...,8} \node[left] at (0,\y) {\footnotesize $\y$};
+\foreach \x in {0,2,...,14} \fill[ink] (\x,\x/2) circle[radius=2.3pt];
+\foreach \x in {9,11,13} \fill[ink] (\x,{\x/2+.5}) circle[radius=2.3pt];
+\foreach \x in {1,3,5,7} \draw[ink,thick] (\x,-.35) circle[radius=5pt];
+\draw[ink!70] (5.5,5.55)--(8.87,5.09);
+\node[left,fill=white,inner sep=2pt] at (5.5,5.55) {first odd $k$};
+\node[above left=1pt,ink] at (12.1,6.76) {$z=5k/9$};
+\node[below right=1pt,ink] at (10,4.85) {$z=k/2$};
+\end{tikzpicture}
+\caption{The second test for $g=1$, $u=2$, and $v=9$.
+A column contributes a tight fold $3k$ exactly when it has
+a lattice point in the shaded sector, including its boundary.
+The circled columns are the missing ones. The marked lists
+may even be left free at every tight fold.}\label{gapfig}
+\end{figure}

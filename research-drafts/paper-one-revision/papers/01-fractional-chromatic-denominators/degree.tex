@@ -1,0 +1,36 @@
+\begin{lem}[Distribution of edges]\label{spread}
+Let $G_0$ be the triangle graph of Proposition~\ref{core}, with $n_0$ vertices and $e_0$ edges. There is a graph $G$ on $n_0+8e_0\le33n_0$ vertices with maximum degree four, and a pair $M_v$ for each vertex $v$ of $G_0$. Replacing singleton marks by these pairs preserves the joint event masses at weight three, over the reals, and preserves the joint counts in both directions at every integral scale. For distinct $v,w$, the pairs are disjoint and joining them preserves the degree bound.
+\end{lem}
+\begin{proof}
+For each vertex $v$ of degree $d$, order its incidences and introduce roots $r_{v,0},\ldots,r_{v,d}$. At step $i$ introduce a terminal $t_{v,i}$ and an adjacent pair $c_{v,i},c'_{v,i}$. Join both members of the pair to each of $r_{v,i-1},r_{v,i},t_{v,i}$. For each old edge join its two assigned terminals, and retain no other edges between chains. Define $M_v=\{r_{v,0},r_{v,d}\}$. Every old vertex belongs to a triangle, so $d\ge2$ and these marks have two distinct members.
+
+The three triangles at each step share the same adjacent pair. In a coloring of weight three each supported independent set meets each triangle exactly once, and each triangle vertex has coverage one. Consequently its indicators at the two roots and terminal coincide: they are one precisely when neither common vertex occurs. Induction along the chain synchronizes every root and terminal. Reading the first root of each chain therefore gives an independent set of $G_0$, because the old edge is enforced between its terminals. Push the weights forward by this reading map. Total weight is unchanged and the old vertex coverages are the coverages of the first roots. Both endpoint roots read the identical indicator, so joint events of any two marked pairs are preserved. For integer multiplicities divide by $s$ to apply saturation, then push forward the original multiplicities. This gives $3s$ sets with the original joint counts.
+
+Conversely choose a triangle of $G_0$ containing $v$, and write its other entries as $a_v,b_v$. Send every root and terminal of the chain of $v$ to $v$, and its two common vertices at every step to $a_v,b_v$ respectively. This is a graph homomorphism $G\to G_0$: local edges map to edges of the chosen triangle, and terminal edges map to their original edges. Inverse images of independent sets are independent. Pull a coloring back on sets by inverse image, summing weights if necessary. Every new vertex inherits the coverage of its image; both total weight and joint events are unchanged. This deterministic operation works with natural weights without splitting a single class. A triangle gives the lower bound three, so whenever the old graph admits weight three the new graph has the same optimum.
+
+Interior roots have degree four, endpoint roots degree two, common vertices degree four, and terminals degree three. Joining two distinct endpoint pairs adds at most two neighbors to each marked vertex. Using just the first endpoint as the mark gives the identical indicator and a single new edge raises its degree from two to at most three. The construction uses $1+4d$ vertices per old vertex, hence $n_0+8e_0$ in total. If the system has $n$ wires, $c$ triples, and any number of equalities, the internal triangle edges number $3+6n+3c$. The five conflict families in Section~\ref{sectors} add at most $6n$, $3n$, $6c$, $3c$, and $2n$ edges, respectively. Thus $e_0\le3+17n+12c\le4n_0$, as claimed.
+\end{proof}
+
+\begin{lem}[Spreading at higher bases]\label{square}
+Let $b\ge3$ and $t^2\ge b$ be integers, with $t>0$. Suppose each vertex of an $n$-vertex, $e$-edge graph $G$ belongs to a $b$-clique. There is a graph $H$ with the same clique coverage, connected if $G$ is connected, on
+\[
+ (b-1+t)(n+2e)\quad\text{vertices, with}\quad\Delta(H)\le b-1+t .
+\]
+The old vertices $v$ have distinct pairwise nonadjacent representatives $a_v$ of degree $b-1$. Restricting the supported classes of any weight-$b$ coloring to the representatives gives a coloring of $G$. Every such coloring of $G$ lifts to $H$ by inverse image under a homomorphism $H\to G$ taking $a_v$ to $v$. Both statements hold at each positive integral scale.
+\end{lem}
+
+\begin{proof}
+Replace each vertex $v$ by $1+\deg v$ consecutive blocks. Each block is a $(b-1)$-clique joined to $t$ mutually nonadjacent terminals. Link each member of the next clique to one terminal of the current block. Reserve one further link at a designated terminal of the current block for an old edge. To allocate these $b$ links, put them in distinct cells of a $t\times t$ square and use the row as the terminal. The nonfinal blocks correspond to the incidences of $v$. Join the reserved terminals for the two incidences of each old edge, and take a terminal of the final block for $a_v$.
+
+A clique vertex has $b-2$ neighbors inside its clique, $t$ terminals, and at most one predecessor. A terminal has $b-1$ clique neighbors and at most $t$ other neighbors. The final terminals have only the clique neighbors. Counting the blocks gives the stated size, and all blocks are connected and covered by $b$-cliques.
+
+At weight $b$ every supported class meets each $b$-clique exactly once, and every vertex has coverage one. The terminals of a block have the same indicator, that of missing its clique. Taking these terminals excludes the entire next clique, so it implies taking the next terminals. Both events have mass one. Their indicators therefore agree on every supported class. Induction synchronizes each chain, and the old edges now give the required independence upon restriction.
+
+For the lift, send the terminals of $v$ to $v$, and each of its cliques bijectively to the other $b-1$ vertices of a fixed $b$-clique through $v$. All edges map to edges. Pulling back an independent set and restricting it recovers the original set. The restriction argument at scale $s$ uses saturation after division by $s$, and both maps transport integer multiplicities without splitting.
+\end{proof}
+
+\paragraph{Transfer at base $b$.}
+Let $b>3$, put $\ell=b-3$, and join a clique of $\ell$ vertices to any degree-four realization at base three in which every vertex lies on a triangle. Every vertex now belongs to a $b$-clique. At weight $b$, the added vertices occupy singleton classes of mass one each, leaving precisely a weight-three coloring of the old graph. The decomposition is reversible and works at integral scales, with $s$ copies of each singleton. Apply Lemma~\ref{square} with $t=\lceil\sqrt b\rceil$. Adding an edge between representatives preserves the degree bound. Starting with $n$ vertices at base three, the old vertices have degree at most $4+\ell$ before spreading, and each new vertex has degree at most $n+\ell$. Thus the final order is at most
+\[
+ (b-1+t)\bigl((5+2\ell)n+\ell(\ell+1)\bigr).
+\]

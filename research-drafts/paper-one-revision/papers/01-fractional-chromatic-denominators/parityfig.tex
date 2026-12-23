@@ -1,0 +1,56 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=.94cm,y=.87cm,font=\small,
+  firm/.style={draw=ink,line width=1.05pt},
+  gate/.style={draw=rust,line width=1.15pt,dash pattern=on 3pt off 1.6pt}]
+\definecolor{rust}{HTML}{A44519}
+\foreach \i in {0,...,7}
+  \draw[ink!42,line width=.45pt] (3.5,2.12)--(\i,0);
+\foreach \i in {0,1,2,3}{
+  \draw[firm] (2*\i,0)--(2*\i+1,0);
+  \fill[ink] (2*\i,0) circle (2.3pt);
+  \draw[draw=ink,fill=white,line width=.95pt]
+      (2*\i+1,0) circle (2.05pt);
+  \node[below=3pt] at (2*\i,0) {$A_{\i}$};
+  \node[below=3pt] at (2*\i+1,0) {$\bar A_{\i}$};
+}
+\foreach \i in {1,2,3}{
+  \draw[gate] (2*\i-.91,0)--(2*\i-.09,0);
+  \node[above=3pt,text=rust,fill=white,inner sep=1.3pt]
+        at (2*\i-.5,.14) {$z_{\i}$};
+}
+\fill[ink] (3.5,2.12) circle (2.5pt);
+\node[above=3pt] at (3.5,2.12) {common neighbor};
+\node[above left=2pt] at (0,0) {$x$};
+\node[above right=2pt] at (7,0) {$y$};
+\node[text=ink,align=center] at (3.5,-1.21)
+   {Fixed edges partition $2s$ names.};
+\draw[ink!25] (8,-1.55)--(8,2.72);
+\begin{scope}[shift={(9.55,-.35)},x=1cm,y=1cm]
+\foreach \i/\p/\q in {000/0/0,100/2/0,010/1.04/.75,110/3.04/.75,
+    001/0/1.66,101/2/1.66,011/1.04/2.41,111/3.04/2.41}
+    \coordinate (p\i) at (\p,\q);
+\draw[ink!55] (p000)--(p100)--(p101)--(p001)--cycle
+              (p010)--(p110)--(p111)--(p011)--cycle
+              (p000)--(p010) (p100)--(p110) (p101)--(p111) (p001)--(p011);
+\foreach \i in {000,110,101,011}{
+  \fill[white] (p\i) circle (3.3pt);
+  \draw[rust,line width=1.25pt] ([xshift=-2.3pt,yshift=-2.3pt]p\i)--
+    ([xshift=2.3pt,yshift=2.3pt]p\i)
+    ([xshift=-2.3pt,yshift=2.3pt]p\i)--([xshift=2.3pt,yshift=-2.3pt]p\i);
+}
+\foreach \i in {100,010,001,111}
+  \fill[ink] (p\i) circle (2.65pt);
+\node[anchor=east,text=rust,font=\scriptsize] at (-.08,0) {$000$};
+\node[anchor=west,text=ink,font=\scriptsize] at (3.1,2.41) {$111$};
+\node[anchor=west,text=rust,font=\scriptsize] at (3.1,.75) {$110$};
+\node[anchor=east,text=ink,font=\scriptsize] at (-.08,1.66) {$001$};
+\end{scope}
+\node[text=rust] at (11.16,-1.21) {Missing even corners};
+\end{tikzpicture}
+\caption{Three optional edges at a fold in $S\setminus T$.
+Bars denote complements among the $2s$ available names.
+At the corners, $0$ keeps the preceding set and $1$ exchanges
+it with its complement. The four crossed corners force
+$A_0=A_3$. Every other lattice point occurs.}\label{parityfig}
+\end{figure}

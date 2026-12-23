@@ -1,0 +1,240 @@
+\section{All odd subdivisions of a graph}\label{stretchsec}
+
+Let $G$ be connected with at least two vertices, at most $r$
+independent cycles, and $m$ marks. Identify the marks with the
+same vertices on $G_t$. We keep the records of
+Section~\ref{excesssec}, with $k$ the fold and $2k+d$ the
+number of symbols, and denote the set of these records by
+$A_t(d)$. Here $t$ is a positive odd integer.
+
+Read a symbol on the old vertices as an oriented cut, with
+negative side the set where the symbol occurs. Lists of equal
+size $k$ on $2k+d$ symbols extend to $G_t$ if and only if each
+edge misses at most $td$ cuts. Indeed the number of misses on
+an edge is $d$ plus twice the overlap. The odd walk test now
+applies to each edge separately.
+
+A multiset of cuts is \emph{balanced} if each vertex is on the
+negative side exactly half the time. Let $C(P)$ consist of
+the records of balanced multisets missing each edge at most
+$P$ times. Thus the symbols of an element of $C(P)$ give lists
+on the old vertices with $d=0$. For a nonnegative integer $b$
+and a set $C$ of records, $bC$ denotes the sum of $b$ copies
+of $C$, with independent choices from them. In contrast $bz$
+for a record $z$ means replication of $z$.
+
+\subsection{An integral addition law}
+
+Use $u=2r+2m+1$ and $e=3r+2m$ and put
+\[
+ B=B_{u+e+1},\quad W=2^u+e+2,\quad U=B+WB+B^3,\quad
+ P=2U\cdot B! .
+\]
+In particular $B=B_{5r+2}$ without marks.
+
+\begin{thm}\label{stretchsum}
+For $d>0$ and odd $b\ge a>B$ we have the following laws.
+If $a\ge U$ and $P\mid(b-a)d$, then
+\[
+         A_b(d)=A_a(d)+\frac{(b-a)d}{P}\,C(P).
+\]
+Even without these last two conditions, each $z\in A_b(d)$
+satisfies
+\[
+                 Pz\in A_a(Pd)+(b-a)d\,C(P).
+\]
+The first conclusion holds more generally when
+$(a-B)d\ge WB+B^3$ and $P\mid(b-a)d$.
+\end{thm}
+
+The key point is to free the excess $d$ from its role as the
+multiplier on the right in Lemma~\ref{smallcore}. Use a new
+multiplier $D$. We will recover the desired records on two
+different slices of the same system.
+
+\begin{lem}\label{slices}
+There is a single system $Az=Dc$ with at most $u+e+1$ rows
+and $W$ variables and a fixed additive map to records.
+The entries of $A$ are $0,1,-1$ and $c$ is integral and
+nonzero. One variable is $d$. For nonnegative integer solutions
+the image at $D=td$ with specified $d$ is $A_t(d)$. At $d=0$
+and even $D$ it is $C(D)$.
+\end{lem}
+\begin{proof}
+Use the protected vertices and compressed links of
+Lemma~\ref{smallcore}. On a link of original length $\ell$
+a symbol is bad when its ends agree for odd $\ell$, or
+disagree for even $\ell$. Introduce the multiplicities $x_S$
+as before, a slack $y_l$ for each link, and two further
+variables $d,z_0$. Impose
+\[
+ \sum_{S\not\ni v} x_S-\sum_{S\ni v}x_S=d,\qquad
+ \sum_{S\text{ bad on }l} x_S+y_l=\ell_l D,\qquad
+ d+z_0=D .
+\]
+The output is the fold read at the root and the counts at
+the marks.
+
+For the first slice the step on an old edge is a walk of $t$
+disjointness steps. It is symmetric, every list has a partner,
+and concatenation gives $t\ell$ steps on a compressed link.
+At odd length the bad count is twice the overlap plus $d$,
+and at even length it is twice the one-sided difference.
+The two walk tests are exactly the displayed upper bounds.
+
+For the second slice the step on an old edge permits up to
+$D$ misses among $2k$ symbols. Complement the lists at alternate
+positions of a link, keeping the first list. A step now
+exchanges at most $D/2$ members of a $k$-set. A walk of $\ell$
+such steps can exchange any number up to $\ell D/2$, subject
+only to the endpoint sizes, by exchanging elements of the
+difference in batches. Undo the complements to get precisely
+the bad count bound. Leaves also extend by complementation.
+\end{proof}
+
+\begin{lem}\label{blocksum}
+Let $P>0$ be a multiple of $1,\ldots,B$. Any multiset of
+integers from this range of total sum at least $P+B^3$ has
+a submultiset of sum $P$.
+\end{lem}
+\begin{proof}
+Reserve all copies of some $j$ with at least $B$ copies.
+Such a $j$ exists by the sum bound. From the others take a
+submultiset of maximum sum $s\le P$ divisible by $j$. If the
+reserve cannot supply $P-s$, there are at most $B$ unused
+copies of each other integer. Otherwise we could take $j$
+further copies of it, increasing $s$ by at most $jB<P-s$.
+But the unused copies outside the reserve would then have
+total at most $B^3$, contradicting the sum bound. The reserve
+therefore suffices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{stretchsum}]
+By Lemma~\ref{largeray}, while $D>WB$ we can remove a
+nonnegative integral solution of positive grade at most $B$,
+where grade means the multiplier on the right. At most $d$
+of the removed solutions have positive excess. The total
+grade of solutions of excess zero available for removal is
+therefore at least $D-WB-Bd$. Thus from grade $bd$ we can
+remove successive blocks of grade $P$ and excess zero down
+to grade $ad$, provided $P$ divides $(b-a)d$ and
+$(a-B)d\ge WB+B^3$. Indeed before the last removal at least
+$P+B^3$ grade is available, so Lemma~\ref{blocksum} applies
+at every step. This gives the first inclusion by
+Lemma~\ref{slices}. For the reverse, use disjoint alphabets
+on the old vertices, add the miss bounds, and fill the paths.
+
+For the second assertion first take $P$ identical copies
+of the initial record. The same proof works with $Pd$ in
+place of $d$, since $(a-B)Pd\ge P\ge WB+B^3$.
+\end{proof}
+
+\subsection{The slope, the intercept, and the shorter period}
+
+\begin{proof}[Proof of Theorem~\ref{stretch}]
+Use no marks. Every cut misses a step on a fixed odd closed
+walk of $G$, so the number of cuts with at most $D$ misses per
+edge is bounded by $D$ times the length of that walk. In
+particular $\cf(G_t)>2$ and
+\[
+            \rho(t)=\max_{d>0}\frac{F_t(d)}d .
+\]
+Indeed minimizing $(2k+d)/k$ maximizes $(2k+d)/d$, and some
+positive integral fold attains the fractional optimum. For
+fixed $d$ the maximum exists, since the empty lists with $d$
+blanks are available and the odd walk gives an upper bound.
+
+Let $M$ be the greatest number of cuts in $C(P)$, and set
+$\gamma=M/P$. For odd $b\ge a>B$, take an optimal record at
+$b$ and apply the replication assertion of
+Theorem~\ref{stretchsum}. Its $P$ copies have at most
+$\rho(a)Pd+(b-a)dM$ symbols. Conversely replicate an optimum
+at $a$ and concatenate maximizing blocks at the old vertices.
+The miss bound becomes $aPd+(b-a)dP=bPd$. Thus
+\[
+               \rho(b)=\rho(a)+(b-a)\gamma .
+\]
+The lower bound in this equality works from $a=1$ on,
+without any size condition on $a$.
+
+For any $n$ cuts missing each edge at most $D$ times, append
+a copy of each with the opposite orientation. The resulting
+$2n$ cuts are balanced with at most $2D$ misses per edge.
+Appending this collection once per unit of excess gives
+$\rho(a+2D)\ge\rho(a)+2n$. Take $a>B$ to get $n\le D\gamma$.
+Since the block attaining $M$ witnesses equality in this
+bound, $\gamma=\alpha$. Reading the cuts of a coloring at
+length $t$ gives $\rho(t)\le\alpha t$. This proves the
+statements on the deficit, including rationality by taking
+any odd $a>B$.
+
+Suppose equality holds at some odd $t$. Read the cuts of an
+optimum with excess $d>0$. Their sign vectors sum to $d$
+times the all-ones vector $\mathbf1$. Conversely, suppose
+a maximizing multiset at budget $D$ has sign vectors $s_i$
+with $\sum_i c_i s_i=\mathbf1$, $c_i\in\mathbb Q$. Take
+any odd $t\ge\max_i |Dc_i|$. Give $s_i$ and its negative the
+respective multiplicities $t+Dc_i$ and $t-Dc_i$. Before
+clearing denominators, the signs now sum to $2D\mathbf1$
+and every edge misses at most $2tD$ cuts. After clearing the
+denominators, the path test extends these lists, and the
+ratio of size to excess is $\alpha t$.
+
+For the integer assertion, take any positive even increment
+$j$ for which $C(jd)$ contains a block of $\alpha jd$ cuts.
+For $t\ge U$, adding this block shows
+$F_{t+j}(d)\ge F_t(d)+\alpha jd$. Iterate $P$ times. By the
+first assertion of Theorem~\ref{stretchsum}, applied to the
+whole interval from $t$ to $t+Pj$, the total gain is at most
+$jdM=\alpha Pjd$. Every step therefore gives equality.
+Since $\rho(t+j)=\rho(t)+\alpha j$, the condition
+$F_t(d)=\rho(t)d$ is preserved in both directions.
+
+It remains to find a small $j$ working for every $d$.
+Represent a maximizing block at $P$ in the second slice of
+Lemma~\ref{slices}. As $P>WB$, peel off a summand of positive
+grade $s\le B$ by Lemma~\ref{largeray}. Both parts have excess
+zero. Double both parts so that both grades are even, then
+extend them separately to the old graph. The combined count
+attains the cut bound, so both parts attain it. Thus
+$j=2s$ works, using $d$ copies of the first doubled part.
+\end{proof}
+
+\subsection{The transient for complete graphs}
+
+\begin{prop}\label{stretchclique}
+Let $G=K_n$ with $n\ge3$. At every odd $t\ge1$,
+\[
+ \rho(t)=\min_{1\le i\le n-2}
+     \frac{n((n-1)(t-1)+2i)}{2i(n-1-i)} .
+\]
+In particular $\rho(t)=3t$ for $K_3$ and $3t-1$ for $K_4$.
+For $K_{2b+1}$ the line $(2b+1)t/b$ gives the price
+$\rho(t)$ exactly when $t\ge b$.
+\end{prop}
+\begin{proof}
+For a palette of size $T=2k+d$ write $w$ for the size of
+a symbol class on the old vertices. The number of ordered
+pairs of distinct vertices missing its cut is
+$n(n-1)-2nw+2w^2$. The sum of these numbers is at most
+$n(n-1)td$. Use $w^2\ge(2i+1)w-i(i+1)$ and $\sum w=nk$ to get
+\[
+           2i(n-1-i)T\le n((n-1)(t-1)+2i)d .
+\]
+Conversely choose $T,d$ giving the minimum in the statement
+as $T/d$, scaling to have $T-d=2k$ with $k$ integral. Put
+$i=\lfloor nk/T\rfloor$. Take $T$ classes of sizes $i,i+1$
+with total size $nk$. On each class the quadratic bound used
+above is exact, so the total number of misses satisfies the
+required inequality, also when $i=0$ or $n-1$ where the
+display is automatic. Replicate over all permutations of the
+vertices. Now every vertex has load $n!k$ and every ordered
+pair of distinct vertices has at most $n!td$ misses. Fill
+the paths.
+
+Substitution gives the two smallest cases. For $n=2b+1$
+use $i=b$ for the upper bound. For $T/d=(2b+1)t/b$ the
+other tests simplify to
+$(b-i)((b-i)t-b)\ge0$. All hold for $t\ge b$.
+If $t<b$ the test at $i=b-1$ fails.
+\end{proof}

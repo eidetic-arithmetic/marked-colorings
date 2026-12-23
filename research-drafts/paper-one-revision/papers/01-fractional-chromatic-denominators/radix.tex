@@ -1,0 +1,152 @@
+\section{A positive Walsh construction at logarithmic girth}\label{radixsec}
+
+There are two costs in~\eqref{branchcharge}. Each common bit
+costs order $(D_d+1)^g$, while each use of a bit in a bounded
+term costs only a constant for fixed $d$. We give a system in
+which $O(\sqrt r)$ bits suffice for arithmetic on $r$ counts.
+It multiplies by $r$ at each of $r$ steps and uses every position
+of the sample.
+
+\begin{lem}[Two tags per address]\label{radixlemma}
+Let $h\ge1$, $m=2^h$, $r=m^2$, and
+\[
+                           q=1+r+\dots+r^r.
+\]
+There is a system on $4m+2$ bits with term lengths at most six
+and $T\le4000r$ in Proposition~\ref{branch}. A designated bit
+of count $z$ satisfies $qz=s$ in every satisfying sample of
+length $s$. At length $q$ a satisfying sample of support size
+at most $2r$ exists.
+\end{lem}
+
+\begin{proof}
+Use the pairs of binary $h$-tuples as addresses
+$0,\ldots,r-1$, putting the zero pair \emph{last}.
+On this ordering let
+\[
+       W_{ij}=(-1)^{i\cdot j}
+\]
+where the dot product uses both halves of the address modulo two.
+Here $i,j$ in the exponent refer to the binary words. Summing
+$(-1)^{(i+j)\cdot k}$ over all $k$ gives $r$ for $i=j$ and
+zero otherwise by flipping one coordinate. Thus $W^2=rI$.
+Its last row and last column consist of ones.
+
+For each half of the address use $m$ bits identifying its word
+and $m$ bits giving its parities against the possible masks.
+Forbid every pair of distinct word indicators at one position
+and require their counts to sum to at least $s$. Each position
+now has exactly one word. Enforce the parity for every word and
+mask by forbidding their inconsistent pair of bits. The test for
+a given whole address uses just two indicators. The sign against
+a given mask uses just two parity bits.
+
+Use a tag bit to divide all positions into $X,Y$, and write
+$x_i,y_i$ for the numbers of positions with each tag at address
+$i$. Require
+\begin{equation}\label{radixlaw}
+       y=Wx,\qquad (Wy)_i=x_{i+1}\quad(0\le i<r-1).
+\end{equation}
+For the first equation equate the size of the disjoint union
+\[
+ \{Y\text{ at }i\}\ \cup\
+ \{X\text{ with negative sign against }i\}
+\]
+to the size of $\{X\text{ with positive sign against }i\}$.
+For the second equate the positive $Y$ count to the count of
+the union of negative $Y$ positions and $X$ positions at $i+1$.
+All unions use opposite tags. Each side uses at most six bits.
+Use the last bit to display $X$ at address $0$.
+
+For a direct count put $C=C_6=385$. The two halves use at most
+$2(3m+1+2m^2C)$, including both the exclusions and the parity
+checks. The output takes at most $C$, and the $2r-1$ equalities
+at most $2(2r-1)C$. Their sum is at most $4000r$.
+
+Now $W^2=rI$ and~\eqref{radixlaw} give $x_i=r^i x_0$. The
+unused last row gives the normalization
+\[
+          \sum_i y_i=r x_{r-1}=r^r x_0,\qquad s=qx_0.
+\]
+For the converse take $x_i=r^i$. Every $y_i=(Wx)_i$ is
+positive since the last column contributes $r^{r-1}$ while
+the sum of all earlier powers is strictly smaller. The $2r$
+nonnegative integer counts sum to $q$. List the corresponding
+tags and addresses and fill the remaining bits from them.
+\end{proof}
+
+For instance, at $r=4$ order the words $01,10,11,00$. Then
+\[
+       x=(1,4,16,64),\qquad y=(51,45,75,85).
+\]
+The $341$ positions display the output just once. There is
+no extra part of the sample devoted to fixing its size.
+
+\subsection{From the register to graphs of every large order}
+
+\begin{lem}[Choosing the order]\label{radixbudget}
+Let $C\ge1$ be an integer, $N\ge16C^2$, and
+$g=\lfloor\log_{(D_d+1)^4}N\rfloor$. We can choose the
+parameters of Lemma~\ref{radixlemma} so that
+\[
+       Cr\le N\le4Cr,\qquad
+       (D_d+1)^g\le m,\qquad N\log N\le8C\log q .
+\]
+\end{lem}
+\begin{proof}
+Use the largest power of four at most $N/C$. Then
+$r\ge4C$, so $N\le r^2=m^4$. This proves the girth estimate.
+Also $\log N\le2\log r$ and $q\ge r^r$.
+\end{proof}
+
+In each application, if the graph has fewer than $N$ vertices
+attach a path at one of the old vertices. This preserves every
+old list in every coloring with at least $2s$ symbols, since
+each next list can be chosen in the complement of its predecessor.
+No new cycle arises, even after inserting any of the optional
+edges. We allow two additional units of maximum degree.
+
+\begin{proof}[Proof of Theorem~\ref{radix}]
+Use Lemma~\ref{radixbudget} with $C=3\,000\,000$ and $d=6$.
+By $M_3=90\,885$ we have $D_6+1=90\,898$. In
+Proposition~\ref{branch} take $B=8m+7$ and $T\le4000r$ from
+Lemma~\ref{radixlemma}. Then $B(D_6+1)^g\le15r$ and
+\eqref{branchcharge} is at most $Cr$. Take $xy$ to be the
+optional edge for the output. A sample of size $q$ and its
+repetitions give all tight folds divisible by $q$. Conversely
+on $3s$ symbols the overlap $z$ satisfies $qz=s$.
+The price is three.
+
+To pass to real optima, clear denominators in any rational
+optimum. Its counts can be trimmed to an ordinary fold.
+The two output vertices have exact coverage in the replaced
+blocks, so this keeps the entire marked intersection.
+Taking mixtures gives mass $1/q$ in
+every optimum. Lemma~\ref{veto} gives the strict rise and
+the upper bound. A rational number strictly above three with
+denominator $b$ is at least $3+1/b$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{guard}]
+Use the register for \emph{both} systems in Lemma~\ref{guardlem},
+on independent bits. The control has $Q_0=q$ and $M=2r$.
+Take $C=30\,000\,000$, $d=8$, and $D_8+1=90\,900$
+in Lemma~\ref{radixbudget}. The resulting parameters satisfy
+\[
+ B=16m+17,\qquad B(D_8+1)^g\le33r,\qquad
+ T\le3(2r+2)+11+32\,000r .
+\]
+Substitution in~\eqref{branchcharge} gives order at most $Cr$.
+
+Use the output of the first system for $xy$. The tight and
+fractional arguments above still apply. For the actual lists,
+two ordered pairs on a common palette agree up to permutation
+exactly when their sizes and intersection counts agree.
+Lemma~\ref{guardlem} supplies all counts with a spare through
+fold $q$. For any larger fold write $s=tq+u$, $0\le u<q$.
+Use $t$ disjoint copies of a tight palette. If $u>0$ append
+a palette of size $3u+1$. This gives all the asserted minimum
+prices of $G$. Through fold $q$ disjointness at $3s$ is
+impossible and at $3s+1$ is possible, which gives the prices
+of $G+xy$.
+\end{proof}

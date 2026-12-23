@@ -1,0 +1,225 @@
+\section{Prescribing every tight fold}\label{routesec}
+
+We now prove Theorem~\ref{monoids}. We will first construct
+the set of possible distances between two lists, and only
+at the end ask whether one particular distance is possible.
+Write
+\[
+                d(A,B)=3m-[A,B]=|A\setminus B|
+\]
+for the number of exchanges between two $3m$-lists from the
+same palette of size $8m$.
+
+\subsection{A sum with two variable summands}
+
+\begin{lem}[A geodesic]\label{geodesic}
+A rule on $A,B,C$ of cost thirteen forces
+\[
+                         d(A,B)=d(A,C)+d(C,B).
+\]
+It extends every such triple with $d(A,C)\le m$ and $d(C,B)\le2m$.
+\end{lem}
+\begin{proof}
+Insert $H$ in $A,B,C$. Require
+\[
+              [H,A],[H,C]\le m,\qquad [H,B],[H,C]\ge m.
+\]
+In $A,C,H$ insert $E$ disjoint from all three. In $B,C,H$
+insert $F$ disjoint from $B,C$ with $[F,H]\ge2m$
+(Figure~\ref{routefig}). Outside $H$, both $A$ and $C$
+must take at least $2m$ symbols avoiding $E$. There are
+only $2m$ available, so they agree there. Inside $H$,
+both $B$ and $C$ have to take at least $m$ symbols avoiding
+$F$. Again they agree there. Thus each symbol changes at
+most once along $A,C,B$, giving the equality.
+
+Conversely, equality means
+$A\cap B\subseteq C\subseteq A\cup B$, since a symbol
+changing twice would contribute twice to the symmetric
+differences along the path and nothing to that at the ends.
+Choose
+\[
+ \begin{aligned}
+      C\setminus A &\subseteq P\subseteq C\cap B,
+                           & |P|&=m,\\
+      A\setminus C &\subseteq Q\subseteq (B\cup C)^{\mathrm c},
+                           & |Q|&=2m.
+ \end{aligned}
+\]
+Both sets on the left have size $d(A,C)\le m$. The two
+available sets have sizes $3m-d(B,C)$ and $5m-d(B,C)$.
+Take $H=P\cup Q$. Then $A,C$ agree off $H$ and $B,C$
+agree on $H$. All three counts with $H$ equal $m$.
+Use the complement of $A\cup C\cup H$ for $E$. For $F$
+take $Q$ and $m$ more symbols outside $B\cup C\cup H$.
+There are at least $m$ such further symbols. This fills
+all tests at equality.
+\end{proof}
+
+\input{routefig}
+
+Say that a rule \emph{tests} a set of distances if membership
+is necessary at every scale, and every prescribed pair with
+distance at most $m$ in the set extends with arbitrary third
+list. The cutoff $m$ is imposed only on the extension guarantee.
+
+\begin{lem}[Addition of sets]\label{linksum}
+Given tests for $S_1,S_2\subseteq\mathbb N$, one can test
+$S_1+S_2$ at extra cost fourteen.
+\end{lem}
+\begin{proof}
+Insert $C$ in $A,B,T$. Use the preceding lemma in $A,B,C$
+and the two tests in $A,T,C$ and $B,T,C$ on sides $AC,BC$.
+For extension, write $d(A,B)=a+b$ with $a\in S_1,b\in S_2$.
+Exchange $a$ members of $A\setminus B$ for $a$ members of
+$B\setminus A$ to obtain $C$. The remaining distance is $b$,
+and both distances are at most $m$.
+\end{proof}
+
+\subsection{Multiplying an unknown count}
+
+For a single generator $q$ we have to test divisibility by
+$q$ of a distance which is itself to be chosen. We work in
+the middle third of the count range with the same anchor $X$.
+Displacement may be measured from either end of this third.
+
+\begin{lem}[Two comparisons]\label{factors}
+For $1\le q\le2^t$ there are two rules on $X,Z,U$, each of
+cost at most $23+122t$. With $0\le a\le m$ they impose,
+respectively,
+\[
+ \begin{array}{rcl}
+ [X,Z]\ge m+a &\Longrightarrow& [X,U]\ge m+qa,\\
+ {}[X,Z]\ge 2m-a &\Longrightarrow& [X,U]\ge2m-qa .
+ \end{array}
+\]
+Each extends all triples at equality in its two counts
+whenever $qa\le m$.
+\end{lem}
+\begin{proof}
+Both rules start at $q=1$ with transport, Lemma~\ref{balanceline}.
+
+To increase $q$ by one, use the subtraction in
+Lemma~\ref{balancedigit}. In the first rule increase the
+output by $m$ and then subtract at most $m-a$. In the
+second rule subtract at most $a$ without first increasing.
+In both cases transport the new count to the specified list.
+The necessary inequalities follow by substitution. On
+extension use the indicated subtractions exactly. The sum
+$r+w$ in the containment test of Lemma~\ref{balancedigit}
+then equals the count before subtraction, $2m+qa$ or $2m-qa$.
+These are in $[m,3m]$. The output for transport is in
+$[m,2m]$ since $(q+1)a\le m$. The extra cost is at most
+$12+18+1+23=54$.
+
+To double $q$, append a comparison from the old output of
+count $u$ to a new output of count $z$. We need
+\[
+      z\ge2u-m\quad\text{or}\quad z\ge2u-2m,
+\]
+respectively. Use a third list of count $v$ with $v+z\ge3m$
+by the lower sum test. Require a fourth list of count $w$
+disjoint from the list of count $u$, giving $u+w\le3m$.
+Impose, respectively,
+\[
+                   2w\ge v+2m\quad\text{or}\quad 2w\ge v+m.
+\]
+These give exactly the required lower bounds. For the
+first inequality increase $v$ by $m$, then average with $m$
+as at the end of Lemma~\ref{balancedigit}. For the second
+just average $v$ with $m$. To arrange the faces, insert
+the third list in the triangle with the anchor and the two
+ends of the comparison. Insert the fourth in the face with
+the anchor and the lists of counts $u,v$.
+
+At equality $u,z\in[m,2m]$. Take $v=3m-z$, supplied by
+the lower sum test, and $w=3m-u$, supplied by disjointness.
+Both are in $[m,2m]$. The average works on these very lists
+by transport. Its first count is $v+m$ or $v$, respectively,
+hence lies between $w$ and $w+m$ at equality. There are
+at most $12+47$ operations for the average including any
+increase, five for the lower sum, one disjointness test,
+and three insertions including composition. Thus doubling
+costs at most $68$.
+
+After the leading one, read each binary digit by a doubling
+and, for a one, an increase. Every intermediate multiple on
+extension is at most $qa$. The total extra cost per digit
+is at most $68+54=122$.
+\end{proof}
+
+\begin{lem}[Divisibility of the distance]\label{routediv}
+For $1\le q\le2^t$ a test for $q\mathbb N$ costs at most
+$131+244t$.
+\end{lem}
+\begin{proof}
+Use an auxiliary list $Z$ with $[X,Z]=m+a\in[m,2m]$.
+We impose two inequalities on $d(X,Y)$.
+
+For $d(X,Y)\ge qa$ use the first rule of Lemma~\ref{factors}
+and require $[Y,U]\le m$. Thus
+\[
+          [X,Y]+m+qa\le [X,Y]+[X,U]\le4m.
+\]
+For $d(X,Y)=qa\le m$ choose $U$ using all $qa$ symbols of
+$X\setminus Y$, exactly $m$ symbols of $X\cap Y$, and the
+remaining $2m-qa$ outside $X\cup Y$. This costs two extra
+operations.
+
+For $d(X,Y)\le qa$ use a lower sum of $3m$ with the input
+side to get count at least $2m-a$. Apply the second rule,
+then increase its output by $m$ to end at $Y$. This forces
+$[X,Y]\ge3m-qa$. At equality the lower sum gives the exact
+input for the rule and the increase can be filled backwards
+from $Y$. This costs $6+12$ extra operations.
+
+For placement, insert a copy $Y'$ of $Y$ in $X,Y,T$,
+requiring full overlap. Insert $Z$ in $X,Y,Y'$. Use the
+first comparison in $X,Y,Z$ and the second in $X,Y',Z$.
+For the first, insert a further copy $Z'$ of $Z$ before
+applying the comparison so as to free $X,Z,Z'$ for the
+middle interval test on $X,Z$. The cost of this test is
+$60$ by Section~\ref{balancesec} with denominator one.
+The three insertions and two copy tests give the total
+\[
+                  2(23+122t)+2+18+60+5=131+244t .
+\]
+On extension at $d(X,Y)=qa\le m$, choose any $Z$ with the
+specified count. Each comparison fills on it.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{monoids}]
+Tight folds are closed under addition by taking disjoint
+palettes, and a positive tight fold exists by
+Lemma~\ref{rational}. At price $8/3$ each is divisible by
+three. A tight coloring at a positive fold $3m$ contributes
+an actual count in $3mJ$. At zero this condition is automatic.
+
+Conversely choose a finite set $T$ of positive generators.
+Such a set always exists. Take one positive member and, in
+every nonzero residue class modulo it that is represented,
+the least member in that class. Start with a test for $\{0\}$
+by requiring full overlap. Apply Lemmas~\ref{routediv}
+and~\ref{linksum} once for each generator. For the resulting
+pair require overlap exactly $2m$, by one lower and one upper
+test. Project one end by one insertion. This tests membership
+of $m$ in $S$, since we have set the distance equal to $m$.
+It ignores all three outer lists. The cost is at most
+\[
+                  4+\sum_{a\in T}(145+244\lceil\log_2 a\rceil).
+\]
+
+Use this single condition in the face for hidden intervals
+in Theorem~\ref{balance}. The visible interval and copy cost
+$62+180\lceil\log_2 q\rceil$ including the insertion.
+Lemma~\ref{balanceplace} gives the asserted order. All
+multiples of any positive member of $S$ clearing the interval
+are available, so the proof of price, tight coverage, and the
+real interval is unchanged. At fold $3m$ the criterion is
+precisely $m\in S$ and count in $3mJ$. The hypothesis
+$F_J(m)$ on $S$ ensures that no such fold is lost.
+
+For the lower bound, each essential tight fold is at most
+$CQ$ by Lemma~\ref{treepieces}. As in Theorem~\ref{delay}
+we have $CQ\le C L_w(N)\le2^{(5\cdot2^w+1)N}$.
+\end{proof}

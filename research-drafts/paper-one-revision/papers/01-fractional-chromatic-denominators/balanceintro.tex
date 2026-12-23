@@ -1,0 +1,163 @@
+\subsection{Every dilation at eight thirds}
+
+Write $\mathcal I(G;X,Y)$ for the set of masses of the event
+$X,Y\in I$ over the optimal fractional colorings of $G$.
+This is a closed interval. Its upper endpoint can exceed one
+if both marks have surplus coverage.
+
+At price $8/3$ a tight fold has the form $3m$. For a closed
+rational interval $J\subseteq[0,1]$ put
+\[
+                F_J(m)\ \Longleftrightarrow\
+                     3mJ\cap\mathbb Z\ne\varnothing .
+\]
+Write $J=[x/(3q),y/(3q)]$ with $0\le x\le y\le3q$, $q>0$,
+and $x,y,q$ integers. Then $F_J(m)$ asks whether
+$xm\le qz\le ym$ for some integer $z$. No reduction of the
+fractions is required.
+
+\begin{mainthm}[Named extensions at every scale]\label{balance}
+Choose intervals $J_0,\ldots,J_l$ as above. Write
+$t_i=\lceil\log_2 q_i\rceil$. At every order
+\[
+                N\ge 238+175\sum_{i=0}^l(61+180t_i)
+\]
+there is a graph $G$ with distinct nonadjacent marks $X,Y$
+with the following properties.
+\begin{itemize}
+\item $G$ and $G+XY$ are planar and $2$-connected, both of
+treewidth exactly three and maximum degree at most $78$.
+\item $\cf(G)=8/3$, both marks have coverage one at every
+optimum, and $\mathcal I(G;X,Y)=J_0$.
+\item On any palette of $8m$ symbols two prescribed $3m$-sets
+meeting in $z$ places extend if and only if
+\[
+              z\in 3mJ_0\qquad\text{and}\qquad
+              F_{J_i}(m)\quad(1\le i\le l).
+\]
+\end{itemize}
+Thus $3m$ is tight precisely when all $l+1$ dilated intervals
+contain integer points.
+\end{mainthm}
+
+For example, with no further interval, every integer point
+of every dilation of $J_0$ occurs. Neither endpoint need be
+integral in the dilation. At the other extreme take
+$J_1=\{1/(3q_0)\}$. Now the tight folds are exactly the
+multiples of $3q_0$, even if $J_0=[0,1]$. Thus every positive
+multiple of three can be the first tight fold.
+
+There is a stronger answer when we give the complete set of
+folds to be made tight. Write $3S=\{3m:m\in S\}$. We include
+the zero fold. A positive element of an additive monoid is
+\emph{essential} if it is not a sum of two positive elements
+of the monoid. Here $0\in\mathbb N$.
+
+\begin{customthm}{W$'$}[The entire set of tight folds]\label{monoids}
+At price $8/3$ there is a graph with tight folds exactly
+$3S$ and real overlap interval $J$ as above if and only if
+\[
+ \begin{gathered}
+ S\text{ is a nonzero additive submonoid of }\mathbb N,\\
+                       F_J(m)\quad\text{for every }m\in S.
+ \end{gathered}
+\]
+All realizations required for sufficiency can be taken with
+the graph and coverage properties of Theorem~\ref{balance}.
+At every tight fold $s$ the extension criterion for two named
+lists is simply that the integer count belong to $sJ$.
+
+In particular every nonzero additive submonoid of $3\mathbb N$
+occurs, with the marks completely free. If $T$ is any finite
+set of positive generators of $S$, every order at least
+\[
+  63+175\left(66+180\lceil\log_2 q\rceil+
+       \sum_{a\in T}(145+244\lceil\log_2 a\rceil)\right)
+\]
+suffices. In the other direction, on any nonempty graph of
+order $N$ and treewidth at most $w$, at any price, each
+essential tight fold $k$ satisfies
+\[
+                         k\le 2^{(5\cdot2^w+1)N}.
+\]
+\end{customthm}
+
+For a bounded number of essential generators, let $M$ be the
+largest one and $d$ the least common denominator of the
+endpoints. At any fixed width bound $w\ge3$, the next
+theorem gives with this one the optimal order
+$\Theta_w(1+\log M+\log d)$ for a feasible prescription,
+with constants also depending on the bound on the number
+of generators.
+The construction of Theorem~\ref{monoids} adds distances along
+a path of lists. One auxiliary list forces successive changes
+to use disjoint sets of symbols.
+
+\begin{mainthm}[Cost of preserving the interval]\label{intervalcost}
+At any fixed treewidth bound $w\ge3$, the minimum order to
+realize a closed rational interval in $[0,1]$ is
+$\Theta_w(1+\log d)$, where $d$ is the least common denominator
+of its endpoints. The upper bound holds under all the graph
+restrictions of Theorem~\ref{balance} at price $8/3$.
+
+For any $N$-vertex graph with $\mathcal I(G;X,Y)\subseteq[0,1]$
+there is such a realization of its interval on
+$O(N\log(N+1))$ vertices. If the input has treewidth at most
+$h$, then $O(2^hN)$ vertices suffice. The general bound is sharp
+at every sufficiently large $N$, even for connected inputs of
+maximum degree at most $240$ at price $8/3$ and outputs of any
+fixed bounded treewidth at any price. When the input has price
+$8/3$ we can also preserve its first tight fold and all its
+eventual shifts at the same asymptotic cost.
+\end{mainthm}
+
+\subsection{First fold, period, and delay}
+
+Recall that the least eventual shift with constant increment
+is the gcd of the positive tight folds (Theorem~\ref{period}).
+The interval, first fold, and least shift can be prescribed
+together, subject to a short list of conditions.
+
+\begin{mainthm}[Compatibility]\label{compatibility}
+Let $J=[x/(3q),y/(3q)]$ as above. At price $8/3$ the possible
+pairs of first tight fold and least positive eventual shift
+for graphs with $\mathcal I(G;X,Y)=J$ are exactly
+\[
+ (3gu,3g),\qquad g,u\in\mathbb Z_{>0},\qquad
+ F_J(gu),\qquad x<y\ \text{or}\ F_J(g).
+\]
+Every admissible choice occurs under the graph restrictions of
+Theorem~\ref{balance}, at every sufficiently large order starting
+at $O(1+\log q+\log(gu))$. Every named pair in the interval
+extends at every tight fold.
+
+More generally, for any positive $g$ and coprime $1<u<v$ one
+can make the tight folds exactly
+\[
+                      3g(u\mathbb N+v\mathbb N)
+\]
+while leaving the two marked lists completely free at these
+folds. The optimal order at any fixed
+width bound $w\ge3$ is $\Theta_w(1+\log(gv))$.
+\end{mainthm}
+
+\begin{mainthm}[Delay at bounded treewidth]\label{delay}
+For a nonempty $N$-vertex graph of treewidth at most $w$ put
+\[
+ C=(2^{w+1}+1)N,\qquad
+ Q=\left\lfloor\sqrt{(2^{2^w})^{2(N-1)}(2^w+1)^N}\right\rfloor .
+\]
+The tight folds are generated by those at most $CQ$.
+For any positive tight fold $k$, every eventual shift already
+works from $(k-1)(CQ-1)$ onward. From the same point every
+multiple of the least shift is tight. One may take $k\le Q$.
+
+The worst delay is exponential in $N$ at every fixed width
+bound $w\ge3$. Already under the restrictions of
+Theorem~\ref{balance}, at every $N\ge221\,263+63\,000t$
+with $t$ a nonnegative integer, there is an example with
+first tight fold six and least shift three in which
+\emph{no} positive shift with constant increment works
+from $3\cdot2^t$ onward. Every pair of marked lists is free
+at each tight fold.
+\end{mainthm}

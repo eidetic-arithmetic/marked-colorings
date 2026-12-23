@@ -1,0 +1,204 @@
+\section{Tight folds and the start of the price recurrence}\label{gapsec}
+
+We first ask how many small folds suffice to generate the
+tight folds. Then we construct examples in which even a
+single further generator has a large effect on the prices.
+
+\begin{lem}[Pieces from local counts]\label{treepieces}
+With $C,Q$ as in Theorem~\ref{delay}, the price at every fold
+is a sum of prices at positive folds at most $CQ$, with these
+folds summing to the given one.
+\end{lem}
+\begin{proof}
+Use the bag equations of Theorem~\ref{tablehull} with $H=G$.
+There are at most $N$ bags, each having at most $2^{w+1}$
+entries. Together with one surplus variable per vertex this
+gives at most $C$ columns. A minimum palette at fold $s$
+gives an integer array
+\[
+                 Mz=sb,\qquad z\ge0 .
+\]
+The total in the root bag is the price. Conversely any
+nonnegative integer solution gives a palette with that total
+by alignment down the tree and trimming.
+
+Given any real solution $x\ge0$ at a real parameter $d>0$,
+there is an integer solution $y\ge0$ at some $1\le j\le Q$
+using only columns in the support of $x$. Indeed divide by $d$
+and reduce support until the remaining columns are independent.
+Along any dependence one may choose a sign and move to a first
+zero. No optimality is needed. The same determinant calculation
+as in Theorem~\ref{tablehull} then gives $y,j$.
+
+If $d$ exceeds $Q$ times the support size, one such $y$ fits
+coordinatewise under $x$. To see this, try the solution just
+obtained. If it fails, subtract the largest multiple $\lambda y$
+that fits. Then $0<\lambda<1$, the support size drops by at
+least one, and the parameter drops by less than $Q$. By induction
+on the support size an integer solution fits in the remainder.
+The empty support is impossible at positive parameter.
+
+Thus for $s>CQ$ we can split $z$ into $y$ and $z-y$, both
+nonnegative and integral, at folds $j$ and $s-j$. The two
+root totals sum to the original minimum. Each must itself
+be the minimum at its fold, since palettes can be concatenated.
+Iterating proves the lemma. This argument may rearrange colors
+in different bags. It gives a decomposition of the price
+without requiring a partition of the original palette.
+\end{proof}
+
+\begin{proof}[Upper bounds in Theorem~\ref{delay}]
+At a tight fold every summand in the lemma must also be tight,
+since every price is at least the fractional price times its
+fold. This gives the asserted generating set. Use $M=CQ$ in
+Theorem~\ref{period}. Its proof works with any positive tight
+fold $k$ in place of the first one. Lemma~\ref{dyadtree}
+supplies $k\le Q$. The common start in this case is at most
+\[
+      (Q-1)(CQ-1)\le C L_w(N)
+             \le 2^{(5\cdot 2^w+1)N},
+\]
+using $C\le2^C$ and $L_w(N)\le2^{3\cdot 2^wN}$.
+\end{proof}
+
+\subsection{Counting the representations of a fold}
+
+\begin{lem}[Two hidden intervals]\label{gapencode}
+Let $g,u,v$ be positive integers with $u<v$ and
+$\gcd(u,v)=1$. Two hidden intervals in Theorem~\ref{balance}
+can impose exactly $m\in g(u\mathbb N+v\mathbb N)$ at cost
+$O(1+\log(gv))$ vertices. The second count is in bijection
+with the representations of $m/g$.
+\end{lem}
+\begin{proof}
+Choose $1\le b<v$ with $ub\equiv1\pmod v$, and set
+$a=(ub-1)/v$. Then $0\le a<u$. Use
+\[
+                 J_1=\{1/(3g)\},\qquad
+                 J_2=[a/(3gu),b/(3gv)] .
+\]
+The first interval forces $m=gk$ for an integer $k$.
+The second asks for an integer $z$ with $ak\le uz$ and
+$vz\le bk$. Since $ub-va=1$, the maps
+\[
+ \begin{aligned}
+       (k,z)&\longmapsto(A,B)=(bk-vz,uz-ak),\\
+       (A,B)&\longmapsto(k,z)=(uA+vB,aA+bB)
+ \end{aligned}
+\]
+are inverse and $A,B$ are nonnegative.
+Figure~\ref{gapfig} shows the two counts for one example.
+The parameters $q_i$ may be taken to be $g$ and $guv$.
+\end{proof}
+
+\input{gapfig}
+
+For $1<u<v$, the last missing nonnegative integer in
+$u\mathbb N+v\mathbb N$ is $uv-u-v$. Indeed its coefficient
+of $v$ would have to be $-1$ modulo $u$, and $(u-1)v$ is
+already too large. For $k>uv-u-v$, take $0\le B<u$ with
+$Bv\equiv k\pmod u$. Then $k-Bv>-u$ is divisible by $u$
+and hence nonnegative. For $u=1$ no number is missing.
+
+\begin{proof}[Proof of Theorem~\ref{compatibility}]
+Every tight fold is divisible by three, and the least positive
+shift divides every tight fold by Theorem~\ref{period}. Write
+them as $3gu$ for the first fold and $3g$ for the shift.
+A coloring at the first fold gives $F_J(gu)$. If $J$ is a
+singleton, subtract the counts at two consecutive sufficiently
+large multiples of $3g$, both tight, to get $F_J(g)$.
+
+Conversely take $J_0=J$ and use Lemma~\ref{gapencode} with
+$v=u+1$. The first permitted fold $3gu$ remains tight by the
+first condition. Every sufficiently large multiple of $3g$
+also remains tight. For a singleton this follows by multiplying
+the count from $F_J(g)$, and for a nondegenerate interval it
+follows as soon as the dilated interval has length at least
+one. Thus the gcd is $3g$. Theorem~\ref{balance} gives all the
+assertions about the graph, its order, and named lists.
+
+For the second part take $J_0=[0,1]$ and the two hidden
+intervals for $u,v$. On any graph giving these same folds,
+the gcd is $3g$ and the last missing multiple of $3g$ is
+$3g(uv-u-v)$. At width at most $w$ the upper bound just proved
+gives
+\[
+                gv\le 3g(uv-u-v)<2^{(5\cdot2^w+1)N},
+\]
+since $uv-u-v\ge v-2$ and $v\ge3$. This proves the
+logarithmic lower bound without any restriction on price.
+\end{proof}
+
+\begin{proof}[Lower bound in Theorem~\ref{delay}]
+Take $g=1$, $u=2$, $v=2^{t+1}+1$ and $J_0=[0,1]$.
+The first fold and least shift are six and three. We may
+use $q_0=q_1=1$ and $q_2=2v\le2^{t+3}$. Bounding both hidden bit lengths by $t+3$ in
+Theorem~\ref{balance} gives $221\,263+63\,000t$.
+The last missing multiple of three is
+$s=3(2^{t+1}-1)\ge3\cdot2^t$. A recurrence holding from $s$
+with a positive shift would have shift divisible by three
+and increment equal to $8/3$ times the shift. It would carry
+the positive defect at $s$ to another positive defect at a
+larger multiple of three, a contradiction. For arbitrary
+sufficiently large $N$ take the largest allowed $t$.
+\end{proof}
+
+\subsection{A limitation of independent intervals}
+
+\begin{prop}\label{gapnine}
+If the interval tests in Theorem~\ref{balance} permit
+$m=4,6,7$, they also permit $m=9$. They cannot give precisely
+$4\mathbb N+6\mathbb N+7\mathbb N$ in these units.
+\end{prop}
+\begin{proof}
+If one test fails at nine, its interval $3J_i$ is inside an
+open gap $(j/9,(j+1)/9)$. For this gap to meet the fourth,
+sixth, and seventh grids, the residue of $j$ modulo nine
+must belong, respectively, to
+\[
+                   \{2,4,6\},\quad\{1,4,7\},\quad
+                   \{1,2,3,5,6,7\}.
+\]
+Their intersection is empty. Finally nine is no sum of
+fours, sixes, and sevens.
+\end{proof}
+
+\begin{prop}[Sums of ceilings]\label{quota}
+We can add to Theorem~\ref{balance} any finite family of
+conditions
+\[
+                   \sum_i\lceil\alpha_i m\rceil\le m,
+               \qquad 0\le\alpha_i\in\mathbb Q,\qquad
+                      \sum_i\alpha_i\le1 .
+\]
+These conditions and the interval tests must all hold for
+extension. The extra order is at most a constant times the
+sum of the bit lengths of the denominators plus the number of
+conditions. In particular the tight folds can be generated
+by $12,18,21$, with free marks.
+\end{prop}
+\begin{proof}
+A partial sum $a$ is a lower bound on a side. We require
+extension at all counts above or equal to $a$ only when
+$a\le m$. Starting at zero, let $b$ be the next ceiling.
+Shift the old bound twice to $2m+a$. Use Lemma~\ref{balancebounds}
+for $b$ and shift it once to $m+b$. In series these give $a+b$. If $a+b\le m$ then
+both bounds extend as required. This costs at most $54+90t$
+extra operations for an entry of denominator at most $2^t$.
+Even if the total is larger than a whole list on some palette,
+the lower bound remains necessary.
+
+Close the sum by imposing an upper bound $m$ on the side
+and projecting one end, using count $m$ on extension. As in
+Theorem~\ref{balance}, use separate faces for separate tests.
+All tests hold on common multiples of the denominators.
+For the last assertion take one test
+\[
+            \lceil m/2\rceil+\lceil m/4\rceil+
+            \lceil m/7\rceil\le m .
+\]
+It accepts $4,6,7$ and their sums by subadditivity of the
+ceiling. It rejects $1,2,3,5,9$. All other nonnegative
+integers are sums of the generators, since $10,11,12,13$
+are and one may add four.
+\end{proof}

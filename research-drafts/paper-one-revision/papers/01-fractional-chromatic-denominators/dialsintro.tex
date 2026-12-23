@@ -1,0 +1,42 @@
+\subsection{Choosing the denominator and the exceptional fold}
+
+The previous three results choose an integer $q$ from a sparse
+sequence. We can prescribe it. We can also prescribe the length
+of the interval on which a spare symbol removes every restriction
+on the two marked lists.
+
+\begin{customthm}{AH}[Independent choices of scale and cutoff]\label{dials}
+Let $0\le u\le v\le L$ be integers with $v>0$, and let
+$N\ge9\,600\,000\,000\,D(L)$. There is a connected $N$-vertex
+graph $G$ with $\cf(G)=3$ and a nonedge $xy$ such that
+\[
+ \Delta(G+xy)\le90\,901,\qquad
+ \operatorname{girth}(G+xy)\ge\lfloor\log_{90900^4}N\rfloor .
+\]
+At every fold $s$ two prescribed $s$-sets $A,B$ extend at $x,y$
+on $3s$ symbols exactly when
+\[
+              (s,|A\cap B|)=t(v,u)\quad(t\in\mathbb Z_{\ge0}).
+\]
+With one spare symbol every pair extends through fold $L$.
+Every optimum gives the pair mass $u/v$, and
+$\chi_s(G)=3s+\mathbf1_{\{v\nmid s\}}$ for all positive $s$.
+If $u>0$ both marks have coverage one at every optimum and
+\[
+ \chi_s(G+xy)=3s+1\quad(1\le s\le L),\qquad
+                 3<\cf(G+xy)\le3+1/L .
+\]
+The order $\Theta(D(L))$ is sharp for $u>0$.
+
+For each prescribed odd $q>1$, every
+$N\ge9\,600\,000\,000\,D(q)$ admits the four graphs of
+Theorem~\ref{solo} with that $q$, with the same degree, girth,
+prices, and list tests. The least order is $\Theta(D(q))$.
+\end{customthm}
+
+The unreduced pair matters. Taking $u=v$ forces identical lists
+at every tight fold and still allows arbitrary first tight fold
+$v$. Taking $u=v=1$ even gives a proper three-coloring. The
+two marks agree in every such coloring, yet making them adjacent
+can raise the fractional value by as little as $1/L$, forcing
+a denominator at least $L$.

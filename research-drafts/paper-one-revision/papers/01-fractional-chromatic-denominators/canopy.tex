@@ -1,0 +1,242 @@
+\section{Paying for girth at a specified set of vertices}\label{canopysec}
+
+Consider a large collection of paths attached in many places to a
+small set of vertices. Deleting that set leaves no cycle. Our first
+step keeps all the paths, spreading only the incidences at the
+common vertices. Each incidence will cost a constant number of
+vertices beyond the initial cost of replacing its common vertex.
+
+\subsection{Installing sparse links in an existing graph}
+
+\begin{proof}[Proof of Theorem~\ref{canopy}]
+For each $v\in S$ take a separate copy of the $p$-circle of disjoint
+$k$-arcs, with
+\[
+       r_v=(D+1)^g+\deg_R v,\qquad n_v=8p r_v
+\]
+points over each position. At this stage install no internal edges.
+In the fiber over zero choose one representative and a different
+port for every incidence of $v$. Outside $S$ keep each old vertex as
+its own representative and port. Install all old edges on the chosen
+ports. Every new endpoint of such an edge has degree one, so all
+cycles still lie in $R-S$.
+
+Now install one circle at a time. We explain the ambient version
+of Lemma~\ref{sparse-links} used here. Use the $p$ positions
+themselves as labels. Each point makes the $d$ requests of that
+lemma to \emph{each} of the $p$ fibers, including its own. Use
+the incoming cap $8p^3d$ for the entire circle. The total number
+of requests is $p^2n_vd$, so at most $r_v$ points reach the cap.
+During this installation the degree within the circle is at most
+$8p^3d+pd=M_p$. The surrounding graph, including earlier circles
+and the old edges, has degree at most $D$ even with these requests.
+Consequently every ball forbidden by distance has size at most
+$(D+1)^g\le r_v$. The two exclusions in the sparse-link proof
+therefore still cost at most $2r_v$ choices per request. The same
+cut estimates hold conditionally on the earlier choices. Choose
+an outcome satisfying~\eqref{cutcondition} for every ordered
+edge of the circle and discard the other links. No short cycle
+can have been introduced, even one using edges outside this circle.
+The cap applies once across all pairs of fibers in a circle,
+which gives the bound $M_p$.
+
+Each installed graph is connected by the connectivity argument of
+Lemma~\ref{sparse-links}. The order bound follows by charging
+$p n_v$ vertices at $v$. With the installations fixed, retain
+just the old edges for $F$. Each of them is a single edge between
+the two corresponding blocks, so connectivity is preserved.
+
+Each installed graph has fractional price $p/k$ by
+Theorem~\ref{girth} and the circle calculation in
+Section~\ref{ringsec}. All its vertices have exact coverage at
+this price, and a coloring at equality uses a common list
+throughout the zero fiber. Thus the representatives recover an
+$s$-fold coloring of $F$ when $kn=ps$. Conversely for $kn\ge ps$
+use the rounded circle coloring and permute its symbols to put
+the prescribed list at zero. Pullback gives the same list at the
+representative and every port. This proves (b). A nonempty $S$
+provides the lower bound in (a). Clear denominators of a rational
+coloring of weight $p/k$ in either direction, adding empty classes
+if necessary on $F$, to obtain the equality criterion.
+
+For (c) first allow sets of size at least $s$ at a positive fold,
+with $kn=ps$. Exact coverage forces size $s$ on every installed
+graph. The preceding extension still works with the old lists
+outside $S$ unchanged. Conversely if an old edge had a common
+symbol at its representatives, trim all lists to size $s$ while
+retaining that symbol wherever present. This contradicts (b).
+There is no reason to trim when recording the law. We have proved
+the two assertions on the original sets of symbols.
+
+Finally, the weight-$p/k$ slice with specified tight coverages is
+a bounded rational polytope. Decompose into rational points as in
+Section~\ref{universal}. Apply the list argument after clearing
+denominators for each point and take the same mixture of answers.
+Restriction to the representatives commutes with this mixture,
+including for the mass of classes missing all representatives.
+\end{proof}
+
+\subsection{A path that adds the sizes of overlapping sets}
+
+In the rest of this section fix a palette of $3s$ names. Start
+with a triangle whose lists $P,Q,R$ partition the palette.
+For each of $w$ bits put two adjacent vertices $V^+,V^-$
+both adjacent to $R$. Within $P$ they give complementary events.
+Every assignment of the bits at the $s$ positions of $P$ is
+possible. Complete the true set to size $s$ in $P\cup Q$ using
+names of $Q$, and take the complement there for the false set.
+
+A term is a conjunction of signed bits. Write $T\subseteq P$ for
+its set of satisfying positions. A row of $j$ terms requires
+\begin{equation}\label{branchrow}
+                          \sum_{i=1}^j |T_i|\ge s .
+\end{equation}
+A term can occur repeatedly. A single position can contribute
+to several terms.
+
+\begin{lem}[Adding cardinalities]\label{branchpath}
+One row is imposed by a path $F_0,\ldots,F_j$ with a
+two-vertex branch at each $F_i$ for $1\le i\le j$, using only
+additional edges to the triangle and the bit vertices.
+The number of new vertices is $3j+1$.
+\end{lem}
+
+\input{branchfig}
+
+\begin{proof}
+For each $i\ge1$ attach $F_iU_i$ and $U_iL_i$. Join $U_i$ to
+$P$, and $L_i$ to $Q$ and to the opposite sign of each literal of
+the term. Thus the possible names at $L_i$ are exactly $R\cup T_i$.
+Given the list $H$ at $F_i$, the branch fills if and only if
+\[
+                         |H\cap Q|\le |T_i|.
+\]
+Indeed $U_i$ must take at least $|H\cap Q|$ names from $R$,
+leaving a deficit of that size at $L_i$. Conversely put
+$z=|H\cap Q|$. Give $U_i$ the set $Q\setminus H$ and any $z$
+members of $R\setminus H$, of which there are at least $z$.
+Use the remaining $s-z$ names of $R$ and $z$ names of $T_i$
+at $L_i$.
+
+Join $F_0$ to $Q,R$, forcing its list to be $P$. Put $S_i=P$
+for even $i$ and $S_i=R$ for odd $i$. We claim that the prefix
+through $F_i$ can avoid a proposed parent list $H$ at its final
+vertex precisely when
+\[
+                  |H\cap S_i|\le \sum_{a=1}^i |T_a|.
+\]
+This holds at zero. At a step the list at $F_i$ can use at most
+the previous sum in $S_{i-1}$ and at most $|T_i|$ names in $Q$.
+The deficit in $S_i$ is $z=|H\cap S_i|$. Split $z$ into two
+nonnegative amounts within these bounds. Take $S_i\setminus H$
+and the indicated amounts in $S_{i-1}\setminus H$ and
+$Q\setminus H$. Each of those sets has at least $z$ members.
+The prefix and the branch now fill independently. Finally join
+$F_j$ to $S_j$, giving exactly~\eqref{branchrow}.
+\end{proof}
+
+\begin{prop}[Simultaneous tests]\label{branch}
+Consider rows on $w$ bits with at most $d$ literals per term,
+and put
+\[
+ T=\sum_{\rm rows}(3j+1),\qquad B=2w+3,\qquad D_d=d+6+M_3 .
+\]
+For $g\ge0$ there is a connected graph with $w$ vertex-disjoint
+optional edges and at most
+\begin{equation}\label{branchcharge}
+       B+T+72\bigl(B(D_d+1)^g+5B+(d+3)T\bigr)
+\end{equation}
+vertices. Every setting has girth at least $g$, maximum degree
+at most $D_d$, and fractional price at least three.
+At $3s$ names the intersections at the ends of the optional
+edges give exactly the samples of $s$ positions satisfying all
+rows, with each bit whose edge is present identically false.
+The first ends all carry the same list $P$, and the $i$th bit
+records membership of a position of $P$ in the list at the
+second end of edge $i$.
+\end{prop}
+
+\begin{proof}
+Put one optional edge between $P$ and each positive bit vertex.
+With all of them present, the degree sum among the $B$ common
+vertices is at most $5B$. The forest of Lemma~\ref{branchpath}
+contributes at most $(d+3)T$ further incidences there, and each
+of its vertices has total degree at most $d+6$. Apply
+Theorem~\ref{canopy} with the $B$ common vertices as $S$ and
+$p/k=3/1$. The incidence ports in $S$ are distinct, even for
+edges meeting at $P$. All copies of a common list agree on
+the tight palette. Lemma~\ref{branchpath} gives both directions
+of the assertion in every setting.
+\end{proof}
+
+A Boolean predicate of at most $d$ bits is a disjoint union of
+at most $2^d$ terms. To require $|E|\ge|F|$ take the terms
+of $E$ and of $\neg F$ in one row, since $|E|+|\neg F|\ge s$
+is the desired test. This costs at most
+$C_d=3(2^d+2^d)+1$ in $T$. Equality costs at most $2C_d$.
+Requiring a predicate at every position costs at most $C_d$.
+The bits used in different predicates can be different.
+
+\subsection{A single spare symbol}
+
+We will also use a way of releasing a whole system of rows at once.
+The support of a sample is the set of distinct bit strings that
+occur in it.
+
+\begin{lem}[Control by a rare event]\label{guardlem}
+Suppose a second system has a bit $b$ occurring in every
+nonempty satisfying sample, and a satisfying sample of length
+$Q_0$ with $b$ occurring once and support size at most $M$.
+Let the two systems have $w,w'$ bits, costs $T,T'$ in
+Proposition~\ref{branch}, and term lengths at most $d$.
+There is a construction with parameters
+\[
+ w+w'+3,\qquad 3(M+2)+1+10+4T+4T',\qquad d+2
+\]
+in place of $w,T,d$ there. With one auxiliary edge closed, the
+samples on the first system at $3s$ names are exactly its original
+satisfying samples. At $3s+1$ names for $1\le s\le Q_0$ every
+sample on its bits is possible. In particular any one of its
+optional pairs admits every pair of prescribed lists.
+\end{lem}
+
+\begin{proof}
+Use independent bits for the second system and three further
+bits $A,V,Z$. Add $A$ as one term to every row of the first
+system. In each row of the second system replace the terms
+$T_i$ by $A\land T_i$, add one term $\neg A$, and add one
+copy of $V$ for each original term. Finally impose
+\[
+     |V|\le(M+1)|Z|,\qquad
+     |\neg A|+|A\land\neg b|+|V|\ge s .
+\]
+The first of these uses one $\neg V$ and $M+1$ copies of $Z$.
+In both systems a row of cost $3j+1$ now costs at most
+$4(3j+1)$.
+
+Close the edge of $Z$. At a tight palette $Z$ is empty,
+so $V$ is empty. The positions selected by $A$ form a
+satisfying sample of the second system with $b$ absent.
+Thus $A$ is empty too. Conversely, taking all three bits
+empty works for any satisfying sample of the first system.
+
+For $s\le Q_0$ positive, first open the edge of $Z$. Use $A$
+everywhere, $Z$ once and $V$ on $\min(s,M+1)$ positions.
+Scale each multiplicity of the given second sample by $s/Q_0$
+and round it down. Fewer than $M$ positions remain. Fill them
+with any of the same strings. For every predicate $E$ on the
+second system, writing $n_E,n'_E$ for the old and new counts,
+\[
+                 \frac{s}{Q_0}n_E\le n'_E+\min(s,M+1).
+\]
+Indeed the loss before refilling is less than $M$, and the
+left side is at most $s$. Apply this separately to every term.
+The new $b$ count is at most $\min(s,M+1)$ by applying the
+rounding estimate before truncation to its complement. Thus
+all rows hold regardless of the first sample.
+
+At the two ends of the edge of $Z$ just one name is common.
+Replace it at the second end alone by the spare name and
+insert the edge. All other pairs keep their lists. A permutation
+of the palette gives any prescribed pair with that overlap.
+\end{proof}

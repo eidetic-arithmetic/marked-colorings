@@ -1,0 +1,284 @@
+\section{Prescribing the entire intersection table}\label{rangesec}
+
+We prove Theorem~\ref{pairtable}. There are two different
+addition problems. In one direction we must split a coloring
+without losing a specified count. In the other we must
+force two sums with the \emph{same} integer coefficients.
+The first problem has a solution for any number of local
+observations. For the second we use the fact that an exchange
+between two lists is visible in both triangles on that side.
+
+\subsection{Preserving all local counts}
+
+\begin{lem}[Simultaneous splitting]\label{bagrecords}
+Let $H$ be a spanning supergraph of $G$ of width at most $w$,
+and take $C,Q$ as in Theorem~\ref{delay}. Record the counts
+of any family of events, each read on a clique of $H$,
+in an optimal integer cover of $G$ of scale $k>CQ$.
+The entire record is a sum of two such records at positive
+scales $i,j$ with $i+j=k$ and $i\le Q$. At any vertex
+covered exactly $k$ times the two new coverages are
+exactly $i,j$.
+\end{lem}
+\begin{proof}
+Use the bags of $H$ with independent sets of $G$, as in
+Theorem~\ref{tablehull}. Apply the splitting argument of
+Lemma~\ref{treepieces} to the full array of local counts,
+including the surplus columns. Recover an integer cover
+from each part by matching the rows down the tree. The two
+root totals sum to $k\cf(G)$, so neither can exceed the
+minimum possible fractional total at its scale. The surplus
+columns add as well. In particular, a zero surplus remains
+zero in both parts.
+
+Every clique of $H$ is contained in a bag. Summing the cells
+that satisfy an event in that bag gives the claimed addition,
+simultaneously for every event. The two new covers can use
+independent sets absent from the original cover.
+\end{proof}
+
+Apply the lemma with $H=G+XY$ and the event $X,Y\in I$.
+All vertices have exact coverage in a fold coloring, so the
+two covers again give fold colorings. Their scales are multiples
+of three at price $8/3$. This proves the upper bound on essential
+pairs. Induction generates the table from the finite set with
+$3m\le CQ$. Concatenation gives closure under addition,
+and a positive tight fold exists by Lemma~\ref{rational}.
+Finally, two pairs of lists of the same sizes on equally large
+palettes are equivalent under relabeling if they have the same
+intersection size. Match the four membership classes separately.
+
+\subsection{Comparing arbitrary distances}
+
+We return to the rules of Section~\ref{balancesec}. Call a
+test exact on a range if it forces the stated equation, and
+every choice of boundary lists satisfying the equation in
+that range extends. The lists have size $3m$ in a palette
+of size $8m$. We use $A,C,B$ in this order to denote a
+geodesic from $A$ to $B$ via $C$.
+
+\begin{lem}[Unrestricted geodesics]\label{widepath}
+The geodesic test is exact at all distances at cost $148$.
+Containment of a list in the union of two disjoint lists,
+including the disjointness requirement, costs $149$.
+\end{lem}
+\begin{proof}
+Write $(a,b)$ for the guarantee that the two links may have
+lengths up to $am,bm$, respectively. Lemma~\ref{geodesic}
+gives $(1,2)$ at cost $13$.
+
+First obtain $(1,3)$. Insert $U$ and test the three
+geodesics $A,U,B$, $A,C,U$, and $C,U,B$, each with
+guarantee $(1,2)$. The equations imply the desired one
+by substitution. For extension choose $U$ between $C$ and
+$B$, at distance $\max(0,d(C,B)-2m)$ from $C$. Then
+$d(A,U)\le m$ since $d(A,C)+d(C,B)\le3m$. All three
+tests fill. The cost is $40$.
+
+Given guarantees $(a,3),(b,3),(a,b)$, obtain $(a+b,3)$
+by splitting the first link. Test $A,U,B$, $U,C,B$, and
+$A,U,C$, respectively. On extension take $U$ between $A$
+and $C$ with the two links at most $am,bm$. The geodesic
+equalities again follow by substitution in one direction,
+and the triangle inequality in the other. Thus $(2,3)$
+costs $40+40+13+1=94$, and $(3,3)$ costs $40+94+13+1=148$.
+Between disjoint ends the geodesic condition on the middle
+list is precisely containment in their union.
+\end{proof}
+
+\begin{lem}[Equality of lengths]\label{wideequal}
+There is an exact test of $d(X,Y)=d(X,Z)$ at cost $1498$.
+With the extension guarantee restricted to common distances
+at most $2m$, cost $34$ suffices.
+\end{lem}
+\begin{proof}
+We first enforce $X\cap Y=X\cap Z$. Insert $H$ disjoint
+from $Y,Z$ and require $X\subseteq Y\cup H$ and
+$X\subseteq Z\cup H$ on the two faces. Both intersections
+are $X\setminus H$. At equality $X\setminus Y$ is disjoint
+from $Y\cup Z$. If $d(Y,Z)\le2m$, fill it to a list $H$
+outside this union. This costs $2\cdot149+1=299$.
+For arbitrary $Y,Z$, interpolate a list between them with
+both links at most $2m$. It agrees with them on $X$.
+Compose the test twice at total cost $599$.
+
+To enforce $Y\setminus X=Z\setminus X$, insert $H$ disjoint
+from $X$ with $Y,Z\subseteq X\cup H$, and require
+$H\cap Y=H\cap Z$ on the third face. The cost is
+$2\cdot149+599+1=898$. At equality fill $H$ outside $X$
+starting with the common exterior part. Now compose the
+two tests on $X,Y,U$ and $X,U,Z$ with
+\[
+                        U=(X\cap Y)\cup(Z\setminus X).
+\]
+It has size $3m$ at equality. Conversely the tests imply
+the required equality by counting. This gives $599+898+1$.
+
+For the smaller cost, recall the containment test of cost
+five in Section~\ref{balancesec}. It fills if the first
+of the two disjoint lists has at least $m$ symbols outside
+the contained list. For the interior test at distance
+$d\le2m$ take $H$ first. We need $3m-d$ further symbols
+outside $X\cup Y\cup Z$ and have at least $5m-2d$.
+This costs eleven.
+
+In the exterior test take $H$ first in both containments.
+For the remaining interior test on $H,Y,Z$, take a new
+list consisting of $H\setminus Y$ and $d$ symbols from
+outside $X\cup H$. In the two containments of $H$ take
+$Y,Z$, respectively, first. Each has $3m-d$ symbols
+outside $H$. Thus the exterior test costs $22$ and the
+composition costs $34$.
+\end{proof}
+
+\subsection{A shared integer multiplier}
+
+\begin{lem}[Products on adjacent sides]\label{widemultiple}
+For $0\le q\le2^t$ an exact test of $d(X,Z)=q\,d(X,Y)$
+costs at most $34+201t$ with extension for $d(X,Y)\le m$
+and $d(X,Z)\le2m$. For $0\le q,r\le2^t$ a test of
+\[
+                   d(X,Y)=qh,\quad d(X,Z)=rh,
+                   \qquad h\in\mathbb N
+\]
+costs at most $69+402t$, with extension for $h\le m$
+and $qh,rh\le2m$.
+\end{lem}
+\begin{proof}
+Here is how to copy a length to two sides of a triangle.
+In $A,B,C$ insert $H$ and impose
+\[
+ A\cap B=A\cap H,\qquad B\cap C=B\cap H,\qquad
+ C\cap A=C\cap H .
+\]
+A symbol in any two of $A,B,C$ lies in all four lists.
+Indeed, membership of $H$ and of any corner implies
+membership of the next corner around the triangle. Thus all
+three distances coincide. Given $A,C$ at distance $a\le m$,
+take $B,H$ on the block $A\cap C$ with fresh, disjoint
+remainders of size $a$. The four lists need $3m+3a$
+symbols in all. Use the three interior tests of cost eleven
+in Lemma~\ref{wideequal}. The total cost is $34$.
+
+At $q=0$ require $X=Z$. At $q=1$ use equality of lengths.
+To pass from $q$ to $q+1$, first replace $Y$ by $B$ at
+the same distance from $X$, by composition. Insert $U$
+in $X,B,Z$. Use the copy just constructed in $X,B,U$,
+a geodesic $X,U,Z$ in $X,Z,U$, and the old multiplication
+in $U,B,Z$. Then
+\[
+ d(X,Z)=d(X,U)+d(U,Z)=d(X,Y)+q\,d(X,Y).
+\]
+On extension choose $U$ between $X,Z$ at the first distance.
+Choose $B$ from the copy construction. The geodesic has
+links at most $m,2m$ and the old multiplication extends on
+these very lists. The cost increase is $34+34+13+2=83$.
+
+In particular multiplication by two costs $117$. Composing
+it with multiplication by $q$ costs $118$ more than the
+latter. The intermediate product is at most $m$ if the
+final one is at most $2m$, and any such distance from $X$
+can be chosen. Each binary digit costs at most $118+83$.
+For the last assertion insert a list at distance $h$ from
+$X$ and use the two multiplications on its incident faces.
+\end{proof}
+
+\begin{lem}[A signed change]\label{widechange}
+Let $p\le q\le2^t$ and $0\le a\le p+q$. At cost
+$1716+402t$ one can impose
+\[
+   d(T,U)=qh,\qquad [X,T]+ph=[X,U]+ah,\qquad h\in\mathbb N .
+\]
+All prescribed lists satisfying these equations for
+$h\le m$ and $qh\le2m$ extend.
+\end{lem}
+\begin{proof}
+For $a\le p$ insert $V$ in $X,T,U$. Impose the geodesic
+$T,V,X$, the equality $d(X,V)=d(X,U)$, and the two
+products $d(T,U)=qh$, $d(T,V)=(p-a)h$. Substituting gives
+the equation. Conversely choose $V$ at the specified
+distance along the geodesic. The common input to the two
+products exists even when $a=p$. For $a>p$ exchange $T,U$
+and use $a-p$ in place of $p-a$. The cost is
+$1+148+1498+69+402t$.
+\end{proof}
+
+\subsection{Two counts in one moving list}
+
+\begin{proof}[Construction in Theorem~\ref{pairtable}]
+Use disjoint lists $X,Y$ as fixed anchors. The current
+triangle has lists $X,Y,T$. A remaining record $(s,z)$
+is represented by
+\[
+ \begin{array}{c|ccc}
+   &X&Y&(X\cup Y)^{\mathrm c}\\ \hline
+   \text{number of symbols of }T
+        &m+z-s&m+2s-z&m-s .
+ \end{array}                                                     \tag{*}
+\]
+At $s=m$ we have $[X,T]=z$ and $T\subseteq X\cup Y$.
+At $s=z=0$ both overlaps are $m$, which can be required by
+four side tests.
+
+More precisely, for any initial segment of generators let
+$S'$ be their monoid. A rule on $X,Y,T$ requires
+\[
+       [X,T]+s=m+z,\qquad [Y,T]+z=m+2s
+                      \qquad\text{for some }(s,z)\in S'.
+\]
+It extends all such triples with $X,Y$ disjoint. In that
+case the third entry in $(*)$ follows by subtraction.
+The four side tests give the rule for the empty segment.
+
+Adjoin $(p,a)$, with $p>0$ and $0\le a\le3p$. Removing
+$h$ copies of this generator changes the three entries by
+\[
+                  (p-a)h,\qquad (a-2p)h,\qquad ph.
+\]
+Put
+\[
+         q=p+\max(0,p-a)+\max(0,a-2p).
+\]
+Then $p\le q\le2p$ and both $a$ and $3p-a$ are at most
+$p+q$. Insert $U$. On $X,T,U$ impose the signed change
+of Lemma~\ref{widechange}. On $Y,T,U$ use the same change
+with $3p-a$ in place of $a$. Both faces see $d(T,U)=qh$,
+so $q>0$ makes the two multipliers equal. The old rule
+on $X,Y,U$ gives $(s,z)\in S'$. Adding the equations gives
+the required record $(s+ph,z+ah)$ on $T$.
+
+For extension choose such a decomposition of the given record.
+The entries in $(*)$ for $U$ are nonnegative and fit their
+three parts, since $0\le z\le3s$ and $s+ph\le m$. Choose
+the symbols of $U$ in each part nested with the old ones there.
+That is, keep the old subset when the count grows, and take
+a subset of it when the count shrinks. The distance is exactly
+the sum of the positive changes, $qh$. Since $h\le m$ and
+$q h\le2m$, both signed tests extend. The old rule fills the
+remaining face. With $t=\lceil\log_2 p\rceil$, each new
+generator costs at most
+\[
+              1+2(1716+402(t+1))=4237+804t.
+\]
+
+The visible marks are $X,T$. In the outer triangle $X,T,W$
+require $W=T$, then insert $Y$. Use the whole rule in
+$X,T,Y$. In $X,W,Y$ impose disjointness of $X,Y$ and
+containment of $W$ in $X\cup Y$. This forces $s=m$ and
+$z=[X,T]$. Conversely for any prescribed $X,T$ at the
+required count, fill $T\setminus X$ to a $3m$-set $Y$
+disjoint from $X$. This starts the induction on the given
+symbols. The total cost beyond the generators is
+$4+1+1+149=155$.
+
+Apply Lemma~\ref{balanceplace}. A positive record exists,
+and the two copies of the marks have full overlap at every
+scale. As in the proof of Theorem~\ref{balance}, this gives
+the price, both coverage equalities, and exact width three.
+At a rational optimum clear the weights and trim the other
+lists. The normalized count is a convex combination of the
+generator ratios, with weights proportional to their scale
+contributions. Conversely each generator gives a coloring
+attaining its own ratio. Rational extreme values and convexity
+now give the claimed real interval.
+\end{proof}

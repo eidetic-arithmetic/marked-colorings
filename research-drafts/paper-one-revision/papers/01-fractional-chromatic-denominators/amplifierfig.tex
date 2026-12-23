@@ -1,0 +1,40 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=.87cm,baseline=(current bounding box.center),
+  terminal/.style={circle,draw=ink,line width=.7pt,fill=ink,text=white,minimum size=18pt,inner sep=0pt,font=\small},
+  v/.style={terminal,fill=white,text=ink}]
+\foreach \p/\x/\y in {A/0/0,B/5.7/0,W/0/4.1,C/4.2/5.4}
+  \node[terminal] (\p) at (\x,\y) {$\p$};
+\foreach \p/\x/\y in {R/1.25/1,S/2.9/1,U/1.95/2.15,T/3.45/2.15,
+   V/2.8/3.25,H/4.25/1.12,P/5.7/2.1,Z/5.7/4.1,D/2.9/4.1}
+  \node[v] (\p) at (\x,\y) {$\p$};
+\draw[ink!70,densely dashed] (A)--(B) (W)--(C);
+\draw[ink,line width=.75pt] (A)--(R)--(S)--(B)
+  (R)--(U)--(S) (B)--(H)--(P)--(B) (P)--(Z)--(V)
+  (H)--(T)--(U)--(V)--(T)
+  (A)--(W)--(D)--(C)--(Z)--(D);
+\end{tikzpicture}\hspace{1.3cm}
+\begin{tikzpicture}[x=1cm,y=.87cm,baseline=(current bounding box.center),
+  terminal/.style={circle,draw=ink,line width=.7pt,fill=ink,text=white,minimum size=19pt,inner sep=0pt,font=\small},
+  v/.style={terminal,fill=white,text=ink}]
+\foreach \p/\x/\y in {p/0/2.5,q/2.2/0,r/4.4/2.5}
+  \node[terminal] (\p) at (\x,\y) {$\p_0$};
+\node[v] (c) at (1.25,3.45) {$c_0$};
+\node[v] (j) at (.95,1.1) {$c'_0$};
+\node[v] (s) at (3.15,3.45) {$s_1$};
+\node[v] (b) at (3.45,1.1) {$s_2$};
+\node[v] (a) at (2.2,2.05) {$s_0$};
+\draw[ink,line width=.75pt] (q)--(j)--(p)--(c)--(s)--(r)--(b)--(q)
+ (j)--(c)--(a)--(j) (s)--(a)--(b)--(s);
+\draw[ink,line width=.75pt] (p)--(-.25,3.95) (r)--(4.18,3.98) (r)--(5.25,3.56);
+\node[above] at (-.25,3.95) {$S$};
+\node[above] at (4.18,3.98) {$H$};
+\node[above] at (5.25,3.56) {$P$};
+\node[below=2pt] at (q.south) {$B$};
+\end{tikzpicture}
+\caption{Left, the step $q\mapsto 2q+4$ from $A,B$ to $C,W$.
+Dashed pairs indicate the two places where a piece can attach.
+Right, the substitution at $B$ for $q\mapsto 2q+8$.
+The previous graph meets the splitter at $q_0$.}
+\label{ampfig}
+\end{figure}

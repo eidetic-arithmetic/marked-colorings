@@ -1,0 +1,277 @@
+\section{A single planar graph for all edge tests}\label{sec:board}
+
+Consider a different cost question. We must choose a host graph and label its
+terminals \emph{before} seeing the input graph. A setting selects a spanning
+subgraph of the host. How much of the input's coloring theory can the
+settings reproduce?
+
+\begin{thm}[Universal planar host]\label{board-host}
+For every $n\ge1$ there is a plane straight-line graph of maximum degree
+four on $164\binom{n+1}{2}$ vertices with $n$ distinct terminals and a
+distinguished matching indexed by the unordered pairs of labels.
+For every simple graph $G$ on the labels, keep the matching edges indexed
+by $E(G)$ and delete the other matching edges, leaving all remaining
+edges fixed. Call the resulting graph $B(G)$.
+For every $s\ge1$ and every palette $\Omega$ of $3s$ symbols, restriction
+to the terminals maps the $s$-fold colorings of $B(G)$ onto those of $G$.
+The mapping preserves the actual sets of symbols.
+One terminal can be designated in advance. The straight segments
+joining it to all the others can be added to the drawing simultaneously.
+Each of these segments is a new edge and adding any one of them
+keeps the maximum degree at most four.
+
+Conversely, suppose a host of maximum degree $D$ on $N$ vertices can
+answer the following questions for every graph on $n=a+b$ labels.
+For each input one may choose any spanning subgraph. On the fixed terminals,
+for each pair, can the two vertices receive the same color in some ordinary
+three-coloring? If all answers agree with those of the input, then
+$DN\ge2ab$. In particular the optimal order for fixed $D\ge4$ is quadratic.
+\end{thm}
+
+\begin{proof}
+We start with the lower bound. The $2^{ab}$ bipartite graphs with fixed
+parts of sizes $a,b$ give distinct answer patterns. Across the parts an edge
+forbids agreement. For a missing edge color its ends with color 3, all
+remaining vertices on the left with 1 and those on the right with 2.
+The host has at most $DN/2$ edges, hence at most $2^{DN/2}$ settings.
+
+\smallskip\noindent\emph{The square.}
+We give the construction and the finite data specifying its drawing.
+It has two signals, horizontal $H$ and vertical $V$, each carrying an
+$s$-subset of $\Omega$. At the east side there are two copies of $H$.
+At the west side two sets partition $\Omega\setminus H$. The north
+and south sides do the same for $V$, respectively. A choice of internal
+edges imposes equality, disjointness, or no condition on $H,V$.
+In the last case adding the single edge $HV$ changes the condition to
+disjointness.
+
+Start with $X_{25}$ of Proposition~\ref{planar-crossover}. At the vertices
+numbered $0,\ldots,10$ use respectively
+\[
+  3,3,2,2,2,1,1,1,1,2,1
+\]
+copies of the eight-vertex splitter in a chain. Consecutive splitters
+identify tip 7 with tip 5 of the next copy. Their three tips carry the
+same set since the two sets at the ends of an edge in a triangle determine
+the third by complementation. The exposed tips of each chain can therefore
+take over the old incidences. This gives $25-11+8\cdot19-8=158$ vertices.
+Use two new vertices each at the south and west to make the complementary
+triangles. Add an edge $PQ$ on two new vertices. Joining both its ends to
+both signals makes the equality option. For the other two options keep
+$PQ$ alone. Thus the square has $164$ vertices.
+
+Here are reproducible details of the finite certificate. The lists
+\texttt{base} and \texttt{coords} in \texttt{BoardTile.lean} give the
+incidence assignment and the lattice drawing in $[-1000,1000]^2$.
+The signals are vertices 27 and 5. The south and west triangle apices
+are 58 and 73. The pairs on the north, east, south, and west sides, in
+order of increasing free coordinate, are $(13,6),(42,43),(158,159)$
+and $(161,160)$, at offsets $\pm380$. The 306 fixed edges include
+$PQ$ with $(P,Q)=(162,163)$. Check the drawing on the union with
+\emph{all five} optional edges. Sort segments, including the vertices
+as point segments, by left endpoint. From each segment scan until the
+next left endpoint is strictly to its right. For pairs with no common
+endpoint, either the coordinate intervals separate strictly on some
+axis or one segment lies strictly to one side of the line of the other.
+The latter test takes two determinants of order two. All tests pass.
+In each option the degrees are at most four and the side pins have
+degree two. These checks use integer arithmetic.
+
+In a coloring of the square, every symbol meets every triangle of the
+original $X_{25}$ on the synchronized sets. Thus the opposite signals
+agree by the triangle-hitting property of $X_{25}$. Conversely put
+$t=|H\cap V|$. Use $t$ copies of the ordinary coloring identifying the
+two signals and $s-t$ copies of the one separating them. Assign
+$H\cap V$ to the common class and the differences to the corresponding
+separate classes. Partition the $s+t$ symbols in neither signal into
+sizes $t,t,s-t$ for the other classes. The two colorings extend over
+the splitters by permuting colors, and over the two complementary
+triangles. If equality is requested only the first coloring is used,
+and if disjointness is requested only the second is used. In either
+case the extra edges respect the coloring.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.00cm,y=0.91cm,>=stealth,font=\small]
+\definecolor{test}{HTML}{A2401E}
+\begin{scope}[shift={(-4.5,2.55)}]
+\filldraw[fill=ink!4,draw=ink] (-1.6,-1.6) rectangle (1.6,1.6);
+\foreach \z in {-.61,.61}{
+ \fill[ink] (\z,1.6) circle (2pt) (1.6,\z) circle (2pt);
+ \draw[ink] (\z,-1.6) circle (2pt) (-1.6,\z) circle (2pt);
+}
+\draw[ink] (-1.6,-.61)--(-1,0)--(-1.6,.61)--cycle;
+\draw[ink] (-.61,-1.6)--(0,-1)--(.61,-1.6)--cycle;
+\node[ink] at (-.77,0) {$H$};
+\node[ink] at (0,-.78) {$V$};
+\draw[ink,dashed] (-.52,0)--(.91,0) (0,-.53)--(0,.91);
+\draw[test,thick] (.58,0)--(0,.58);
+\fill[test] (.58,0) circle (2.3pt) (0,.58) circle (2.3pt);
+\node[above,ink] at (0,1.6) {$V\qquad V$};
+\node[ink,right] at (1.6,.61) {$H$};
+\node[ink,right] at (1.6,-.61) {$H$};
+\node[align=center] at (0,-2.16) {One square};
+\end{scope}
+\begin{scope}[shift={(1.25,.55)}]
+\foreach \i in {0,...,4}{
+ \draw[ink!55,thick] (\i,{max(1,\i)})--(\i,4);
+ \node[ink] at (\i,{max(1,\i)-.59}) {\scriptsize$\i$};
+}
+\draw[ink!55,thick] (0,4)--(0,5.7);
+\foreach \j in {1,...,4}{
+ \draw[ink!55,thick] (0,\j)--(\j,\j);
+ \foreach \i in {0,...,\j}{
+   \filldraw[draw=ink,fill=white] (\i-.27,\j-.27) rectangle (\i+.27,\j+.27);
+   \ifnum\i=\j\relax
+     \node[ink] at (\i,\j) {$=$};
+   \else
+     \draw[test,line width=1.1pt] (\i-.12,\j+.12)--(\i+.12,\j-.12);
+   \fi
+ }
+ \node[ink,left] at (-.31,\j) {\scriptsize$\j$};
+}
+\filldraw[draw=ink,fill=white] (-.27,5.43) rectangle (.27,5.97);
+\node[ink] at (0,5.7) {$=$};
+\node[ink,left] at (-.31,5.7) {\scriptsize$0$};
+\foreach \i in {1,...,4}{
+ \draw[ink!65,line width=.45pt] (.27,5.60)--(\i-.1,4.27);
+ \fill[ink] (\i-.1,4.27) circle (1.6pt);
+}
+\fill[ink] (.27,5.60) circle (1.6pt);
+\node[align=center] at (2,-.18) {Five labels and ten selectable edges};
+\end{scope}
+\end{tikzpicture}
+\caption{Signal diagram and layout. A thin line between squares represents
+two edges. A sloping stroke denotes an available disjointness edge.
+The lines from the raised square
+show the optional terminal tests.}
+\label{fig:board}
+\end{figure}
+
+\smallskip\noindent\emph{Assembly.}
+Use an array of square sites with center spacings at least 3000.
+Join consecutive occupied sites in each row by the two edges matching
+east to west in order, and likewise in each column going north.
+Suppose any site whose row and column both extend strictly past it
+in both directions is occupied. Then the links fit in the drawing.
+In fact an open link misses every occupied box. Two parallel open
+links cannot meet by consecutiveness and the different offsets.
+If two perpendicular links met, the site at the intersection of the
+row and column would have to be occupied, again a contradiction.
+Every pin has at most one external edge.
+
+In each consecutive pair both copies of the sending set avoid their
+respective parts of the receiving complement. Hence the sets are equal.
+Equality also suffices, independently of the partition of the complement.
+Consequently each occupied line carries one set. All local extensions
+can be performed independently on the given palette.
+
+Number the labels $0,\ldots,n-1$ and take the sites in row $j$ and column
+$i$ for $0\le i\le j<n$. Order rows upwards and columns to the right,
+moving the row for label 0 above all other rows
+(Figure~\ref{fig:board}). Every row is an interval, so the closure
+condition holds. Impose equality on the diagonal and reserve edge $HV$
+at every off-diagonal site. The diagonal identifies both occurrences
+of each label. With the prescribed tests active, the row and column
+sets therefore give precisely the colorings of $G$. Read label 0
+at an east pin of its diagonal square and every other label at a north
+pin in the row for $n-1$.
+
+Finally, if $n>1$, take the vertical line through the east side of the
+raised square and the horizontal line through the top of the lower array.
+The open quadrant above and to the right contains no vertex or edge point.
+Indeed all lower boxes lie below it and the links to the raised square
+stay to its left. Each new terminal segment lies strictly in this quadrant
+except at its ends. They meet one another only at their common endpoint.
+Each terminal has internal degree two and at most one external neighbor,
+so any one test preserves the degree bound. For $n=1$ there is no test.
+\end{proof}
+
+\subsection{What survives at the terminals}\label{planeimages}
+
+Write $\pi$ for the map from labels to terminals. The construction has
+a useful asymmetry when the palette size is allowed to vary.
+
+\begin{lem}\label{largepalette}
+Every $s$-fold coloring of $G$ on any palette of at least $3s$ symbols
+extends to $B(G)$ with exactly the given sets at the terminals.
+At weight three, the joint laws on the terminals of $B(G)$ are exactly
+the joint laws on $V(G)$ of fractional colorings of $G$ covering each
+vertex exactly once.
+\end{lem}
+\begin{proof}
+For each square separately take a subpalette of $3s$ symbols containing
+the two signals. This is possible since their union has size at most
+$2s$. Fill the square on that subpalette as before. The two copies of
+the sending set avoid the two parts of the receiving complement since
+the receiving subpalette also contains that set. Thus the subpalettes
+can be chosen independently. We claim recovery of the input sets from
+arbitrary array colorings only at $3s$.
+
+For the assertion about laws, first take integral colorings at scale $s$.
+They assign at least $s$ symbols to each vertex, and any such cover
+can be trimmed independently at each vertex to size $s$. In every
+trimmed coloring a terminal has the same set as a distinct internal
+vertex of its square. So the terminal had exactly $s$ symbols to start
+with. Otherwise two choices of the trimming at that terminal alone
+would contradict the equality. This proves that trimming preserves
+all terminal memberships. By Theorem~\ref{board-host} the result on the
+terminals is a coloring of $G$ covering each vertex exactly $s$ times.
+Conversely, every such coloring extends. Passage to real weights follows
+by the decomposition in Theorem~\ref{image-test}. In the direction from
+$G$ to $B(G)$ all vertex slacks of the input are zero and stay zero
+in every summand. In the other direction terminal slacks vanish in
+each summand by the trimming argument. These maps preserve the weights
+of all patterns, including the empty pattern.
+\end{proof}
+
+\begin{thm}[Planar realization]\label{planar-universal}
+Each of the following realizations has a straight-line plane drawing
+of maximum degree at most four with distinct singleton marks.
+Each individual edge from the common mark to an output is absent
+and may be added in the same drawing within the degree bound.
+\begin{enumerate}
+\item[(a)] Both the joint laws and the lists in Theorem~\ref{mainB}
+are realized on $164\binom{M+1}{2}$ vertices, where
+$M=3+6n+3c$.
+\item[(b)] The real and integral images and the exact rounding formula
+of Theorem~\ref{markuniversal} are realized with $\cf=3$ on at most
+$164\binom{M+1}{2}$ vertices, where
+\[
+      M=12+6m+5421\sum_\rho (b_\rho+L_\rho).
+\]
+\item[(c)] The characterization of finitely generated monoids by
+optimal counts in Corollary~\ref{semifreq} holds in this planar class,
+including its convex hull and rounding assertions. In particular, for
+every nonzero additive submonoid $D\subseteq\mathbb N_0$ one such graph
+satisfies
+\[
+       \cf(G)=3,\qquad
+       \chi_s(G)=3s+\mathbf1_{\{s\notin D\}}\quad(s\ge1).
+\]
+\end{enumerate}
+\end{thm}
+\begin{proof}
+In (a) use the table graph of Proposition~\ref{core} as input to the
+host. Its vertices all belong to triangles, so at weight three all
+coverages equal one. Read the trial by conditioning on membership of
+the common mark. Lemma~\ref{largepalette} gives exactly the original
+law, while Theorem~\ref{board-host} preserves the individual symbols in
+any ordering. Choose the common mark as label zero.
+
+In (b) use the graph of Lemma~\ref{binprog} before degree reduction.
+The same argument preserves every event mass and every integral count
+at a tight palette size. A triangle gives the lower bound three on
+the fractional chromatic number, and a weight-three coloring extends.
+The one-spare construction in Section~\ref{spare} already works in the
+table graph. By Lemma~\ref{largepalette} each of its colorings extends
+to the array. An infeasible rounding at $3s$ therefore costs exactly
+$3s+1$.
+
+For (c) use (b) on the generator polytope in the proof of
+Corollary~\ref{semifreq} and retain its original coordinates. A rounding
+of these coordinates extends to a rounding of all the coordinates.
+The argument for finite generation uses only the integral colorings
+and the fact that trimming at $3s$ preserves the marks. Take the empty
+list of coordinates for the last assertion.
+\end{proof}

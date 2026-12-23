@@ -1,0 +1,322 @@
+\section{Girth and deletion of a vertex}\label{spokesec}
+
+We prove Theorem~\ref{spokes}. Its two parts use the exceptional
+vertex in different ways. For the upper bound we can afford to
+discard a neighborhood of it. For the lower bound we read two
+separate colorings from the single list at that vertex and the
+lists at the other ends of the paths leading to it.
+
+\subsection{The cost of deleting balls}
+
+\begin{thm}\label{balls}
+Let $G$ be connected on $N$ vertices with girth at least $g\ge3$.
+Suppose that deleting all vertices at distance at most $L$ from
+a set of $s\ge1$ centers leaves a planar graph. For integers
+$0\le L<R$ with $4R<g$, or just $2R<g$ if $s=1$, its cycle rank
+is at most
+\[
+ r=\left\lfloor\frac{2N}{g-2}\right\rfloor+
+   \left\lfloor\frac N{R-L}\right\rfloor+\binom{s}{2}.
+\]
+If $G$ has odd girth $2a+1$, all the conclusions of
+Corollary~\ref{planerank} hold with $H=5r+1$.
+\end{thm}
+\begin{proof}
+The level of a vertex is its distance to the nearest center.
+Choose $t\in\{L+1,\ldots,R\}$ with at most $N/(R-L)$ vertices
+at level $t$. Write $U$ for the vertices at levels at least $t$.
+The graph induced by $U$ is planar. It has at most
+$|U|+2N/(g-2)$ edges by Lemma~\ref{cutgirth} if it has at
+least as many edges as vertices and is nonempty. Otherwise
+the estimate is immediate.
+
+On the levels from one through $t$, have each vertex choose
+a parent at the preceding level. Following parents leads to
+a uniquely specified center. Together, the edge count on $U$
+and the parent edges account for at most
+\[
+ N-1 + \left\lfloor\frac{2N}{g-2}\right\rfloor+
+       \left\lfloor\frac N{R-L}\right\rfloor
+\]
+edges, since only level $t$ was counted twice and the centers
+chose no parents.
+
+Every remaining edge has an endpoint below level $t$. Together
+with the two paths to the respective centers it gives a walk of
+length at most $2t$. The centers must be distinct. Otherwise
+there is a walk between the endpoints avoiding this edge, and
+shortening that walk to a path gives a cycle of length at most
+$2t$. If two remaining edges give the same unordered pair of
+centers, use the second walk to connect the two parent paths
+of the first. This again gives a walk avoiding the first edge,
+now of length at most $4t-1$. This proves the rank bound.
+The last assertion follows from Theorem~\ref{excess}(a) as in
+Corollary~\ref{planerank}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{spokes}(a)]
+Take $s=1$, $L=0$ and $R=\lfloor(g-1)/2\rfloor$. Since
+$g\le3(g-2)$ and $g\le4R$, the cycle rank is at most
+$10(M+1)$. Now $5\cdot10(M+1)+1=Y$. The price has reduced
+excess $p-2q\le B_Y$, and $q\le a(p-2q)$ with $a<N<g(M+1)$.
+\end{proof}
+
+The same orders of growth hold if $s=O(\sqrt{M})$ and
+$L\le\lfloor g/8\rfloor$ for large $g$, by taking
+$R=\lfloor(g-1)/4\rfloor$. In particular the size of the deleted
+set need not be bounded in terms of $M$.
+
+\subsection{Two colorings at a single vertex}
+
+Fix a graph $G$ with at least one edge and positive integers
+$m,b$. Form a graph $H_{m,b}(G)$ by joining a new vertex $o$
+to every vertex of $G$ by a path of length $2m$, and replacing
+every edge of $G$ by a path of length $2b+1$. The interiors
+are all new and disjoint. There are
+\[
+             1+2m|V(G)|+2b|E(G)|
+\]
+vertices. Every cycle through $o$ uses two spokes and at least
+one path replacing an old edge. Every cycle avoiding $o$ uses
+at least three paths replacing old edges. Hence the girth is
+at least $\min(4m+2b+1,6b+3)$.
+
+\begin{prop}[Two independent colorings]\label{spokelists}
+At fold $k$ on a palette of $2k+d$ symbols prescribe the
+$k$-set $A$ at $o$ and the $k$-set $(A\setminus X_i)\cup Y_i$
+at each old vertex $i$, where $X_i\subseteq A$ and
+$Y_i\subseteq A^c$. The prescription extends exactly when
+\begin{align}
+ |X_i|=|Y_i|&\le md &&(i\in V(G)),\label{spoketest}\\
+ k-|X_i\cup X_j|+|Y_i\cap Y_j|&\le bd &&(ij\in E(G)).\notag
+\end{align}
+In particular $k\le(2m+b)d$. At equality the two families
+on the nonisolated vertices are independent $md$-fold
+colorings of $G$ there, on $A$ and $A^c$ respectively.
+Every such pair occurs. The fold at equality is feasible if
+and only if $G$ has an $md$-fold coloring on $(2m+b)d$
+symbols.
+\end{prop}
+\begin{proof}
+Use the path tests of Lemma~\ref{smallcore}. On an old edge,
+$|X_i\cup X_j|\le2md$. Equality in the bound on $k$ requires
+both sets to have size $md$ and both intersections to be
+empty. Conversely these conditions give \eqref{spoketest}.
+Isolates are free subject to the first line. We can complete
+them to size $md$ on either alphabet. Given only the coloring
+on $A$, copy it by any injection into $A^c$, which has $d$
+more symbols.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  point/.style={circle,fill=black,inner sep=1.65pt},
+  endpt/.style={circle,draw=ink,fill=white,line width=1pt,inner sep=2.6pt}]
+\begin{scope}[thick]
+ \draw (-2,0)--(0,1.85)--(2,0)--(.7,0);
+ \draw (-2,0)--(-.7,0);
+ \draw[ink,densely dashed] (-.7,0)--(.7,0);
+ \draw[ink] (-.7,0) arc[start angle=180,end angle=360,radius=.7];
+ \foreach \i in {1,...,7}
+   \node[point] at ({180+22.5*\i}:.7) {};
+ \foreach \i in {-1,1}\node[point] at (\i,.925) {};
+ \node[endpt,label=above:$o$] at (0,1.85) {};
+ \node[endpt,label=left:$u$] at (-2,0) {};
+ \node[endpt,label=right:$v$] at (2,0) {};
+ \node[point,label=above:$x$] at (-.7,0) {};
+ \node[point,label=above:$y$] at (.7,0) {};
+\end{scope}
+\begin{scope}[shift={(3.9,0)},x=.62cm,y=.62cm]
+ \fill[ink!8] (-.5,-.5) rectangle (2.5,2.5);
+ \draw[thin,black!40] (-.5,-.5) rectangle (6.5,2.5)
+   (-.5,.5)--(6.5,.5) (-.5,1.5)--(6.5,1.5);
+ \draw[ink] (2.5,-.5)--(2.5,2.5);
+ \node at (1,3.65) {$A$};
+ \node at (4.5,3.65) {$A^c$};
+ \foreach \i in {0,...,6}
+   \node[font=\small] at (\i,2.98) {\the\numexpr\i+1\relax};
+ \foreach \i/\name in {2/o,1/u,0/v}
+   \node[left] at (-.68,\i) {$\name$};
+ \foreach \i/\j in {0/2,1/2,2/2,1/1,2/1,4/1,0/0,2/0,6/0}
+   \fill[ink] (\i,\j) circle[radius=2.6pt];
+ \foreach \i/\j in {0/1,1/0}
+   \draw[ink,thick] (\i,\j) circle[radius=3pt];
+\end{scope}
+\end{tikzpicture}
+\caption{One old edge for $m=b=1$, with the switch $xy$ and
+a permanent detour below it. The dots show lists at fold three
+with one spare symbol. In the two lower rows, the open circles
+in $A$ and the dots in $A^c$ give separate colorings of $uv$.}
+\label{spokefig}
+\end{figure}
+
+\begin{prop}[Price of the subdivision]\label{spokeprice}
+Write $P=2m+b$, $c=\max(\cf(G),P/m)$ and
+$\Delta\ge\max(2,\Delta(G))$. Then
+\[
+ 2+\frac{\Delta c-2}{c(P\Delta-2m)}
+ \ \le\ \cf(H_{m,b}(G))\ \le\
+ 2+\frac{c-2}{bc}.
+\]
+In particular $\cf(H_{m,b}(G))=2+1/P$ if and only if
+$\cf(G)\le P/m$.
+\end{prop}
+\begin{proof}
+If $\cf(G)\le P/m$, the two bounds coincide at $2+1/P$.
+Clear denominators and replicate to obtain fold $md$ on $Pd$
+symbols for some $d>0$. Proposition~\ref{spokelists} applies.
+
+Otherwise take an optimal $s$-fold coloring of $G$ on $n=cs$
+symbols. Put $k=bn$ and $d=n-2s$. In each alphabet place
+$b$ disjoint copies of the coloring. The list sizes in these
+copies sum to $bs\le md$ per vertex. The second left side
+of \eqref{spoketest} is $k-2bs=bd$. This gives the upper bound.
+
+For the lower bound set $e=Pd-k$ for any feasible coloring.
+At a nonisolated vertex write $u_i=md-|X_i|$. Each incident
+edge $ij$ gives
+\[
+   u_i+u_j+|X_i\cap X_j|+|Y_i\cap Y_j|\le e .
+\]
+Take two copies of the lists $X_i$. Order the old vertices.
+For every edge erase all its shared symbols at the earlier
+endpoint in the first copy and at the later endpoint in the
+second. Counting even repeated erasures, we retain at least
+\[
+   2(md-u_i)-\Delta(e-u_i)\ge2md-\Delta e
+\]
+symbols at $i$. Isolates can use the full doubled alphabet.
+Thus $c(2md-\Delta e)\le2k$, also when the lower bound on
+the fold is nonpositive. Rearranging gives the result. The
+lower bound is strictly above $2+1/P$ when $mc>P$.
+\end{proof}
+
+\subsection{A difference of two inverse prices}
+
+For the rest of the construction take equal parameters, writing
+$H_h=H_{h,h}(G)$ and $K_h=1/(\cf(H_h)-2)$. Thus $K_h$ is the
+largest feasible ratio $k/d$. Suppose $\cf(G)=3+\epsilon$ with
+$\epsilon>0$. Proposition~\ref{spokeprice} gives
+\begin{equation}\label{conerise}
+ 0<\cf(H_h)-\left(2+\frac1{3h}\right)
+ \le\frac{2\epsilon}{3h(3+\epsilon)}
+ \le\frac{2\epsilon}{9h}.
+\end{equation}
+Clearing the denominator of the base gives a lower bound on
+the new denominator independent of $h$. We want a bound on
+the reduced excess that is independent of $h$.
+
+\begin{lem}\label{spokediff}
+The sequence $K_h$ is concave. For positive integers $h,t$,
+\[
+ \frac{t(3+\epsilon)}{1+\epsilon}\le
+ K_{h+t}-K_h\le \frac{t}{h}K_h<3t .
+\]
+Write $\cf(H_h)=p_h/q_h$ in lowest terms and $D_h=p_h-2q_h$.
+Then
+\[
+     q_h\ge hD_h,\qquad
+     D_hD_{h+t}\ge\frac{1+\epsilon}{2t\epsilon}.
+\]
+\end{lem}
+\begin{proof}
+Retain just the old lists and the list at $o$. For a palette
+of size $2k+d$ the two quantities bounded in
+\eqref{spoketest} are the number of symbols of the old list
+outside $A$ and the size of the intersection of two old lists.
+Each has allowance $hd$. On taking disjoint unions of lists,
+both quantities add. For two lengths with integral midpoint,
+take optima at a common excess $d$ by replication. Their union
+has excess $2d$ and fits the allowance at the midpoint.
+This proves concavity.
+
+For the upper bound on the difference take an optimum at
+$h+t$ of excess $d$. Use $h$ disjoint copies and add $td$
+blanks. The excess is now $(h+t)d$, so the same lists fit
+at $h$. Hence $hK_{h+t}\le(h+t)K_h$. The strict inequality
+$K_h<3h$ follows from \eqref{conerise}.
+
+In the other direction let $n/s=3+\epsilon$ come from an
+optimal integral coloring of $G$. In the upper bound construction
+of Proposition~\ref{spokeprice} at length parameter $t$ the
+old lists and the list at $o$ use only the two alphabets of
+size $tn$ each. Discard the $n-2s$ other symbols before filling
+the paths. We still have allowance $t(n-2s)$ for the two
+quantities. Take $d$ copies of these lists together with $n-2s$
+copies of an optimum at $h$ of excess $d$. This uses excess
+$d(n-2s)$ and gives a feasible prescription at $h+t$. The
+ratio has increased by $tn/(n-2s)$.
+
+Finally $K_h=q_h/D_h\ge h$ by the upper price bound. The number
+\[
+    D_hD_{h+t}(3t-K_{h+t}+K_h)
+\]
+is a positive integer at most $2t\epsilon D_hD_{h+t}/(1+\epsilon)$.
+\end{proof}
+
+In particular, among $T+1$ consecutive lengths at most one
+has $D_h<1/\sqrt{2T\epsilon}$. We need only $T=1$.
+
+\subsection{One switch at every order}
+\begin{prop}\label{spokeorder}
+For any integer $h\ge1$ and $N$ with $m=\lfloor N/h\rfloor
+\ge12((4C)^2+1)$, the construction of Theorem~\ref{spokes}(b)
+works with $j=h$ and $A=m\log m/(384C)$, replacing the two
+logarithmic lower bounds by $\log q\ge A$.
+\end{prop}
+\begin{proof}
+As in the proof of Theorem~\ref{subcubic}, take a graph $G$
+and a nonedge $uv$ such that $G+uv$ has a plane drawing and
+maximum degree at most four. We have $\cf(G)\le3$ and
+$\cf(G+uv)=3+\epsilon$ with $0<\epsilon\le e^{-A}$.
+We may assume that $G$ is connected, has an edge, and has
+order $n$ with $12n+12\le m$. Indeed, take the same minimal
+induced subgraph as in that proof, using $m$ there in place
+of the order budget.
+
+Build $H_{h,h}(G+uv)$. There are at most $1+6hn$ vertices.
+On the path for $uv$ let $x,y$ be its first two internal
+vertices. Use all $s$ spare vertices, where $s\ge6h+1$,
+as the interior of a detour from $x$ to $y$. Keep the detour
+in both settings and switch $xy$ itself, as in
+Figure~\ref{spokefig}.
+
+Both graphs are $2$-connected. Before subdivision the graph
+with the new vertex adjacent to all old vertices stays
+connected upon deleting any vertex. Deletion of an interior
+point of a subdivision also preserves connectivity, since
+each original edge is on a cycle. With $xy$ absent we have
+a longer subdivision, and with $xy$ present the detour is a
+path between distinct vertices. All degrees off $o$ are at
+most five. Deleting $o$ leaves a plane drawing. Subdivide the
+old segments, draw the remaining parts of the spokes as short
+pendant paths, and draw the detour alongside $xy$ as in
+Section~\ref{thetasec}. A short pendant segment can be placed
+in a free angle at its vertex and then subdivided. Each cycle
+using the detour is long enough. An intact old edge and its
+two spokes still give a cycle of length $6h+1$ in both settings,
+so the two girths are exact.
+
+The two settings have precisely the feasible folds and palette
+sizes of $H_{h,h}(G)$ and $H_{h,h}(G+uv)$, respectively.
+With the switch open, first fill the broken path for $uv$ as
+two pendant paths. In either setting $k\le3hd$ by the test
+on an intact old edge. The path tests then permit any two
+$k$-sets at the ends of a path of length at least $6h$, so
+the detour imposes no further condition. Restriction proves
+the converse.
+
+Now Proposition~\ref{spokeprice} and \eqref{conerise} give
+both prices and the rise estimate. The positive increase from
+$2+1/(3h)$ is at least $1/(3hq)$, proving $\log q\ge A$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{spokes}(b)]
+Choose the same input $G+uv$ for both $g-1$ and $g$, with
+the common budget $M=\lfloor N/g\rfloor$. This is allowed
+because $(12n+12)g\le N$. Apply Lemma~\ref{spokediff} to
+$G+uv$. One choice $j$ gives $D_j\ge e^{A/2}/\sqrt2$.
+Make the detour at that length. This keeps the value of
+$D_j$, and $q\ge jD_j\ge gD_j/2$ proves the last assertion.
+\end{proof}

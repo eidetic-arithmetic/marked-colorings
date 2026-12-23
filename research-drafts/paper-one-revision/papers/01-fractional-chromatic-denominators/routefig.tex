@@ -1,0 +1,48 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\small,x=.82cm,y=.82cm,
+  pt/.style={circle,fill=white,draw=ink,thick,inner sep=1.65pt}]
+\coordinate (A) at (0,0);
+\coordinate (B) at (5.8,0);
+\coordinate (C) at (2.9,4.55);
+\coordinate (H) at (2.9,1.17);
+\coordinate (E) at (1.82,1.68);
+\coordinate (F) at (3.98,1.68);
+\draw[ink!50] (A)--(B)--(C)--cycle;
+\draw[ink,line width=1pt] (A)--(H)--(B) (H)--(C) (H)--(F);
+\draw[ink,line width=1.1pt,densely dotted]
+ (C)--(E)--(A) (H)--(E) (C)--(F)--(B);
+\foreach \p in {A,B,C,H,E,F} \node[pt] at (\p) {};
+\node[left] at (A) {$A$};
+\node[right] at (B) {$B$};
+\node[above] at (C) {$C$};
+\node[below=1pt] at (H) {$H$};
+\node[above left=-2pt] at (E) {$E$};
+\node[above right=-2pt] at (F) {$F$};
+\begin{scope}[shift={(7.7,0)},x=.306cm,y=.82cm]
+\draw[ink,thin] (9,.35)--(9,3.77);
+\foreach \a/\b/\t in {0/9/{$H$},9/24/{$H^{\mathrm c}$}} {
+  \draw[ink] (\a,3.8)--(\a,4)--(\b,4)--(\b,3.8);
+  \node[above] at ({(\a+\b)/2},4) {\t};
+}
+\foreach \n/\y in {A/3,C/2,B/1} {
+  \node[left=3pt] at (0,\y) {$\n$};
+  \foreach \i in {0,...,23}
+   {\draw[ink!40,thin] (\i+.18,\y-.16) rectangle (\i+.82,\y+.16);}
+}
+\foreach \y/\a/\b/\c/\d in {3/0/2/9/14,2/1/3/9/14,1/1/3/11/16}
+ {\foreach \i in {\a,...,\b}
+    {\fill[ink] (\i+.18,\y-.16) rectangle (\i+.82,\y+.16);}
+  \foreach \i in {\c,...,\d}
+    {\fill[ink] (\i+.18,\y-.16) rectangle (\i+.82,\y+.16);}}
+\node at (4.5,0) {$d(A,C)=1$};
+\node at (16.5,0) {$d(C,B)=2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Adding exchange distances. Dotted edges require
+disjointness. The three spokes from $H$ to the corners carry
+count $m$, and $HF$ carries count $2m$. On the right $m=3$.
+Each column is a symbol. The first exchange changes two
+columns in $H$, and the next two change four outside $H$.}
+\label{routefig}
+\end{figure}

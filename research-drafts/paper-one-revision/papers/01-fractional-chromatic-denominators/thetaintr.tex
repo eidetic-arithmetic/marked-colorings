@@ -1,0 +1,27 @@
+\subsection{A sharp degree threshold in the plane}
+
+The preceding planar constructions compute at weight three by
+means of triangles. To obtain a large denominator at degree three,
+we change both the weight and the way we read a color class.
+An old vertex will be represented by the intersection of four
+lists. Two paths in a small plane graph force these lists to have
+the right common part.
+
+\begin{mainthm}[Subcubic planar graphs]\label{subcubic}
+There is an absolute $c>0$ such that for every sufficiently large
+$N$ there are an $N$-vertex graph $H$ and a nonedge $ab$ for which
+both $H$ and $H+ab$ are $2$-connected, planar, of maximum degree
+at most three, and of girth at least eight, with
+\[
+  \cf(H)=\frac94,\qquad
+  0<\cf(H+ab)-\frac94\le\frac14\exp(-cN\log N),\qquad
+  \log\operatorname{den}(\cf(H+ab))\ge cN\log N.
+\]
+\end{mainthm}
+
+Thus even in this class the two orders in
+Theorem~\ref{numdenom} hold. The degree bound is best possible.
+At degree at most two each component is an isolated vertex, a path,
+or a cycle, so the denominator is at most linear. For triangle-free
+planar graphs Gr\"otzsch's theorem~\cite{Grotzsch} gives $\cf\le3$.
+In Theorem~\ref{subcubic} the values approach $9/4$ from above.

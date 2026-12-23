@@ -1,0 +1,39 @@
+\begin{figure}[hbp]
+\centering
+\begin{tikzpicture}[x=.355cm,y=.54cm,font=\small]
+\definecolor{exception}{HTML}{A13F17}
+\path[fill=ink!4] (0,0)--(0,9)--(27,9)--cycle;
+\foreach \m in {0,...,9} {
+  \draw[ink!25] (0,\m)--(3*\m,\m);
+  \node[left=5pt] at (0,\m) {\m};
+  \pgfmathtruncatemacro{\last}{3*\m}
+  \foreach \z in {0,...,\last}
+    \draw[ink!37,fill=white] (\z,\m) circle[radius=1.25pt];
+  \foreach \j in {0,...,\m}
+    \fill[ink] (3*\j,\m) circle[radius=2.1pt];
+}
+\foreach \m in {7,8,9} {
+  \pgfmathtruncatemacro{\last}{\m-7}
+  \foreach \j in {0,...,\last}
+    \fill[exception] (7+3*\j,\m) ++(0,3.2pt)--++(3.2pt,-3.2pt)
+       --++(-3.2pt,-3.2pt)--++(-3.2pt,3.2pt)--cycle;
+}
+\draw[ink,->] (-.45,-.65)--(28.8,-.65) node[right] {$z$};
+\foreach \z in {0,3,...,27}
+  \draw[ink] (\z,-.65)--++(0,-2pt) node[below] {\z};
+\node[above=7pt] at (-.95,9) {$m$};
+\draw[exception,<-] (7,6.72)--(7,6.5)--(21,6.5)
+   node[right,fill=white,inner sep=1.2pt] {$(7,7)$};
+\node[align=left,anchor=west] at (17,3.15) {%
+ \begin{tabular}{@{}cl@{}}
+ \textcolor{ink}{$\bullet$}& $3\mid z$\\
+ \textcolor{exception}{$\blacklozenge$}& new counts\\
+ \textcolor{ink!60}{$\circ$}& absent
+ \end{tabular}};
+\end{tikzpicture}
+\caption{The first exception for $L=7$. Each row gives the
+possible overlaps at fold $3m$ from $8m$ symbols. The new
+counts through scale nine are the translates of $(7,7)$
+by sums of $(1,0)$ and $(1,3)$.}
+\label{figlate}
+\end{figure}

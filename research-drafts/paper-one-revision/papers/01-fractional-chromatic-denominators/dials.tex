@@ -1,0 +1,161 @@
+\section{Prescribing the scale at logarithmic girth}\label{dialssec}
+
+The system of Section~\ref{forcing} computes an arbitrary integer
+multiple with linear cost in the radix. At logarithmic girth,
+one shared bit per digit would already cost too much in
+\eqref{branchcharge}. We store an entire table of digit values
+in the same address space as the two transforms. Two steps at
+the end of the multiplication need special treatment. The last
+one can fill the whole sample, leaving no room for earlier
+prefixes if they use the same partition.
+
+\begin{lem}[An integer ray]\label{dialslemma}
+Let $0\le u\le v$, $v>0$, and let $m$ be a power of two with
+$r=m^2\ge24D(v)$. Then $v<r^r$. There is a system in
+Proposition~\ref{branch} on at most $33m$ bits with
+$d=6$ and $T\le18\,000r$. Its possible pairs of sample length
+and count of a designated bit are exactly
+\[
+                    (s,z)=t(v,u),\qquad t=0,1,\ldots .
+\]
+\end{lem}
+
+\begin{proof}
+For $v<16$ take nested bits $P_0,\dots,P_v$ with $P_0$ empty
+and $P_v$ full. Require every successive difference to have
+the same count as $P_1$. These are two-bit tests on each side
+of a comparison. Display $P_u$. Consecutive blocks of size $t$
+give the converse. With $C_2=25$ the cost is at most
+$(2+3v)C_2$.
+
+Suppose $v\ge16$. Take the least power of four $a$ with
+$v<a^a$. Rounding the power of two in Section~\ref{forcing}
+up to a power of four gives $a\le24D(v)\le r$.
+Also $a^2\le v$. For $a=4$ this is the hypothesis. Otherwise
+$b=a/4\ge4$ gives $v\ge b^b\ge b^4\ge a^2$.
+In particular $v<r^r$.
+
+\smallskip\noindent\emph{One multiplication.}
+For $0\le c\le v$ write $c$ with $a+1$ base-$a$ digits,
+allowing leading zeros. Put
+\[
+        B_0=0,\qquad B_{j+1}=aB_j+d_j\quad(0\le j\le a),
+        \qquad B_{a+1}=c .
+\]
+Use the Walsh matrix of Lemma~\ref{radixlemma} of order $a$.
+In one copy of the address space allow four disjoint tags
+$X,Y,D,U$ and the possibility of none. Write $x_i,y_i,D_i$
+for their first three counts at address $i$, and $t=|U|$.
+Require
+\begin{align*}
+ D_0=x_0&=0,\qquad y=Wx,\\
+ D_{j+1}&=D_j+t,
+ &x_{j+1}&=(Wy)_j+D_{d_j}\qquad(0\le j<a-1).
+\end{align*}
+The addition for $D$ uses the disjoint union with $U$.
+To implement the last equation, compare the positive $Y$
+positions together with the digit cell $d_j$ to the negative
+$Y$ positions together with the $X$ cell at $j+1$.
+Both unions are disjoint and each side reads at most six bits.
+
+Since $W^2=aI$, these equations give $D_i=it$ and $x_i=B_it$.
+The last row of $W$ gives $\sum y_i=a x_{a-1}$. Thus the
+union of $Y$ with the cell of $D$ at $d_{a-1}$ has count
+$B_at$. In a second copy of the address space take disjoint
+tags $P,T$ and set the count of \emph{each} address of $P$
+equal to this last union. Set $|T|=D_{d_a}$. The output
+$P\cup T$ has count $aB_at+d_at=ct$.
+
+\input{dialsfig}
+
+\smallskip\noindent\emph{Room for the counts.}
+For $s=vt$, take $x_i=B_it$, $y=Wx$, and $D_i=it$.
+Telescoping $x_{i+1}-x_i\ge(a-1)x_i$ gives
+$(a-1)\sum_{i<a-1}x_i\le x_{a-1}$, so every $y_i$ is
+nonnegative by the positive last column. Continuing through
+$B_a$ gives $(a-1)\sum_{i<a}x_i\le B_at$. Consequently
+\[
+ 2\sum_{i<a}(x_i+y_i)
+ \le 2(a+1)\sum_{i<a}x_i
+ \le a(a-1)\sum_{i<a}x_i
+ \le aB_at\le ct\le s.
+\]
+Also $2(|D|+|U|)=(a(a-1)+2)t\le a^2t\le s$.
+This fits the first four tags. The second partition needs
+just $ct\le s$. Any enumeration within each partition works
+because all comparisons between partitions use counts.
+
+\smallskip\noindent\emph{Coupling two products.}
+Take copies for $c=u,v$. Equate their input counts, require
+the $v$ output everywhere, and equate the $u$ output count to
+that of a new bit. Now $vt=s$ and $ut=z$. Conversely the
+fillings above work for every $t$, with any support of size
+$ut$ on the new bit.
+
+Writing $k=\sqrt a$ and $C=C_6=385$, the four address spaces
+and the visible bit use $16k+17\le33m$ bits. Each space costs
+at most $J=2(3k+1+2aC)+C$, including the check on its tags.
+Each product uses two zero tests and $4a-1$ equalities, and
+the coupling uses two equalities and one full test.
+Thus $T\le4J+16aC+5C\le18\,000r$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{dials}]
+Put $C=10^8$, $A=90\,900$, $g=\lfloor\log_{A^4}N\rfloor$.
+Let $r=m^2$ be the largest power of four with $Cr\le N$.
+Then
+\[
+       24D(v)\le24D(L)\le N/(4C)<r,\qquad A^g\le m .
+\]
+Indeed $D$ is increasing, since $\log(2+x)>x/(2+x)$ for
+$x\ge0$. For $g\ge1$, $4C\le A^{2g}$ and
+$A^{4g}\le N<4Cr$ give the girth estimate. At $g=0$ it is
+immediate.
+
+Use Lemma~\ref{dialslemma} for $u,v$ as the first system
+of Lemma~\ref{guardlem}. Use Lemma~\ref{radixlemma} as
+the control with this $r$, so $Q_0\ge r^r>L$ by
+Lemma~\ref{dialslemma} applied to $L$. Here $M=2r$ and
+\[
+ B\le2(33m+4m+2+3)+3,\qquad
+ T\le3(2r+2)+11+4(18\,000r+4000r).
+\]
+In particular $BA^g\le87r$. With $d=8$ the order in
+\eqref{branchcharge} is at most $Cr$. Attach a path to
+reach order $N$ as in Section~\ref{radixsec}.
+
+The count on the designated pair has the exact table in the
+statement. Permuting symbols gives the named lists. The fold
+$v$ attains price three, and the argument for
+Theorem~\ref{guard}, now dividing $s$ by $v$, gives every
+minimum price of $G$. Clearing a rational optimum and trimming
+the lists gives the overlap $us/v$ for every trimming. If this
+is positive, neither list could have had excess coverage, since
+replacing a shared symbol in just one list by an unused member
+of that list changes the intersection. If the overlap is zero,
+any shared symbol could have been retained by both trimmings.
+Thus the untrimmed overlap is the same, and mixtures give the
+asserted real conclusions. For $u>0$, Lemma~\ref{veto} gives
+the strict rise. Disjoint lists become possible with one spare
+through fold $L$, giving the upper bound at $L$. The new reduced
+denominator is at least $L$, so Lemma~\ref{rational} gives
+$L^2\le N^N$. Likewise $v^2\le N^N$ follows from the first
+tight fold of $G$, even when $u=0$.
+
+For the exceptional fold use $L=q$ in the choice of $r$.
+Replace the system on the selected positions in the proof
+of Theorem~\ref{solo} by Lemma~\ref{dialslemma} with $u=1$,
+$v=q$. Its bit occurs exactly once in a sample of length $q$,
+and always satisfies $qz=s$. These are precisely the two
+properties used in~\eqref{soloformula}. The bound is now
+$B\le2(2+33m+3)+3$ and $T\le4\cdot18\,000r+123$,
+again within $Cr$. All four price sequences and the list
+test follow as before. Conversely Proposition~\ref{solobound}
+forces $q\le H_N$. Since
+\[
+        H_N^2\le (16N)^N\le(4N)^{4N},
+\]
+the inversion in Section~\ref{forcing} gives $D(q)\le16N$.
+This lower bound applies to the first strict failure of any
+comparison $\chi_s(J)\le\chi_s(G)$.
+\end{proof}

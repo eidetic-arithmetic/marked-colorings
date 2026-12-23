@@ -1,0 +1,208 @@
+\section{Halving an overlap at treewidth three}\label{halfsec}
+
+The walk inequalities of Section~\ref{twosec} move an overlap
+by an additive amount. A bag with four vertices can compare
+two different pairs. We will make one overlap count twice.
+
+\subsection{Two ways of requiring an intersection}
+
+Fix a fold $k$ and $2k+d$ symbols. We use the same letter for a
+vertex and its set of $k$ symbols. Joining $U$ to $V$ by a
+two-edge path requires and suffices for $|U\cap V|\ge k-d$,
+by counting the symbols outside $U\cup V$.
+
+For a stronger test give $U,V$ two common neighbors $P_0,P_1$,
+and join $P_0$ to $P_1$ by a path of length three. Denote the
+whole arrangement by $J(U,V)$. The four new vertices are
+private to this copy.
+
+\begin{lem}\label{halfjoin}
+Two prescribed lists extend across $J(U,V)$ exactly when
+$|U\cap V|\ge2k-2d$.
+\end{lem}
+\begin{proof}
+The path requires and suffices for $|P_0\cap P_1|\le d$ by
+the walk test (Proposition~\ref{walktest}). Thus at least
+$2k-d$ symbols must lie outside $U\cup V$, as required.
+If $k\ge d$, the bound gives enough room there for two
+$k$-sets sharing exactly $d$ symbols. For $k\le d$ use the
+same $k$-set twice.
+\end{proof}
+
+A block has input pair $A,B$ and output pair $C,D$. Put a
+two-edge path on each of $AC,AD,BC,BD$. Add vertices $E,F$,
+edges $CE,DE,AF$, and three copies
+\[
+                 J(B,E),\qquad J(C,F),\qquad J(D,F).
+\]
+See Figure~\ref{halffig}. There are twenty new vertices
+including $C,D$. Since $B\cap E$ and $B\cap C$ are disjoint,
+$k\ge (2k-2d)+(k-d)$, or $2k\le3d$. For $k\ge d$ we may
+therefore use the nonnegative integers
+\begin{equation}\label{halfnorm}
+ a=k-d,\qquad e=3d-2k,\qquad
+ k=3a+e,\quad d=2a+e,\quad 2k+d=8a+3e .
+\end{equation}
+The two tests now require intersections of sizes at least $a$
+and $2a$ respectively. The parameter $e$ measures slack above
+the price $8/3$.
+
+\input{halffig}
+
+\begin{lem}[Halving]\label{halfblock}
+Write $x=|A\cap B|$ and $y=|C\cap D|$. In the notation
+of~\eqref{halfnorm}, every coloring of a block satisfies
+\begin{equation}\label{halfstep}
+                   x-a\le 2(y-a)+5e.
+\end{equation}
+For $a\le x,y\le2a$ this is sufficient. One may prescribe
+the actual lists on either pair and ask for the indicated
+overlap on the other pair, using the same symbols.
+\end{lem}
+\begin{proof}
+Put $T=C\triangle D$. The $2a$ or more members of $B\cap E$
+lie outside $C\cup D$. Thus
+\[
+ |B\cap T|=2|B\cap(C\cup D)|-|B\cap C|-|B\cap D|
+             \le 2(k-2a)-2a=2e .
+\]
+On the other hand $F$ meets each of $C,D$ in at least $2a$
+places. Consequently at least $4a-k=a-e$ members of $C\cap D$
+are in $F$, outside $A$. This gives
+\[
+ |A\cap T|\ge 2a-2(y-a+e).
+\]
+Now $x\le k-|A\cap T|+|B\cap T|$, proving~\eqref{halfstep}.
+
+For sufficiency fix $C,D$ and write $x=a+u$ and $y=a+v$.
+Put $b=\min(e,a-v)$ and $z=v+b$. Then $u\le 2v+5b$.
+Indeed if $b<e$, we have $v+b=a$ and $u\le a$.
+Choose $A,B$ with the following counts.
+\[
+\begin{array}{c|cccc}
+ & C\cap D & C\setminus D & D\setminus C & (C\cup D)^c\\
+\hline
+ \text{available} & a+v & 2a+e-v & 2a+e-v & 3a+e+v\\
+ A & z & a-z+e-b & a-z & a+b+z\\
+ B & a-b & b & e & 2a
+\end{array}
+\]
+Each entry fits and the two rows each sum to $k$. In a column
+of size $s$ with entries $i,j$ we can choose any integer
+overlap from $\max(0,i+j-s)$ to $\min(i,j)$. Since the columns
+are disjoint, their sum ranges over the entire integer interval
+between the sums of the endpoints. The lower sum is
+$\max(0,2b-e)\le a$. The upper sum is at least
+\[
+ \min(z,a-b)+2\min(a-z,b)+\min(a+b+z,2a).
+\]
+For $z\le a-b$ this expression is $a+3b+2z\ge a+u$.
+For $z\ge a-b$ it is $5a-b-2z\ge2a$. Thus we can choose
+overlap $a+u$.
+
+All four two-edge paths now extend. Take the $2a$ members
+of $B$ in the last column and fill to size $k$ in that column
+to form $E$. Each of $C\setminus A$ and $D\setminus A$ has
+at least $2a$ members. Their intersection has size $a-b$.
+Choose $2a$ members in each, using the entire intersection
+in both. Their union has size $3a+b\le k$. Fill to size $k$
+outside $A$ to form $F$. Lemma~\ref{halfjoin} completes the
+block. If $A,B$ were prescribed instead, permute the symbols
+to match them. Their four membership counts are determined
+by $x$, the fold, and the palette size.
+\end{proof}
+
+\subsection{The price of one more edge}
+
+Identify the output pair of each block with the input pair
+of the next. Write $A_i,B_i$ for the successive pairs,
+$0\le i\le t$, and $x_i=|A_i\cap B_i|$.
+Put $J(A_0,B_0)$ at the start. At the end add a vertex $Z$,
+put in $J(A_t,Z)$, and join $Z$ to $B_t$ by a path of
+length $\ell\ge4$. The switch is the edge $ZB_t$.
+
+\begin{proof}[Proof of Theorem~\ref{halves}]
+Since $2k\le3d$ is necessary, $\lfloor\ell/2\rfloor d\ge k$.
+The path imposes no further condition by the walk test. First
+take $d\le k$ and use~\eqref{halfnorm}. The initial join
+requires $x_0\ge2a$. With the switch open, take $x_i=2a$
+throughout and $Z=B_t$. Lemma~\ref{halfblock} realizes this
+choice. With the edge present $Z$ must avoid $B_t$ and use
+at least $2a$ members of $A_t$. This is possible exactly for
+$x_t\le k-2a=a+e$.
+
+Adding $5e$ on the left of~\eqref{halfstep} makes the shifted
+quantity double. Thus a coloring with the added edge requires
+\begin{equation}\label{halfneed}
+ a+5e\le x_0-a+5e\le2^t(x_t-a+5e)\le6\cdot2^t e .
+\end{equation}
+This argument applies to every sequence of intermediate
+overlaps. To attain the bound we use only the interval in
+Lemma~\ref{halfblock}. Set
+\[
+ u_t=\min(a,e),\qquad
+ u_i=\min(a,2u_{i+1}+5e)\quad (i=t-1,\ldots,0).
+\]
+If $a+5e\le6\cdot2^t e$, then $u_0=a$. Indeed the shifted
+quantities $u_i+5e$ double going backwards until they reach
+the cap $a+5e$. Set $x_i=a+u_i$ and apply the lemma in
+succession. This also works at $a=0,e=1$, giving an ordinary
+three-coloring. Hence all $d\ge k$ work as well.
+
+It follows that the two price tests, with $n=2k+d$, are exactly
+\[
+                 8k\le3n,\qquad Pk\le Qn ,
+\]
+respectively. In fact $Pk-Qn=a+5e-6\cdot2^t e$ in the range
+of~\eqref{halfnorm}, and $8/3<P/Q<3$. Taking ceilings gives
+the integral prices, and taking the infimum of $\chi_k/k$
+gives the fractional values. Since $3P-8Q=1$, the second
+fraction is reduced and the stated difference follows.
+
+We check the graph restrictions. The order is
+$2+4+20t+5+(\ell-1)=20t+10+\ell$, so we can prescribe $N$.
+The four two-edge paths form a cycle. Adding $E$ with its
+two neighbors, adding the join on $BE$, and adding $F$ and
+its connections preserve $2$-connectivity. For the last step
+one can first add a path from $A$ through $F$ to $C$, using
+one common neighbor of $F,C$, and then add the remaining paths.
+Here we use only that adding a path with distinct old ends
+and new interior preserves $2$-connectivity. Deleting an
+interior vertex leaves the two pieces attached at their ends.
+Each join is itself $2$-connected. Successive blocks share two
+vertices, and at the last pair the arrangement through $Z$
+also contains a path between the two old ends. This proves
+$2$-connectivity in both settings. Input degrees are three
+and four, output degrees are five each, and all other degrees
+in a block are at most five. The end arrangements keep the
+maximum at most nine.
+
+The drawings in Figure~\ref{halffig} permit iteration.
+Start with $J(A_0,B_0)$ drawn with the segment $A_0B_0$ free.
+At any free segment, place the block by an affine map taking
+$A,B$ to its ends and compressing the perpendicular coordinate.
+At compression to zero, every point other than the two ends
+projects to the interior of the free segment. Thus any vertex
+or edge of the old drawing and any vertex or edge of the new
+one with disjoint endpoints have disjoint projections there,
+where the old drawing stays fixed. Each such pair has positive
+separation by compactness. A sufficiently small positive thickness
+works for all pairs and preserves the embedding of the block.
+The segment $CD$ is available for the next insertion. Use the
+same argument for the last join and insert the long path beside
+$ZB_t$.
+
+Use a central bag $A,B,C,D$ for each block. Connect consecutive
+central bags and attach bags $B,C,D,E$ and $A,C,D,F$ to the
+corresponding central bag. For $J(U,V)$ attach a bag with
+$U,V$ and the two common neighbors at a bag containing $U,V$.
+The path between the neighbors and each two-edge path use bags
+of size three. At the end attach $A_t,B_t,Z$ and use the same
+rules, keeping one endpoint of the long path in every bag along
+it. This gives width at most three. Finally, both graphs admit
+fold four on eleven symbols and forbid fold two on five.
+At width two the first test requires $4\le3r$ for every odd
+closed walk of length $2r+1$. This implies $2\le r$, which
+suffices for the second test by Proposition~\ref{walktest}.
+Thus both widths are three.
+\end{proof}

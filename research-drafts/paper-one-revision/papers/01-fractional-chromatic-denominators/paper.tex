@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,xcolor,hyperref,fancyhdr,booktabs,array,tikz}
+\definecolor{ink}{HTML}{153F52}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Superexponential Denominators of Fractional Chromatic Numbers},pdfauthor={Nick Etz and Jason Gray}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\itshape Denominators of fractional chromatic numbers}\fancyhead[R]{\small Nick Etz and Jason Gray}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\emergencystretch}{2em}
+\newtheorem{mainthm}{Theorem}\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{innercustomthm}{Theorem}
+\newenvironment{customthm}[1]{\renewcommand\theinnercustomthm{#1}\innercustomthm}{\endinnercustomthm}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}\newtheorem{dfn}[thm]{Definition}
+\theoremstyle{remark}\newtheorem{rem}[thm]{Remark}
+\newcommand{\sd}{\mathrm{sd}}
+\newcommand{\cf}{\chi_f}
+\title{\vspace*{0.8em}\textbf{Superexponential Denominators of\\ Fractional Chromatic Numbers}}
+\author{Nick Etz\footnotemark[1] \and Jason Gray\thanks{Assisted by OpenAI Astra and Anthropic Claude.}}
+\date{}
+\newcommand{\tocgroup}[1]{\par\addvspace{2pt}\noindent
+  \textcolor{ink}{\textbf{#1}}\par\nobreak\vspace{2pt}}
+\newcommand{\contentsgroup}[1]{\addtocontents{toc}{\protect\tocgroup{#1}}}
+\begin{document}\maketitle\vspace{.1em}
+
+\begin{abstract}\normalsize
+Let $\sd(N)$ be the largest reduced denominator of the fractional
+chromatic number of an $N$-vertex graph. We prove
+$\log\sd(N)=\Theta(N\log N)$, matching the order of the upper
+bound of Chv\'atal, Garey, and Johnson. Even on $2$-connected
+planar graphs of maximum degree three and any prescribed minimum
+girth, a single edge can produce this order of growth while
+raising the value by only $\exp(-\Theta(N\log N))$.
+Bounded degree and logarithmic girth also permit the full
+exponent. For any $j,q\ge1$, inserting all $j$ edges of a
+matching can change just the minimum palette size at fold $q$,
+with no change at any fold for any proper subset. This costs
+$\Theta(j+1+\log q/\log(2+\log q))$ vertices.
+The largest denominator jumps
+from linear at treewidth two to exponential at treewidth three.
+
+At fractional chromatic number $8/3$ we classify the entire
+table of possible overlap counts $z$ on two marked vertices at
+fold $3m$ from $8m$ colors. Its pairs $(m,z)$ form a nonzero
+finitely generated additive submonoid of the integer cone
+$0\le z\le3m$. Every such monoid occurs on a $2$-connected
+planar graph of treewidth three. At bounded width the worst
+cost for at most $r$ generators of scale at most $M$ is
+$\Theta(r(1+\log(M^2/r)))$ vertices for $1\le r\le M^2$.
+For the set of tight scales alone the corresponding cost is
+$\Theta(r(1+\log(M/r)))$ for $1\le r\le M$.
+
+Forcing a reduced overlap $u/v\in[0,1]$ in every optimum
+costs $\Theta(1+\log v/\log(2+\log v))$ vertices. A single
+graph can realize a rational polytope in the unit cube and the
+lattice points of all its dilations.
+
+We characterize joint color counts at rational bases above two
+and give finite tests for extension at all folds. For connected
+graphs of cycle rank at most $r$ with reduced $\cf=p/q>2$,
+the maximum of $\log(p-2q)$ has order $r\log r$. For connected
+apex graphs of girth at least $g$, the maximum of $\log(q/g)$
+has order $(N/g)\log(N/g)$ as $N/g$ grows.
+\end{abstract}\bigskip
+\noindent\textbf{Keywords:} fractional chromatic number, denominator, planar graphs, treewidth, optimal face, polytope representation, lattice points, formal verification.\\
+\textbf{MSC 2020:} 05C15, 05C72, 90C05, 52B20, 03B48, 68V15.
+\clearpage
+{\small\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\l@section}{\@dottedtocline{1}{0em}{1.9em}}
+\tableofcontents
+\makeatother}
+\clearpage
+\input{graph_faces}
+\begin{thebibliography}{99}\footnotesize\raggedright
+\bibitem{ATV} N. Alon, Zs. Tuza, and M. Voigt, \emph{Choosability and fractional chromatic numbers}, Discrete Math. 165/166 (1997), 31--38.
+\bibitem{BFN} L. Beaudou, F. Foucaud, and R. Naserasr, \emph{Homomorphism bounds and edge-colourings of $K_4$-minor-free graphs}, J. Combin. Theory Ser. B 124 (2017), 128--164. \href{https://doi.org/10.1016/j.jctb.2017.01.001}{doi:10.1016/j.jctb.2017.01.001}.
+\bibitem{BR} M. Beck and S. Robins, \emph{Computing the Continuous Discretely: Integer-Point Enumeration in Polyhedra}, 2nd ed., Undergrad. Texts Math., Springer, 2015.
+\bibitem{Bodlaender} H. L. Bodlaender, \emph{A partial $k$-arboretum of graphs with bounded treewidth}, Theoret. Comput. Sci. 209 (1998), 1--45.
+\bibitem{Bonamy} M. Bonamy, K. Hylasov\'a, T. Kaiser, and J.-S. Sereni, \emph{Lower bound on the maximum denominator of fractional chromatic numbers}, Electron. J. Combin. 33 (2026), P2.38. \href{https://doi.org/10.37236/14524}{doi:10.37236/14524}.
+\bibitem{Brooks} R. L. Brooks, \emph{On colouring the nodes of a network}, Proc. Cambridge Philos. Soc. 37 (1941), 194--197.
+\bibitem{CGJ} V. Chv\'atal, M. R. Garey, and D. S. Johnson, \emph{Two results concerning multicoloring}, Ann. Discrete Math. 2 (1978), 151--154.
+\bibitem{CHHH} D. A. Cox, C. Haase, T. Hibi, and A. Higashitani, \emph{Integer decomposition property of dilated polytopes}, Electron. J. Combin. 21(4) (2014), P4.28.
+\bibitem{Transport} J. A. De Loera and S. Onn, \emph{All linear and integer programs are slim 3-way transportation programs}, SIAM J. Optim. 17 (2006), 806--821.
+\bibitem{Lean} L. de Moura and S. Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
+\bibitem{Dickson} L. E. Dickson, \emph{Finiteness of the odd perfect and primitive abundant numbers with $n$ distinct prime factors}, Amer. J. Math. 35 (1913), 413--422.
+\bibitem{EKR} P. Erd\H{o}s, C. Ko, and R. Rado, \emph{Intersection theorems for systems of finite sets}, Quart. J. Math. Oxford Ser. (2) 12 (1961), 313--320. \href{https://doi.org/10.1093/qmath/12.1.313}{doi:10.1093/qmath/12.1.313}.
+\bibitem{Ehrhart} E. Ehrhart, \emph{Sur les poly\`edres rationnels homoth\'etiques \`a $n$ dimensions}, C. R. Acad. Sci. Paris 254 (1962), 616--618.
+\bibitem{Denom} D. C. Fisher, \emph{Fractional colorings with large denominators}, J. Graph Theory 20 (1995), 403--409. \href{https://doi.org/10.1002/jgt.3190200403}{doi:10.1002/jgt.3190200403}.
+\bibitem{Galvin} F. Galvin, \emph{The list chromatic index of a bipartite multigraph}, J. Combin. Theory Ser. B 63 (1995), 153--158. \href{https://doi.org/10.1006/jctb.1995.1011}{doi:10.1006/jctb.1995.1011}.
+\bibitem{GJS} M. R. Garey, D. S. Johnson, and L. Stockmeyer, \emph{Some simplified NP-complete graph problems}, Theoret. Comput. Sci. 1 (1976), 237--267.
+\bibitem{GKP} G. Georgakopoulos, D. Kavvadias, and C. H. Papadimitriou, \emph{Probabilistic satisfiability}, J. Complexity 4 (1988), 1--11. \href{https://doi.org/10.1016/0885-064X(88)90006-4}{doi:10.1016/0885-064X(88)90006-4}.
+\bibitem{GX} W. Goddard and H. Xu, \emph{Fractional, circular, and defective coloring of series-parallel graphs}, J. Graph Theory 81 (2016), 146--153. \href{https://doi.org/10.1002/jgt.21868}{doi:10.1002/jgt.21868}.
+\bibitem{GLS} M. Gr\"otschel, L. Lov\'asz, and A. Schrijver, \emph{Geometric Algorithms and Combinatorial Optimization}, Algorithms and Combinatorics 2, Springer, 1988.
+\bibitem{Grotzsch} H. Gr\"otzsch, \emph{Ein Dreifarbensatz f\"ur dreikreisfreie Netze auf der Kugel}, Wiss. Z. Martin-Luther-Univ. Halle-Wittenberg Math.-Nat. Reihe 8 (1959), 109--120.
+\bibitem{Hailperin} T. Hailperin, \emph{Boole's Logic and Probability}, Stud. Logic Found. Math. 85, North-Holland, 1976.
+\bibitem{HM} A. J. W. Hilton and E. C. Milner, \emph{Some intersection theorems for systems of finite sets}, Quart. J. Math. Oxford Ser. (2) 18 (1967), 369--384. \href{https://doi.org/10.1093/qmath/18.1.369}{doi:10.1093/qmath/18.1.369}.
+\bibitem{KLP} A. D. King, L. Lu, and X. Peng, \emph{A fractional analogue of Brooks' theorem}, SIAM J. Discrete Math. 26 (2012), 452--471.
+\bibitem{LPU} M. Larsen, J. Propp, and D. Ullman, \emph{The fractional chromatic number of Mycielski's graphs}, J. Graph Theory 19 (1995), 411--416.
+\bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, 2020, 367--381.
+\bibitem{MS} E. Miller and B. Sturmfels, \emph{Combinatorial Commutative Algebra}, Grad. Texts in Math. 227, Springer, 2005.
+\bibitem{Mnev} N. E. Mn\"ev, \emph{The universality theorems on the classification problem of configuration varieties and convex polytopes varieties}, in: Topology and Geometry -- Rohlin Seminar, Lecture Notes in Math. 1346, Springer, 1988, 527--544.
+\bibitem{Nilsson} N. J. Nilsson, \emph{Probabilistic logic}, Artificial Intelligence 28 (1986), 71--87.
+\bibitem{Pitowsky} I. Pitowsky, \emph{Correlation polytopes: their geometry and complexity}, Math. Programming 50 (1991), 395--414. \href{https://doi.org/10.1007/BF01594946}{doi:10.1007/BF01594946}.
+\bibitem{Samal} R. \v{S}\'amal, \emph{Cubical coloring --- fractional covering by cuts and semidefinite programming}, Discrete Math. Theor. Comput. Sci. 17(2) (2015). \href{https://doi.org/10.46298/dmtcs.2134}{doi:10.46298/dmtcs.2134}.
+\bibitem{Schaefer} T. J. Schaefer, \emph{The complexity of satisfiability problems}, Proc. 10th Annual ACM Symposium on Theory of Computing, 1978. \href{https://doi.org/10.1145/800133.804350}{doi:10.1145/800133.804350}.
+\bibitem{SU} E. R. Scheinerman and D. H. Ullman, \emph{Fractional Graph Theory: A Rational Approach to the Theory of Graphs}, Wiley, 1997. Reprinted by Dover, 2011.
+\bibitem{Schrijver} A. Schrijver, \emph{Theory of Linear and Integer Programming}, Wiley, 1986.
+\bibitem{Sullivant} S. Sullivant, \emph{Normal binary graph models}, Ann. Inst. Statist. Math. 62 (2010), 717--726. \href{https://doi.org/10.1007/s10463-010-0296-3}{doi:10.1007/s10463-010-0296-3}.
+\bibitem{XZ} X. Xu and X. Zhu, \emph{Bounds on the maximum denominator of fractional chromatic numbers}, \href{https://arxiv.org/abs/2610.41771}{arXiv:2610.41771v2} (2026).
+\bibitem{Yannakakis} M. Yannakakis, \emph{Expressing combinatorial optimization problems by linear programs}, J. Comput. System Sci. 43 (1991), 441--466.
+\bibitem{ZhangPrim} H. Zhang, \emph{Primitivity and independent sets in direct products of vertex-transitive graphs}, \href{https://arxiv.org/abs/1007.0655}{arXiv:1007.0655} (2010).
+\bibitem{Zhang} H. Zhang, \emph{Independent sets in direct products of vertex-transitive graphs}, J. Combin. Theory Ser. B 102 (2012), 832--838. \href{https://doi.org/10.1016/j.jctb.2011.12.005}{doi:10.1016/j.jctb.2011.12.005}.
+\end{thebibliography}
+\end{document}

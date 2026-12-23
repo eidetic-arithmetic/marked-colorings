@@ -64,3 +64,7 @@ latexmk -pdf -halt-on-error -jobname=Superexponential-Denominators-of-Fractional
 Assisted by OpenAI Astra and Anthropic Claude.
 
 The Lean formalization, code, and certificate data use the [MIT License](LICENSE). The manuscript, LaTeX sources, and figures use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Research draft — logarithmic girth and treewidth-three threshold
+
+[Read the expanded Paper I research draft](research-drafts/paper-one-revision/README.md). The December 23 draft contains Theorems U and AE–AF, with related work through AN. Its new full-edition Lean replay is not yet recorded; the older public release and formal library above are unchanged.

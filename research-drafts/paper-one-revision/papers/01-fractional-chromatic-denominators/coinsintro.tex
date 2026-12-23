@@ -1,0 +1,55 @@
+\subsection{The cost of many generators}
+
+There are two quite different ways for a prescription to
+be expensive. One answer may have to change at an enormous
+scale. Or there can be many independent answers even within
+a short range of scales.
+
+\begin{customthm}{AA}[The joint cost of tight folds]\label{sharedfolds}
+Fix $w\ge3$ and $1\le r\le M$. Among nonzero monoids $S$ generated
+by at most $r$ positive integers at most $M$, the worst
+minimum order for realizing tight folds $3S$ at width at most
+$w$ is
+\[
+                      \Theta_w\bigl(r(1+\log(M/r))\bigr).
+\]
+The lower bound allows any price. The upper bound holds at
+$8/3$ with the graph and coverage properties of
+Theorem~\ref{balance} and complete freedom at both marks.
+
+More precisely, given $r$ generators at most $r2^d$ and any
+compatible interval $J=[a/(3q),b/(3q)]$ as in
+Theorem~\ref{monoids}, its full extension rule holds at every
+order at least
+\[
+        63+175\bigl(67+180\lceil\log_2 q\rceil+1255r(d+2)\bigr).
+\]
+For $L\ge r2^d$, if $(2w+4)N+1<rd$, some $r$-element
+subset $T$ of $(L,2L]$ cannot even be the set of scales
+$m$ in this interval for which $3m$ is tight on a graph of
+width at most $w$ and order at most $N$.
+\end{customthm}
+
+A binary tree shares work among generators having the same
+low digits. For this we have to represent the number of
+summands along with their sum. The next result shows why
+prescribing the individual counts can cost much more.
+
+\begin{customthm}{AB}[Independent integer answers]\label{rectangle}
+Let $L$ be a positive integer. In the rectangle
+\[
+             L<m\le2L,\qquad 1\le z\le3L
+\]
+choose independently for each of the $3L^2$ integer pairs
+whether two given $3m$-lists with overlap $z$ should extend
+on $8m$ symbols. All choices occur at price $8/3$ under
+the restrictions of Theorem~\ref{balance}, with
+$\mathcal I(G;X,Y)=[0,1]$. All answers outside the rectangle
+can be held fixed. The positive tight folds are exactly $3m$
+with $m>L$.
+
+Among these patterns at most $2^{(2w+6)N+1}$ can be matched
+on the rectangle by graphs of width at most $w$ and order
+at most $N$, even without any requirements elsewhere.
+In particular some pattern requires $\Omega_w(L^2)$ vertices.
+\end{customthm}

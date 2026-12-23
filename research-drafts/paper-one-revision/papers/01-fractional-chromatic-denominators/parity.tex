@@ -1,0 +1,149 @@
+\section{A missing parity class on a matching}\label{paritysec}
+
+\subsection{Two monoids on one pair}
+
+\begin{proof}[Proof of Theorem~\ref{parity}]
+We first make a single pair $x,y$ whose zero count distinguishes
+the two sets of folds. On $3s$ symbols require the table
+\begin{equation}\label{paritytable}
+             0\le z\le s,\qquad s\in S,\qquad
+                         z=0\ \Longrightarrow\ s\in T .
+\end{equation}
+This table is closed under addition. Fix $d>0$ in $T$.
+The element $d$ and the least element of $T$ in each occupied
+nonzero residue class modulo $d$ generate $T$. Use a full
+interval at each of these degrees. Also, for each occupied
+nonzero residue class of $S$ take its least representative
+$r$ in $S$ and give it the interval $[1,r]$. There are at
+most $2d-1$ intervals in total.
+
+At $s\in T$ the full intervals give all counts. Every other
+$s\in S$ is $r+td$ for one of the positive representatives.
+The sum $[1,r]+[0,td]$ gives all positive counts. This proves
+that the intervals generate~\eqref{paritytable}, even when
+$S\setminus T$ is infinite. Apply Theorem~\ref{tray} with
+one pair and $L=d$. With a spare symbol all counts are possible
+forever. For $s>d$ remove a tight block of degree $d$ carrying
+$\min(z,d)$ of the desired count, then use induction for
+the rest. At both budgets we may name the sets at $x,y$
+arbitrarily once their count is possible, by permuting symbols.
+
+\smallskip\noindent\emph{Turning the pair into a matching.}
+Connect $x$ to $y$ by a path on $2j+2$ vertices, and join
+a new common neighbor to the whole path. The even-numbered
+edges of the path, counting from one, will be optional.
+For now leave them all out. At $3s$ names let $R$ be the
+$2s$ names outside the common neighbor's list. Each of the
+$j+1$ fixed edges partitions $R$, so the lists in path order are
+\[
+     A_0,\bar A_0,\ A_1,\bar A_1,\ \ldots,\ A_j,\bar A_j,
+        \qquad \bar A_i=R\setminus A_i .
+\]
+The $i$th optional count is $z_i=|A_i\setminus A_{i-1}|$.
+The scalar count on $x,y$ is $|A_0\setminus A_j|$.
+
+\input{parityfig}
+
+When all $z_i$ are zero or $s$, each step keeps the set or
+takes its complement. An even number of complements gives
+zero scalar count. An odd number gives $s$. By~\eqref{paritytable}
+this proves the necessary exclusion in the statement.
+
+For sufficiency, partition $R$ into $s$ pairs and choose one
+name from each pair to form $A_0$. At step $i$ reverse the
+choice in any $z_i$ pairs. If some $0<z_i<s$, we can include
+or exclude the first pair at that step, with all other steps
+fixed. Choose the version reversing that pair an odd number
+of times in total. Then $A_j\ne A_0$, so the scalar count is
+positive. At a binary corner the same construction works whenever
+the corner is allowed. Use~\eqref{paritytable} to extend the
+resulting lists at $x,y$ over the old graph. For a palette
+of size $3s+1$ keep one name off the whole path and its common
+neighbor. Every scalar count is now possible and the same
+construction works without a parity constraint.
+
+Inserting edges imposes just the corresponding zeros.
+At $s\in S\setminus T$, if one coordinate remains unspecified,
+fill it arbitrarily in the presence of an interior count,
+or use zero or $s$ to give odd parity. This proves the projection
+and price assertions. In particular, if only one pair remains
+open, its possible counts on that slice are exactly $1,\ldots,s$.
+The named tests follow by permuting symbols.
+
+\smallskip\noindent\emph{Preserving girth.}
+Let $n=\lfloor N/1000\rfloor$, use order $n$ for the scalar
+graph, and suppose $n\ge\max(2,j)$. Write
+$g=\lfloor\log_{1000\cdot90902^4} N\rfloor$.
+Then $(90902^4)^g\le n$ and $181792^g\le n$.
+The scalar graph has girth at least $g$.
+Apply Theorem~\ref{canopy} at three to the enlarged graph
+with all optional edges present. Replace just $x,y$ and the
+common neighbor. Deleting these three vertices leaves an
+induced subgraph of the scalar graph and a separate path.
+Every remaining vertex has degree at most $90\,906$ before
+deletion. Thus $D=181\,791$ suffices. The enlarged graph
+has order $m=n+2j+1$, so the new order is bounded by
+\[
+                 m+72(3n+3m)=217m+216n\le N .
+\]
+Attach a pendant path for the remainder.
+
+The optional edges still form a matching. Their endpoints
+lie outside the three replaced blocks. At $3s$ symbols
+synchronization preserves the table in both directions.
+At larger budgets the extensions preserve the lists at
+all the ports by using the same list throughout each
+port class. This proves the vector law. Every setting stays
+connected and has fractional value at least three. The
+shared fold $d$ attains three.
+
+\smallskip\noindent\emph{Which folds can be lost?}
+Let $E=\mathcal T(H)\setminus\mathcal T(K)$. Each set of
+tight folds is an additive monoid containing a positive element.
+Both operations follow by uniting palettes and clearing a
+rational optimum, respectively. Hence $\langle E\rangle$
+is contained in $\mathcal T(H)$ and its complement of $E$
+is its intersection with $\mathcal T(K)$. If $s\in E$ and
+$t>0$ is tight in $K$, the positive fold $st$ belongs to
+this intersection. Conversely take $S=\langle E\rangle$
+and $T=S\setminus E$ under the stated conditions, or take
+$S=T=\mathbb N_0$ when $E$ is empty. For finite nonempty
+$E$ with $0\notin E$, large multiples of a member of $E$
+give the required positive elements.
+\end{proof}
+
+\subsection{Five intervals for one exception}
+
+\begin{proof}[Proof of Theorem~\ref{parityone}]
+For $0<d\le q+1$ with $d\nmid q$ take
+\[
+     S=\langle d,q\rangle,\qquad
+     T=\langle d,d+q,2q,3q\rangle .
+\]
+Indeed $q\notin T$. In a representation $ad+bq$,
+the case $b=0$ belongs to $T$, as does $b=1$ with $a>0$.
+Every $b\ge2$ is a sum of twos and threes. Thus
+$S\setminus T=\{q\}$. We may always take $d=q+1$.
+If $d<q$ both monoids have first positive element $d$.
+Conversely a common first fold cannot exceed the lost fold
+and cannot divide it, since all multiples stay tight.
+
+Use full intervals at the four displayed generators of $T$
+and $[1,q]$ at $q$. These generate~\eqref{paritytable}
+with $M=3q$. The monotonicity of $D$ and
+$D(a+b)\le D(a)+D(b)$ give
+\[
+              C(5,1,3q,d)\le 13\cdot10^{12}D(q).
+\]
+For the sum inequality, increase $a+b$ to $a+b+ab$ and
+split $\log((1+a)(1+b))$ in the numerator. The common
+denominator is at least each separate denominator.
+Hence $n=\lfloor N/1000\rfloor$ suffices for the construction
+and for the matching in the proof of Theorem~\ref{parity}.
+
+Conversely $N\ge2j$. The first failure of the comparison
+between the graph with all edges inserted and the original
+graph occurs at $q$. By Proposition~\ref{solobound} and the
+inversion at the end of Section~\ref{dialssec}, $D(q)\le16N$.
+This gives the joint lower bound.
+\end{proof}

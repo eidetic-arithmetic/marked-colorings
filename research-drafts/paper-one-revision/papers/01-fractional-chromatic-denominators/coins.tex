@@ -1,0 +1,258 @@
+\section{Sharing the binary digits of tight folds}\label{coinssec}
+
+We prove Theorems~\ref{sharedfolds} and~\ref{rectangle}.
+Consider $p$ written as $2u+b$ with $b\in\{0,1\}$. In a
+sum of such integers with fixed $b$, the low digits
+contribute $b$ times the number of summands. Thus we want
+an operation on two quantities
+\[
+                    (t,x)\longmapsto (2t+bx,x).
+\]
+The difficulty is to do this once for a whole set of
+possible sums, using only one copy of the old graph.
+
+\subsection{Counting the summands}
+
+Use the notation of Section~\ref{routesec}. In a triangle
+$X,A,B$ write
+\[
+       l=d(X,A),\qquad r=d(X,B),\qquad t=d(A,B).
+\]
+For an additive submonoid $S$ of the cone $0\le x\le t$,
+test the condition
+\[
+                 l=r+x,\qquad (t,x)\in S.                 \tag{S}
+\]
+The test must force (S) and must extend all triples satisfying
+it in the following range
+\[
+     m\le r,\qquad 2l\le3m,\qquad t\le m,\qquad
+                     X\cap A\subseteq X\cap B.            \tag{R}
+\]
+Here $x$ measures the increase of overlap with $X$ on passing
+from $A$ to $B$.
+
+\begin{lem}[Splitting an exchange]\label{coinsplit}
+The zero monoid costs one operation, and the monoid generated
+by $(1,1)$ costs $148$. Two tests of costs $n,i$ give a test
+of the sum of their monoids at cost $n+i+149$. A test of
+cost $n$ gives a test of the image under $(t,x)\mapsto(2t,x)$
+at cost $n+152$.
+\end{lem}
+\begin{proof}
+For zero require $A=B$. For $(1,1)$ use the geodesic $X,B,A$
+of Lemma~\ref{widepath}.
+
+For the sum insert $C$ on a geodesic $A,C,B$ and use the two
+tests in $X,A,C$ and $X,C,B$. Both coordinates add.
+Conversely write $(t,x)=(i,u)+(j,v)$ with $0\le u\le i$
+and $0\le v\le j$. Remove any $i$ members of $A\setminus B$,
+all outside $X$. Insert $u$ members of $B\setminus A$ in $X$
+and $i-u$ outside $X$. These parts have sizes $x$ and
+$t-x$, respectively. The resulting $C$ satisfies both
+range conditions since $d(X,C)$ lies between $r$ and $l$.
+
+For doubling impose
+\[
+           d(A,B)=2d(A,C),\qquad d(X,C)=d(X,B),
+\]
+and apply the old test to $X,A,C$. Use the multiplication
+step in Lemma~\ref{widemultiple} taking $1$ to $2$, of cost
+$34+83$, and the smaller equality test of
+Lemma~\ref{wideequal}. To extend a triple at $(2i,x)$ use
+the preceding split with $(i,x)$ and $(i,0)$. This uses
+$x\le i$. Both length tests are within their stated ranges.
+\end{proof}
+
+\begin{lem}[Adding the number of summands]\label{coinshear}
+A test of cost $n$ gives a test of the image under
+$(t,x)\mapsto(t+x,x)$ at cost $n+504$. In particular the
+two low digits cost at most $152$ and $656$ additional
+operations, respectively.
+\end{lem}
+\begin{proof}
+First make an equilateral triangle test extending every
+triple at a common distance $u$ with $2u\le3m$.
+For a triple $P,Q,R$ insert $H$. In $P,Q,H$ use the
+copy of a length in Lemma~\ref{widemultiple}, extending
+from $P,Q$ at distance $u$. Its four lists need
+$3m+3u\le8m$ symbols and each interior test still has
+distance at most $2m$. On the other two faces compare the
+lengths from $P$ to $H,R$ and from $Q$ to $H,R$. The
+total cost is $3\cdot34+1=103$.
+
+In $X,A,B$ insert $D$ and require $X,B,D$ equilateral
+and $A,B,D$ geodesic in the indicated order. In $X,A,D$
+insert $E$ and require $X,A,E$ equilateral and $A,E,D$
+geodesic. Use the old test in $X,E,D$. We have
+\[
+        d(X,E)=l,\quad d(X,D)=r,\quad
+        d(E,D)=t+r-l=t-x.
+\]
+The added cost is $2(103+148+1)=504$.
+
+For extension, $x\le t-x$ since $(t-x,x)$ is in the old
+monoid. Put $I=X\cap A$, $J=(A\cap B)\setminus X$.
+Their sizes are $3m-l$ and $l-t$. Starting from $B$,
+remove all of $J$ and $t-x$ members of $I$. Add $t-x$
+from $X\setminus B$ and $l-t$ names outside all three
+lists. This is possible since $t\le m\le r$, $2l\le3m$,
+and there are at least $5m-r-t$ names outside the union.
+The resulting $D$ is at distance $r$ from both $B$ and $X$.
+The removed names belonged to $A\cap B$ and all the new
+ones avoid $A$, giving the first geodesic.
+
+Now $D\setminus A$ has $t$ members in $X$ and $r$ outside,
+and $A\setminus D$ has $l$ outside. From $D$ remove
+$x$ and $t-2x$ from the two parts of $D\setminus A$, and
+insert $t-x$ from the exterior part of $A\setminus D$.
+This gives $E$ on the second geodesic, with
+$d(A,E)=d(X,E)=l$ and $X\cap E\subseteq X\cap D$.
+Thus the old test extends. Combining with doubling proves
+the cost for the odd digit.
+\end{proof}
+
+\subsection{The binary tree}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{sharedfolds}]
+For a finite set $T$ of positive generators let
+\[
+           S(T)=\left\{\left(\sum_{p\in T}ph_p,\sum_{p\in T}h_p\right)
+                    : h_p\in\mathbb N\right\}.
+\]
+Write $r=|T|$ from here on. Remove $1$ if present and split
+the rest by their low digit $b$ (Figure~\ref{figcoins}). In branch $b$ take the set
+$T_b$ of positive quotients $(p-b)/2$. Thus $S(T)$ is the
+sum of the two images of $S(T_b)$ by the digit operations,
+together with the monoid generated by $(1,1)$ if $1\in T$.
+Indeed this holds on generators, and each of the three
+contributions can be taken any number of times.
+
+Suppose all generators are less than $2^h$. Each nonempty
+node costs at most
+\[
+                148+152+656+2\cdot149=1254
+\]
+in addition to the two children. An empty node costs one.
+At depth $j$ there are at most $\min(2^j,r)$ nonempty
+nodes, and there are none at depth $h$. The number of empty
+leaves is one more than the number of nonempty nodes. Thus
+the total cost is at most
+\[
+        1+1255 B(h,r),\qquad
+        B(h,r)=\sum_{0\le j<h}\min(2^j,r).
+\]
+For $r>0$ put $i=\lfloor\log_2 r\rfloor$. The terms before
+$i$ sum to at most $2^i-1$ and the rest contribute at most
+$r\max(0,h-i)$. If the generators are at most $r2^d$, take
+$h=i+1+d$ to get $B(h,r)+1\le r(d+2)$.
+
+We must still test membership of $m$ in the projection of
+$S(T)$ to the first coordinate. If $1\in T$ there is nothing
+to test. Otherwise $2x\le t$ on $S(T)$. Use any exterior
+corner as $X$, insert $A,B$, and impose $[A,B]=2m$ with
+two comparisons. This sets $t=m$. Conversely, given
+$(m,x)\in S(T)$, choose $B$ with $[X,B]=2m$. Obtain $A$
+from $B$ by removing $x$ elements of $X$ and $m-x$ others,
+and inserting $m$ symbols outside $X\cup B$. This satisfies
+(R) since $l=m+x$ and $2x\le m$. The four added operations
+leave all exterior lists free. Installing the visible
+interval as in Theorem~\ref{monoids} gives the stated order.
+For $r$ an upper bound on the number of generators, apply
+the estimate with the actual number $s\le r$ and
+$d=\lceil\log_2(M/s)\rceil$. The inequality
+$s\log(r/s)\le r$ for natural logarithms gives the desired
+uniform bound.
+\end{proof}
+
+\input{coinsfig}
+
+\subsection{Counting all observations at bounded width}
+
+The following estimate counts graphs up to isomorphism. Its
+dependence on the number of marks will let us count patterns
+in an intersection table.
+
+\begin{lem}[One slot per introduction]\label{shapecount}
+The number of isomorphism classes of $n$-vertex graphs of
+treewidth at most $w$, with $k$ ordered marks, is at most
+\[
+               \binom{2n+1}{n}\bigl((w+1)2^{w+1}\bigr)^n n^k .
+\]
+Over all orders at most $N$ their number is at most
+$2^{(2w+4+k)N+1}$.
+\end{lem}
+\begin{proof}
+Take an elimination tree with one new vertex per bag.
+The earlier members of a bag occur in the parent bag and
+include all earlier neighbors of its new vertex. The root
+bag is a singleton. Order siblings by introduction time.
+
+At the root fill $w+1$ slots with the root. At each other
+vertex copy the parent's slots. Reserve one slot for each
+earlier bag member. These vertices are present by induction,
+and at most $w$ slots have been reserved. Overwrite one
+other slot with the new vertex. Record the index used and
+a mask of all slots whose occupants are adjacent to the
+new vertex. This reconstructs every edge. Duplicates and
+extra occupants do no harm, since every recorded edge is
+present. The number of choices per vertex is at most
+$(w+1)2^{w+1}$.
+
+Use all $n!$ labelings of this ordered tree. Encode the
+shape by injecting the labels into $2n+1$ places. There is
+a root place, a first child place at each label, and a next
+sibling place at each label. These data determine the tree.
+In particular, following a previous sibling preserves the
+parent and decreases the introduction time. Each relabeling
+that fixes the data is the identity by induction from the
+root. Thus the $n!$ labeled descriptions are distinct.
+Two isomorphism classes use disjoint descriptions since the
+tree, slot data, and $k$ labels of the marks recover the
+marked graph. The number of injections is
+$n!\binom{2n+1}{n}$. Cancel the factorial. The empty graph
+also satisfies the bound.
+
+Finally $w+1\le2^w$, $n\le2^n$, and the binomial coefficient
+is at most $2^{2n+1}$. Bounding the sum through $N$ by
+$N+1\le2^N$ times the largest of these estimates gives the
+second assertion.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{sharedfolds}]
+For any $T\subseteq (L,2L]\cap\mathbb N$, the monoid it
+generates meets this interval exactly in $T$. Choose one
+element in each of $r$ disjoint blocks of length $2^d$ in
+the interval. There are $2^{rd}$ distinct patterns.
+Lemma~\ref{shapecount} with $k=0$ gives the finite claim,
+since the answers to tightness are invariant under graph
+isomorphism, at any price.
+
+For $M\ge4$ use $s=\min(r,\lfloor M/4\rfloor)$ blocks,
+$d=\lfloor\log_2(M/(2s))\rfloor\ge1$, and $L=s2^d$.
+Then $2L\le M$ and $sd$ is of order
+$r(1+\log(M/r))$. Indeed $s$ is at least a constant times
+$r$ and $d$ is comparable with $1+\log(M/s)$. The remaining
+bounded cases use the positive cost of realizing a monoid whose first positive tight
+fold is three.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rectangle}]
+Include $(0,0)$. At $m>L$ include $0$ and $3m$ as counts.
+At $m>2L$ include every count from $0$ to $3m$.
+Add just the selected points of the rectangle. This set is
+closed under addition, since two positive scales sum to more
+than $2L$. It is generated through scale $3L+1$. Indeed at
+$m>3L+1$ subtract $(L+1,3(L+1))$ if $z\ge3(L+1)$ and
+$(L+1,0)$ otherwise. The result is in the cone at a scale
+greater than $2L$. Now apply Theorem~\ref{pairtable}.
+Both extreme slopes occur, giving $[0,1]$.
+
+Apply Lemma~\ref{shapecount} with $k=2$. The number of
+possible patterns is $2^{3L^2}$, proving the last assertion.
+Even if one asks for exactly $r$ marked points in the
+rectangle, one has at least $2^{rd}$ choices as soon as
+$r2^d\le3L^2$, by the block argument. The monoid generated
+by those $r$ points alone has the same answers on the
+rectangle.
+\end{proof}

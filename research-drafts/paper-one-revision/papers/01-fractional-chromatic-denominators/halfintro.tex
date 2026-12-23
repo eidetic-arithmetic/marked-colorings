@@ -1,0 +1,39 @@
+\subsection{The first exponential width}
+
+At treewidth two, the shortest odd cycle determines the whole
+sequence of minimum prices. If it has length $2r+1$, then
+$\chi_k=2k+\lceil k/r\rceil$ at every fold $k$, by~\eqref{oddprice}
+in Section~\ref{twosec}. So the reduced denominator is $r\le(N-1)/2$.
+One more vertex in a bag changes the order of growth.
+
+\begin{mainthm}[Treewidth three]\label{halves}
+For integers $t\ge1$ and $N\ge20t+14$, put
+\[
+        P=48\cdot2^t-37,\qquad Q=18\cdot2^t-14 .
+\]
+There is a graph $G$ on $N$ vertices with a nonedge $xy$ such
+that $G$ and $G+xy$ are $2$-connected and planar, both of
+treewidth exactly three and maximum degree at most nine. At
+every positive fold $k$,
+\[
+  \chi_k(G)=\left\lceil\frac{8k}{3}\right\rceil,\qquad
+  \chi_k(G+xy)=\left\lceil\frac{Pk}{Q}\right\rceil .
+\]
+The fractional values are $8/3$ and $P/Q$ in lowest terms.
+Their difference is $1/(3Q)$.
+\end{mainthm}
+
+Take $t=\lfloor(N-14)/20\rfloor$ for $N\ge34$.
+Then $Q\ge2^{\lfloor N/20\rfloor}$. With
+Proposition~\ref{treewidth}, this gives $\exp(\Theta(N))$
+for the largest denominator and $\exp(-\Theta(N))$ for the
+smallest positive increase in every fixed treewidth bound
+at least three. Both orders hold with planarity, $2$-connectivity,
+and the degree bound above imposed throughout.
+
+The construction transmits the overlap of two lists minus a
+fixed offset. At price $8/3$ each block
+forces the next integer to be at least half the preceding one.
+Extra palette space changes both the halving rule and the
+upper bound imposed by the last edge. A four-column table
+gives the exact dependence.

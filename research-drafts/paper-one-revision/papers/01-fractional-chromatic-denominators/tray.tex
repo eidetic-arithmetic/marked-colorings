@@ -1,0 +1,204 @@
+\section{Several marked pairs at logarithmic girth}\label{traysec}
+
+\subsection{Using the same bits at different addresses}
+
+\begin{proof}[Proof of Theorem~\ref{tray}]
+Let $r=h^2$ be the least power of four at least $24D(M)$.
+First work on just one coordinate $[u,w]$ of one box of
+degree $v$. Use Lemma~\ref{dialslemma} twice, for $(v,u)$
+and $(v,w)$, on the same positions with independent bits.
+Place the count of a visible bit between the two output
+counts by two comparisons. The possible lengths and counts
+are exactly
+\[
+                      (vt,z),\qquad ut\le z\le wt .
+\]
+Indeed the length fixes the same $t$ in both copies, and
+the visible bit can be true on any $z$ positions. This costs
+at most $67h$ bits, with terms of length at most six and
+row cost at most $36\,000r+2C_6\le38\,000r$.
+
+Take $m$ with $m^2\ge k$. Use two lists of $m$ indicators
+and require exactly one true in each list at each position.
+Assign each box a different pair of indicators. Require the
+sum of the counts of the $k$ address conjunctions to be at
+least the sample length. Every position must therefore use
+an assigned address. These address tests cost at most
+\[
+              2(3m+1+25m^2)+12k+1 .
+\]
+Here we require at least one indicator per list and forbid
+simultaneous distinct indicators by tests on two bits.
+
+For each coordinate take $67h+1$ bits. Use these same bits
+for every address, placing the visible bit in the same slot
+each time. If the indicators of a box are $a,b$, restrict
+each of its rows to the sublist at that address as follows.
+Replace each term $E$ by $a\land b\land E$ and add the terms
+$\neg a$ and $a\land\neg b$. Each position outside the sublist
+contributes exactly one toward the quota. This increases the
+term length by at most two and multiplies the row cost by
+at most seven.
+
+In the sublist for a box all $j$ coordinates now have the
+same positive divisor $v$ of the length, with the same
+multiplicity $t$. Each coordinate in $[tu,tw]$ splits into
+$t$ integers in $[u,w]$ by distributing the excess above
+$tu$. Matching these decompositions in any order gives $t$
+records of this box. Summing over addresses puts the whole
+record in $\mathcal S$. Conversely a single record can be
+written using only its own address. For a sum of records
+use disjoint palettes and unite the lists. Zeros in the
+sum require zeros in every summand.
+
+\smallskip\noindent\emph{The two choices of size.}
+Put $C_0=1\,500\,000\,000$, $A=90\,902$, and let $R=m^2$
+be the largest power of four with $C_0R\le N$. Then
+\[
+ R\ge(kj+j^2)r+24D(L),\qquad A^g\le m,\qquad
+ g=\lfloor\log_{A^4}N\rfloor.
+\]
+The first bound uses $r\le96D(M)$ and $N<4C_0R$.
+For the second use $4C_0\le A^2$ as in Section~\ref{dialssec}.
+In particular $jh\le m$, $j\le m$, $k\le R$, and $kjr\le R$.
+
+The first system of Lemma~\ref{guardlem} has
+$2m+j(67h+1)$ bits. Its row cost is at most
+\[
+          2(3m+1+25m^2)+12k+1+7kj\cdot38\,000r
+              \le266\,080R .
+\]
+Use the register of Lemma~\ref{radixlemma} with parameter
+$R$ as the second system. Its chosen sample has length
+at least $R^R>L$ and support size at most $2R$.
+After adding the three auxiliary bits, the parameters
+of Proposition~\ref{branch} satisfy
+\[
+  d=10,\qquad B\le161m,\qquad
+  T\le3(2R+2)+11+4(266\,080R+4000R).
+\]
+Thus $B(D_{10}+1)^g\le161R$, and~\eqref{branchcharge}
+is at most $C_0R$. A pendant path gives order $N$.
+
+Use the optional edges of the $j$ visible bits.
+At $3s$ symbols the first lists coincide by
+Proposition~\ref{branch}. All endpoints are in replaced
+blocks, so coverage is one by Theorem~\ref{canopy}.
+For $3s+1$ symbols take the visible bits on arbitrary
+subsets of the required sizes, empty for inserted edges.
+The repair in Lemma~\ref{guardlem} changes only the second
+list of an auxiliary pair. It preserves all these intersections
+and the common first list.
+\end{proof}
+
+\subsection{Rounding a large combination}
+
+A finite range of complete freedom has consequences at all
+folds. Two inequalities are needed for each coordinate. The
+part we keep must fit inside the requested count, and its
+complement must fit inside the requested complement.
+
+\begin{lem}[Reserving part of each coefficient]\label{reserve}
+Let $k$ records $(v_r,z_r)$ of degrees at most $M$ generate
+$\mathcal S\subseteq\mathcal B_m$, with $v_r>0$. Suppose
+a graph with marked vertices $a,b_1,\dots,b_m$ realizes
+every record of $\mathcal S$ on the tight budget $3s$,
+and every vector on $3s+1$ for $1\le s\le Q$.
+For $Q\ge\max\{L,kM(1+L)\}$ it satisfies the approximation
+bound of Theorem~\ref{diagrams}(c) with the convex hull
+of the slopes of $\mathcal S$.
+\end{lem}
+
+\begin{proof}
+With $d\ge1$ spare symbols we can write every vector up to
+degree $dQ$. Split the positions into at most $d$ blocks of
+length at most $Q$ and distribute each requested count
+independently among the blocks. This includes $s\le Ld$.
+
+Otherwise let $z$ be within $Ld$ in maximum norm of $sx$
+for a point $x$ of the indicated hull. Write
+\[
+            (s,sx)=\sum_r t_r(v_r,z_r),\qquad
+     n_r=\max\{0,\lfloor t_r\rfloor-Ld\},\qquad t_r\ge0 .
+\]
+Such coefficients exist since a slope of a sum is a weighted
+average of generator slopes. Put $(a',y)=\sum_r n_r(v_r,z_r)$.
+If $y_i>0$, some retained generator contributes at least one
+unit per copy to this coordinate. Its coefficient has dropped
+by at least $Ld$. Thus $y_i\le sx_i-Ld\le z_i$. The same
+conclusion is immediate if $y_i=0$. Applying this argument
+to $v_r-z_{ri}$ gives $a'-y_i\le s-z_i$. Hence
+\[
+         0\le z_i-y_i\le s-a',\qquad
+         s-a'\le kM(1+Ld)\le dQ .
+\]
+Use a tight palette for the retained combination and the
+block construction for the remainder.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{traydiagram}]
+Necessity holds without graph restrictions by
+Theorem~\ref{diagrams}. Conversely, take a finite list of
+positive-degree generators at each setting, labeled by that
+setting. Monotonicity gives a presentation as in the theorem.
+We can also start with any such presentation.
+
+Give each generator a point box with $j=1+|J|+m$ coordinates.
+The first coordinate is zero. The next $|J|$ coordinates of
+generator $r$ are zero on $U_r$ and $v_r$ elsewhere. The last
+$m$ are $z_r$. Apply Theorem~\ref{tray} with horizon $Q$.
+Take $a$ from the first pair as its first vertex, use the
+middle pairs as switches, and take the second vertices of the
+last $m$ pairs as $b_i$. The marks are distinct and disjoint
+from the switches. A summand survives setting $T$ precisely
+when $T\subseteq U_r$. Since the first lists agree on a
+tight palette, the visible counts against $a$ are exactly
+those in $\mathcal M_T$. On the spare palette through $Q$
+choose zero on the hidden coordinates. We still have agreement
+at the first vertices. Apply Lemma~\ref{reserve} to the
+active generators.
+
+Allowing excess coverage does not change the tight counts.
+After normalization the marked vertices have coverage one,
+so trimming preserves their lists. The weight-three image
+is convex and contains all slopes of positive tight records.
+For the other inclusion, express a weight-three coloring as
+a convex combination of rational ones and clear denominators
+in each. Trimming gives the required slopes. This proves
+equality, including the empty case.
+
+Consequently the price is three precisely at a setting with
+a positive record. Otherwise the spare palette at $Q$ bounds
+it by $3+1/Q$. At a nonempty setting round down $sx$ for
+any point $x$ in the image. Lemma~\ref{reserve} gives a
+coloring on $3s+1$ symbols at every fold. The exact counts
+at $3s$ give the price formula, and similarly the prescribed
+count formula whenever the one-spare bound applies.
+\end{proof}
+
+\subsection{A cutoff independent of the number of marks}
+
+\begin{prop}[Freedom with one spare]\label{trayforever}
+Let $\cf(G)=3$ on $N$ vertices and use any fixed anchor
+and any number of marks. Put $B=\lfloor N^{N/2}\rfloor$.
+If all intersection vectors on $3s+1$ symbols are possible
+through fold $\max(B+1,2B-2)$, then all are possible forever.
+\end{prop}
+\begin{proof}
+At fold $B+1$ test a binary corner, requiring each list to
+equal the anchor or to be disjoint from it. Contract the
+equalities and insert the required edges as in the corner
+argument of Section~\ref{corners}. The hypothesis rules
+out loops. The new graph has fractional chromatic number at
+least three and at most $3+1/(B+1)$. By the proof of Lemma~\ref{rational}
+it is exactly three, with a tight fold $t\le B$.
+Thus every corner has a tight representative on some such
+scale.
+
+At a larger fold $s$ put a mark on the equal side when
+$z_i\ge B$, and on the disjoint side otherwise. In the latter
+case $s-z_i\ge B$ since $s\ge2B-1$. Subtract a tight palette
+of degree $t$ at this corner. Every remaining count lies
+between zero and $s-t$, and $s-t>0$. By induction they all
+fit with one spare. Unite the two palettes.
+\end{proof}

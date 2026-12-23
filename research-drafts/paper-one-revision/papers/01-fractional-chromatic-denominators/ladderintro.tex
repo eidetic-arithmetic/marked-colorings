@@ -1,0 +1,35 @@
+
+\subsection{Arbitrary girth at degree three}
+
+The intersection in Theorem~\ref{subcubic} can be passed from
+one pair of lists to the next. We use a ladder whose rungs
+alternate between two lengths. At the optimum each adjacent
+pair of rungs forces the same set of symbols, while the other
+symbols can change as we move along the ladder.
+
+\begin{mainthm}[Subcubic planar graphs of prescribed girth]\label{ladder}
+For every integer $h\ge1$ put $r=3h+1$, $b=2+1/r$, and
+$M=(9h+1)(2h+1)$. There is an absolute constant $C\ge2$ with
+the following property. For $N\ge M((4C)^2+1)$ set
+\[
+ m=\lfloor N/M\rfloor-1,\qquad
+ R=\frac{m\log m}{8C}\ \ge\
+ \frac{(N/M)\log(N/M)}{32C}.
+\]
+One can choose a graph $H$ on $N$ vertices and a nonedge $xy$
+such that $H$ and $H+xy$ are both $2$-connected, planar, of maximum
+degree at most three, of girth at least $4h+4$, and of odd girth
+exactly $6h+3$. Moreover, writing $q$ for the reduced denominator
+of $\cf(H+xy)$,
+\[
+ \cf(H)=b,\qquad 0<\cf(H+xy)-b\le e^{-R}/r,\qquad \log q\ge R.
+\]
+\end{mainthm}
+
+Thus any fixed girth requirement preserves both orders of growth
+in Theorem~\ref{numdenom}. The base tends to two with increasing
+girth. For $h=1$ the three-path graph of Section~\ref{thetasec}
+uses only twelve vertices per original vertex, compared with thirty
+in the ladder. The larger graph has an additional property. At
+every fold attaining the new base, it realizes all the corresponding
+colorings at three on the original named symbols.
