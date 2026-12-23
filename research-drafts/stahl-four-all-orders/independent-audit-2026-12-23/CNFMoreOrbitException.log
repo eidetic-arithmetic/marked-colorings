@@ -1,0 +1,1 @@
+'StahlCNFMore.no_arbitrary_exception' depends on axioms: [propext, Classical.choice, Quot.sound]

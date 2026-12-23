@@ -1,0 +1,50 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+=== StahlFour ===
+cfa444c941229c56342c54545f39a453ce74fabf5b4fc0cb7a8d65afb5c4ad5c  StahlFour.lean
+'StahlFour.star_intersecting' does not depend on any axioms
+'StahlFour.cover_append_stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlFour.marked_lower_from_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlFour.marked_iff_last_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlFour.residual_of_separated_stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== StructureCore ===
+50ce5119c80604ec9ce21ffe1f288c97c3499c856dda15482434fd9dba5ffea8  StructureCore.lean
+'StahlStructure.pair_incidence' depends on axioms: [propext, Quot.sound]
+'StahlStructure.nodeMask_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlStructure.marked_partition' depends on axioms: [propext, Quot.sound]
+'StahlStructure.off_center_equiv' depends on axioms: [propext]
+'StahlStructure.edge_star_or_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlStructure.disjoint_pair_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlStructure.transversals_intersect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlStructure.transversal_star_or_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== StructureCoreMaximal ===
+11a849a1734745cd7b9447ba4d235ee570603dc8707f87f5ce0e2c83802fb28c  StructureCoreMaximal.lean
+'StahlStructure.masks_complete' depends on axioms: [propext, Quot.sound]
+'StahlStructure.allFour_complete' depends on axioms: [propext, Quot.sound]
+'StahlStructure.maximal_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlStructure.nonstar_preserved' does not depend on any axioms
+'StahlStructure.maximal_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== StructureCorePairs ===
+959e9c0b7a59a78a575b2935f452e45042b39f2ab3a276b1f7221f20b4035a02  StructureCorePairs.lean
+'StahlStructure.centered_pair_bound' depends on axioms: [propext, Quot.sound]
+'StahlStructure.pair_needs_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlStructure.complement_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== StructureCoreThirtyFive ===
+479e7a68e504e25e51de29a9d104447a7696b0c31993831d107496921202ea2c  StructureCoreThirtyFive.lean
+StructureCoreThirtyFive.lean:82:23: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'StahlStructure.canon_count' depends on axioms: [propext]
+'StahlStructure.canon_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlStructure.canon_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlStructure.lifted_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlStructure.lifted_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlStructure.thirtyfive_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== StructureCoreSelection ===
+dee38304b721e8e9c93f3f6539e8e1e91320a054534f7c6a8f09ccff5402603b  StructureCoreSelection.lean
+'StahlStructure.signed_eight_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== StructureCoreObstruction ===
+6a0c777b7641642c4b65d4b5e5a3f02eb326289ae66ef54bef5744e258087b03  StructureCoreObstruction.lean
+'StahlStructure.eight_point_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlStructure.centerCount_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlStructure.nodeMask_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

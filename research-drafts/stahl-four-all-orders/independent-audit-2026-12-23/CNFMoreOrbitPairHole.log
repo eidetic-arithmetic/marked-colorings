@@ -1,0 +1,9 @@
+CNFMoreOrbitPairHole.lean:32:24: warning: This simp argument is unused:
+  List.countP_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [clippedDemand, List.all_cons, hh, hsi, hsj, hmnot]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'StahlCNFMore.pair_hole_redundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_arbitrary_pair_hole' depends on axioms: [propext, Classical.choice, Quot.sound]

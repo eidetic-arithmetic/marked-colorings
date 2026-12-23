@@ -1,0 +1,138 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Original PairPrices.lean compilation:
+'StahlPrices.first_margin' does not depend on any axioms
+'StahlPrices.first_eight_margins' does not depend on any axioms
+57
+true
+=== PriceKernelBase.lean ===
+'StahlPrices.foldMin_flatMap' depends on axioms: [propext, Quot.sound]
+'StahlPrices.floorPrice_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== PriceKernelRowBase.lean ===
+'StahlPrices.verifies_of_floor_eq' does not depend on any axioms
+=== PriceKernelPartitions.lean ===
+'StahlPrices.profiles_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.partitions_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.profiles_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== PriceKernelMinimum.lean ===
+'StahlPrices.floorPrice_ge_iff' depends on axioms: [propext, Quot.sound]
+'StahlPrices.floorPrice_le_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== PriceKernelPairBalance.lean ===
+'StahlPrices.twoPart_price_affinity' depends on axioms: [propext, Quot.sound]
+'StahlPrices.profile_perm' depends on axioms: [propext]
+'StahlPrices.unit_balance_no_increase' depends on axioms: [propext, Quot.sound]
+'StahlPrices.merge_no_increase' depends on axioms: [propext, Quot.sound]
+'StahlPrices.balance_no_increase' depends on axioms: [propext, Quot.sound]
+=== PriceKernelUnsorted.lean ===
+'StahlPrices.floorPrice_le_unsorted_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== PriceKernelFloors01.lean ===
+'StahlPrices.floor_30_14556' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== PriceKernelFloors02.lean ===
+'StahlPrices.floor_29_13772' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_18_4137' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_16_3553' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_13_2624' does not depend on any axioms
+=== PriceKernelFloors03.lean ===
+'StahlPrices.floor_28_12983' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_20_6554' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_19_4633' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_17_4165' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_14_2828' does not depend on any axioms
+=== PriceKernelFloors04.lean ===
+'StahlPrices.floor_27_11925' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_22_6175' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_19_5763' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_18_4531' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_16_3335' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_15_3416' does not depend on any axioms
+=== PriceKernelFloors05.lean ===
+'StahlPrices.floor_26_10913' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_22_7800' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_21_5655' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_19_4972' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_17_3910' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_15_3172' does not depend on any axioms
+'StahlPrices.floor_13_2706' does not depend on any axioms
+=== PriceKernelFloors06.lean ===
+'StahlPrices.floor_25_10166' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_23_6516' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_21_5510' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_20_6553' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_18_4334' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_15_3538' does not depend on any axioms
+'StahlPrices.floor_12_2502' does not depend on any axioms
+=== PriceKernelFloors07.lean ===
+'StahlPrices.floor_25_9945' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_23_8507' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_21_7105' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_20_5140' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_17_3740' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_16_3770' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_14_2626' does not depend on any axioms
+=== PriceKernelFloors08.lean ===
+'StahlPrices.floor_24_7018' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_24_9424' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_21_5800' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_20_5397' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_18_4630' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.floor_15_2989' does not depend on any axioms
+'StahlPrices.floor_14_3030' does not depend on any axioms
+'StahlPrices.rowKernel01' does not depend on any axioms
+'StahlPrices.rowKernel02' does not depend on any axioms
+'StahlPrices.rowKernel03' does not depend on any axioms
+'StahlPrices.rowKernel04' does not depend on any axioms
+'StahlPrices.rowKernel05' does not depend on any axioms
+'StahlPrices.rowKernel06' does not depend on any axioms
+'StahlPrices.rowKernel07' does not depend on any axioms
+'StahlPrices.rowKernel08' does not depend on any axioms
+'StahlPrices.rowKernel09' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel11' does not depend on any axioms
+'StahlPrices.rowKernel12' does not depend on any axioms
+'StahlPrices.rowKernel13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel16' does not depend on any axioms
+'StahlPrices.rowKernel17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel47' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel55' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel56' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.rowKernel57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.all_margins_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.all_margins_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlPrices.all_margins_positive_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

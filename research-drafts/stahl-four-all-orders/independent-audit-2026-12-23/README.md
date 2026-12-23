@@ -2,7 +2,7 @@
 
 **Substantial independent verification completed; full all-orders Lean theorem remains open.**
 
-**Latest:** [Fourth formalization checkpoint](CONTINUATION.md), with all 26 exact canonical graph bridges, actual ground deletion, and general upper/descent proofs. The summary below describes the prior checkpoint.
+**Latest:** [Fifth combined formalization checkpoint](CONTINUATION.md), including all 57 kernel-proved pair-price margins, all 26 exact canonical graph bridges and exhaustive orbit transport, actual ground deletion, upper/descent, and structural family proofs. The summary below describes the initial checkpoint.
 
 - [Structural audit and verified scope](AUDIT.md)
 - [Fresh complete original 15-component replay receipt](independent-replay-receipt.json)

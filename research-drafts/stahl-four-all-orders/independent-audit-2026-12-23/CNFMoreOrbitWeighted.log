@@ -1,0 +1,2 @@
+'StahlCNFMore.no_arbitrary_double_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_arbitrary_split_pair' depends on axioms: [propext, Classical.choice, Quot.sound]

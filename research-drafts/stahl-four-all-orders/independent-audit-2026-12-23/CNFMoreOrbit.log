@@ -1,0 +1,2 @@
+'StahlCNFMore.extend_points' depends on axioms: [propext, Quot.sound]
+'StahlCNFMore.no_arbitrary_pair_core' depends on axioms: [propext, Classical.choice, Quot.sound]
