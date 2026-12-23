@@ -1,0 +1,126 @@
+\section{Pair transversals in the twelve-point one-mark case}
+\label{sec:pair-transversals}
+
+Suppose six intersecting families $\mathcal F_1,\ldots,\mathcal F_6$
+on a twelve-point ground set cover every four-set once and every
+four-set containing a distinguished point $x$ twice. The results below
+give necessary structural conditions on such a cover. They do not
+exclude every cover satisfying those conditions.
+
+Recall that the covering number $\tau(\mathcal F)$ is the least size
+of a set meeting every member of $\mathcal F$. A two-element cover
+will be called a pair transversal. A family is star-contained precisely
+when its covering number is one.
+
+\begin{proposition}\label{prop:twelve-five-pair-transversals}
+Every class $\mathcal F_j$ has between 75 and 117 members, and at least
+five of the six classes have covering number exactly two.
+\end{proposition}
+\begin{proof}
+Corollary~\ref{cor:twelve-one-mark-structure} shows that none of the
+six families is HM-contained or star-contained. Han--Kohayakawa
+therefore gives $|\mathcal F_j|\le117$ for each $j$. The total required
+incidence is
+\[
+ \binom{12}{4}+\binom{11}{3}=495+165=660.
+\]
+For any fixed class, the other five contribute at most $5\cdot117$,
+so its size is at least $660-5\cdot117=75$.
+
+Frankl--Wang~\cite[Theorem 1.9]{FW} determines the maximum size of an
+intersecting $k$-uniform family with covering number at least three
+for $k\in\{4,5,6\}$ and every $n\ge2k$. At $k=4$, its value is
+\[
+ \binom{n-1}{3}-\binom{n-4}{3}-\binom{n-5}{3}
+       +\binom{n-8}{3}+(n-6)+3=13n-69.
+\]
+In particular it is 87 on twelve points. If two of the six families
+had covering number at least three, their total capacity would be at
+most
+\[
+ 4\cdot117+2\cdot87=642<660.
+\]
+Thus at most one does. Since none is star-contained, the other five
+have covering number exactly two.
+\end{proof}
+
+\begin{lemma}[Avoiding two fixed pairs]\label{lem:cycle-two-pairs}
+Let $Y$ be a ground set of at least four points, and let $P,Q$ be
+two-element subsets of $Y$. There is a cyclic ordering of $Y$ in which
+both $P$ and $Q$ are consecutive pairs.
+\end{lemma}
+\begin{proof}
+If $P=Q=\{a,b\}$, place $a,b$ consecutively and then place the other
+points in any order. If the distinct pairs meet, write
+$P=\{a,b\}$ and $Q=\{b,c\}$ and begin the cyclic order with
+$a,b,c$. Append the remaining points. If they are disjoint, write
+$P=\{a,b\}$ and $Q=\{c,d\}$ and begin with $a,b,c,d$, again
+appending every other point. Each construction has the required two
+edges in its cycle.
+\end{proof}
+
+\begin{theorem}[Two traces cannot share pairs]
+\label{thm:two-trace-pairs}
+At most one of the six classes can have a trace avoiding $x$ whose
+members all contain a fixed pair. Equivalently, for at most one index
+$j$ can there be two distinct points $a,b\ne x$ such that both
+$\{x,a\}$ and $\{x,b\}$ are pair transversals of $\mathcal F_j$.
+\end{theorem}
+\begin{proof}
+Write $Y=[12]\setminus\{x\}$, identifying the ground set with
+$[12]$. Suppose that every member of $\mathcal F_i$ avoiding $x$
+contains a pair $P$, and every member of another class
+$\mathcal F_j$ avoiding $x$ contains a pair $Q$.
+Choose the cyclic order from Lemma~\ref{lem:cycle-two-pairs}.
+No stable four-set in this order can belong to either trace, because
+it cannot contain either of the consecutive pairs $P,Q$.
+Every such stable four-set must still receive a name from one of the
+other four classes. Choosing an available name would four-color the
+stable Kneser graph $\operatorname{SG}(11,4)$. Schrijver's theorem
+gives chromatic number five, a contradiction.
+
+For the equivalence, if $\{x,a\}$ and $\{x,b\}$ meet every member,
+then every member avoiding $x$ contains both $a$ and $b$. Conversely,
+if every member avoiding $x$ contains $\{a,b\}$, both pairs
+$\{x,a\}$ and $\{x,b\}$ meet every member of the full family.
+\end{proof}
+
+In particular, at most one class can be contained in a $J_2$ or $G_3$
+template centered at $x$, or in a $G_2$ template whose defining triple
+contains $x$, with these alternatives counted together. In the first
+two cases all members avoiding $x$ contain the defining triple; in
+the last case they contain the two other points of the defining
+triple. The same argument applies to $J_3$ centered at $x$: its
+off-center members contain its three-element kernel. These statements
+hold for contained subfamilies as well as for full templates.
+
+\begin{lemma}\label{lem:pair-transversal-graph}
+Let $n\ge8$, and let $\mathcal F\subseteq\binom{[n]}4$ be maximal
+intersecting. Its family of pair transversals is itself intersecting.
+Consequently, if $\tau(\mathcal F)=2$, the graph of its pair
+transversals is a star or a triangle.
+\end{lemma}
+\begin{proof}
+Every four-set containing a pair transversal meets every member of
+$\mathcal F$ and hence belongs to $\mathcal F$ by maximality.
+If two pair transversals were disjoint, extend them to two disjoint
+four-sets using $n\ge8$. Both would belong to $\mathcal F$, a
+contradiction. Finally, an intersecting graph either has all edges
+through one vertex, or contains two edges $ab,ac$ and an edge
+avoiding $a$. The latter edge must be $bc$, and every further edge
+meeting all three is one of the same three triangle edges.
+\end{proof}
+
+Each class may be enlarged to a maximal intersecting family without
+losing any of the demand inequalities. The enlarged cover still
+satisfies the preceding propositions and theorem. Thus the pair
+transversal graphs of at least five classes can be taken to be stars
+or triangles; at the marked point $x$, at most one of these graphs
+has degree at least two. This gives a smaller structural problem,
+while leaving the existence of a six-family one-mark cover unresolved.
+
+% Bibliography entry for the containing manuscript:
+% \bibitem{FW} P. Frankl and J. Wang,
+% \emph{Intersecting families with covering number three II},
+% arXiv:2605.08603v1 (2026).
+% \url{https://arxiv.org/abs/2605.08603}.

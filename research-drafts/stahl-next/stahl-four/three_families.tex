@@ -1,0 +1,59 @@
+\section{Three non-Hilton--Milner classes are necessary}
+\begin{lemma}\label{lem:union-two}
+The union of two intersecting four-uniform families on nine points has at
+most 101 members.
+\end{lemma}
+\begin{proof}
+If one is star-contained, enlarge it to the full 56-member star. Outside
+it the other is intersecting on eight points, with at most 35 members, so
+the union has at most 91. If one is HM-contained, enlarge it to the full
+53-member HM family. Outside it the other has at most 35 members avoiding
+the center and at most $\bin43=4$ containing the center but avoiding the
+exceptional set, giving union size at most 92.
+
+Otherwise \eqref{eq:HK} bounds each by 51. A union of 102 would require
+two disjoint equality families. Each equality type $G_2,G_3,J_2$ contains
+every four-set through some fixed pair. Two such pair-stars intersect,
+since the union of their generating pairs extends to a four-set.
+\end{proof}
+
+\begin{theorem}\label{thm:three}
+If $n\ge9$ and $b=n+E-7\le26$, every residual cover contains at least three classes
+not HM-contained.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:pair} excludes at most one. Suppose there are two arbitrary
+classes and $H=b-2$ HM classes. Let $h_i$ count their centers, and put
+$d_i=h_i-e_i$, so $\sum d_i=n-9$. On any eight-set $W$,
+complementary-pair counting gives $d(W)\ge0$: otherwise all 35 pairs need
+an exceptional incidence, but $H<35$.
+
+Sort the $d_i$. The ninth cannot be positive, since the first eight sum
+to at least zero and the remaining $n-8$ entries would then contribute
+at least $n-8$, exceeding the total $n-9$. Thus the first nine are
+nonpositive. Their first eight sum to at least zero, so all nine are zero.
+On these nine points, regular HM incidences supply at most $e(S)$ on a
+four-set. The two arbitrary classes and the $H$ exceptions must cover all
+four-sets once. Lemma~\ref{lem:union-two} leaves at least
+$\bin94-101=25$ uncovered sets, requiring $H\ge25$, contrary to $b\le26$.
+\end{proof}
+
+\begin{corollary}\label{cor:U3}
+At a first failure in the original frontier,
+\[
+ b\le U_3(n):=\left\lfloor\frac{(3n-28)A-12g}{4D}\right\rfloor,
+ \qquad q\le U_3(n)-n+8.
+\]
+For $n=11,\ldots,32$ the sufficient values $Q=U_3(n)-n+8$ are
+\[
+3,4,4,5,5,5,4,4,4,4,4,4,3,3,3,3,2,2,2,2,2,1.
+\]
+The largest sufficient fold is 17, and $n=32$ cannot be a first failure.
+\end{corollary}
+\begin{proof}
+Three classes lose at least $3g$ from HM capacity, giving $L(n,E)\ge3g$.
+Substitute $b=n+E-7$ and rearrange. The certificate checks the displayed
+integers. The last entry is incompatible with $q\ge2$. As in the original
+reduction, a smaller failing $q$ extends to the listed $Q$ by adding natural
+colorings.
+\end{proof}

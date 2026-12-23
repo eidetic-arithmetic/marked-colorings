@@ -1,0 +1,69 @@
+# Five-subsets, excess demand and deletions
+
+## Theorems
+
+For $10\le n\le19$ and every positive integer $q$,
+$$\chi_{5q-3}(KG(n,5))=qn-6.$$
+For all these orders the same uniform demand plus arbitrary nonnegative integer point weights costs exactly $qn-6$ plus their sum. Indeed complete all the point weights to their maximum by adding full stars, then apply the uniform result at the increased fold. This also gives every smaller residue $0,1,2$ by two-name descent.
+
+For the full $r=3$ conjecture only **ten sufficient tests** remain by this argument. At orders 20–21, 22–23, 24–26 and 27–29 respectively, take $Q=5,4,3,2$ and ask for price $Qn-6$ at fold $5Q-3$. For $r=4$ the corresponding interval of possible first failures shrinks from 12–79 to **12–42**, with the individual sufficient $Q$ in [five.txt](five.txt). This is a joint reduction. No unconditional price above an unresolved smaller order follows from the absence of a first failure there.
+
+## Normalization and capacities
+
+Take $d=5-r$ equal to 1 or 2. The standard upper bound copies the natural coloring and descends. A least failing order and then least $q$ gives the [star reduction](../stahl-four/Stahl-Four.tex) verbatim with five in place of four. More explicitly pad to $qn-2r-1$, remove $a_i$ star classes at each point and set $e_i=q-1-a_i$. Restriction away from $i$ shows $a_i<q$, and if all $a_i>0$ one full layer could be subtracted. The matching case $n=10$ is immediate, and $q=1$ follows by descent to the ordinary Kneser theorem. Thus with $W=\sum e_i$ we need
+$$b=n+2d-11+W,\qquad \max e_i=q-1\ge1$$
+nonstar intersecting classes supplying $d+e(S)$. At eleven points Erdős–Ko–Rado already excludes this. Conversely to exclude all $q\le Q$ at one order it suffices to exclude the saving at $Q$, by adding natural layers.
+
+Enlarge classes to maximal intersecting families. Pair transversals force all their extensions and are mutually intersecting, forming a star with $t\le5$ edges or a triangle. A triangle forces exactly the sets containing at least two of its vertices. Write $A=\binom{n-1}4$, $L_n(t)=A-\binom{n-1-t}4$. The following are upper bounds on class sizes, verified in increasing order for the relevant integers by [five.py](five.py).
+$$
+\begin{aligned}
+T_0&=A-\binom{n-5}4-\binom{n-6}4+\binom{n-10}4+\binom{n-7}2+3,\\
+T_t&=A-2\binom{n-6}4+\binom{n-11+t}4+2 &&(1\le t\le4),\\
+T_5&=A-\binom{n-6}4+1.
+\end{aligned}
+$$
+Here $T_0$ is [Frankl–Wang, Theorem 1.9 and (1.5)](https://arxiv.org/pdf/2605.08603), and $T_5$ is Hilton–Milner. The triangle size $3\binom{n-3}3+\binom{n-3}2$ is at most $T_3$.
+
+For a star with center $y$ put $N=n-1-t$ and $u=5-t$. Beyond $L_n(t)$ forced members, the sets through $y$ avoiding all leaves give a family $P$ of four-sets on the remaining $N$ points. Those missing $y$ contain all leaves and give a family $B$ of $u$-sets on those points. They cross-intersect and $B$ has empty intersection, else another leaf exists. If $u=1$ and $|B|=j\ge2$, the sum is at most $j+\binom{N-j}{4-j}$ (zero binomial for $j>4$), at most $2+\binom{N-2}2$. For $u\ge2$ and both nontrivial, apply [Frankl, Theorem 4.1](https://arxiv.org/pdf/2209.01826) with ranks $4,u$. This gives exactly $T_t-L_n(t)$. For $t=1$ a common point of $P$ would itself yield another pair with the leaf, and $P$ is nonempty by nontriviality of the original class. For $t=2$, empty $P$ forces a triangle. For $t=3$, empty $P$ costs at most $\binom Nu$. If $t=2,3$ and $P$ has a common point, separate the at most $\binom{N-1}{u-1}$ members of $B$ through that point. Apply Theorem 1.6 of the same paper at ranks $3,u$ to what remains and the link of $P$, giving a further $\binom{N-1}3-\binom{N-1-u}3+1$. The checker compares both bounds to the allowances.
+
+The preliminary capacity test $bT_5\ge d\binom n5+WA$ is decreasing in $W$ after subtracting the demand. At $W=1$ its deficit has strictly positive forward differences through degree five starting at 32 for $d=2$, at 80 for $d=1$. At the earlier orders the surviving $b$ are at most 25 and 71 respectively.
+
+## Forcing multiple classes outside Hilton–Milner
+
+For $d=1$ require at least 4, 3, 2 classes outside HM as $b\le24$, $25\le b\le43$, $44\le b\le71$. For $d=2$ require at least 7 for $b\le20$, otherwise 6. At twelve points the preliminary test for $d=2$ already fails.
+
+Indeed keep one fewer than the stated number, say $j$ arbitrary classes. Enlarge the remaining $H=b-j$ to HM families. The center multiplicities minus marks, sorted increasingly, sum to $n+2d-11-j$. On each ten-set their sum is at least $2d-j$ by 126 complementary pairs and $H<126$. The eleventh entry is therefore nonpositive. On the nonpositive initial segment the $j$ arbitrary classes must meet base demand plus the absolute differences, up to $H$ losses.
+
+For $d=1,j=1$ the ten-set inequality is impossible. For $j=2$ the first eleven need ordinary coverage and $H\le41$ losses cannot hit all relabelings of the eleven-vertex Schrijver graph among 462 vertices. For $j=3$ use twelve points if the twelfth entry is nonpositive. A random Schrijver copy has 36 out of 792 vertices, tolerating 21 losses. Otherwise the first eleven sum to at most $-1$ and need $462+210>3\cdot210+21$.
+
+For $d=2$ the same Schrijver argument applies since a double coloring descends to an ordinary coloring saving two names. For $j=5$ use twelve points with at most 20 losses if possible. Otherwise the first eleven need $924+210>5\cdot210+20$. For $j=6$ use thirteen nonpositive entries if possible ($91\cdot14<1287$). If the twelfth is positive, the first eleven need $924+420>6\cdot210+14$. In the remaining case the first twelve need one extra mark with at most 14 losses. Six nonstars can supply only $6\cdot316<1584+330-14$. A star at the mark leaves the ordinary double demand with five classes on twelve points. A star elsewhere leaves double demand with a mark and five classes on eleven. Both were just excluded.
+
+## A general cycle lemma
+
+To make a prescribed set unstable we need one edge inside it. Suppose a linear forest has no edge inside a prescribed $k$-set. If fewer than $2k-2$ forest edges cross the cut, an edge can be added inside the set. Indeed, with $a$ internal vertices there are $2a$ incident crossing edges. Failure requires at most one other vertex, or exactly two which are ends of the same path. In the latter case their two incident edges also cross.
+
+If fewer than $2k-4$ edges cross, we can even require that the new edge avoid crossing one specified future cut. Split the $k$-set into the two sides. On either side of size $s>0$ failure requires at least $2s-2$ incident edges by the same argument. These charges are disjoint.
+
+Consequently process prescriptions in increasing size. At zero-based step $i$ of size $k$, reserve $\max(0,i-2k+3)$ distinct earlier steps to avoid this cut. An earlier step of size $l$ and index $a$ is available once if $a<2l-4$. This schedule is computed before choosing edges. If a prescription is already met, skip its edge, which saves a crossing for any reservation. Complete the resulting paths to a cycle. One may first combine two prescriptions sharing a pair by prescribing just the pair. The routine **sg** uses pigeonhole on the sum of their pair counts, testing all possible sizes of the two combined sets, up to two combinations. A triple representing two exceptional five-sets may also be replaced by those two individual prescriptions. Fewer actual losses can always be padded.
+
+## The double-demand recursion
+
+The routine **check** excludes states by decreasing $b=n+W-7$. It allows $h$ isolated losses, $q'$ blocks of losses through a quadruple, and $t'$ groups of at most two losses sharing a triple. Their total is bounded by $H=h+(n-4)q'+2t'$. Subtract $H$ in the capacity test. Always try Erdős–Ko–Rado first. For $W=0$ use the cycle lemma or a random stable copy, with stable fraction $n\binom{n-5}5/((n-5)\binom n5)$. At twelve points with $H<69$, a star or a class of type 4 or 5 can be discarded by deleting its center. This leaves eleven points and at most $H+8<84$ losses, impossible by Erdős–Ko–Rado. The other five classes together have capacity at most $5\cdot303=1515<1584-H$ if all classes have type at most three.
+
+A useful refinement of descent allows us to omit one isolated loss when choosing the cycle, or one entire triple group on at least twelve points. The two losses of a single group occur on distinct sets, so no vertex on the cycle loses both names. In general a double coloring with $b$ names and at most $b-3$ singleton lists gives an ordinary coloring on $b-2$ names. Reserve all singleton names and color every list meeting them by a reserved name it contains. At least three names remain, and the disjoint pairs on those names admit ordinary descent saving two. Here $b=n-7$, so the omission still contradicts Schrijver.
+
+For positive weight, discard a star by consuming one mark at its center or deleting an unmarked center. Test both possibilities recursively before using nonstar bounds. Next do the same for type 5 at cost one, then type 4 at cost one quadruple, then type 3 with $|B|=2$ at cost one triple group. At each stage if all classes of the remaining types have insufficient capacity the branch ends. Restriction only shrinks each loss block. A state not excluded by this procedure returns an unresolved tuple.
+
+Here is the last size bound **weak** for type 3 with $|B|\ge3$. Regard $B$ as a graph on $N=n-4$ points. Empty $P$ was treated above and $\binom N2\le N+\binom{N-1}3-\binom{N-3}3$. A vertex of degree at least five is in every covering four-set, so use the common-point bound above. Otherwise $|B|\le16$ by a covering four-set. An intersecting graph must be a triangle, costing $3\binom{N-3}2+N$ including its three edges. Two disjoint edges leave $a=\binom N4-2\binom{N-2}4+\binom{N-4}4$ covering four-sets. A further edge joining them removes $\binom{N-4}2$ choices, disjoint removals for distinct joining edges. A further edge with one or two outside endpoints removes respectively $2\binom{N-5}2+N-5$ or $4\binom{N-6}2+4(N-6)+1$ by counting covers avoiding its endpoints. For three edges add three to $a$ minus the least removal. For four through thirteen add thirteen but count at least two removals if all further edges join the original edges. For fourteen through sixteen edges some two points of a covering four-set have degree four, since $4+3+3+3=13$. A cover missing a degree-four point must be its exact neighborhood. Hence at most $\binom{N-2}2+2$ covers exist. Even adding sixteen gives at most $N+\binom{N-1}3-\binom{N-3}3$ for $N\ge8$. This gives the implemented maximum.
+
+## Single-demand certificates
+
+The [price file](prices.txt) contains rows $n,W,z,x,y,p$. Take the $m=n-z$ unmarked points when $z$ is the support size. A row with $z=0$ instead uses all points and applies at every support. Put $D=\binom n5+WA$ and $Q=D-\binom m5$, setting $Q=0$ for the all-point test. Charge $x$ per required incidence and an additional $y$ for each meeting the support in the support test. Both are nonnegative and $x+y\le S=10^6$. Charge instead $S$ for one incidence on every independent five-set of the pair union on the chosen points, adding $S-x$ to its baseline.
+
+For a class with $a$ projected pairs let $L,U$ count the forced members through a pair on all and on chosen points respectively. Use $L_n(t),L_m(a)$ for stars and exact counts for triangles. With capacity $C$ its bill including pair charges is at most
+$$S(C-L)+xL+y(L-U)+pa.$$
+Indeed the members outside all pairs of their class each cost at most $S$. Repeated pairs may be billed repeatedly. The required bill is at least
+$$xD+yQ+\min_G\big((S-x)I_5(G)+p|E(G)|\big).$$
+Here $G$ ranges over graphs on $m$ points. The [cloning argument](../stahl-four/pair-prices.tex) works at any uniformity. Moreover only **balanced** unions of cliques are needed. For two parts of fixed sum the objective is affine in their product. Among minimizers use the fewest parts. A nonnegative coefficient allows merging, so it must be negative and the two sizes differ by at most one. This proves the formula in **profile**. The checker requires a strictly positive deficit against the maximum bills respecting the HM count. All arithmetic is integral.
+
+At twelve points also remove supports of size at most two by the [local palette theorem](neighborhoods.md), checked before the arithmetic. Finally $q\le W-z+2$ on the surviving supports. The routine **verify** prints the corresponding sufficient thresholds, using $W+1$ for the double-demand recursion. The computation uses no solver or floating-point decisions. An unresolved branch is not a construction.

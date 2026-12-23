@@ -1,0 +1,74 @@
+\section{The exact price of arbitrary point marks}
+\label{sec:all-marked-prices}
+
+The eleven-point theorem determines a whole class of nonuniform coloring
+prices, with no bound on the number or size of the marks. For $n\ge8$ and
+$e=(e_1,\ldots,e_n)\in\mathbb Z_{\ge0}^n$, write
+\[
+ E=\sum_{i=1}^n e_i,\qquad
+ \rho_e(S)=1+\sum_{i\in S}e_i\quad\left(S\in\binom{[n]}4\right).
+\]
+Let $\pi_n(e)$ be the minimum number of intersecting families whose
+membership counts dominate $\rho_e$. Equivalently, it is the minimum palette
+size for a proper coloring with a list of exactly $\rho_e(S)$ names at $S$.
+Indeed, independent trimming converts a cover into such lists without
+creating a conflict. There is no star or Hilton--Milner restriction on the
+families in this definition.
+
+\begin{theorem}[Affine marked prices and the remaining Stahl residue]
+\label{thm:marked-equivalence}
+For a fixed $n\ge8$, the following statements are equivalent:
+\begin{enumerate}
+\item $\chi_{4q-3}(\KG(n,4))=qn-6$ for every integer $q\ge1$;
+\item $\pi_n(e)=n-6+\sum_i e_i$ for every nonnegative integer point-weight
+vector $e$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+First, the upper bound in (2) holds without either assumption. An ordinary
+$(n-6)$-coloring of $\KG(n,4)$ supplies one name at every vertex. For each
+point $i$, add $e_i$ new names on its full star. This supplies precisely
+$\rho_e$ using $n-6+E$ names.
+
+Assume (1), and let a palette of $m$ names realize $\rho_e$. Choose an
+integer $q\ge1+\max_i e_i$. For every point $i$, append $q-1-e_i$ fresh
+full-star colors. Each four-set then has
+\[
+ 1+\sum_{i\in S}e_i+\sum_{i\in S}(q-1-e_i)=4q-3
+\]
+names. The palette has $m+n(q-1)-E$ names. Applying (1) gives
+\[
+ m+n(q-1)-E\ge qn-6,\qquad m\ge n-6+E.
+\]
+Together with the unconditional upper bound, this proves (2).
+
+Conversely, assume (2) and set $e_i=q-1$ at every point. Then
+$\rho_e(S)=4q-3$ and $E=n(q-1)$, so (2) becomes
+$\chi_{4q-3}(\KG(n,4))=n-6+n(q-1)=qn-6$, proving (1).
+\end{proof}
+
+\begin{corollary}[All point weights on eleven points]
+\label{cor:eleven-all-marks}
+For every $e\in\mathbb Z_{\ge0}^{11}$,
+\[
+ \boxed{\displaystyle \pi_{11}(e)=5+\sum_{i=1}^{11}e_i.}
+\]
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:marked-equivalence} to
+Theorem~\ref{thm:eleven}.
+\end{proof}
+
+Thus the finite obstruction determines exact prices for arbitrarily large,
+unequal, and repeated point marks. For example, weights $a,b$ at two
+distinct points require exactly $5+a+b$ names, while each four-set receives
+one name plus whichever of those marks it contains. No assumption is made
+about the structure of an optimal cover.
+
+The equivalence itself extends verbatim to $\KG(n,s)$ for $n\ge2s$:
+the final-residue formula
+$\chi_{qs-(s-1)}=qn-2(s-1)$ for all $q$ is equivalent to the affine price
+$n-2s+2+E$ for demand $1+\sum_{i\in S}e_i$ on the $s$-sets. The proof uses
+only the ordinary Kneser chromatic number and completion by full stars.
+This reformulation transfers a proved Stahl formula to all point weights;
+it does not establish a new unresolved ground size by itself.

@@ -76,3 +76,7 @@ The Lean formalization, code, and certificate data use the [MIT License](LICENSE
 ## Research draft — all folds of KG(11,4) and KG(12,4)
 
 [Marked Residual Covers and the Size-Four Frontier of Stahl's Conjecture](research-drafts/stahl-four/README.md), by Jason Gray, establishes the all-fold prices and exact affine marked price on eleven and twelve points using structural arguments and 26 independently reconstructed CNF/RUP refutations. The paper, checker sources, canonical certificates, and recorded replay are included. The nineteen remaining global sufficient tests and the separation from a full Lean proof are explicit.
+
+## Research draft — marked losses and higher uniformity
+
+[Marked losses and higher uniformity (23 December 2026)](research-drafts/stahl-next/README.md) presents a separate continuation. At size four, the full affine price persists after three arbitrary incidence losses at every order and fold; the proof uses combinatorial lemmas and exact integer checks rather than the earlier SAT refutations. At size five it establishes the residue-three formula through order 19 and reduces the remaining frontier to ten sufficient tests, with the other residue's possible first failure narrowed to orders 12–42. The full size-five conjecture remains open. The finite-template theorem for distance to saving a name and the twelve-point small-support palette obstruction are included. All four finite-check scripts passed a fresh replay; the draft is separate from the ongoing full Lean formalization and audit of the earlier size-four proof.

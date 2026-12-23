@@ -1,0 +1,68 @@
+\section{Deleting the incidence contribution of a fixed pair}
+\label{sec:pair-loss}
+
+The finite obstruction survives a larger, structured reduction in demand.
+The reduction below applies at all 36 four-sets containing a fixed pair.
+
+\begin{lemma}[Pair-loss robustness on eleven points]
+\label{lem:pair-loss-eleven}
+Let $x$ be a point of an eleven-point ground set and let $T$ be any pair.
+The demand
+\[
+ \rho_{x,T}(S)=1+\mathbf 1_{x\in S}-\mathbf 1_{T\subseteq S}
+ \qquad\left(S\in\binom{[11]}4\right)
+\]
+has price six. This statement concerns arbitrary intersecting color classes;
+no assumption about stars or Hilton--Milner containment is imposed.
+\end{lemma}
+\begin{proof}
+An ordinary five-coloring and a new full star at $x$ give the upper bound.
+For the lower bound, an arbitrary cover with five colors can be trimmed
+independently at each vertex to give exactly its specified demand. Permutations
+fixing $x$ leave exactly two orbits for $T$, distinguished by $x\in T$.
+
+Take the ground set $\{0,\ldots,10\}$ and $x=0$, and use the representatives
+$T=\{0,1\}$ and $T=\{1,2\}$. For each four-set $S$ and each color
+$c\in\{0,\ldots,4\}$ introduce a variable $z_{S,c}$. At a vertex of
+demand $d\in\{0,1,2\}$ impose every positive clause of length $6-d$ and
+every negative clause of length $d+1$ on its five variables. Thus exactly
+$d$ colors occur. When $d=0$ this means five negative unit clauses and
+no positive clause. For every pair of disjoint four-sets and each color,
+impose the corresponding binary incompatibility clause.
+
+In the first orbit choose the disjoint anchor sets
+$A=\{0,2,3,4\}$ and $C=\{1,5,6,7\}$; in the second choose
+$A=\{0,1,3,4\}$ and $C=\{2,5,6,7\}$. In both cases their demands are
+two and one. Their color lists are disjoint, so a permutation of the five
+names makes the list at $A$ equal to $\{0,1\}$ and the list at $C$
+equal to $\{2\}$. The three positive unit clauses expressing these choices
+are therefore valid symmetry restrictions.
+
+Both formulas have independently replayed reverse-unit-propagation
+refutations, with the following sizes:
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Position of $T$&Variables&Input clauses&RUP additions\\\midrule
+$x\in T$&1650&32844&11000\\
+$x\notin T$&1650&32788&10005\\\bottomrule
+\end{tabular}
+\end{center}
+The final verified clause is empty in each case. The complete inputs and
+proofs are archived as
+\path{certificates/n11-e1-pair-core-inside.*} and
+\path{certificates/n11-e1-pair-core-outside.*}. The standalone script
+\texttt{verify\_pair\_loss.py} independently reconstructs every input clause,
+checks all 32 assignments for every local cardinality block, verifies the
+checksums, and replays the proofs with \texttt{check\_drup.cpp}. The replay
+requires only Python's standard library and a C++17 compiler. Optional search
+regeneration is provided by \texttt{generate\_pair\_loss.py}; the solver is
+not part of the verification dependency.
+\end{proof}
+
+\begin{remark}
+The second orbit includes zero demand at every four-set containing $T$ and
+avoiding $x$. These vertices remain in the encoded graph, with all their
+color variables forced false. The certificate therefore directly covers
+this case, rather than inferring it from an encoding that assumes positive
+demand at every vertex.
+\end{remark}

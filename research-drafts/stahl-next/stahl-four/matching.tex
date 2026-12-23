@@ -1,0 +1,65 @@
+\section{Keeping a matching in the Schrijver cycle}
+
+\begin{lemma}\label{lem:matching}
+Deleting at most fifteen vertices from $\KG(10,4)$ or at most ten
+from $\KG(11,4)$ leaves chromatic number at least four or five,
+respectively.
+\end{lemma}
+\begin{proof}
+Choose a uniformly relabeled matching of five pairs. A deleted
+four-set can only be stable in a cycle using those pairs if it
+contains at most one endpoint of each pair. On ten points there
+are $5\cdot 2^4=80$ such sets. On eleven there are also
+$\bin53 2^3=80$ using the unmatched point. The expected numbers
+of surviving deletions are at most
+$15\cdot80/210<6$ and $10\cdot160/330<5$.
+Fix a matching with at most five or four survivors, respectively.
+
+Here is the finite completion check, reproduced in
+\path{verify_matching.py}. Start with the oriented first pair,
+permute the other four pairs and orient each independently. On
+eleven points put the singleton in any of the five gaps between pairs.
+This gives 384 and 1920 cycles, respectively. For each possible
+survivor form the mask of cycles making it stable. The union of
+any five masks on ten points or any four on eleven omits a cycle.
+To verify this, fix the first set up to permutations and flips of
+pairs, distinguishing whether it contains the singleton. Starting
+with the cycles outside its mask, branch on the remaining sets in
+increasing order and subtract their masks. Stop a branch if the sum
+of the largest remaining intersection sizes with the available cycles,
+one for each choice left, is smaller than their number. Each terminal
+branch has a cycle left. Smaller lists of sets can be padded.
+The resulting stable Kneser graph survives intact, so Schrijver's
+theorem gives the claim.
+\end{proof}
+
+\begin{theorem}\label{thm:five}
+For $n\ge11$ and $5\le b=n+E-7\le14$ a residual cover requires
+at least five classes outside HM families.
+\end{theorem}
+\begin{proof}
+Otherwise keep four arbitrary classes and enlarge the other
+$H=b-4\le10$ to HM families. Subtract the marks from the center
+multiplicities, obtaining $d_1\le\cdots\le d_n$ of sum $n-11$.
+As in Theorem~\ref{thm:four}, the smallest eight sum to at least
+$-2$ by the 35 complementary pairs. Thus $d_9\le0$, since otherwise
+the sum is at least $-2+n-8=n-10$. The four remaining classes and
+the $H$ exceptions must supply $1-d(S)$ on every four-set $S$.
+
+If $d_{11}\le0$, use the first eleven points and
+Lemma~\ref{lem:matching}. If $d_{10}>0$, the first nine have sum
+at most $-2$. Their demand is at least $126+2\cdot56=238$, exceeding
+$4\cdot56+10$ by Erd\H{o}s--Ko--Rado.
+Otherwise the first ten are nonpositive with sum at most $-1$.
+They require at least one mark at some point $x$ in addition to
+ordinary coverage, with at most ten incidence losses.
+
+A star or HM class among the four restricted classes can be
+discarded at the cost of at most one more loss and its center.
+For center $x$ this consumes the mark and leaves ordinary coverage
+by three classes on ten points with at most eleven holes, impossible
+by Lemma~\ref{lem:matching}. For another center restrict away from it,
+leaving demand $126+56>3\cdot56+11$ on nine points.
+With neither type present, \eqref{eq:HK} bounds capacity by
+$4\cdot70+10<210+84$. This exhausts the cases.
+\end{proof}

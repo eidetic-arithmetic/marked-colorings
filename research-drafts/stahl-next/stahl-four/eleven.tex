@@ -1,0 +1,188 @@
+\section{The eleven-point case}\label{sec:eleven}
+
+We first dispose of the remaining structural case with three classes outside
+Hilton--Milner families. The argument uses only a small robust consequence
+of Schrijver's theorem and an incidence count on nine points.
+
+\begin{lemma}\label{lem:robust-ten}
+Deleting at most eight vertices from $\KG(10,4)$ leaves a graph of chromatic
+number at least four.
+\end{lemma}
+\begin{proof}
+The stable Kneser graph $\operatorname{SG}(10,4)$ consists of the four-sets
+with no consecutive points in a fixed cyclic order. It has chromatic number
+four by Schrijver's theorem~\cite{Schrijver}. It has 25 vertices: choosing
+a distinguished selected point and the four cyclic gaps gives
+$\frac{10}{4}\binom{5}{3}=25$ stable four-sets. Under a uniformly random
+permutation of the ten points, any specified four-set belongs to this copy
+with probability $25/\binom{10}{4}=5/42$. For at most eight deleted
+vertices, the expected number in the copy is at most $40/42<1$. Some copy
+therefore avoids every deleted vertex, proving the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:eleven-three}
+For $n=11$ and $b\in\{5,6\}$, a residual cover cannot consist of
+$H=b-3$ HM-contained families and three other intersecting families.
+\end{proposition}
+\begin{proof}
+Enlarge the HM-contained families, let $h_i$ count their centers, and put
+$d_i=h_i-e_i$. Since $E=b-4$, one has
+\[
+ \sum_i d_i=H-E=1,\qquad H\le3,\qquad E\le2.
+\]
+For a four-set $S$, regular HM incidences supply at most $h(S)$ names.
+The three other families and the HM exceptional incidences must therefore
+supply at least $1-d(S)$ names.
+
+On any eight-point set $W$, each complementary pair of four-sets has
+total demand $2+e(W)$. The regular HM contributions are at most $h(W)$,
+and the other three intersecting families contribute at most three in
+total. If $d(W)\le-2$, every one of the 35 complementary pairs needs an
+HM exceptional incidence. This is impossible since $H\le3$.
+
+Let $P=\sum_i\max(d_i,0)$. Since $d_i\le h_i$, we have $P\le H\le3$.
+If $P=3$, at most three coordinates are positive and at most two are
+negative. Choose a three-point set containing all positive coordinates,
+filling it with zero coordinates if necessary. Its complement $W$ has
+$d(W)=1-3=-2$, already excluded.
+
+If $P=1$, the vector $d$ has a single entry equal to one and all other
+entries zero. On the ten zero coordinates, the three other families must
+cover each four-set at least once except possibly at the at most $H$
+exceptional four-sets. Choosing one available name would three-color
+$\KG(10,4)$ after deletion of at most three vertices, contrary to
+Lemma~\ref{lem:robust-ten}.
+
+The only remaining possibility is $P=2$. The negative part then has
+total mass one. Thus, up to permutation, the nonzero coordinates of $d$
+are $(2,-1)$ or $(1,1,-1)$. Avoid the positive coordinates and select nine
+points comprising the negative point $x$ and eight zero coordinates.
+On these nine points, the other three families and the exceptional
+incidences must supply at least two names to each four-set containing
+$x$ and at least one to every other four-set. Their total required
+incidence is
+\[
+ \binom94+\binom83=126+56=182.
+\]
+Each intersecting four-uniform family on nine points has at most
+$\binom83=56$ members by Erd\H{o}s--Ko--Rado~\cite{EKR}; the exceptions
+add at most $H\le3$ incidences. The available total is at most
+$3\cdot56+3=171$, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:eleven-two-marks}
+There is no residual cover at $n=11,E=2$.
+\end{corollary}
+\begin{proof}
+Here $b=6$ and the total demand is 570. If $c$ classes are not HM-contained,
+their capacity is at most $6\cdot101-9c$, so $c\le4$. Theorem~\ref{thm:three}
+gives $c\ge3$. Proposition~\ref{prop:eleven-three} excludes $c=3$, and
+Proposition~\ref{prop:equality} excludes $c=4$.
+\end{proof}
+
+\subsection{The one-mark obstruction and its certificate}\label{subsec:rup}
+
+\begin{lemma}[One marked star]\label{lem:one-mark}
+Let $x$ be a point of an eleven-point set. No five intersecting families
+of four-sets cover every four-set once and every four-set containing $x$
+twice. Equivalently, the least palette for these marked demands is six.
+\end{lemma}
+\begin{proof}
+The lower bound is certified by the explicit reverse-unit-propagation
+refutation specified below. Its mathematical encoding is as follows.
+Use the ground set $\{0,\ldots,10\}$ with $x=0$, and order its 330
+four-sets lexicographically as $S_0,\ldots,S_{329}$. For
+$c\in\{0,\ldots,4\}$ introduce the Boolean variable
+\[
+ X_{i,c},\qquad \text{DIMACS index }5i+c+1.
+\]
+It records membership of $S_i$ in the family with name $c$. Put
+$d_i=1+\mathbf1_{0\in S_i}$. Any cover with at least these demands can
+be trimmed independently at each vertex to exactly $d_i$ names, while
+preserving disjointness of the lists at disjoint vertices.
+
+For each $i$, include every positive clause on a $(6-d_i)$-subset of
+its five variables, and every negative clause on a $(d_i+1)$-subset.
+The positive clauses express ``at least $d_i$'' and the negative clauses
+express ``at most $d_i$.'' For every disjoint pair $S_i,S_j$ and every
+name $c$, include
+\[
+ \neg X_{i,c}\ \lor\ \neg X_{j,c}.
+\]
+Finally include the units $X_{0,0},X_{0,1},X_{295,2}$. Here
+$S_0=\{0,1,2,3\}$ and $S_{295}=\{4,5,6,7\}$. These units lose no
+solutions: permute the palette to give $S_0$ names 0 and 1, and its
+disjoint one-name vertex $S_{295}$ name 2.
+
+There are 120 marked and 210 unmarked vertices, and
+$\frac12\binom{11}{4}\binom74=5775$ disjoint pairs. The resulting
+formula has 1650 variables and
+\[
+ 120\left(\binom54+\binom53\right)
+ +210\left(\binom55+\binom52\right)+5\cdot5775+3=32988
+\]
+clauses. Their length distribution is
+\[
+ (\#C_1,\#C_2,\#C_3,\#C_4,\#C_5)
+   =(3,30975,1200,600,210).
+\]
+The exact formula is stored in
+\path{certificates/n11-e1.cnf.gz}; its refutation is
+\path{certificates/n11-e1.drup.gz}. After decompression, the proof
+has 8961 clause additions and 11482 deletion records, ending with the
+empty clause. The accompanying \path{check_drup.cpp} checks every
+addition by unit propagation, without invoking a SAT solver. The saved
+formula agrees clause-for-clause with an independent reconstruction of
+the encoding above, and all 32 assignments of five Boolean variables
+independently check each local cardinality encoding. The exact receipt
+is \path{certificates/n11-e1.json}.
+
+For completeness, the certificate rule itself is elementary. To accept
+an added clause $C$, temporarily assume the negation of each literal
+of $C$ and perform unit propagation in the original formula together
+with previously accepted clauses. A derived contradiction proves that
+the preceding formula entails $C$. Induction therefore proves that
+every accepted clause follows from the input. The checker retains all
+accepted clauses when it encounters deletion records; this is sound
+because they remain consequences of the input. Acceptance of the final
+empty clause proves the input unsatisfiable. Thus the certificate is a
+finite check of the lower bound for all five-family covers, without
+any assumption that their families are nonstar or maximal.
+
+For the upper bound, take an ordinary five-coloring of $\KG(11,4)$ and
+add a sixth name to every four-set containing $x$. These additional
+vertices form an intersecting family. This gives the required demands.
+\end{proof}
+
+\begin{theorem}\label{thm:eleven}
+For every integer $q\ge1$ and every $r\in\{0,1,2,3\}$,
+\[
+ \chi_{4q-r}(\KG(11,4))=11q-2r.
+\]
+In particular,
+\[
+ \chi_{13}(\KG(11,4))=38,\qquad
+ \chi_{45}(\KG(11,4))=126.
+\]
+\end{theorem}
+\begin{proof}
+Ground sizes eight and nine are known~\cite[Theorem 2.3(a)]{HX}; the
+ten-point case is the theorem of Kincses, Makay, Mar\'oti, Oszt\'enyi,
+and Z\'adori~\cite[Theorem 4]{KMMOZ}. Suppose that the assertion with
+$r=3$ fails on eleven points, and choose the least failing $q$. The
+first-failure normalization applies. Its ordinary residual coloring
+requires at least five names, while the capacity bound gives $b\le7$.
+Consequently $(b,E)$ is one of $(5,1),(6,2),(7,3)$.
+
+The case $(7,3)$ contradicts Corollary~\ref{cor:gap}, and $(6,2)$
+contradicts Corollary~\ref{cor:eleven-two-marks}. In $(5,1)$ the mark
+vector has a single entry equal to one, which is exactly the five-family
+cover excluded by Lemma~\ref{lem:one-mark}. Thus no first failure exists,
+proving the formula for every $q$ at $r=3$.
+
+If a smaller palette existed for a fold $4q-r$ with $r<3$, applying
+Stahl's descent $3-r$ times would give a $(4q-3)$-fold coloring with
+at most $11q-7$ names, a contradiction. The general upper bound then
+gives equality for every remainder. The stated values use $q=4$ and
+$q=12$, respectively.
+\end{proof}

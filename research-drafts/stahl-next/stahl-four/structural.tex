@@ -1,0 +1,99 @@
+\section{Hilton--Milner families and exceptional sets}
+For $x\notin B$, $|B|=4$, define
+\[
+ \HM(x,B)=\{B\}\cup\{S\in\bin{[n]}4:x\in S,\ S\cap B\ne\varnothing\}.
+\]
+Call $x$ the center and $B$ the exceptional set. A family is
+\emph{HM-contained} if it is a subfamily of such a family. Enlarging a class
+to its containing HM family preserves every lower coverage requirement.
+Every incidence except at the exceptional set requires the center.
+
+The sharper Hilton--Milner theorem, in the form proved and classified by
+Han and Kohayakawa \cite{HK}, gives
+\begin{equation}\label{eq:HK}
+ |\mathcal F|\le M-g
+\end{equation}
+for an intersecting family contained in neither a star nor an HM family.
+Here $n>8$. The numerical bound at uniformity at least four already follows
+from the original Hilton--Milner theorem; the modern equality classification
+will also be used.
+
+\begin{theorem}[An eight-point obstruction]\label{thm:pair}
+Let $n\ge8$, $e\in\mathbb Z_{\ge0}^n$, $E=\sum e_i$, and $b=n+E-7\le35$.
+A cover of all four-sets with demands $1+e(S)$ cannot consist of $b-1$
+HM-contained intersecting families and one other intersecting family.
+Thus every residual cover in the original frontier contains at least two
+families not HM-contained.
+\end{theorem}
+\begin{proof}
+Enlarge the $b-1$ HM-contained classes. Let $h_i$ count their centers at $i$
+and put $d_i=h_i-e_i$. Then $\sum_i d_i=(b-1)-E=n-8$. Order these integers
+in nondecreasing order. The sum on the first eight is at most zero: otherwise
+the eighth is at least one, and the total is at least $1+(n-8)=n-7$.
+Let $W$ consist of those eight points.
+
+There are $\bin84/2=35$ complementary pairs $\{S,W\setminus S\}$.
+Their total demand is $2+e(W)$. Regular centered incidences from the HM
+classes contribute at most $h(W)$; the one other intersecting family
+contributes at most one. Each pair consequently needs at least
+$1-d(W)\ge1$ exceptional incidence. Each exceptional four-set contributes
+to at most one of these pairs. There are only $b-1<35$ exceptions.
+\end{proof}
+
+\begin{corollary}\label{cor:gap}
+Every residual row in the original frontier satisfies $L(n,E)\ge2g$.
+In particular $E=3$ is impossible on eleven points.
+\end{corollary}
+\begin{proof}
+Two non-HM-contained classes lose at least $2g$ from capacity $bM$.
+At $(n,E)=(11,3)$ one has $b=7,M=101,g=9$ and
+$L=707-690=17<18$.
+\end{proof}
+
+\section{An exact equality obstruction on eleven points}
+At $n=11,E=2$, the required incidence is
+$\bin{11}4+2\bin{10}3=570$, while $M=101$ and $M-g=92$.
+
+\begin{proposition}\label{prop:equality}
+A residual cover at $n=11,E=2$ cannot have exactly four classes not
+HM-contained.
+\end{proposition}
+\begin{proof}
+There are $b=6$ classes, so capacity is $2\cdot101+4\cdot92=570$.
+Equality is forced: the two HM classes are full, the four others attain
+equality in \eqref{eq:HK}, and every four-set is covered exactly $1+e(S)$
+times. The equality classification in \cite[Theorem 1.6]{HK} says that each
+of the four other classes is of type $G_2,G_3$, or $J_2$.
+
+Here $G_2$ consists of the four-sets containing at least two points of a fixed
+triple. For a triple $C$ and $x\notin C$, $G_3$ consists of all four-sets
+containing $C$, together with all four-sets containing $x$ and meeting $C$.
+For a triple $C$, a disjoint triple $J$, and $x\in J$, $J_2$ consists of
+the four-sets containing $C$ and meeting $J$, those containing $J$, and
+those containing $x$ and meeting $C$. Their degree spectra are
+\begin{center}
+\begin{tabular}{ll}\toprule
+family&point degrees, with multiplicities\\\midrule
+$\HM$&$100^1,37^4,26^6$\\
+$G_2$&$64^3,22^8$\\
+$G_3$&$85^1,43^3,22^7$\\
+$J_2$&$90^1,38^3,27^2,22^5$\\\bottomrule
+\end{tabular}
+\end{center}
+At a point $i$, the total degree required by exact coverage is
+\[
+ 120+120e_i+36(2-e_i)=192+84e_i.
+\]
+The following finite implication is checked by exhaustive integer addition:
+\[
+ \begin{gathered}
+ a,b\in\{26,37,100\},\quad
+ z_j\in\{22,27,38,43,64,85,90\},\quad 1\le j\le4,\\
+ a+b+\sum_j z_j\in\{192,276\}\quad\Longrightarrow\quad a=b=26.
+ \end{gathered}
+\]
+The certificate examines just $3^2 7^4=21609$ ordered combinations. At every
+point with $e_i\le1$, both HM degrees are therefore 26. Every point of an
+HM exceptional four-set has degree 37, so all four would require $e_i\ge2$,
+contrary to $\sum e_i=2$.
+\end{proof}

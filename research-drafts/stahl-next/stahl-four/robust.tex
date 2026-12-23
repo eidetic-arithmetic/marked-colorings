@@ -1,0 +1,89 @@
+\section{One missing incidence does not lower the eleven-point price}
+\label{sec:one-exception}
+
+The finite certificate admits a useful strengthening. A demand at a vertex is
+allowed to be zero; a cover with that demand assigns the empty list there.
+
+\begin{theorem}[One-incidence robustness]\label{thm:robust-eleven}
+Fix a point $x$ of an eleven-point ground set and a four-set $B$. Put
+\[
+ \rho_B(S)=1+\mathbf 1_{x\in S}-\mathbf 1_{S=B}.
+\]
+The least number of intersecting families covering every four-set $S$ at
+least $\rho_B(S)$ times is six. The assertion holds whether or not $x\in B$.
+\end{theorem}
+\begin{proof}
+An ordinary five-coloring of $\KG(11,4)$, together with a new full star at
+$x$, supplies the upper bound. Delete one incidence at $B$ if necessary.
+For the lower bound it is enough to consider exact lists: any cover can be
+trimmed independently at each vertex without creating an edge conflict.
+
+Use the ground set $\{0,\ldots,10\}$ and $x=0$. Permutations fixing $x$
+are transitive on each of the two classes of possible $B$. We use
+$B=\{0,4,5,6\}$ for the first class and $B=\{1,2,4,5\}$ for the second.
+There is a Boolean variable $z_{S,c}$ for each four-set and each of five
+names. For $d=\rho_B(S)$, impose every positive clause of length $6-d$
+on the five variables at $S$, and every negative clause of length $d+1$.
+These impose exactly $d$ true variables. When $d=0$, there are no positive
+clauses and all five negative unit clauses are imposed. Every pair of
+disjoint four-sets receives the usual five binary conflict clauses.
+
+The four-sets $A=\{0,1,2,3\}$ and $C=\{4,5,6,7\}$ are disjoint and are
+not $B$ in either representative. Their demands are two and one. Thus one
+palette permutation makes the list at $A$ equal to $\{0,1\}$ and the list
+at $C$ equal to $\{2\}$. The three corresponding positive unit clauses are
+therefore valid symmetry restrictions.
+
+The two resulting instances have the following independently checked
+reverse-unit-propagation refutations:
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Position of $B$&Variables&Input clauses&RUP additions\\\midrule
+$x\in B$&1650&32984&11481\\
+$x\notin B$&1650&32982&10987\\\bottomrule
+\end{tabular}
+\end{center}
+In each case the final verified clause is empty. The files
+\path{certificates/n11-e1-exception-inside.*} and
+\path{certificates/n11-e1-exception-outside.*} contain the formulas,
+proofs, and checksums. The standard-library script \texttt{verify\_robust.py}
+reconstructs each formula clause for clause using tuples and set
+intersections, checks all 32 assignments for each local cardinality block,
+and replays the proof with the standalone checker \texttt{check\_drup.cpp}.
+In particular, the zero-demand case is explicitly audited. Neither proof
+replay requires a SAT solver. These refutations prove the lower bound.
+\end{proof}
+
+\begin{corollary}[Every class in the next one-mark case is non-HM]
+\label{cor:twelve-one-mark-structure}
+Suppose six intersecting families on twelve points cover every four-set $S$
+at least $1+\mathbf 1_{x\in S}$ times. Then none of the six families is a
+star or is contained in a Hilton--Milner family. Each family has between
+75 and 117 members.
+\end{corollary}
+\begin{proof}
+Suppose first that one class is a star with center $y\ne x$, or is contained
+in a Hilton--Milner family with center $y\ne x$ and exceptional set $B$.
+Restrict to the eleven points avoiding $y$ and remove that class. The five
+remaining classes must satisfy the one-mark demand there, with at most one
+unit missing at $B$. This contradicts Theorem~\ref{thm:robust-eleven}; the
+star case has no missing unit and is stronger still.
+
+Now suppose the center is $x$. Remove the class while keeping all twelve
+points. At every four-set containing $x$, the remaining demand is at least
+one. At every other four-set it is at least one except possibly at the
+single Hilton--Milner exceptional set $B$. Thus the five remaining classes
+would properly color $\KG(12,4)$ with at most one vertex omitted. By
+Schrijver's theorem~\cite{Schrijver}, a cyclic stable subgraph has chromatic
+number six and 105 vertices. A uniformly relabeled copy contains a specified
+four-set with probability $105/495=7/33<1$, so a copy avoiding $B$ exists.
+The star case omits no vertex. Both alternatives are impossible.
+
+The Han--Kohayakawa bound~\cite{HK} now gives 117 for each class. The total
+required incidence count is $\binom{12}{4}+\binom{11}{3}=660$. After
+subtracting the maximum capacity of the other five classes, each one has
+at least $660-5\cdot117=75$ members.
+\end{proof}
+
+This corollary is a necessary structural condition on a hypothetical cover.
+It does not exclude covers whose six classes all satisfy these conditions.

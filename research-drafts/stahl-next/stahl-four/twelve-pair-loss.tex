@@ -1,0 +1,59 @@
+\section{Propagating pair-loss robustness to twelve points}
+\label{sec:twelve-pair-loss}
+
+\begin{theorem}[One mark and pair loss on twelve points]
+\label{thm:twelve-one-mark-pair-loss}
+For a point $x$ and a pair $R$ on a twelve-point ground set, the demand
+\[
+                  \rho_{x,R}(S)=1+\mathbf1_{x\in S}
+                                      -\mathbf1_{R\subseteq S}
+\]
+has price seven.
+\end{theorem}
+\begin{proof}
+An ordinary six-coloring and one new full star give the upper bound.
+Suppose six intersecting classes cover the demand, and enlarge each class
+independently to a maximal intersecting family. This preserves all lower
+bounds on multiplicities, including at vertices of demand zero.
+
+Suppose one enlarged class $\mathcal F$ has pair transversals
+$\{y,a\}$ and $\{y,b\}$ with $a\ne b$. Put $T=\{a,b\}$.
+Every member of $\mathcal F$ avoiding $y$ contains $T$.
+
+If $y\ne x$, restrict to the eleven points avoiding $y$ and discard
+$\mathcal F$. If $y\in R$, the original pair-loss term vanishes under
+restriction, and the other five classes cover the demand
+$1+\mathbf1_{x\in S}-\mathbf1_{T\subseteq S}$, contrary to
+Lemma~\ref{lem:pair-loss-eleven}. If $y\notin R$, the five classes cover
+at least
+\[
+       \max\{0,1+\mathbf1_{x\in S}
+                 -\mathbf1_{R\subseteq S}-\mathbf1_{T\subseteq S}\},
+\]
+contrary to Theorem~\ref{thm:two-pair-loss}. That theorem includes
+$R=T$, for which the two losses are additive.
+
+If $y=x$, discard $\mathcal F$ while retaining all twelve points. Each
+four-set containing neither $R$ nor $T$ still has at least one name:
+sets containing $x$ had an extra name, while sets avoiding $x$ and not
+containing $T$ did not belong to $\mathcal F$. By
+Lemma~\ref{lem:cycle-two-pairs}, a cyclic ordering can make both $R$ and
+$T$ consecutive pairs, including when they coincide. No stable four-set
+then contains either pair. The remaining five classes would color a copy
+of $\operatorname{SG}(12,4)$, contrary to its chromatic number six.
+
+Thus no enlarged class has two pair transversals meeting at a point.
+Its pair-transversal graph is intersecting by maximality
+(Lemma~\ref{lem:pair-transversal-graph}), so it has at most one edge.
+This excludes stars. A class with covering number two has a unique pair
+transversal and hence at most 101 members by
+Lemma~\ref{lem:unique-pair-bound}. A class with covering number at least
+three has at most 87 members by Frankl--Wang~\cite[Theorem 1.9]{FW}.
+The six classes therefore provide at most 606 incidences. However,
+\[
+ \sum_S\rho_{x,R}(S)
+ =\binom{12}{4}+\binom{11}{3}-\binom{10}{2}
+ =495+165-45=615.
+\]
+This contradiction proves the lower bound of seven.
+\end{proof}

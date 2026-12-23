@@ -1,0 +1,47 @@
+10 80 384 5 survivors checked
+11 160 1920 4 survivors checked
+11 1 counted, restorations 0
+12 1 counted, restorations 0
+13 1 counted, restorations 0
+13 2 counted, restorations 0
+14 1 counted, restorations 0
+14 2 counted, restorations 0
+14 3 counted, restorations 0
+15 1 counted, restorations 0
+15 2 counted, restorations 11
+15 3 counted, restorations 0
+16 1 counted, restorations 0
+16 2 counted, restorations 1
+16 3 counted, restorations 0
+17 1 counted, restorations 0
+17 2 counted, restorations 0
+17 3 counted, restorations 0
+18 1 counted, restorations 0
+18 2 counted, restorations 0
+18 3 priced
+19 1 counted, restorations 0
+19 2 priced
+19 3 priced
+20 1 priced
+20 2 priced
+20 3 priced
+21 1 priced
+21 2 priced
+21 3 priced
+22 1 priced
+22 2 priced
+22 3 priced
+23 1 priced
+23 2 priced
+24 1 priced
+24 2 priced
+25 1 priced
+25 2 priced
+26 1 priced
+26 2 priced
+27 1 priced
+28 1 priced
+29 1 priced
+30 1 priced
+31 1 priced
+All orders excluded.

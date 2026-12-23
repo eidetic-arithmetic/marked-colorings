@@ -1,0 +1,124 @@
+\section{The one-mark price on twelve points}
+\label{sec:twelve-one-mark}
+
+The pair-core-loss certificate on eleven points excludes two
+intersecting pair transversals at any center. A theorem on nontrivial
+cross-intersecting families then bounds every remaining class.
+
+\begin{lemma}[A unique pair transversal]\label{lem:unique-pair-bound}
+Let $n\ge9$, and let $\mathcal F\subseteq\binom{[n]}4$ be an
+intersecting family with covering number two and exactly one pair
+transversal. Then
+\[
+ |\mathcal F|\le \binom{n-2}{2}+9(n-6)+2.
+\]
+In particular, on twelve points $|\mathcal F|\le101$.
+\end{lemma}
+\begin{proof}
+Let $\{a,b\}$ be the unique pair transversal and
+$Y=[n]\setminus\{a,b\}$. Every member meets $\{a,b\}$. Define
+\begin{align*}
+ \mathcal A&=\{S\setminus\{a\}:S\in\mathcal F,
+                 \ a\in S,\ b\notin S\},\\
+ \mathcal B&=\{S\setminus\{b\}:S\in\mathcal F,
+                 \ b\in S,\ a\notin S\}.
+\end{align*}
+These are cross-intersecting three-uniform families on $Y$. They
+are nonempty, since otherwise $\mathcal F$ would be star-contained.
+Both have empty total intersection: if every member of $\mathcal A$
+contained a point $c\in Y$, then $\{b,c\}$ would be a second pair
+transversal of $\mathcal F$; the analogous argument applies to
+$\mathcal B$.
+
+Frankl's theorem~\cite[Theorem 1.4]{FranklCross} states that for
+$m>2k\ge4$, two cross-intersecting $k$-uniform families on $m$
+points, each with empty total intersection, satisfy
+\[
+ |\mathcal A|+|\mathcal B|
+ \le\binom mk-2\binom{m-k}{k}+\binom{m-2k}{k}+2.
+\]
+Its hypotheses hold here with $m=n-2>6$ and $k=3$. Hence
+\[
+ |\mathcal A|+|\mathcal B|
+ \le\binom{n-2}{3}-2\binom{n-5}{3}+\binom{n-8}{3}+2
+ =9(n-6)+2.
+\]
+There are at most $\binom{n-2}{2}$ members containing both $a,b$,
+which gives the claimed bound. At $n=12$, the contributions are
+$\binom{10}{2}=45$ and
+$\binom{10}{3}-2\binom73+\binom43+2=56$, totaling 101.
+\end{proof}
+
+\begin{theorem}\label{thm:twelve-one-mark}
+For a distinguished point $x$ on a twelve-point ground set, the least
+palette covering every four-set once and every four-set containing
+$x$ twice is seven. In particular, no residual cover on twelve
+points has total mark mass one.
+\end{theorem}
+\begin{proof}
+Suppose six intersecting classes $\mathcal F_1,\ldots,\mathcal F_6$
+supply the required demands. Enlarge each class independently to a
+maximal intersecting family. This preserves every demand inequality;
+different classes may overlap and remain distinct color names.
+
+We first show that no class has two pair transversals with a common
+point. Suppose $\{y,a\}$ and $\{y,b\}$ are distinct pair
+transversals of a class $\mathcal F_j$. Put $T=\{a,b\}$. Every
+member of $\mathcal F_j$ avoiding $y$ contains $T$.
+
+If $y\ne x$, remove $y$ from the ground set and discard the name
+$j$. On each remaining four-set $S$, the other five classes supply
+at least
+\[
+ 1+\mathbf1_{x\in S}-\mathbf1_{T\subseteq S}
+\]
+names. This is the eleven-point obstruction of
+Lemma~\ref{lem:pair-loss-eleven}, including both possibilities
+$x\in T$ and $x\notin T$.
+
+If $y=x$, discard the name $j$ while retaining all twelve points.
+Every four-set containing $x$ still has at least one name. Every
+four-set avoiding $x$ and not containing $T$ also still has a name,
+because it did not belong to $\mathcal F_j$. Choose a cyclic order
+of the twelve points with $a,b$ consecutive. No stable four-set
+contains $T$, so the remaining five classes cover the stable Kneser
+graph $\operatorname{SG}(12,4)$. Schrijver's theorem gives its
+chromatic number as six, a contradiction.
+
+Now consider the graph of pair transversals of one enlarged class.
+It is intersecting by Lemma~\ref{lem:pair-transversal-graph}. Indeed,
+maximality forces every four-set containing a pair transversal into
+the class; two disjoint pair transversals could therefore be extended
+to disjoint members. We have just excluded two edges with a common
+endpoint as well. Thus this graph has at most one edge.
+The class cannot be star-contained, since a common point would give
+at least eleven pair transversals through that point. If its covering
+number is two, it has a unique pair transversal and
+Lemma~\ref{lem:unique-pair-bound} bounds its size by 101. Otherwise
+its covering number is at least three, and Frankl--Wang
+\cite[Theorem 1.9]{FW} bounds its size by $13\cdot12-69=87$.
+In all cases its size is at most 101.
+
+The six classes therefore supply at most $6\cdot101=606$
+incidences, whereas the demand is
+\[
+ \binom{12}{4}+\binom{11}{3}=660.
+\]
+This contradiction proves the lower bound of seven. An ordinary
+six-coloring of $\KG(12,4)$, with one additional name on all
+four-sets containing $x$, supplies the matching upper bound.
+\end{proof}
+
+This proof uses the checked eleven-point pair-core-loss certificates
+only through Lemma~\ref{lem:pair-loss-eleven}. Its remaining inputs
+are Schrijver's theorem, the exact nontrivial cross-intersection
+bound, and the covering-number-three bound. It settles the one-mark
+residual; the two-mark residuals on twelve points require a separate
+argument.
+
+% Bibliography entry for the containing manuscript:
+% \bibitem{FranklCross} P. Frankl,
+% \emph{On the maximum of the sum of the sizes of non-trivial
+% cross-intersecting families}, Combinatorica 44 (2024), 15--35.
+% \url{https://doi.org/10.1007/s00493-023-00060-5}.
+% Primary preprint: \url{https://arxiv.org/abs/2209.01826}, Theorem 1.4.
