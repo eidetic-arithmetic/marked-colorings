@@ -1,0 +1,76 @@
+\section{Two pair losses preserve the eleven-point one-mark price}
+\label{sec:two-pair-loss}
+
+The next robustness statement allows two pair losses to accumulate. The
+pairs may coincide, and their two incidence losses are counted separately
+before a negative demand is replaced by zero.
+
+\begin{theorem}[Two-pair robustness]
+\label{thm:two-pair-loss}
+Fix a point $x$ of an eleven-point ground set and two pairs $T,U$, possibly
+equal. The least number of intersecting families covering every four-set
+$S$ at least
+\[
+ \rho_{x;T,U}(S)=\max\bigl\{0,\,
+  1+\mathbf 1_{\{x\in S\}}
+   -\mathbf 1_{\{T\subseteq S\}}
+   -\mathbf 1_{\{U\subseteq S\}}\bigr\}
+\]
+times is six.
+\end{theorem}
+\begin{proof}
+An ordinary five-coloring together with a new full star at $x$ supplies
+the upper bound before either loss is made. For the lower bound, trim a
+putative five-family cover to the exact nonnegative demand at each
+vertex. This preserves the intersecting property.
+
+Fix $x=0$ and use ground set $\{0,\ldots,10\}$. The unordered multiset
+of pairs has seven orbits under permutations fixing $x$. Equal pairs
+either contain $x$ or avoid it. Distinct intersecting pairs have three
+possible positions for $x$: their common point, one of their leaves, or
+outside their union. Distinct disjoint pairs either contain $x$ in their
+union or avoid it. These alternatives are exhaustive, including the
+repeated-pair cases.
+
+As in the preceding exact-demand encodings, use variables $z_{S,c}$ for
+330 four-sets and five names. For demand $d\in\{0,1,2\}$, impose all
+positive local clauses of length $6-d$ and all negative local clauses
+of length $d+1$. Zero demand produces exactly five negative unit clauses
+and no positive clause. Each disjoint pair receives five binary conflict
+clauses. No further restriction is placed on any family.
+
+In every row of the table, the anchors $A,B$ are disjoint and have
+post-loss demands two and one. A palette permutation fixes their lists
+to $\{0,1\}$ and $\{2\}$, respectively, so the three corresponding
+positive units are valid. All formulas have 1650 variables. Strings
+such as $0234$ denote subsets of ground points.
+\begin{center}
+\begin{tabular}{llllrr}\toprule
+Orbit&$T$&$U$&$A;B$&Clauses&RUP additions\\\midrule
+equal-inside&$01$&$01$&$0234;1567$&32628&11378\\
+equal-outside&$12$&$12$&$0134;2567$&32740&9935\\
+overlap-center&$01$&$02$&$0345;1267$&32684&16932\\
+overlap-leaf&$01$&$12$&$0234;1567$&32628&12339\\
+overlap-outside&$12$&$13$&$0145;2367$&32628&8512\\
+disjoint-inside&$01$&$23$&$0245;1367$&32642&8158\\
+disjoint-outside&$12$&$34$&$0135;2467$&32594&11413\\\bottomrule
+\end{tabular}
+\end{center}
+Every listed proof has been independently replayed through its final
+empty clause. Its input and proof are archived under the stem
+\texttt{certificates/n11-e1-two-pair-loss-}\emph{orbit}.
+The verifier \path{verify_two_pair_loss.py} uses only Python's standard
+library and the standalone C++ checker. It reconstructs every formula
+clause for clause without importing the search generator, tests all 32
+assignments in every local cardinality block, verifies the clipped
+demands and anchors, checks the hashes, and replays all seven
+refutations. Its completed report is
+\path{two-pair-loss-certificates.json}. These refutations exclude a
+five-family cover in every orbit and complete the proof.
+\end{proof}
+
+The theorem also applies when one loses only one unit on the union of
+the two pair-stars: that demand is at least the clipped additive demand
+above. The additive formulation is stronger and is needed when two
+removed classes can contribute losses at the same four-set, including
+when their pair witnesses coincide.

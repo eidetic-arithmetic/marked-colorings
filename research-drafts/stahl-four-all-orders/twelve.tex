@@ -1,0 +1,201 @@
+\section{Three marks on twelve points}\label{sec:twelve-three}
+
+The next exclusion is structural. It applies to every partition of mark
+mass three and uses the stability theorem of Huang and Peng to pass
+from nearly extremal families to full Han--Kohayakawa templates.
+
+\begin{lemma}\label{lem:robust-eleven}
+Deleting at most five vertices from $\KG(11,4)$ leaves chromatic number
+at least five.
+\end{lemma}
+\begin{proof}
+The stable Kneser graph $\operatorname{SG}(11,4)$ has chromatic number
+five by Schrijver's theorem~\cite{Schrijver}. Its number of vertices is
+$\frac{11}{4}\binom63=55$. A uniformly relabeled copy contains any
+fixed four-set with probability $55/\binom{11}{4}=1/6$. The expected
+number of deleted vertices in the copy is therefore at most $5/6<1$,
+so some copy avoids all of them.
+\end{proof}
+
+\begin{proposition}\label{prop:twelve-three-families}
+A residual cover on twelve points with total mark mass $E=3$ cannot
+have exactly three classes that are not HM-contained.
+\end{proposition}
+\begin{proof}
+Here $b=8$. Enlarge the five HM-contained classes to full HM families,
+let $h_i$ count their centers, and put $d_i=h_i-e_i$. Then
+$\sum_i d_i=5-3=2$. The other three families and the HM exceptional
+incidences must supply at least $1-d(S)$ names on every four-set $S$.
+
+For an eight-point set $W$, each complementary pair of four-sets has
+total demand $2+e(W)$. Its regular HM incidences are at most $h(W)$,
+and the three other intersecting families contribute at most three.
+If $d(W)\le-2$, all 35 complementary pairs need an exceptional incidence,
+contradicting the existence of only five HM exceptions. Consequently
+$d(W)\ge-1$ for every eight-point set $W$.
+
+Order the twelve coordinates of $d$ from largest to smallest.
+The largest four have sum at most three, because their complement
+has sum at least $-1$. The fourth largest coordinate cannot be positive,
+as that would make this sum at least four. It cannot be negative,
+as then the other eight coordinates would all be at most $-1$, making
+the total at most $3-8<2$. Thus the fourth largest coordinate is zero.
+The positive part of $d$ has mass $P\le3$ and at most three coordinates;
+since $\sum d_i=2$, either $P=2$ with no negative coordinates, or $P=3$
+with exactly one coordinate equal to $-1$.
+
+If the positive support has size at most two, select ten nonpositive
+coordinates. On their four-sets, the three other families must cover
+every vertex once, apart from at most five HM exceptional vertices.
+This would three-color $\KG(10,4)$ after at most five deletions,
+contrary to Lemma~\ref{lem:robust-ten}.
+
+Otherwise the vector has nonzero profile $(1,1,1,-1)$. On the nine
+points consisting of the negative point and the eight zero points,
+the other three families and exceptional incidences have total demand
+\[
+ \binom94+\binom83=182.
+\]
+Erd\H{o}s--Ko--Rado bounds each of these three restricted intersecting
+families by $\binom83=56$. The five exceptions contribute at most five
+further incidences, giving at most $3\cdot56+5=173<182$.
+\end{proof}
+
+\begin{theorem}\label{thm:twelve-three-marks}
+There is no residual cover on twelve points with total mark mass three.
+Equivalently, eight nonstar intersecting families cannot cover every
+four-set $S$ at least $1+e(S)$ times when
+$e\in\mathbb Z_{\ge0}^{12}$ and $\sum_i e_i=3$.
+\end{theorem}
+\begin{proof}
+The total required incidence is
+\[
+ \binom{12}{4}+3\binom{11}{3}=495+495=990.
+\]
+The HM maximum is $M=131$, and the non-HM maximum from
+Han--Kohayakawa~\cite[Theorem 1.6]{HK} is $M-g=117$.
+Let $c$ count the classes that are not HM-contained. Theorem~\ref{thm:three}
+and Proposition~\ref{prop:twelve-three-families} give $c\ge4$.
+If $c\ge5$, the total capacity is at most
+$3\cdot131+5\cdot117=978<990$. Hence $c=4$: there are four
+HM-contained classes and four other classes.
+
+\emph{Containment in full templates.}
+The total capacity is $4\cdot131+4\cdot117=992$, so each of the four
+non-HM classes has size at least 115. Huang--Peng~\cite[Theorem 1.5(ii)]{HP}
+applies to intersecting families on $n\ge3k-2$ points that are contained
+in neither a star nor an HM family, and in none of the families
+$J_2,G_2,G_3$ when $k=4$. Its upper bound at $(n,k)=(12,4)$ is
+\[
+ \binom{11}{3}-\binom73-\binom62-\binom51+3
+   =165-35-15-5+3=113.
+\]
+Thus each of the four non-HM classes is contained in a full
+$J_2$, $G_2$, or $G_3$ family. Enlarge these four classes to their
+117-member templates and the other four classes to full HM families.
+All coverage inequalities remain valid. The enlarged families have
+exactly 992 incidences, so their total excess over the required demands
+is exactly two.
+
+\emph{Point degrees locate the HM centers.}
+The full-template point degrees, with multiplicities, are
+\begin{center}
+\begin{tabular}{ll}\toprule
+family&point degrees\\\midrule
+$\HM$&$130^1,46^4,30^7$\\
+$J_2$&$115^1,47^3,31^2,25^6$\\
+$G_3$&$109^1,53^3,25^8$\\
+$G_2$&$81^3,25^9$\\\bottomrule
+\end{tabular}
+\end{center}
+These follow by counting from the definitions in
+Proposition~\ref{prop:equality}; they are also checked in
+\path{verify_n12_e3.py}. The degree required at a point $i$ is
+\[
+ R_i=\binom{11}{3}+e_i\binom{11}{3}+(3-e_i)\binom{10}{2}
+       =300+120e_i.
+\]
+Since there are only two excess incidences in total, its actual degree
+in the eight full templates lies in $[R_i,R_i+2]$.
+If $i$ were an unmarked HM center, the four HM degrees and four other
+degrees would sum to at least
+\[
+ 130+3\cdot30+4\cdot25=320>302=R_i+2.
+\]
+Every HM center is therefore a marked point.
+
+\emph{The center multiplicities.}
+Let $h_i$ again count the four HM centers and set $d_i=h_i-e_i$,
+so $\sum_i d_i=1$. If the positive support of $d$ has size at most
+one, select eleven nonpositive coordinates. On their four-sets, the
+four other families must provide an ordinary coloring, except at
+most four HM exceptional vertices. Lemma~\ref{lem:robust-eleven}
+excludes this.
+
+The possible positive mark profiles are $(3)$, $(2,1)$, and $(1,1,1)$.
+For either of the first two, $d$ is supported on at most two points,
+since every HM center is marked. Its total is one, so at most one
+coordinate can be positive. These cases have just been excluded.
+For profile $(1,1,1)$, positive coordinates require HM multiplicity
+at least two. Having at least two such coordinates, with only four
+centers in total, forces multiplicities $(2,2,0)$ up to permutation.
+Write $x,y$ for the twice-centered points and $z$ for the third marked
+point.
+
+\emph{The remaining profile $(2,2,0)$.}
+At $x$, the two HM families centered there contribute 260. The other
+two HM families contribute at least 60, and the four HK templates
+contribute at least 100. This already totals 420, while the permitted
+degree interval is $[420,422]$. Raising a noncenter HM degree above
+30 increases it by at least $46-30=16$, and raising an HK-template
+degree above 25 increases it by at least $31-25=6$. Neither increase
+is possible. Hence $x$ has degree 25 in all four HK templates and
+degree 30 in the two HM families centered at $y$. The same conclusion
+holds with $x,y$ exchanged.
+
+A degree-25 point of $G_2$ is outside its defining triple; a degree-25
+point of $G_3$ is outside its center and core; and a degree-25 point of
+$J_2$ is outside its center, kernel, and both pages. Thus deleting
+$x,y$ preserves every defining parameter of each of the four templates.
+Their restrictions are full templates of the same types on ten points,
+each of size
+\[
+ \binom93-\binom53-\binom42+2=84-10-6+2=70.
+\]
+For clarity, this number can also be checked directly for each type:
+$G_2$ has $3\binom72+7=70$ members, while $G_3$ and $J_2$ each
+have $\binom93-\binom63=64$ members in their centered part and six
+additional members. For $G_3$ these are the six core-containing sets
+avoiding its center; for $J_2$ they comprise its two exceptional
+sets and four center-and-pages sets avoiding the kernel.
+
+On the remaining ten points all HM centers have disappeared, so those
+families contribute at most their four exceptional sets. Total available
+incidence is at most $4\cdot70+4=284$. But the remaining mark $z$
+has weight one, requiring
+\[
+ \binom{10}{4}+\binom93=210+84=294
+\]
+incidences. This final contradiction proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:twelve-fold-nine}
+Stahl's formula at every fold on twelve points follows from the single
+equality $\chi_9(\KG(12,4))=30$.
+\end{corollary}
+\begin{proof}
+The smaller ground sizes are settled. A first failure on twelve points
+has $E\le3$ by Corollary~\ref{cor:U3} and
+Lemma~\ref{lem:normalize}. Theorem~\ref{thm:twelve-three-marks} leaves
+$E\le2$, so $q\le E+1\le3$. Adding natural four-fold colorings extends
+any such failure to fold nine with at most 29 names. The stated equality
+therefore excludes every first failure; descent gives the other remainders.
+\end{proof}
+
+The verifier \path{verify_n12_e3.py} checks the degree spectra,
+the ten-point restrictions after every pair of degree-25 deletions,
+the three mark partitions and their center profiles, and all numerical
+inequalities above. The mathematical exclusion uses the stated
+Huang--Peng theorem and the written arguments. Bounded SAT runs for
+these three mark profiles returned \texttt{UNKNOWN}; they are not
+certificates and are not used in this proof.

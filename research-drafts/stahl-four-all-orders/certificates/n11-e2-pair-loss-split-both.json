@@ -1,0 +1,60 @@
+{
+  "instance": "n11-e2-pair-loss-split-both",
+  "case": "split-both",
+  "n": 11,
+  "colors": 6,
+  "variables": 1980,
+  "clauses": 41974,
+  "solver": "g4",
+  "conflict_budget": 100000,
+  "cnf_sha256": "21befe92d62b1518cb53a00e0918bf04969ff3917c21aefc89d5b2f828f214c8",
+  "marks": [
+    1,
+    1
+  ],
+  "pair": [
+    0,
+    1
+  ],
+  "demand_histogram": {
+    "1": 126,
+    "2": 204
+  },
+  "anchors": [
+    [
+      0,
+      2,
+      3,
+      4
+    ],
+    [
+      1,
+      5,
+      6,
+      7
+    ]
+  ],
+  "anchor_indices": [
+    36,
+    184
+  ],
+  "anchor_demands": [
+    2,
+    2
+  ],
+  "clause_blocks": {
+    "local_cardinality": 7320,
+    "disjointness": 34650,
+    "palette_units": 4
+  },
+  "answer": "UNSAT",
+  "statistics": {
+    "restarts": 49,
+    "conflicts": 31995,
+    "decisions": 47482,
+    "propagations": 6254391
+  },
+  "elapsed_search_seconds": 1.6321163220000017,
+  "proof_sha256": "96cdbd4b97161e04cb4ac98b174df67e831e96d06716c0964f6aed40d6449f2c",
+  "proof_independently_checked": false
+}

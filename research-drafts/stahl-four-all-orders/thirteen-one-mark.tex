@@ -1,0 +1,47 @@
+\section{The first marked price on thirteen points}
+\label{sec:thirteen-one-mark}
+
+\begin{theorem}[One mark on thirteen points]
+\label{thm:thirteen-one-mark}
+For a distinguished point $x$ on thirteen points, the least palette
+covering every four-set $S$ at least $1+\mathbf1_{x\in S}$ times is eight.
+In particular, a residual cover of total mark weight one on thirteen
+points is impossible.
+\end{theorem}
+\begin{proof}
+Suppose seven intersecting classes provide this demand. Enlarge them
+independently to maximal intersecting families. If one class has two pair
+transversals $\{y,a\}$ and $\{y,b\}$, with $a\ne b$, every member
+avoiding $y$ contains $T=\{a,b\}$.
+
+When $y\ne x$, restrict to the twelve points avoiding $y$ and remove this
+class. The remaining six classes cover
+$1+\mathbf1_{x\in S}-\mathbf1_{T\subseteq S}$, contradicting
+Theorem~\ref{thm:twelve-one-mark-pair-loss}. When $y=x$, remove the
+class without restricting the ground set. Every four-set not containing
+$T$ still has at least one name. A cyclic order making the points of $T$
+consecutive supplies a copy of $\operatorname{SG}(13,4)$ colored by the
+remaining six classes. Schrijver's theorem gives chromatic number seven,
+so this is also impossible.
+
+The pair-transversal graph of each enlarged class is intersecting and
+has no two edges meeting at a point. It therefore has at most one edge,
+and the class is not star-contained. If its covering number is two, the
+unique-pair bound gives
+\[
+ |\mathcal F|\le\binom{11}{2}+9(13-6)+2=55+65=120.
+\]
+If its covering number is at least three, Frankl--Wang's theorem gives
+$|\mathcal F|\le13\cdot13-69=100$. Thus all seven classes have at most
+120 members. Their total capacity is at most 840, whereas the required
+incidence count is
+\[
+                  \binom{13}{4}+\binom{12}{3}=715+220=935.
+\]
+This contradiction proves the lower bound. An ordinary seven-coloring
+and a new full star at $x$ give the matching eight-color cover.
+\end{proof}
+
+The conclusion in this section is the exact one-mark price on thirteen
+points. It does not, by itself, settle the other mark weights or all
+multiple chromatic numbers of $\KG(13,4)$.

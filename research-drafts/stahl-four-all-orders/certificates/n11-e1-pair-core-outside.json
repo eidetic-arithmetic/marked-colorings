@@ -1,0 +1,21 @@
+{
+  "label": "outside",
+  "anchors": [
+    8,
+    240
+  ],
+  "answer": false,
+  "statistics": {
+    "restarts": 9,
+    "conflicts": 10005,
+    "decisions": 14302,
+    "propagations": 1648520
+  },
+  "statement": "No five-color cover has demand 1+[0 in S]-[pair subset S] on four-subsets of eleven points.",
+  "pair": [
+    1,
+    2
+  ],
+  "cnf_sha256": "7c5928328d0bc325e1493ca1ded1ec678b0f9d7e3413038acffcf5a0dd8a1d9e",
+  "drup_sha256": "2bab35cb997d4e5ee6954eac68337a06c60ddfea062130a4008903739b8cd742"
+}

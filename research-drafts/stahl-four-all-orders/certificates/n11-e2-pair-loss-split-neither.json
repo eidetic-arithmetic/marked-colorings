@@ -1,0 +1,62 @@
+{
+  "instance": "n11-e2-pair-loss-split-neither",
+  "case": "split-neither",
+  "n": 11,
+  "colors": 6,
+  "variables": 1980,
+  "clauses": 41764,
+  "solver": "g4",
+  "conflict_budget": 100000,
+  "cnf_sha256": "85250e6d844050225f4538b65ab30c8d59c412bcef6ef1089cf43dde7f82b9a3",
+  "marks": [
+    1,
+    1
+  ],
+  "pair": [
+    2,
+    3
+  ],
+  "demand_histogram": {
+    "0": 21,
+    "1": 119,
+    "2": 155,
+    "3": 35
+  },
+  "anchors": [
+    [
+      0,
+      1,
+      2,
+      4
+    ],
+    [
+      3,
+      5,
+      6,
+      7
+    ]
+  ],
+  "anchor_indices": [
+    1,
+    275
+  ],
+  "anchor_demands": [
+    3,
+    1
+  ],
+  "clause_blocks": {
+    "local_cardinality": 7110,
+    "disjointness": 34650,
+    "palette_units": 4
+  },
+  "answer": "UNSAT",
+  "statistics": {
+    "restarts": 4,
+    "conflicts": 20518,
+    "decisions": 28238,
+    "propagations": 3856448
+  },
+  "elapsed_search_seconds": 0.9040366859999267,
+  "proof_sha256": "a7136959d7e693dbbaddddf6dd8e49773963e83f33f966a19c3fe6ed09cd321f",
+  "proof_independently_checked": false
+}

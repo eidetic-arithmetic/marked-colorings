@@ -1,0 +1,314 @@
+{
+  "status": "all seven orbits independently verified",
+  "theorem": "For every marked point x and pairs T,U on eleven points, possibly equal, max(0,1+1[x in S]-1[T subset S]-1[U subset S]) cannot be covered by five intersecting families.",
+  "orbits": {
+    "equal-inside": {
+      "pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "anchors": [
+        [
+          0,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          5,
+          6,
+          7
+        ]
+      ],
+      "anchor_demands": [
+        2,
+        1
+      ],
+      "demand_histogram": {
+        "0": 36,
+        "2": 84,
+        "1": 210
+      },
+      "variables": 1650,
+      "clauses": 32628,
+      "disjoint_pairs": 5775,
+      "input_audit": "independent exact clause-for-clause reconstruction",
+      "cardinality_audit": "all 32 assignments at each of 330 vertices, including clipped zero demands",
+      "palette_audit": "three units on disjoint vertices with demands two and one",
+      "cnf_sha256": "fae63ee5117546ffd1ff8d2b8e7da5e56bfc51d2ca4f7a3af3b35a9a50edb0e4",
+      "proof_sha256": "527989bc56637dce760eea893525ab75878cfe8fe3d117e8d53c39b321c94497",
+      "proof_replay": "VERIFIED UNSAT: 1650 variables; 32628 input clauses; 11378 RUP additions; 12812 ignored deletions; final empty clause"
+    },
+    "equal-outside": {
+      "pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "anchors": [
+        [
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          2,
+          5,
+          6,
+          7
+        ]
+      ],
+      "anchor_demands": [
+        2,
+        1
+      ],
+      "demand_histogram": {
+        "0": 36,
+        "2": 112,
+        "1": 182
+      },
+      "variables": 1650,
+      "clauses": 32740,
+      "disjoint_pairs": 5775,
+      "input_audit": "independent exact clause-for-clause reconstruction",
+      "cardinality_audit": "all 32 assignments at each of 330 vertices, including clipped zero demands",
+      "palette_audit": "three units on disjoint vertices with demands two and one",
+      "cnf_sha256": "4e4c839381b0ccb958b6f248805a590f98d1eeb78bb6d4a999d5a751c1a9ca77",
+      "proof_sha256": "fac7cdeeaa5b9edafad03a4313c57c6b21a1714c854d86f2d561a98b4fc7d09c",
+      "proof_replay": "VERIFIED UNSAT: 1650 variables; 32740 input clauses; 9935 RUP additions; 10577 ignored deletions; final empty clause"
+    },
+    "overlap-center": {
+      "pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "anchors": [
+        [
+          0,
+          3,
+          4,
+          5
+        ],
+        [
+          1,
+          2,
+          6,
+          7
+        ]
+      ],
+      "anchor_demands": [
+        2,
+        1
+      ],
+      "demand_histogram": {
+        "0": 8,
+        "1": 266,
+        "2": 56
+      },
+      "variables": 1650,
+      "clauses": 32684,
+      "disjoint_pairs": 5775,
+      "input_audit": "independent exact clause-for-clause reconstruction",
+      "cardinality_audit": "all 32 assignments at each of 330 vertices, including clipped zero demands",
+      "palette_audit": "three units on disjoint vertices with demands two and one",
+      "cnf_sha256": "46e9fa029db06d1d755acdef6faab72c7c25e2b8eac68c58b7f9b69d5f89e13b",
+      "proof_sha256": "332f236f9b82128d98d241726954ad62ad87b027fdb8beaf5f0a4657e1ff2c54",
+      "proof_replay": "VERIFIED UNSAT: 1650 variables; 32684 input clauses; 16932 RUP additions; 13204 ignored deletions; final empty clause"
+    },
+    "overlap-leaf": {
+      "pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "anchors": [
+        [
+          0,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          5,
+          6,
+          7
+        ]
+      ],
+      "anchor_demands": [
+        2,
+        1
+      ],
+      "demand_histogram": {
+        "0": 36,
+        "1": 210,
+        "2": 84
+      },
+      "variables": 1650,
+      "clauses": 32628,
+      "disjoint_pairs": 5775,
+      "input_audit": "independent exact clause-for-clause reconstruction",
+      "cardinality_audit": "all 32 assignments at each of 330 vertices, including clipped zero demands",
+      "palette_audit": "three units on disjoint vertices with demands two and one",
+      "cnf_sha256": "5655cc9ca4274794763d8e6e582175d2c3fc52b8cb222a9c18d05b03fc6e9929",
+      "proof_sha256": "03134ff91247e461ae33054970baea26fe083151fb2c106a5b4bcff90e5eab58",
+      "proof_replay": "VERIFIED UNSAT: 1650 variables; 32628 input clauses; 12339 RUP additions; 8083 ignored deletions; final empty clause"
+    },
+    "overlap-outside": {
+      "pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "anchors": [
+        [
+          0,
+          1,
+          4,
+          5
+        ],
+        [
+          2,
+          3,
+          6,
+          7
+        ]
+      ],
+      "anchor_demands": [
+        2,
+        1
+      ],
+      "demand_histogram": {
+        "0": 50,
+        "1": 175,
+        "2": 105
+      },
+      "variables": 1650,
+      "clauses": 32628,
+      "disjoint_pairs": 5775,
+      "input_audit": "independent exact clause-for-clause reconstruction",
+      "cardinality_audit": "all 32 assignments at each of 330 vertices, including clipped zero demands",
+      "palette_audit": "three units on disjoint vertices with demands two and one",
+      "cnf_sha256": "f4197d93522a81b7262555bba2e702206da9e662a7b2b1c0759084a388ed62ef",
+      "proof_sha256": "fa56014a49968b43b1614eb23083e1b782a0091d3300ba7925178e049d07c718",
+      "proof_replay": "VERIFIED UNSAT: 1650 variables; 32628 input clauses; 8512 RUP additions; 11689 ignored deletions; final empty clause"
+    },
+    "disjoint-inside": {
+      "pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "anchors": [
+        [
+          0,
+          2,
+          4,
+          5
+        ],
+        [
+          1,
+          3,
+          6,
+          7
+        ]
+      ],
+      "anchor_demands": [
+        2,
+        1
+      ],
+      "demand_histogram": {
+        "0": 29,
+        "1": 224,
+        "2": 77
+      },
+      "variables": 1650,
+      "clauses": 32642,
+      "disjoint_pairs": 5775,
+      "input_audit": "independent exact clause-for-clause reconstruction",
+      "cardinality_audit": "all 32 assignments at each of 330 vertices, including clipped zero demands",
+      "palette_audit": "three units on disjoint vertices with demands two and one",
+      "cnf_sha256": "92d2022a67bdb0abb33d599590b5e688fe0265c6da06f85e095b9967825f45ff",
+      "proof_sha256": "ca35028d7166fc22128caaf8c46d11e972e72c32097cdfcd5c9a9bcda3a9bdab",
+      "proof_replay": "VERIFIED UNSAT: 1650 variables; 32642 input clauses; 8158 RUP additions; 9882 ignored deletions; final empty clause"
+    },
+    "disjoint-outside": {
+      "pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "anchors": [
+        [
+          0,
+          1,
+          3,
+          5
+        ],
+        [
+          2,
+          4,
+          6,
+          7
+        ]
+      ],
+      "anchor_demands": [
+        2,
+        1
+      ],
+      "demand_histogram": {
+        "1": 171,
+        "2": 104,
+        "0": 55
+      },
+      "variables": 1650,
+      "clauses": 32594,
+      "disjoint_pairs": 5775,
+      "input_audit": "independent exact clause-for-clause reconstruction",
+      "cardinality_audit": "all 32 assignments at each of 330 vertices, including clipped zero demands",
+      "palette_audit": "three units on disjoint vertices with demands two and one",
+      "cnf_sha256": "9fdd719ba2ccc8b04d3fca5a30194aa682ace28981b44c8d1f684f41abc59bf9",
+      "proof_sha256": "2c596a15a84440e42e311ac506131d861c65b12e3affaea48b1b67722b894bdf",
+      "proof_replay": "VERIFIED UNSAT: 1650 variables; 32594 input clauses; 11413 RUP additions; 7707 ignored deletions; final empty clause"
+    }
+  }
+}

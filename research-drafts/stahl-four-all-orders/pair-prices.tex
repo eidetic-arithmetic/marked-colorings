@@ -1,0 +1,176 @@
+\section{Charging the pairs shared by large families}\label{sec:pair-prices}
+
+A large intersecting family often contains every four-set through
+each of several pairs. Record those pairs across \emph{all} the
+families. A four-set of unmarked points missing every recorded pair
+must still be covered. Its name competes with the extra names needed
+at the marked sets. We count this competition by assigning a price
+to each recorded pair.
+
+Write $z=|\{i:e_i>0\}|$, $m=n-z$, and $U$ for the $m$ unmarked points.
+Throughout this section $13\le n\le31$, $1\le z\le E\le4$ and
+$b=n+E-7\le26$. Put
+\[
+ L_v(t)=\bin{v-1}3-\bin{v-1-t}3,\qquad K=M-g,
+\]
+\[
+ (R_t)_{t=0}^4=
+ (13n-69,9n-52,\min\{K-L_n(2),4(n-3)-9\},n-4,1).
+\]
+
+\begin{lemma}\label{lem:pair-profile}
+Enlarge a nonstar intersecting class to a maximal intersecting family.
+Its pair transversals form a graph with $t\le4$ edges.
+If $a$ of them lie in $U$, the family has size at most
+$L_n(t)+R_t$. At most $R_t$ members contain no transversal and at least
+$L_m(a)$ members lie in $U$ and contain a transversal.
+For $t=4$ the family is HM.
+\end{lemma}
+\begin{proof}
+Every four-set containing a transversal belongs to the maximal family.
+Two disjoint pairs would extend to disjoint members. The pairs thus
+form a star or a triangle if present. In the star case with center $y$,
+a member missing $y$ exists and contains every leaf. This gives
+$t\le4$, with exactly the HM description at four. The star forces
+$L_n(t)$ members and $L_m(a)$ inside $U$. A triangle forces exactly
+the four-sets having at least two of its points, of which there are
+$3\bin{n-3}2+n-3=K=L_n(3)+n-4$. Inside $U$ its pairs force at least
+$L_m(a)$ members by the same formulas. For $t<4$ a maximal family
+cannot be HM-contained. Thus \eqref{eq:HK} gives the asserted
+size bound at three and the first bound at two. At zero and one use
+Frankl--Wang~\cite[Theorem 1.9]{FW} and
+Lemma~\ref{lem:unique-pair-bound}, respectively.
+
+For the other bound at two, let $u,v$ be the leaves.
+On the $N=n-3$ other points outside $y,u,v$ form the graph $B$ of
+pairs $P$ for which $\{u,v\}\cup P$ belongs to the family.
+This graph is nonempty and its edges have no common point, since
+such a point would give another leaf. Members containing $y$ but
+neither leaf correspond to triples meeting all edges of $B$.
+At least one such triple exists, since otherwise $\{u,v\}$ is a
+third transversal. We bound the sum of the number of edges and
+the number of covering triples by $4N-9$.
+
+Every vertex of degree at least four belongs to every covering
+triple. With three such vertices there is one triple and at most
+$3N-6$ edges. With two there are at most $N-2$ triples and at most
+$2N-3+3$ edges, by using the third vertex of a covering triple.
+With one there are at most $2N-5$ triples by an edge missing that
+vertex, and at most $N-1+6$ edges. These bounds suffice as $N\ge10$.
+With none there are at most nine edges. If the edges intersect,
+they form a triangle, giving $3N-8$ triples and three edges.
+Otherwise two disjoint edges leave $4(N-4)+4$ possible triples.
+For a third edge joining the two edges, choosing the two opposite
+endpoints removes $N-4$ triples. If the third edge has one or both
+endpoints outside their union, at least two choices of the first
+two endpoints avoid it and each loses at least $N-6$ triples.
+Either way at least six triples disappear, enough even with nine edges. With just two edges
+the bound follows directly.
+\end{proof}
+
+\begin{lemma}\label{lem:partition-price}
+For a simple graph on $m$ points with $k$ edges and $I$ independent
+four-sets, and integer $p\ge0$,
+\[
+ 100I+pk\ \ge\ B_m(p):=
+ \min_{x_1+\cdots+x_j=m,\ x_i>0}
+ \left(100\sum_{i<l<r<s}x_i x_l x_r x_s+p\sum_i\bin{x_i}2\right).
+\]
+\end{lemma}
+\begin{proof}
+In the complement minimize 100 times the number of four-cliques
+minus $p$ times the number of edges. Group vertices with identical
+open neighborhoods. Each group is independent. If two distinct
+groups have no edge between them, every clique meets their union
+in at most one vertex. With all outside adjacencies fixed, the
+objective is affine in the two group sizes. Transferring the entire
+union to the less expensive type cannot increase the objective.
+No other group splits, so repetition ends at a complete multipartite
+graph. Counting in the original graph proves the formula.
+\end{proof}
+
+\begin{theorem}[Pair prices]\label{thm:pair-prices}
+Put $c=5$ if $b\le14$ and $c=3$ otherwise. For any integers $p\ge0$
+and $0\le w\le100$ put
+\[
+ C_t=\max_{0\le a\le t}
+ \{100R_t+w(L_n(t)-L_m(a))+pa\}.
+\]
+A nonstar residual cover requires
+\[
+ B_m(p)+w\left(\bin n4+E\bin{n-1}3-\bin m4\right)
+ \le c\max_{t<4}C_t+(b-c)\max_{t\le4}C_t.
+\]
+\end{theorem}
+\begin{proof}
+Enlarge each class as in Lemma~\ref{lem:pair-profile}. On $U$ take
+the union of their transversal graphs, with parameters $k,I$ as
+above. Each of the $I$ independent four-sets needs a member containing
+no transversal of its class. Pay 100 for one such incidence at each.
+Outside $U$ pay $w$ for every required incidence. Their number is
+the expression in parentheses, since each unit of mark weight
+contributes $\bin{n-1}3$. Also charge $p$ per edge of the union.
+
+In a class of type $(t,a)$ at most $R_t$ payments of 100 occur,
+and at most $L_n(t)+R_t-L_m(a)$ payments of either kind in total.
+Since $w\le100$, its bill including its $a$ edges is at most $C_t$.
+Repeated edges only increase the available budget. At least $c$
+enlarged classes have $t<4$ by Theorems~\ref{thm:three} and
+\ref{thm:five}. Sum the bills and use Lemma~\ref{lem:partition-price}.
+\end{proof}
+
+\begin{corollary}\label{cor:pair-prices}
+The 57 triples $(n,E,z)$ in \path{pair-prices.txt} are impossible
+for a first failure.
+\end{corollary}
+\begin{proof}
+The columns are $n,E,z,w,p$ and the left side minus the right side
+of Theorem~\ref{thm:pair-prices}. The least difference is 116,
+at $(14,3,1)$ with $(w,p)=(64,2624)$.
+The integer check in \path{verify_pair_prices.py} enumerates the
+partitions of $m$ in decreasing order of parts. On adjoining a
+part $x$ it adds $\bin x2$ edges and multiplies the polynomial
+of elementary symmetric functions by $1+xT$ through degree four.
+It checks all five maxima directly.
+\end{proof}
+
+\begin{proposition}\label{prop:thirteen-concentrated}
+On thirteen points a single point of weight three cannot be the
+whole mark vector of a residual cover.
+\end{proposition}
+\begin{proof}
+Here $b=9$. By Theorem~\ref{thm:five} and the bounds $M=165$,
+$K=145$, capacity exceeds demand by at most
+$4\cdot165+5\cdot145-(715+3\cdot220)=10$. After maximal enlargement
+every class must therefore have at least 135 members. For $t=0,1,2$
+Lemma~\ref{lem:pair-profile} gives at most $100,120,131$ respectively.
+Each class hence has three or four pairs.
+
+On the twelve unmarked points a class with just one unmarked pair
+must be a triangle through the marked point. It covers 45 unmarked
+four-sets. A class with no unmarked pair covers at most nine.
+Any class covers at most 131 there. Indeed four leaves give at most
+$L_{12}(4)+1=131$, three leaves give at most $L_{12}(3)+9=118$,
+and the triangle gives at most 117.
+
+Let $k$ count classes with at least two unmarked pairs. For any two
+such classes at least four unmarked members coincide. Two pairs from
+different classes meeting at a point force at least nine. If all
+pairs across the classes are disjoint, two choices in each class
+give four distinct unions. For $k\ge4$ choose four of the classes.
+The six intersections total at least 24. On an unmarked four-set
+used $j>0$ times by these classes, $\bin j2\le2(j-1)$. This forces
+at least twelve excess incidences, beyond the available ten.
+
+There are exactly four HM classes since replacing a fifth large
+capacity by $K$ would already give a deficit. An HM class outside
+the $k$ covers at most one unmarked four-set. For $k\le2$ capacity
+is therefore at most $2\cdot131+5\cdot45+2=489<495$.
+For $k=3$ there must be at least two triangles with just one
+unmarked pair, since $3\cdot131+45+5\cdot9<495$. The three large
+classes already incur at least eight excess incidences by
+$\bin j2\le3(j-1)/2$ for $1\le j\le3$. Each of the two triangles
+adds at least two more, since its pair together with two different
+pairs from a large class forces two common four-sets, or at least
+nine if two pairs meet. Again twelve exceeds ten.
+\end{proof}

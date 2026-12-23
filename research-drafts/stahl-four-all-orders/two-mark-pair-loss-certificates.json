@@ -1,0 +1,215 @@
+{
+  "status": "all five orbits independently verified",
+  "theorem": "For every nonnegative integral mark vector of total two on eleven points and every fixed pair T, the demand 1+e(S)-1[T subset S] has no cover by six intersecting families.",
+  "orbits": {
+    "double-inside": {
+      "marks": [
+        2
+      ],
+      "pair": [
+        0,
+        1
+      ],
+      "anchors": [
+        [
+          0,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          5,
+          6,
+          7
+        ]
+      ],
+      "anchor_demands": [
+        3,
+        1
+      ],
+      "demand_histogram": {
+        "2": 36,
+        "3": 84,
+        "1": 210
+      },
+      "variables": 1980,
+      "clauses": 41470,
+      "disjoint_pairs": 5775,
+      "input_audit": "independent exact clause-for-clause reconstruction",
+      "cardinality_audit": "all 64 assignments at each of 330 vertices, including zero demand",
+      "palette_audit": "four positive units on disjoint vertices with their actual demands",
+      "proof_replay": "VERIFIED UNSAT: 1980 variables; 41470 input clauses; 18551 RUP additions; 17310 ignored deletions; final empty clause",
+      "cnf_sha256": "6713b9f6173ca30b25c0b929843479814ab6e393c0a5dbdaf4515c77a8892ac8",
+      "proof_sha256": "0359545043b86e7e14763181812afb944bb286d268699d26e7d0f92b2d436cea"
+    },
+    "double-outside": {
+      "marks": [
+        2
+      ],
+      "pair": [
+        1,
+        2
+      ],
+      "anchors": [
+        [
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          2,
+          5,
+          6,
+          7
+        ]
+      ],
+      "anchor_demands": [
+        3,
+        1
+      ],
+      "demand_histogram": {
+        "2": 8,
+        "3": 112,
+        "0": 28,
+        "1": 182
+      },
+      "variables": 1980,
+      "clauses": 41302,
+      "disjoint_pairs": 5775,
+      "input_audit": "independent exact clause-for-clause reconstruction",
+      "cardinality_audit": "all 64 assignments at each of 330 vertices, including zero demand",
+      "palette_audit": "four positive units on disjoint vertices with their actual demands",
+      "proof_replay": "VERIFIED UNSAT: 1980 variables; 41302 input clauses; 19402 RUP additions; 17334 ignored deletions; final empty clause",
+      "cnf_sha256": "051ffbc32cd33b3a8c40153b73d799234fe260a1bf6ec1f8d346f023c5afd4de",
+      "proof_sha256": "3452d1e143014a4a9fe18da5550df80445219d80286fedd81108b4d7c8a01f78"
+    },
+    "split-both": {
+      "marks": [
+        1,
+        1
+      ],
+      "pair": [
+        0,
+        1
+      ],
+      "anchors": [
+        [
+          0,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          5,
+          6,
+          7
+        ]
+      ],
+      "anchor_demands": [
+        2,
+        2
+      ],
+      "demand_histogram": {
+        "2": 204,
+        "1": 126
+      },
+      "variables": 1980,
+      "clauses": 41974,
+      "disjoint_pairs": 5775,
+      "input_audit": "independent exact clause-for-clause reconstruction",
+      "cardinality_audit": "all 64 assignments at each of 330 vertices, including zero demand",
+      "palette_audit": "four positive units on disjoint vertices with their actual demands",
+      "proof_replay": "VERIFIED UNSAT: 1980 variables; 41974 input clauses; 31995 RUP additions; 26060 ignored deletions; final empty clause",
+      "cnf_sha256": "21befe92d62b1518cb53a00e0918bf04969ff3917c21aefc89d5b2f828f214c8",
+      "proof_sha256": "96cdbd4b97161e04cb4ac98b174df67e831e96d06716c0964f6aed40d6449f2c"
+    },
+    "split-one": {
+      "marks": [
+        1,
+        1
+      ],
+      "pair": [
+        0,
+        2
+      ],
+      "anchors": [
+        [
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          2,
+          5,
+          6,
+          7
+        ]
+      ],
+      "anchor_demands": [
+        3,
+        1
+      ],
+      "demand_histogram": {
+        "2": 148,
+        "3": 28,
+        "1": 154
+      },
+      "variables": 1980,
+      "clauses": 41806,
+      "disjoint_pairs": 5775,
+      "input_audit": "independent exact clause-for-clause reconstruction",
+      "cardinality_audit": "all 64 assignments at each of 330 vertices, including zero demand",
+      "palette_audit": "four positive units on disjoint vertices with their actual demands",
+      "proof_replay": "VERIFIED UNSAT: 1980 variables; 41806 input clauses; 21103 RUP additions; 15023 ignored deletions; final empty clause",
+      "cnf_sha256": "5daf2c88e416ce4dab6c33a6f66211abf58d93fa859d2228a24bb59ef1cbe6cc",
+      "proof_sha256": "a3416a478fe8ee80403d14442007b4d6a3d6ffd32c7975287bd8bba442678eb0"
+    },
+    "split-neither": {
+      "marks": [
+        1,
+        1
+      ],
+      "pair": [
+        2,
+        3
+      ],
+      "anchors": [
+        [
+          0,
+          1,
+          2,
+          4
+        ],
+        [
+          3,
+          5,
+          6,
+          7
+        ]
+      ],
+      "anchor_demands": [
+        3,
+        1
+      ],
+      "demand_histogram": {
+        "2": 155,
+        "3": 35,
+        "1": 119,
+        "0": 21
+      },
+      "variables": 1980,
+      "clauses": 41764,
+      "disjoint_pairs": 5775,
+      "input_audit": "independent exact clause-for-clause reconstruction",
+      "cardinality_audit": "all 64 assignments at each of 330 vertices, including zero demand",
+      "palette_audit": "four positive units on disjoint vertices with their actual demands",
+      "proof_replay": "VERIFIED UNSAT: 1980 variables; 41764 input clauses; 20518 RUP additions; 14820 ignored deletions; final empty clause",
+      "cnf_sha256": "85250e6d844050225f4538b65ab30c8d59c412bcef6ef1089cf43dde7f82b9a3",
+      "proof_sha256": "a7136959d7e693dbbaddddf6dd8e49773963e83f33f966a19c3fe6ed09cd321f"
+    }
+  }
+}

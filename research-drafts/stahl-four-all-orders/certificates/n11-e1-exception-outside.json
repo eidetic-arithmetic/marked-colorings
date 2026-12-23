@@ -1,0 +1,23 @@
+{
+  "instance": "n11-e1-exception-outside",
+  "n": 11,
+  "marks": [
+    1
+  ],
+  "palette": 5,
+  "exception_mask": 54,
+  "exception_demand": 0,
+  "variables": 1650,
+  "clauses": 32982,
+  "rup_additions": 10987,
+  "answer": false,
+  "statistics": {
+    "restarts": 14,
+    "conflicts": 10987,
+    "decisions": 16373,
+    "propagations": 1936388
+  },
+  "proof_status": "verified by standalone RUP replay",
+  "cnf_sha256": "ff4b420509f165c9af7c97765ef360d09e8e961611f0659aad18a7211db62507",
+  "drup_sha256": "3aa2dc34d4cef473070aaa10778fef8d6f5662f9ec3b055a7321984bacd6b227"
+}

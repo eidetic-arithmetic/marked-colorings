@@ -1,0 +1,60 @@
+{
+  "instance": "n11-e2-pair-loss-double-inside",
+  "case": "double-inside",
+  "n": 11,
+  "colors": 6,
+  "variables": 1980,
+  "clauses": 41470,
+  "solver": "g4",
+  "conflict_budget": 100000,
+  "cnf_sha256": "6713b9f6173ca30b25c0b929843479814ab6e393c0a5dbdaf4515c77a8892ac8",
+  "marks": [
+    2
+  ],
+  "pair": [
+    0,
+    1
+  ],
+  "demand_histogram": {
+    "1": 210,
+    "2": 36,
+    "3": 84
+  },
+  "anchors": [
+    [
+      0,
+      2,
+      3,
+      4
+    ],
+    [
+      1,
+      5,
+      6,
+      7
+    ]
+  ],
+  "anchor_indices": [
+    36,
+    184
+  ],
+  "anchor_demands": [
+    3,
+    1
+  ],
+  "clause_blocks": {
+    "local_cardinality": 6816,
+    "disjointness": 34650,
+    "palette_units": 4
+  },
+  "answer": "UNSAT",
+  "statistics": {
+    "restarts": 14,
+    "conflicts": 18551,
+    "decisions": 26841,
+    "propagations": 3788704
+  },
+  "elapsed_search_seconds": 0.7820280429996274,
+  "proof_sha256": "0359545043b86e7e14763181812afb944bb286d268699d26e7d0f92b2d436cea",
+  "proof_independently_checked": false
+}

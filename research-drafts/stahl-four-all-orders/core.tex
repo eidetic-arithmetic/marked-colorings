@@ -1,0 +1,201 @@
+\section{Counting before and after consuming a mark}
+
+We finish by retaining the sizes of the individual stars of transversal
+pairs. This information matters even when their union has few edges.
+Throughout, binomial coefficients are zero when the upper argument is
+smaller than the lower one.
+
+\begin{lemma}\label{lem:centers}
+Suppose the edges of a graph on $m$ vertices are the union of $h\le m$
+stars of sizes $l_1,\ldots,l_h$, with repetitions allowed. Put $u=m-h$.
+The number $I$ of independent four-sets satisfies
+\[
+ I\ge \bin u4+\sum_i\bin{u-l_i}3+
+                 \sum_{i<j}\bin{u-l_i-l_j}2 .
+\]
+\end{lemma}
+\begin{proof}
+Group stars at the same center by adding their sizes. Pad the centers
+to $h$ distinct vertices by introducing zeros, obtaining sizes $r_i$.
+The other $u$ vertices are independent. Let $v_i$ count neighbors of
+center $i$ among these vertices. Assign each edge between centers to
+a star supplying it. If $a_i$ edges are assigned at $i$, then
+$v_i+a_i\le r_i$. The sets with just center $i$ contribute
+\[
+ \bin{u-v_i}3\ge\bin{u-r_i}3+a_i\bin{u-r_i}2
+\]
+by Pascal's identity. Two nonadjacent centers contribute at least
+$\bin{u-r_i-r_j}2$. For an adjacent pair this same allowance is
+paid by one of the extra terms at its assigned center. Counting also
+the sets without centers gives the bound with $r$ in place of $l$.
+Splitting $(x+y,0)$ into $(x,y)$ cannot increase the expression.
+The term involving both coordinates stays fixed and the other affected
+terms occur in pairs of values of the same convex sequence
+$s\mapsto\bin{w-s}k$. Repeating the splits proves the claim.
+\end{proof}
+
+Use also the following bound, including when $h>m$. For each partition
+of $m$ record $(k,i)$, the edge and independent four-set counts of the
+corresponding union of cliques. Take the zero line and every line
+$i=(A-Bk)/C$ through two records with different abscissae, $B\ge0$,
+$C>0$, lying weakly below all records. By the proof of
+Lemma~\ref{lem:partition-price} with coefficients $C,B$, each gives
+$I\ge\lceil(A-B\sum l_j)/C\rceil$. Write $P$ for the largest of all
+available bounds including Lemma~\ref{lem:centers} when applicable.
+
+\begin{theorem}\label{thm:core}
+No first failure survives Corollary~\ref{cor:remaining}.
+\end{theorem}
+\begin{proof}
+The arithmetic preceding that corollary leaves $13\le n\le16$,
+initial weight $1\le W\le3$, excluding $W=1$ at thirteen and weight
+three on a single point everywhere. Enlarge each class to a maximal
+intersecting family and keep these extensions fixed. Record the graph
+of pair transversals by type $t=0$ for empty, $1,\ldots,4$ for a star
+with $t$ leaves, and $5$ for a triangle. Use Lemma~\ref{lem:pair-profile}
+with the possibly looser allowances
+\[
+ (R_0,\ldots,R_5)=(13n-69,9n-52,4(n-3)-9,n-4,1,0).
+\]
+The capacities are $C_t=L_n(t)+R_t$ for $t\le4$ and $C_5=K$.
+For the original $n+W-7$ types require
+\[
+ \sum C_t\ge\bin n4+W\bin{n-1}3,\qquad
+ \#\{t=4\}\le n+W-12
+\]
+by Theorem~\ref{thm:five}.
+
+\paragraph{Deleting classes.}
+Stop at weight one or at weight two concentrated on one point.
+Otherwise, if possible, remove a type four or three class centered
+at a positive mark, preferring four, and decrease that mark by one.
+Repeat until stopped or no such class exists. No ground point is removed.
+Members missing the center contain all the leaves, so this costs at
+most one incidence for type four and $n-4$ for type three, all through
+a prescribed triple in either case. Write $H$ for the sum of these costs.
+The remaining weight $E$, support size $z$, and unmarked set $U$ of
+size $m=n-z$ refer to the decreased marks.
+
+At $E=1$ no remaining class has two transversal pairs incident with
+the mark. At $(E,z)=(2,1)$ at most one class does. At $(2,2)$ at most
+one triangle contains both marks. Indeed, in each forbidden case
+consume the remaining units using distinct such classes, one per unit.
+Each costs losses only through a prescribed pair of other endpoints.
+The $n-7$ names left would cover all stable four-sets of a cycle,
+contradicting Schrijver's theorem. To construct the cycle, prescribe
+the at most two pair edges first and then one edge from each earlier
+triple, at most three prescriptions altogether. Reuse an edge if possible.
+With at most two edges already chosen, keep a linear forest. Only a
+two-edge path requires care. If its middle vertex lies in the triple,
+in the absence of a reusable edge neither neighbor does, so join the
+other two points. Otherwise avoid joining the ends of the path.
+Complete the paths and isolated vertices to a cycle.
+
+\paragraph{Counting.}
+For each remaining type let $a$ count its pairs inside $U$. A star
+contributes a star of size $a$ if positive. A triangle contributes
+sizes $(2,1)$ for $a=3$, size one for $a=1$, and nothing for $a=0$.
+Use this list for $P$. The number of forced members inside $U$
+containing a pair of their class is
+\[
+ F(t,a)=L_m(a)+(m-4){\bf1}_{(t,a)=(5,3)} .
+\]
+For each unit mark $x$ choose at most one crossing pair from $x$ to
+$U$ per class, in $d_x$ classes. On four-sets with $x$ as their
+only marked point these force excess over demand two of at least
+$\bin{d_x}3$ by the balancing proof of Lemma~\ref{lem:rebate},
+since $d_x\le n+E-7\le m$. These sets are disjoint across marks.
+Let $B$ be any lower bound on this total excess. Put
+$D=\bin n4+E\bin{n-1}3-\bin m4$. Necessarily
+\begin{equation}\label{eq:core}
+ P\le H+\min\left\{\sum R_t,\quad
+                  \sum(C_t-F(t,a))-D-B\right\}.
+\end{equation}
+Indeed, independent four-sets in $U$ require members outside the
+forced pairs. Those members also compete for capacity with the sets
+meeting the marks, whose demand sums to $D$. Losses on these two
+disjoint collections together cost at most $H$. Excess forced by
+crossing pairs holds in the remaining maximal classes even at a loss.
+
+\paragraph{Finite calculation.}
+Here are full enumeration rules for \path{verify_core.py}.
+Loop over $W$, multisets of fewer than $W$ deleted types from
+$\{3,4\}$, and $1\le z\le E$, omitting the initial exclusions above.
+Enumerate multisets of $n+E-7$ remaining types subject to the two
+initial tests. For each type enumerate multisets of the following
+$a$ values of the required multiplicity.
+\begin{itemize}
+\item For stars take $0\le a\le t$. When $z=1$ omit $0<a<t-1$.
+Require $a\ge t-z$ at weight one and for $t\ge3$ except at $(2,1)$,
+by the stopping rule and the cycle argument.
+\item For triangles take $3$, also $1$ if $E>1$, also $0$ if $z\ge2$.
+At $(2,1)$ count stars with $t\ge2,a=0$ and triangles with $a=1$
+together, permitting at most one. At $(2,2)$ permit at most one
+triangle with $a=0$.
+\end{itemize}
+At weight one take $B=\bin d3$ with $d=\sum_{t\le4}(t-a)$.
+At $(2,2)$ count $t-a-{\bf1}_{a=0<t}$ for each star and $0,1,2$
+for triangles with $a=3,1,0$ respectively. These lower bound the
+number of distinct marks with a crossing pair in that class.
+Indeed, an unmarked center has distinct marked leaves, and a marked
+center has at most two leaves by the stopping rule, at most one of
+them marked. For the sum $d$ take
+$B=\bin{\lfloor d/2\rfloor}3+\bin{\lceil d/2\rceil}3$ by convexity.
+At $(3,3)$ each $(3,0)$ star has all three marks as leaves, so for
+$c$ such stars take $B=3\bin c3$. Otherwise take zero.
+
+After \eqref{eq:core} the numbers of surviving multisets of $(t,a)$
+are respectively $2,11,7,0$ for $n=13,14,15,16$. All have $W=2$
+with one type three deleted. Thus the original marks were distinct
+unit marks $x,y$, since concentrated weight two stops immediately.
+Say the deleted center was $x$.
+
+\paragraph{Restoring the class.}
+Apply \eqref{eq:core} to the original cover with $U$ now excluding
+both marks and $H=0$. Keep the previous $(t,a)$ data. For each
+remaining star orient its center away from $y$ (possible also for
+one pair). Put $s=t-a$, indicating a leaf at $y$. The new pair
+count and contributions to $(d_x,d_y)$ are
+\[
+\begin{array}{lccc}
+\text{role of }x & a' & \Delta d_x & \Delta d_y\\\hline
+\text{outside}&a&0&s\\
+\text{leaf }(a>0)&a-1&1&s\\
+\text{center }(0<t<4)&0&{\bf1}_{a>0}&0 .
+\end{array}
+\]
+Priority excludes a four-leaf center at $x$. In the center row with
+$s=1$ replace $R_t$ in the first sum of \eqref{eq:core} by zero,
+since $xy$ meets every member. A triangle avoids $y$ and contributes
+$(3,0,0)$ or $(1,1,0)$ according as it avoids or contains $x$.
+The restored class contributes $(0,1,0)$ since at least two leaves
+are unmarked. Use $B=\bin{d_x}3+\bin{d_y}3$.
+Enumerating the Cartesian product of these rows for each surviving
+multiset leaves zero choices satisfying \eqref{eq:core} at every order.
+This completes the finite calculation.
+\end{proof}
+
+\begin{corollary}\label{cor:all-four}
+For every $n\ge8$, $q\ge1$ and $0\le r<4$,
+$\chi_{4q-r}(\KG(n,4))=qn-2r$. Every nonnegative integral point
+vector has price $\pi_n(e)=n-6+\sum_i e_i$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:core} excludes a least failure for $r=3$.
+Use the known other residues and Theorem~\ref{thm:marked-equivalence}.
+\end{proof}
+
+\begin{corollary}[Arbitrary base demand]\label{cor:base-demand}
+For $n\ge8$, $q\ge1$, $0\le r<4$ and arbitrary nonnegative
+integral point weights, the exact price of
+$S\mapsto 4q-r+\sum_{i\in S}e_i$ is $qn-2r+\sum_i e_i$.
+In particular each extra unit at a point costs exactly one name,
+regardless of the other weights or the residue of the base demand.
+\end{corollary}
+\begin{proof}
+Append the indicated full stars to the uniform coloring for the upper
+bound. Conversely, set $p=\max_i e_i$ and append $p-e_i$ full stars
+at each point to any proposed cover. This adds $np-\sum_i e_i$ names
+and yields uniform demand $4(q+p)-r$. Apply
+Corollary~\ref{cor:all-four} and subtract.
+\end{proof}

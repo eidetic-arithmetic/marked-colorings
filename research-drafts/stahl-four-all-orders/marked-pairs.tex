@@ -1,0 +1,141 @@
+\section{Repeated payments at a mark}\label{sec:marked-pairs}
+
+Consider a single mark $x$ of weight one. A class with two distinct
+transversal pairs through $x$ can be discarded if we allow a loss on
+the four-sets through one specified pair. Indeed, members avoiding $x$
+contain both of the other endpoints, and members meeting $x$ can use
+up the mark. The remaining $n-7$ names would give an ordinary coloring
+on the stable sets of a cycle containing the specified pair as an
+edge. This contradicts Schrijver's theorem. The same argument works
+when another pair loss has already been incurred, by
+Lemma~\ref{lem:cycle-two-pairs}.
+
+\begin{lemma}\label{lem:rebate}
+Take $b'=n-6$ maximal nonstar classes with at least $c$ outside HM.
+Suppose they supply the one-mark demand with at most $h$ unit
+incidence losses and each has at most one pair through $x$.
+For $p,f\ge0$ put
+\[
+ J_t=\max_{\max(0,t-1)\le a\le t}
+ \{100(R_t+L_n(t)-L_{n-1}(a))+pa-f(t-a)\}.
+\]
+Then
+\begin{align*}
+ B_{n-1}(p)+200\bin{n-1}3
+ &\le c\max_{t<4}J_t+(b'-c)\max_{t\le4}J_t\\
+ &\quad+\max_{0\le d\le b'}\left(fd-100\bin d3\right)+100h .
+\end{align*}
+\end{lemma}
+\begin{proof}
+Let $d$ be the total number of transversal pairs at $x$, counting
+one per contributing class. For each $u\ne x$ let $r_u$ count
+occurrences of $xu$. The four-set formed by $x$ and a triple $T$
+has at least $r(T)$ names, even if it has suffered a loss.
+The excess over two forced by these pairs sums to at least
+\[
+ \sum_T (r(T)-2)_+\ \ge\ \bin d3 .
+\]
+Indeed moving a unit from a coordinate at least two larger than
+another to the smaller cannot increase the sum. Pair triples containing
+just one of the two points by interchanging them and use convexity.
+Since $d\le n-6$, the balanced vector has $d$ ones.
+Now repeat the proof of Theorem~\ref{thm:pair-prices} at $w=100$,
+counting all incidences at $x$. Their number is at least
+$2\bin{n-1}3+\bin d3$ less the losses at $x$.
+The independent sets on the other points lose at most the remaining
+losses. Subtract $f$ for each pair at $x$ in its class bill and
+add back $fd$ globally. This gives the claimed inequality.
+\end{proof}
+
+\begin{theorem}\label{thm:seventeen}
+Neither seventeen nor eighteen points can be the ground size of a
+first failure at set size four.
+\end{theorem}
+\begin{proof}
+The pair-price exclusions leave only a single mark or two distinct
+marks, both of weight one. For one mark apply Lemma~\ref{lem:rebate}
+with $c=4$, available even after one deletion from the five classes
+guaranteed by Theorem~\ref{thm:five}. The table gives the left side
+minus the right side at $h=0$.
+\[
+\begin{array}{rrrr}
+ n&p&f&\text{difference}\\\hline
+ 17&3395&2105&3100\\
+ 18&4495&2105&11200
+\end{array}
+\]
+Both differences exceed $100(n-3)$. All arithmetic in this section
+is reproduced by \path{verify_marked_pairs.py}.
+
+For two marks first suppose that at least three pairs of one class
+meet at the same marked point. Discard the class and consume that
+mark. The exceptions contain a fixed triple, so there are at most
+$n-3$ losses, all supported on one pair. The observation at the
+start of the section excludes two pairs at the remaining mark
+in any remaining class. The same table gives a contradiction.
+
+Otherwise the only way to have $a<t-2$ is a triangle through both
+marks. Indeed, a star centered at an unmarked point loses at most
+two leaves on restriction, and a star centered at a mark has at
+most two leaves. A triangle through both marks has no unmarked
+members, so its entire bill is at most $wK$. In
+Theorem~\ref{thm:pair-prices} restrict $a\ge t-2$ and allow the
+additional option $wK$ at $t=3$. With $c=5$ the differences are
+\[
+\begin{array}{rrrr}
+ n&p&w&\text{difference}\\\hline
+ 17&2800&56&468\\
+ 18&3206&53&5398 .
+\end{array}
+\]
+Both are positive.
+\end{proof}
+
+\begin{proposition}\label{prop:sixteen-one}
+There is no nonstar one-mark residual cover on sixteen points.
+\end{proposition}
+\begin{proof}
+Suppose ten such classes suffice. Apply Lemma~\ref{lem:rebate}
+with $(p,f,c)=(3550,996,5)$ and $h=0$. The independent-set price
+$B_{15}(3550)$ is 93750. The bills in increasing order of $a$ are
+\[
+\begin{array}{r|rr}
+t&\multicolumn{2}{c}{\text{bills}}\\\hline
+0&13900\\1&17304&14050\\2&15954&13900\\
+3&16404&15450\\4&18854&18900
+\end{array}
+\]
+The rebate maximum is 3980. The right side has only 250 to spare,
+so the five designated classes outside HM all have $(t,a)=(1,0)$,
+and the other five have $t=4$. Only $d=5,6$ are within 250 of the
+rebate maximum. Hence at least four HM classes have all four pairs
+away from $x$.
+
+The $d$ pairs at $x$ have distinct other endpoints. Otherwise balance
+their multiplicities while retaining a repetition, obtaining one
+two and $d-2$ ones. The same convexity argument applies, stopping
+when only one repeated unit remains. Triples using the repeated point,
+one single point, and one zero already contribute at least 30 to
+the excess, whereas $\bin d3\le20$ and fewer than three additional
+units can be afforded.
+
+Write $Y$ for these $d$ endpoints. No unmarked pair of an HM class
+having all four pairs away from $x$ can meet $Y$. Otherwise at
+least $d-1$ triples containing the pair have at least two elements
+of $Y$. Each corresponding marked four-set receives an additional
+name above the count already charged to the pairs at $x$, exceeding
+the slack.
+
+When $d=5$ all five points of $Y$ are therefore isolated in the
+graph of unmarked pairs. When $d=6$, omit the center of the one HM
+class having a pair at $x$. This center belongs to $Y$, and deleting
+it removes the other three pairs of its class. Again five points
+are isolated. The rest has $r=10$ or $9$ points with at most
+$e=20$ or $16$ edges, respectively. Counting independent four-sets
+using at least two isolated points gives at least
+$5+10r+10(\bin r2-e)$ sets. In the two cases the original number
+of unmarked pairs counted with multiplicity is 20 or 19.
+Consequently the lower bound 93750 for the combined price can be
+increased to at least $100\cdot355+3550\cdot20$ or
+$100\cdot295+3550\cdot19$. Both improvements exceed 250.
+\end{proof}

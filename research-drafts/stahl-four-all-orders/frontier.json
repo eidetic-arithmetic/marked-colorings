@@ -1,0 +1,877 @@
+{
+  "status": "verified arithmetic conditional on named proved inputs",
+  "remaining_sufficient_tests": 0,
+  "largest_fold": null,
+  "rows": [
+    {
+      "n": 11,
+      "intermediate_Q": null,
+      "remaining_mark_weights": [],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 5,
+          "slack": 55,
+          "gap": 9,
+          "minimum_non_hm": 5,
+          "exclusion_input": "Theorem thm:eleven"
+        },
+        {
+          "E": 2,
+          "b": 6,
+          "slack": 36,
+          "gap": 9,
+          "minimum_non_hm": 5,
+          "exclusion_input": "Theorem thm:eleven"
+        },
+        {
+          "E": 3,
+          "b": 7,
+          "slack": 17,
+          "gap": 9,
+          "minimum_non_hm": 5,
+          "exclusion_input": "Theorem thm:eleven"
+        }
+      ],
+      "status": "proved at all folds"
+    },
+    {
+      "n": 12,
+      "intermediate_Q": null,
+      "remaining_mark_weights": [],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 6,
+          "slack": 126,
+          "gap": 14,
+          "minimum_non_hm": 5,
+          "exclusion_input": "Corollary cor:stahl-twelve"
+        },
+        {
+          "E": 2,
+          "b": 7,
+          "slack": 92,
+          "gap": 14,
+          "minimum_non_hm": 5,
+          "exclusion_input": "Corollary cor:stahl-twelve"
+        },
+        {
+          "E": 3,
+          "b": 8,
+          "slack": 58,
+          "gap": 14,
+          "minimum_non_hm": 5,
+          "exclusion_input": "Corollary cor:stahl-twelve"
+        },
+        {
+          "E": 4,
+          "b": 9,
+          "slack": 24,
+          "gap": 14,
+          "minimum_non_hm": 5,
+          "exclusion_input": "Corollary cor:stahl-twelve"
+        }
+      ],
+      "status": "proved at all folds"
+    },
+    {
+      "n": 13,
+      "intermediate_Q": 3,
+      "remaining_mark_weights": [],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 7,
+          "slack": 220,
+          "gap": 20,
+          "minimum_non_hm": 5,
+          "exclusion_input": "Theorem thm:thirteen-one-mark"
+        },
+        {
+          "E": 2,
+          "b": 8,
+          "slack": 165,
+          "gap": 20,
+          "minimum_non_hm": 5,
+          "support_exclusions": {
+            "1": "Theorem thm:core",
+            "2": "Theorem thm:core"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 3,
+          "b": 9,
+          "slack": 110,
+          "gap": 20,
+          "minimum_non_hm": 5,
+          "support_exclusions": {
+            "1": "Proposition prop:thirteen-concentrated",
+            "2": "Theorem thm:core",
+            "3": "Theorem thm:core"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 4,
+          "b": 10,
+          "slack": 55,
+          "gap": 20,
+          "minimum_non_hm": 5,
+          "exclusion_input": "Theorem thm:four"
+        },
+        {
+          "E": 5,
+          "b": 11,
+          "slack": 0,
+          "gap": 20,
+          "minimum_non_hm": 5,
+          "exclusion_input": "Theorem thm:four"
+        }
+      ],
+      "status": "proved at all folds"
+    },
+    {
+      "n": 14,
+      "intermediate_Q": 3,
+      "remaining_mark_weights": [],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 8,
+          "slack": 337,
+          "gap": 27,
+          "minimum_non_hm": 5,
+          "support_exclusions": {
+            "1": "Theorem thm:core"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 2,
+          "b": 9,
+          "slack": 254,
+          "gap": 27,
+          "minimum_non_hm": 5,
+          "support_exclusions": {
+            "1": "Theorem thm:core",
+            "2": "Theorem thm:core"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 3,
+          "b": 10,
+          "slack": 171,
+          "gap": 27,
+          "minimum_non_hm": 5,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices",
+            "2": "Theorem thm:core",
+            "3": "Theorem thm:core"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 4,
+          "b": 11,
+          "slack": 88,
+          "gap": 27,
+          "minimum_non_hm": 5,
+          "exclusion_input": "Theorem thm:four"
+        },
+        {
+          "E": 5,
+          "b": 12,
+          "slack": 5,
+          "gap": 27,
+          "minimum_non_hm": 5,
+          "exclusion_input": "Theorem thm:four"
+        }
+      ],
+      "status": "proved at all folds"
+    },
+    {
+      "n": 15,
+      "intermediate_Q": 3,
+      "remaining_mark_weights": [],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 9,
+          "slack": 476,
+          "gap": 35,
+          "minimum_non_hm": 5,
+          "support_exclusions": {
+            "1": "Theorem thm:core"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 2,
+          "b": 10,
+          "slack": 357,
+          "gap": 35,
+          "minimum_non_hm": 5,
+          "support_exclusions": {
+            "1": "Theorem thm:core",
+            "2": "Theorem thm:core"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 3,
+          "b": 11,
+          "slack": 238,
+          "gap": 35,
+          "minimum_non_hm": 5,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices",
+            "2": "Theorem thm:core",
+            "3": "Theorem thm:core"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 4,
+          "b": 12,
+          "slack": 119,
+          "gap": 35,
+          "minimum_non_hm": 5,
+          "exclusion_input": "Theorem thm:four"
+        },
+        {
+          "E": 5,
+          "b": 13,
+          "slack": 0,
+          "gap": 35,
+          "minimum_non_hm": 5,
+          "exclusion_input": "Theorem thm:three"
+        }
+      ],
+      "status": "proved at all folds"
+    },
+    {
+      "n": 16,
+      "intermediate_Q": 3,
+      "remaining_mark_weights": [],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 10,
+          "slack": 635,
+          "gap": 44,
+          "minimum_non_hm": 5,
+          "support_exclusions": {
+            "1": "Proposition prop:sixteen-one"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 2,
+          "b": 11,
+          "slack": 471,
+          "gap": 44,
+          "minimum_non_hm": 5,
+          "support_exclusions": {
+            "1": "Theorem thm:core",
+            "2": "Theorem thm:core"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 3,
+          "b": 12,
+          "slack": 307,
+          "gap": 44,
+          "minimum_non_hm": 5,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices",
+            "2": "Corollary cor:pair-prices",
+            "3": "Theorem thm:core"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 4,
+          "b": 13,
+          "slack": 143,
+          "gap": 44,
+          "minimum_non_hm": 5,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices",
+            "2": "Corollary cor:pair-prices",
+            "3": "Corollary cor:pair-prices",
+            "4": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        }
+      ],
+      "status": "proved at all folds"
+    },
+    {
+      "n": 17,
+      "intermediate_Q": null,
+      "remaining_mark_weights": [],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 11,
+          "slack": 811,
+          "gap": 54,
+          "minimum_non_hm": 5,
+          "support_exclusions": {
+            "1": "Theorem thm:seventeen"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 2,
+          "b": 12,
+          "slack": 592,
+          "gap": 54,
+          "minimum_non_hm": 5,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices",
+            "2": "Theorem thm:seventeen"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 3,
+          "b": 13,
+          "slack": 373,
+          "gap": 54,
+          "minimum_non_hm": 5,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices",
+            "2": "Corollary cor:pair-prices",
+            "3": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 4,
+          "b": 14,
+          "slack": 154,
+          "gap": 54,
+          "minimum_non_hm": 5,
+          "exclusion_input": "Theorem thm:three"
+        }
+      ],
+      "status": "proved at all folds"
+    },
+    {
+      "n": 18,
+      "intermediate_Q": null,
+      "remaining_mark_weights": [],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 12,
+          "slack": 1000,
+          "gap": 65,
+          "minimum_non_hm": 5,
+          "support_exclusions": {
+            "1": "Theorem thm:seventeen"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 2,
+          "b": 13,
+          "slack": 715,
+          "gap": 65,
+          "minimum_non_hm": 5,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices",
+            "2": "Theorem thm:seventeen"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 3,
+          "b": 14,
+          "slack": 430,
+          "gap": 65,
+          "minimum_non_hm": 5,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices",
+            "2": "Corollary cor:pair-prices",
+            "3": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 4,
+          "b": 15,
+          "slack": 145,
+          "gap": 65,
+          "minimum_non_hm": 3,
+          "exclusion_input": "Theorem thm:three"
+        }
+      ],
+      "status": "proved at all folds"
+    },
+    {
+      "n": 19,
+      "intermediate_Q": null,
+      "remaining_mark_weights": [],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 13,
+          "slack": 1197,
+          "gap": 77,
+          "minimum_non_hm": 5,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 2,
+          "b": 14,
+          "slack": 834,
+          "gap": 77,
+          "minimum_non_hm": 5,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices",
+            "2": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 3,
+          "b": 15,
+          "slack": 471,
+          "gap": 77,
+          "minimum_non_hm": 3,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices",
+            "2": "Corollary cor:pair-prices",
+            "3": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 4,
+          "b": 16,
+          "slack": 108,
+          "gap": 77,
+          "minimum_non_hm": 3,
+          "exclusion_input": "Theorem thm:three"
+        }
+      ],
+      "status": "proved at all folds"
+    },
+    {
+      "n": 20,
+      "intermediate_Q": null,
+      "remaining_mark_weights": [],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 14,
+          "slack": 1396,
+          "gap": 90,
+          "minimum_non_hm": 5,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 2,
+          "b": 15,
+          "slack": 942,
+          "gap": 90,
+          "minimum_non_hm": 3,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices",
+            "2": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 3,
+          "b": 16,
+          "slack": 488,
+          "gap": 90,
+          "minimum_non_hm": 3,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices",
+            "2": "Corollary cor:pair-prices",
+            "3": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 4,
+          "b": 17,
+          "slack": 34,
+          "gap": 90,
+          "minimum_non_hm": 3,
+          "exclusion_input": "Theorem thm:three"
+        }
+      ],
+      "status": "proved at all folds"
+    },
+    {
+      "n": 21,
+      "intermediate_Q": null,
+      "remaining_mark_weights": [],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 15,
+          "slack": 1590,
+          "gap": 104,
+          "minimum_non_hm": 3,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 2,
+          "b": 16,
+          "slack": 1031,
+          "gap": 104,
+          "minimum_non_hm": 3,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices",
+            "2": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 3,
+          "b": 17,
+          "slack": 472,
+          "gap": 104,
+          "minimum_non_hm": 3,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices",
+            "2": "Corollary cor:pair-prices",
+            "3": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        }
+      ],
+      "status": "proved at all folds"
+    },
+    {
+      "n": 22,
+      "intermediate_Q": null,
+      "remaining_mark_weights": [],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 16,
+          "slack": 1771,
+          "gap": 119,
+          "minimum_non_hm": 3,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 2,
+          "b": 17,
+          "slack": 1092,
+          "gap": 119,
+          "minimum_non_hm": 3,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices",
+            "2": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 3,
+          "b": 18,
+          "slack": 413,
+          "gap": 119,
+          "minimum_non_hm": 3,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices",
+            "2": "Corollary cor:pair-prices",
+            "3": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        }
+      ],
+      "status": "proved at all folds"
+    },
+    {
+      "n": 23,
+      "intermediate_Q": null,
+      "remaining_mark_weights": [],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 17,
+          "slack": 1930,
+          "gap": 135,
+          "minimum_non_hm": 3,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 2,
+          "b": 18,
+          "slack": 1115,
+          "gap": 135,
+          "minimum_non_hm": 3,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices",
+            "2": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 3,
+          "b": 19,
+          "slack": 300,
+          "gap": 135,
+          "minimum_non_hm": 3,
+          "exclusion_input": "Theorem thm:three"
+        }
+      ],
+      "status": "proved at all folds"
+    },
+    {
+      "n": 24,
+      "intermediate_Q": null,
+      "remaining_mark_weights": [],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 18,
+          "slack": 2057,
+          "gap": 152,
+          "minimum_non_hm": 3,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 2,
+          "b": 19,
+          "slack": 1089,
+          "gap": 152,
+          "minimum_non_hm": 3,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices",
+            "2": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 3,
+          "b": 20,
+          "slack": 121,
+          "gap": 152,
+          "minimum_non_hm": 3,
+          "exclusion_input": "Theorem thm:three"
+        }
+      ],
+      "status": "proved at all folds"
+    },
+    {
+      "n": 25,
+      "intermediate_Q": null,
+      "remaining_mark_weights": [],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 19,
+          "slack": 2141,
+          "gap": 170,
+          "minimum_non_hm": 3,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 2,
+          "b": 20,
+          "slack": 1002,
+          "gap": 170,
+          "minimum_non_hm": 3,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices",
+            "2": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        }
+      ],
+      "status": "proved at all folds"
+    },
+    {
+      "n": 26,
+      "intermediate_Q": null,
+      "remaining_mark_weights": [],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 20,
+          "slack": 2170,
+          "gap": 189,
+          "minimum_non_hm": 3,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 2,
+          "b": 21,
+          "slack": 841,
+          "gap": 189,
+          "minimum_non_hm": 3,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices",
+            "2": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        }
+      ],
+      "status": "proved at all folds"
+    },
+    {
+      "n": 27,
+      "intermediate_Q": null,
+      "remaining_mark_weights": [],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 21,
+          "slack": 2131,
+          "gap": 209,
+          "minimum_non_hm": 3,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 2,
+          "b": 22,
+          "slack": 592,
+          "gap": 209,
+          "minimum_non_hm": 3,
+          "exclusion_input": "Theorem thm:three"
+        }
+      ],
+      "status": "proved at all folds"
+    },
+    {
+      "n": 28,
+      "intermediate_Q": null,
+      "remaining_mark_weights": [],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 22,
+          "slack": 2010,
+          "gap": 230,
+          "minimum_non_hm": 3,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        },
+        {
+          "E": 2,
+          "b": 23,
+          "slack": 240,
+          "gap": 230,
+          "minimum_non_hm": 3,
+          "exclusion_input": "Theorem thm:three"
+        }
+      ],
+      "status": "proved at all folds"
+    },
+    {
+      "n": 29,
+      "intermediate_Q": null,
+      "remaining_mark_weights": [],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 23,
+          "slack": 1792,
+          "gap": 252,
+          "minimum_non_hm": 3,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        }
+      ],
+      "status": "proved at all folds"
+    },
+    {
+      "n": 30,
+      "intermediate_Q": null,
+      "remaining_mark_weights": [],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 24,
+          "slack": 1461,
+          "gap": 275,
+          "minimum_non_hm": 3,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        }
+      ],
+      "status": "proved at all folds"
+    },
+    {
+      "n": 31,
+      "intermediate_Q": null,
+      "remaining_mark_weights": [],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 25,
+          "slack": 1000,
+          "gap": 299,
+          "minimum_non_hm": 3,
+          "support_exclusions": {
+            "1": "Corollary cor:pair-prices"
+          },
+          "exclusion_input": "See support_exclusions"
+        }
+      ],
+      "status": "proved at all folds"
+    },
+    {
+      "n": 32,
+      "intermediate_Q": null,
+      "remaining_mark_weights": [],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 26,
+          "slack": 391,
+          "gap": 324,
+          "minimum_non_hm": 3,
+          "exclusion_input": "Theorem thm:three"
+        }
+      ],
+      "status": "proved at all folds"
+    }
+  ]
+}

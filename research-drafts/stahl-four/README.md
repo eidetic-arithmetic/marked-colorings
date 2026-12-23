@@ -1,5 +1,7 @@
 # Marked Residual Covers and the Size-Four Frontier of Stahl's Conjecture
 
+**Later edition:** [The all-orders research draft, 23 December 2026](../stahl-four-all-orders/README.md), contains the subsequent argument closing all remaining tests. The earlier source snapshot below is retained; its frontier statement describes its own edition.
+
 **Research draft · 21 December 2026.** Jason Gray; assisted by OpenAI Astra.
 
 [Read the paper (PDF)](Stahl-Four.pdf) · [LaTeX source](Stahl-Four.tex) · [Independent finite-certificate audit](CERTIFICATE-AUDIT.md) · [Recorded verification receipt](verification-receipt.json)
