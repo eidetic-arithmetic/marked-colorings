@@ -1,0 +1,16 @@
+public_path	math_commit	math_path	git_blob_sha1	bytes
+CNFMore.lean	62752550e77c70a303eea6d8fe591b1ea65af358	research/marked-coloring-costs/stahl-four/independent-audit-2026-12-23/CNFMore.lean	58c3c84d47f7a7e8c1369808c014e1c76c1f8979	9276
+CNFMoreCases.lean	62752550e77c70a303eea6d8fe591b1ea65af358	research/marked-coloring-costs/stahl-four/independent-audit-2026-12-23/CNFMoreCases.lean	aa75d5c38cc6272cfc3a9663ef2f9f5074c27b1a	1673
+CNFMoreCompare.lean	62752550e77c70a303eea6d8fe591b1ea65af358	research/marked-coloring-costs/stahl-four/independent-audit-2026-12-23/CNFMoreCompare.lean	71778c715e246035e1fa70b363c6adb6ee114555	1146
+CNFMoreInstances.lean	62752550e77c70a303eea6d8fe591b1ea65af358	research/marked-coloring-costs/stahl-four/independent-audit-2026-12-23/CNFMoreInstances.lean	49f84ef42bb7b5e11bdb8b5dd73f5dd056135cd7	23737
+CNFMoreReplay.log	62752550e77c70a303eea6d8fe591b1ea65af358	research/marked-coloring-costs/stahl-four/independent-audit-2026-12-23/CNFMoreReplay.log	1595fb736e1e7377dba1af2721b12cfa912ac3d2	7880
+CNFMoreReplay.sh	62752550e77c70a303eea6d8fe591b1ea65af358	research/marked-coloring-costs/stahl-four/independent-audit-2026-12-23/CNFMoreReplay.sh	46853b39e13ef91fe41efaea3a4997b7cd86e80e	575
+CNFMoreVerification.md	62752550e77c70a303eea6d8fe591b1ea65af358	research/marked-coloring-costs/stahl-four/independent-audit-2026-12-23/CNFMoreVerification.md	2abe59d9fa881dbd8378b4f648509bd122529494	2703
+GroundNine.lean	62752550e77c70a303eea6d8fe591b1ea65af358	research/marked-coloring-costs/stahl-four/independent-audit-2026-12-23/GroundNine.lean	c2fee1a7ac224ad1398ba2e66e92fbe5693530d6	4385
+GroundNine.log	62752550e77c70a303eea6d8fe591b1ea65af358	research/marked-coloring-costs/stahl-four/independent-audit-2026-12-23/GroundNine.log	da0487ba0c526a88b97484f5f24add7964c8e06c	438
+GroundReduction.lean	62752550e77c70a303eea6d8fe591b1ea65af358	research/marked-coloring-costs/stahl-four/independent-audit-2026-12-23/GroundReduction.lean	0db495443c71a92c6c9a26e8f79a1ebb4d46eb10	14690
+GroundReduction.log	62752550e77c70a303eea6d8fe591b1ea65af358	research/marked-coloring-costs/stahl-four/independent-audit-2026-12-23/GroundReduction.log	bd843e180585e6b035e6fb54341ebefe13cd8d5a	2391
+GroundReduction.md	62752550e77c70a303eea6d8fe591b1ea65af358	research/marked-coloring-costs/stahl-four/independent-audit-2026-12-23/GroundReduction.md	26d075bd90f9f82bdb502115d2da79c80d1168af	2766
+UpperDescent.lean	62752550e77c70a303eea6d8fe591b1ea65af358	research/marked-coloring-costs/stahl-four/independent-audit-2026-12-23/UpperDescent.lean	7e7147a3c0d3115de3b73997c329f6043685a95d	15244
+UpperDescent.log	62752550e77c70a303eea6d8fe591b1ea65af358	research/marked-coloring-costs/stahl-four/independent-audit-2026-12-23/UpperDescent.log	d8ee2c54f388b3d0b6b5cb4d0da4b52fcbd49749	1419
+UpperDescent.md	62752550e77c70a303eea6d8fe591b1ea65af358	research/marked-coloring-costs/stahl-four/independent-audit-2026-12-23/UpperDescent.md	8849652afdc412fa13297103b57d28c3b0f69019	2620

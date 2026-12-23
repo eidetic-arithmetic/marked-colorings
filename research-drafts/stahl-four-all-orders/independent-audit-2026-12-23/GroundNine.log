@@ -1,0 +1,5 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+ce82d63a5ac3391797476cc2912e16dbfc59ff6c04cf2440dddc82fb9b1b5fc8  GroundReduction.lean
+eef6328f86737e67742cb28877216ad305b4d2add321b4603ebc7fa3cc91482b  GroundNine.lean
+'StahlFour.groundNineRead_bound' depends on axioms: [propext, Quot.sound]
+'StahlFour.ground_nine_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

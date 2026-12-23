@@ -1,0 +1,31 @@
+=== compiler ===
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+=== exact input sources ===
+357dc8972a09ae2dc1cd0b64798e8a0c2a610d5ee0dd1853d88cbd93189bda6a  StahlFour.lean
+185cbb638267390a99493df21adf20fe14c3c5daa3ad344e11875d0fa659edc7  StarSeparation.lean
+ce82d63a5ac3391797476cc2912e16dbfc59ff6c04cf2440dddc82fb9b1b5fc8  GroundReduction.lean
+=== clean dependency and proof compile ===
+'StahlFour.star_intersecting' does not depend on any axioms
+'StahlFour.cover_append_stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlFour.marked_lower_from_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlFour.marked_iff_last_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlFour.residual_of_separated_stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlFour.separate_stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlFour.separated_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlFour.remove_one_each_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlFour.groundSkip_ne' depends on axioms: [propext, Quot.sound]
+'StahlFour.groundSkip_unskip' depends on axioms: [propext, Quot.sound]
+'StahlFour.groundUnskip_skip' depends on axioms: [propext, Quot.sound]
+'StahlFour.ground_finRange_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlFour.ground_restrict_intersecting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlFour.ground_restrict_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlFour.ground_delete_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlFour.ground_bound_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlFour.ground_pad_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlFour.ground_normalize_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlFour.ground_pair_incidence_bound' depends on axioms: [propext, Quot.sound]
+'StahlFour.ground_eight_lower' depends on axioms: [propext, Quot.sound]
+'StahlFour.ground_all_last_residue_of_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== olean replay ===
+-rw-r--r-- 1 agent agent 946440 Dec 23 18:19 GroundReduction.olean
+=== zero placeholders ===

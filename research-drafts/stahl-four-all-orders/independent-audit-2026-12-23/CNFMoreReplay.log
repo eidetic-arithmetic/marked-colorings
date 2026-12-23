@@ -1,0 +1,85 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'StahlCNFMore.front' depends on axioms: [propext]
+'StahlCNFMore.two_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.formula_cover_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_cover_of_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_canonical_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e1_exception_inside_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e1_exception_outside_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e1_pair_core_inside_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e1_pair_core_outside_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e1_pair_hole_inside_00_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e1_pair_hole_inside_01_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e1_pair_hole_inside_10_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e1_pair_hole_inside_11_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e1_pair_hole_outside_00_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e1_pair_hole_outside_01_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e1_pair_hole_outside_10_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e1_pair_hole_outside_11_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e1_pair_hole_outside_12_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e1_two_pair_loss_disjoint_inside_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e1_two_pair_loss_disjoint_outside_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e1_two_pair_loss_equal_inside_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e1_two_pair_loss_equal_outside_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e1_two_pair_loss_overlap_center_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e1_two_pair_loss_overlap_leaf_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e1_two_pair_loss_overlap_outside_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e1_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e2_pair_loss_double_inside_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e2_pair_loss_double_outside_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e2_pair_loss_split_both_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e2_pair_loss_split_neither_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNFMore.no_n11_e2_pair_loss_split_one_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+abab86f3b4e3ba6c667b7234a13343408b706aa1c2c12a7235c428fb1eb63784  n11-e1-exception-inside.cnf
+ff4b420509f165c9af7c97765ef360d09e8e961611f0659aad18a7211db62507  n11-e1-exception-outside.cnf
+1a99cdf5eb7993072c2a4a564f4ee69652cbf84be564d2bf90fd2d2978947739  n11-e1-pair-core-inside.cnf
+7c5928328d0bc325e1493ca1ded1ec678b0f9d7e3413038acffcf5a0dd8a1d9e  n11-e1-pair-core-outside.cnf
+f718cc65827e1cf33a9834d1db02c8e1bde578285c460a185b3b0faa38622777  n11-e1-pair-hole-inside-00.cnf
+abf5cd8f42ab31adcf3fb5375b69515ddfae5f98cadbc92d6880b5ffa8907613  n11-e1-pair-hole-inside-01.cnf
+396d09f2c4971cdc9cae93e91768a728088b9116652beb383808639c7ff11fe8  n11-e1-pair-hole-inside-10.cnf
+c09402f52d721b4d05a265d12790bf3428e1ffa46a0b0667501034db8d070d3f  n11-e1-pair-hole-inside-11.cnf
+f49ce5912f221529280a9bcdfc78d2a9860c075c02237e2b382ab4bfb88a7e98  n11-e1-pair-hole-outside-00.cnf
+81a53bb66d30a1c56fe74948ee4367342a0203def0c70894e332f2de858b3e70  n11-e1-pair-hole-outside-01.cnf
+bde2134e03c4247fbefcb11cbf177d870a436dabb34abc49895f11122a4d2607  n11-e1-pair-hole-outside-10.cnf
+7212a21a4e0304f0b232209aac1e419532cbaca737778913fc9f1035bedf3bcc  n11-e1-pair-hole-outside-11.cnf
+8555954eb8d48827e5cc95ef75cd8e07888b12a5112f63c34e1b46d88d88f037  n11-e1-pair-hole-outside-12.cnf
+92d2022a67bdb0abb33d599590b5e688fe0265c6da06f85e095b9967825f45ff  n11-e1-two-pair-loss-disjoint-inside.cnf
+9fdd719ba2ccc8b04d3fca5a30194aa682ace28981b44c8d1f684f41abc59bf9  n11-e1-two-pair-loss-disjoint-outside.cnf
+fae63ee5117546ffd1ff8d2b8e7da5e56bfc51d2ca4f7a3af3b35a9a50edb0e4  n11-e1-two-pair-loss-equal-inside.cnf
+4e4c839381b0ccb958b6f248805a590f98d1eeb78bb6d4a999d5a751c1a9ca77  n11-e1-two-pair-loss-equal-outside.cnf
+46e9fa029db06d1d755acdef6faab72c7c25e2b8eac68c58b7f9b69d5f89e13b  n11-e1-two-pair-loss-overlap-center.cnf
+5655cc9ca4274794763d8e6e582175d2c3fc52b8cb222a9c18d05b03fc6e9929  n11-e1-two-pair-loss-overlap-leaf.cnf
+f4197d93522a81b7262555bba2e702206da9e662a7b2b1c0759084a388ed62ef  n11-e1-two-pair-loss-overlap-outside.cnf
+585566b625162376131326642f79c03d0b8ec873b860b13f5d021c2129341dd8  n11-e1.cnf
+6713b9f6173ca30b25c0b929843479814ab6e393c0a5dbdaf4515c77a8892ac8  n11-e2-pair-loss-double-inside.cnf
+051ffbc32cd33b3a8c40153b73d799234fe260a1bf6ec1f8d346f023c5afd4de  n11-e2-pair-loss-double-outside.cnf
+21befe92d62b1518cb53a00e0918bf04969ff3917c21aefc89d5b2f828f214c8  n11-e2-pair-loss-split-both.cnf
+85250e6d844050225f4538b65ab30c8d59c412bcef6ef1089cf43dde7f82b9a3  n11-e2-pair-loss-split-neither.cnf
+5daf2c88e416ce4dab6c33a6f66211abf58d93fa859d2228a24bb59ef1cbe6cc  n11-e2-pair-loss-split-one.cnf
+EXACT MATCH: n11-e1-exception-inside variables=1650 clauses=32984
+EXACT MATCH: n11-e1-exception-outside variables=1650 clauses=32982
+EXACT MATCH: n11-e1-pair-core-inside variables=1650 clauses=32844
+EXACT MATCH: n11-e1-pair-core-outside variables=1650 clauses=32788
+EXACT MATCH: n11-e1-pair-hole-inside-00 variables=1650 clauses=32838
+EXACT MATCH: n11-e1-pair-hole-inside-01 variables=1650 clauses=32838
+EXACT MATCH: n11-e1-pair-hole-inside-10 variables=1650 clauses=32840
+EXACT MATCH: n11-e1-pair-hole-inside-11 variables=1650 clauses=32838
+EXACT MATCH: n11-e1-pair-hole-outside-00 variables=1650 clauses=32782
+EXACT MATCH: n11-e1-pair-hole-outside-01 variables=1650 clauses=32782
+EXACT MATCH: n11-e1-pair-hole-outside-10 variables=1650 clauses=32784
+EXACT MATCH: n11-e1-pair-hole-outside-11 variables=1650 clauses=32784
+EXACT MATCH: n11-e1-pair-hole-outside-12 variables=1650 clauses=32782
+EXACT MATCH: n11-e1-two-pair-loss-disjoint-inside variables=1650 clauses=32642
+EXACT MATCH: n11-e1-two-pair-loss-disjoint-outside variables=1650 clauses=32594
+EXACT MATCH: n11-e1-two-pair-loss-equal-inside variables=1650 clauses=32628
+EXACT MATCH: n11-e1-two-pair-loss-equal-outside variables=1650 clauses=32740
+EXACT MATCH: n11-e1-two-pair-loss-overlap-center variables=1650 clauses=32684
+EXACT MATCH: n11-e1-two-pair-loss-overlap-leaf variables=1650 clauses=32628
+EXACT MATCH: n11-e1-two-pair-loss-overlap-outside variables=1650 clauses=32628
+EXACT MATCH: n11-e1 variables=1650 clauses=32988
+EXACT MATCH: n11-e2-pair-loss-double-inside variables=1980 clauses=41470
+EXACT MATCH: n11-e2-pair-loss-double-outside variables=1980 clauses=41302
+EXACT MATCH: n11-e2-pair-loss-split-both variables=1980 clauses=41974
+EXACT MATCH: n11-e2-pair-loss-split-neither variables=1980 clauses=41764
+EXACT MATCH: n11-e2-pair-loss-split-one variables=1980 clauses=41806
+MATCHED 26 archived formulas

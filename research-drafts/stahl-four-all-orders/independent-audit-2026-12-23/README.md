@@ -2,6 +2,8 @@
 
 **Substantial independent verification completed; full all-orders Lean theorem remains open.**
 
+**Latest:** [Fourth formalization checkpoint](CONTINUATION.md), with all 26 exact canonical graph bridges, actual ground deletion, and general upper/descent proofs. The summary below describes the prior checkpoint.
+
 - [Structural audit and verified scope](AUDIT.md)
 - [Fresh complete original 15-component replay receipt](independent-replay-receipt.json)
 - [Full native replay of all 26 explicit-hint traces, with SHA256s](native-replay-all.log)
