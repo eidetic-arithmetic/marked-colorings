@@ -13,14 +13,22 @@ This draft extends the earlier public edition through Theorem AN. It includes:
 
 ## Verification and scope
 
-The PDF, complete manuscript sources and the finite certificate experiment are the exact staged-edition artifacts. The staged edition reported its manifest and cheap verification checks passed. The prior full standalone Lean replay ended at Theorem AH; no fresh full replay of the entire 1,981-module edition through AN was recorded at this draft's preparation. The newer results are therefore presented as research-draft mathematical claims, not as having a fresh full kernel replay or independent review.
+The PDF, complete manuscript sources, finite certificate experiment, 1,981-module Lean import closure, audit receipt, pinned toolchain and verification scripts are the exact staged-edition artifacts. All included staged-edition file contents were checked against their recorded SHA-256 values before synchronization. The staged edition reported its manifest and cheap verification checks passed. The prior full standalone Lean replay ended at Theorem AH; no fresh full replay of the entire 1,981-module edition through AN was recorded at this draft's preparation. The newer results are therefore presented as research-draft mathematical claims, not as having a fresh full kernel replay or independent review.
 
-The accompanying [proof audit](papers/01-fractional-chromatic-denominators/PROOF-AUDIT.md) retains the edition's original declaration references; the expanded formal library is not part of this initial manuscript-source export. Its relative declaration links may not resolve here. The repository's earlier public release and its older formal library remain unchanged, and this draft does not supersede them or create a new release tag. Coauthor review and additional literature comparisons remain outstanding.
+The accompanying [proof audit](papers/01-fractional-chromatic-denominators/PROOF-AUDIT.md) retains the edition's original declaration references, and the [expanded Lean library](formal/README.md) contains the full import closure used by this edition. The repository's earlier public release and its older formal library remain unchanged, and this draft does not supersede them or create a new release tag. Coauthor review and additional literature comparisons remain outstanding.
 
-For the exact finite rational certificate experiment, from the folder of the manuscript run:
+From this draft folder, run the manifest, exact finite certificate, proof-map and recorded axiom-receipt checks without starting Lean:
 
 ```sh
-python3 experiments/exact-rise-lp/verify_certificate.py
+bash scripts/verify.sh --checks-only
 ```
+
+For a fresh full build and kernel replay, after installing the pinned Lean toolchain and Mathlib, run:
+
+```sh
+bash scripts/verify.sh
+```
+
+The package includes the verifier but this synchronization did not execute the full replay. The workflow file in the nested directory is retained for standalone use; it is not a repository-root workflow.
 
 Compile the LaTeX source in that folder with a standard TeX Live distribution and repeated pdflatex passes, as required for cross-references. The source and manuscript are distributed under the repository's existing manuscript license, CC BY 4.0; code and experiments retain the existing MIT license. See [LICENSE](LICENSE).
