@@ -1,0 +1,58 @@
+{
+  "instance": "n11-e1-two-pair-loss-equal-inside",
+  "case": "equal-inside",
+  "pairs": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "demand_convention": "max(0,1+1[0 in S]-1[T subset S]-1[U subset S])",
+  "n": 11,
+  "marks": [
+    1
+  ],
+  "colors": 5,
+  "variables": 1650,
+  "clauses": 32628,
+  "solver": "g4",
+  "conflict_budget": 100000,
+  "anchors": [
+    [
+      0,
+      2,
+      3,
+      4
+    ],
+    [
+      1,
+      5,
+      6,
+      7
+    ]
+  ],
+  "anchor_demands": [
+    2,
+    1
+  ],
+  "demand_histogram": {
+    "0": 36,
+    "1": 210,
+    "2": 84
+  },
+  "cnf_sha256": "fae63ee5117546ffd1ff8d2b8e7da5e56bfc51d2ca4f7a3af3b35a9a50edb0e4",
+  "answer": "UNSAT",
+  "statistics": {
+    "restarts": 16,
+    "conflicts": 11378,
+    "decisions": 16119,
+    "propagations": 1871596
+  },
+  "elapsed_search_seconds": 0.38420166700052505,
+  "proof_sha256": "527989bc56637dce760eea893525ab75878cfe8fe3d117e8d53c39b321c94497",
+  "proof_independently_checked": false
+}

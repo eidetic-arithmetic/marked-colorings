@@ -1,0 +1,58 @@
+{
+  "instance": "n11-e1-two-pair-loss-overlap-center",
+  "case": "overlap-center",
+  "pairs": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "demand_convention": "max(0,1+1[0 in S]-1[T subset S]-1[U subset S])",
+  "n": 11,
+  "marks": [
+    1
+  ],
+  "colors": 5,
+  "variables": 1650,
+  "clauses": 32684,
+  "solver": "g4",
+  "conflict_budget": 100000,
+  "anchors": [
+    [
+      0,
+      3,
+      4,
+      5
+    ],
+    [
+      1,
+      2,
+      6,
+      7
+    ]
+  ],
+  "anchor_demands": [
+    2,
+    1
+  ],
+  "demand_histogram": {
+    "0": 8,
+    "1": 266,
+    "2": 56
+  },
+  "cnf_sha256": "46e9fa029db06d1d755acdef6faab72c7c25e2b8eac68c58b7f9b69d5f89e13b",
+  "answer": "UNSAT",
+  "statistics": {
+    "restarts": 24,
+    "conflicts": 16932,
+    "decisions": 24484,
+    "propagations": 2824646
+  },
+  "elapsed_search_seconds": 0.6739014929989935,
+  "proof_sha256": "332f236f9b82128d98d241726954ad62ad87b027fdb8beaf5f0a4657e1ff2c54",
+  "proof_independently_checked": false
+}

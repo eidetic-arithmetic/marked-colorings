@@ -1,0 +1,58 @@
+{
+  "instance": "n11-e1-two-pair-loss-disjoint-inside",
+  "case": "disjoint-inside",
+  "pairs": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "demand_convention": "max(0,1+1[0 in S]-1[T subset S]-1[U subset S])",
+  "n": 11,
+  "marks": [
+    1
+  ],
+  "colors": 5,
+  "variables": 1650,
+  "clauses": 32642,
+  "solver": "g4",
+  "conflict_budget": 100000,
+  "anchors": [
+    [
+      0,
+      2,
+      4,
+      5
+    ],
+    [
+      1,
+      3,
+      6,
+      7
+    ]
+  ],
+  "anchor_demands": [
+    2,
+    1
+  ],
+  "demand_histogram": {
+    "0": 29,
+    "1": 224,
+    "2": 77
+  },
+  "cnf_sha256": "92d2022a67bdb0abb33d599590b5e688fe0265c6da06f85e095b9967825f45ff",
+  "answer": "UNSAT",
+  "statistics": {
+    "restarts": 6,
+    "conflicts": 8158,
+    "decisions": 11592,
+    "propagations": 1308799
+  },
+  "elapsed_search_seconds": 0.23068016700017324,
+  "proof_sha256": "ca35028d7166fc22128caaf8c46d11e972e72c32097cdfcd5c9a9bcda3a9bdab",
+  "proof_independently_checked": false
+}

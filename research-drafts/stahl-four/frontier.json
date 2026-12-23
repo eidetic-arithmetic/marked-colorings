@@ -1,0 +1,723 @@
+{
+  "status": "verified arithmetic conditional on named proved inputs",
+  "remaining_sufficient_tests": 19,
+  "largest_fold": 17,
+  "rows": [
+    {
+      "n": 11,
+      "Q": 1,
+      "fold": 1,
+      "required_value": 5,
+      "remaining_mark_weights": [],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 5,
+          "slack": 55,
+          "gap": 9,
+          "minimum_non_hm": 4,
+          "exclusion_input": "Theorem thm:eleven"
+        },
+        {
+          "E": 2,
+          "b": 6,
+          "slack": 36,
+          "gap": 9,
+          "minimum_non_hm": 4,
+          "exclusion_input": "Theorem thm:eleven"
+        },
+        {
+          "E": 3,
+          "b": 7,
+          "slack": 17,
+          "gap": 9,
+          "minimum_non_hm": 4,
+          "exclusion_input": "Theorem thm:eleven"
+        }
+      ],
+      "status": "proved at all folds"
+    },
+    {
+      "n": 12,
+      "Q": 1,
+      "fold": 1,
+      "required_value": 6,
+      "remaining_mark_weights": [],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 6,
+          "slack": 126,
+          "gap": 14,
+          "minimum_non_hm": 4,
+          "exclusion_input": "Corollary cor:stahl-twelve"
+        },
+        {
+          "E": 2,
+          "b": 7,
+          "slack": 92,
+          "gap": 14,
+          "minimum_non_hm": 4,
+          "exclusion_input": "Corollary cor:stahl-twelve"
+        },
+        {
+          "E": 3,
+          "b": 8,
+          "slack": 58,
+          "gap": 14,
+          "minimum_non_hm": 4,
+          "exclusion_input": "Corollary cor:stahl-twelve"
+        },
+        {
+          "E": 4,
+          "b": 9,
+          "slack": 24,
+          "gap": 14,
+          "minimum_non_hm": 4,
+          "exclusion_input": "Corollary cor:stahl-twelve"
+        }
+      ],
+      "status": "proved at all folds"
+    },
+    {
+      "n": 13,
+      "Q": 4,
+      "fold": 13,
+      "required_value": 46,
+      "remaining_mark_weights": [
+        {
+          "E": 2,
+          "b": 8,
+          "slack": 165,
+          "gap": 20,
+          "minimum_non_hm": 4
+        },
+        {
+          "E": 3,
+          "b": 9,
+          "slack": 110,
+          "gap": 20,
+          "minimum_non_hm": 4
+        }
+      ],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 7,
+          "slack": 220,
+          "gap": 20,
+          "minimum_non_hm": 4,
+          "exclusion_input": "Theorem thm:thirteen-one-mark"
+        },
+        {
+          "E": 4,
+          "b": 10,
+          "slack": 55,
+          "gap": 20,
+          "minimum_non_hm": 4,
+          "exclusion_input": "Theorem thm:four"
+        },
+        {
+          "E": 5,
+          "b": 11,
+          "slack": 0,
+          "gap": 20,
+          "minimum_non_hm": 4,
+          "exclusion_input": "Theorem thm:four"
+        }
+      ],
+      "status": "unresolved sufficient test"
+    },
+    {
+      "n": 14,
+      "Q": 4,
+      "fold": 13,
+      "required_value": 50,
+      "remaining_mark_weights": [
+        {
+          "E": 1,
+          "b": 8,
+          "slack": 337,
+          "gap": 27,
+          "minimum_non_hm": 4
+        },
+        {
+          "E": 2,
+          "b": 9,
+          "slack": 254,
+          "gap": 27,
+          "minimum_non_hm": 4
+        },
+        {
+          "E": 3,
+          "b": 10,
+          "slack": 171,
+          "gap": 27,
+          "minimum_non_hm": 4
+        }
+      ],
+      "excluded": [
+        {
+          "E": 4,
+          "b": 11,
+          "slack": 88,
+          "gap": 27,
+          "minimum_non_hm": 4,
+          "exclusion_input": "Theorem thm:four"
+        },
+        {
+          "E": 5,
+          "b": 12,
+          "slack": 5,
+          "gap": 27,
+          "minimum_non_hm": 4,
+          "exclusion_input": "Theorem thm:four"
+        }
+      ],
+      "status": "unresolved sufficient test"
+    },
+    {
+      "n": 15,
+      "Q": 4,
+      "fold": 13,
+      "required_value": 54,
+      "remaining_mark_weights": [
+        {
+          "E": 1,
+          "b": 9,
+          "slack": 476,
+          "gap": 35,
+          "minimum_non_hm": 4
+        },
+        {
+          "E": 2,
+          "b": 10,
+          "slack": 357,
+          "gap": 35,
+          "minimum_non_hm": 4
+        },
+        {
+          "E": 3,
+          "b": 11,
+          "slack": 238,
+          "gap": 35,
+          "minimum_non_hm": 4
+        }
+      ],
+      "excluded": [
+        {
+          "E": 4,
+          "b": 12,
+          "slack": 119,
+          "gap": 35,
+          "minimum_non_hm": 4,
+          "exclusion_input": "Theorem thm:four"
+        },
+        {
+          "E": 5,
+          "b": 13,
+          "slack": 0,
+          "gap": 35,
+          "minimum_non_hm": 3,
+          "exclusion_input": "Theorem thm:three"
+        }
+      ],
+      "status": "unresolved sufficient test"
+    },
+    {
+      "n": 16,
+      "Q": 5,
+      "fold": 17,
+      "required_value": 74,
+      "remaining_mark_weights": [
+        {
+          "E": 1,
+          "b": 10,
+          "slack": 635,
+          "gap": 44,
+          "minimum_non_hm": 4
+        },
+        {
+          "E": 2,
+          "b": 11,
+          "slack": 471,
+          "gap": 44,
+          "minimum_non_hm": 4
+        },
+        {
+          "E": 3,
+          "b": 12,
+          "slack": 307,
+          "gap": 44,
+          "minimum_non_hm": 4
+        },
+        {
+          "E": 4,
+          "b": 13,
+          "slack": 143,
+          "gap": 44,
+          "minimum_non_hm": 3
+        }
+      ],
+      "excluded": [],
+      "status": "unresolved sufficient test"
+    },
+    {
+      "n": 17,
+      "Q": 4,
+      "fold": 13,
+      "required_value": 62,
+      "remaining_mark_weights": [
+        {
+          "E": 1,
+          "b": 11,
+          "slack": 811,
+          "gap": 54,
+          "minimum_non_hm": 4
+        },
+        {
+          "E": 2,
+          "b": 12,
+          "slack": 592,
+          "gap": 54,
+          "minimum_non_hm": 4
+        },
+        {
+          "E": 3,
+          "b": 13,
+          "slack": 373,
+          "gap": 54,
+          "minimum_non_hm": 3
+        }
+      ],
+      "excluded": [
+        {
+          "E": 4,
+          "b": 14,
+          "slack": 154,
+          "gap": 54,
+          "minimum_non_hm": 3,
+          "exclusion_input": "Theorem thm:three"
+        }
+      ],
+      "status": "unresolved sufficient test"
+    },
+    {
+      "n": 18,
+      "Q": 4,
+      "fold": 13,
+      "required_value": 66,
+      "remaining_mark_weights": [
+        {
+          "E": 1,
+          "b": 12,
+          "slack": 1000,
+          "gap": 65,
+          "minimum_non_hm": 4
+        },
+        {
+          "E": 2,
+          "b": 13,
+          "slack": 715,
+          "gap": 65,
+          "minimum_non_hm": 3
+        },
+        {
+          "E": 3,
+          "b": 14,
+          "slack": 430,
+          "gap": 65,
+          "minimum_non_hm": 3
+        }
+      ],
+      "excluded": [
+        {
+          "E": 4,
+          "b": 15,
+          "slack": 145,
+          "gap": 65,
+          "minimum_non_hm": 3,
+          "exclusion_input": "Theorem thm:three"
+        }
+      ],
+      "status": "unresolved sufficient test"
+    },
+    {
+      "n": 19,
+      "Q": 4,
+      "fold": 13,
+      "required_value": 70,
+      "remaining_mark_weights": [
+        {
+          "E": 1,
+          "b": 13,
+          "slack": 1197,
+          "gap": 77,
+          "minimum_non_hm": 3
+        },
+        {
+          "E": 2,
+          "b": 14,
+          "slack": 834,
+          "gap": 77,
+          "minimum_non_hm": 3
+        },
+        {
+          "E": 3,
+          "b": 15,
+          "slack": 471,
+          "gap": 77,
+          "minimum_non_hm": 3
+        }
+      ],
+      "excluded": [
+        {
+          "E": 4,
+          "b": 16,
+          "slack": 108,
+          "gap": 77,
+          "minimum_non_hm": 3,
+          "exclusion_input": "Theorem thm:three"
+        }
+      ],
+      "status": "unresolved sufficient test"
+    },
+    {
+      "n": 20,
+      "Q": 4,
+      "fold": 13,
+      "required_value": 74,
+      "remaining_mark_weights": [
+        {
+          "E": 1,
+          "b": 14,
+          "slack": 1396,
+          "gap": 90,
+          "minimum_non_hm": 3
+        },
+        {
+          "E": 2,
+          "b": 15,
+          "slack": 942,
+          "gap": 90,
+          "minimum_non_hm": 3
+        },
+        {
+          "E": 3,
+          "b": 16,
+          "slack": 488,
+          "gap": 90,
+          "minimum_non_hm": 3
+        }
+      ],
+      "excluded": [
+        {
+          "E": 4,
+          "b": 17,
+          "slack": 34,
+          "gap": 90,
+          "minimum_non_hm": 3,
+          "exclusion_input": "Theorem thm:three"
+        }
+      ],
+      "status": "unresolved sufficient test"
+    },
+    {
+      "n": 21,
+      "Q": 4,
+      "fold": 13,
+      "required_value": 78,
+      "remaining_mark_weights": [
+        {
+          "E": 1,
+          "b": 15,
+          "slack": 1590,
+          "gap": 104,
+          "minimum_non_hm": 3
+        },
+        {
+          "E": 2,
+          "b": 16,
+          "slack": 1031,
+          "gap": 104,
+          "minimum_non_hm": 3
+        },
+        {
+          "E": 3,
+          "b": 17,
+          "slack": 472,
+          "gap": 104,
+          "minimum_non_hm": 3
+        }
+      ],
+      "excluded": [],
+      "status": "unresolved sufficient test"
+    },
+    {
+      "n": 22,
+      "Q": 4,
+      "fold": 13,
+      "required_value": 82,
+      "remaining_mark_weights": [
+        {
+          "E": 1,
+          "b": 16,
+          "slack": 1771,
+          "gap": 119,
+          "minimum_non_hm": 3
+        },
+        {
+          "E": 2,
+          "b": 17,
+          "slack": 1092,
+          "gap": 119,
+          "minimum_non_hm": 3
+        },
+        {
+          "E": 3,
+          "b": 18,
+          "slack": 413,
+          "gap": 119,
+          "minimum_non_hm": 3
+        }
+      ],
+      "excluded": [],
+      "status": "unresolved sufficient test"
+    },
+    {
+      "n": 23,
+      "Q": 3,
+      "fold": 9,
+      "required_value": 63,
+      "remaining_mark_weights": [
+        {
+          "E": 1,
+          "b": 17,
+          "slack": 1930,
+          "gap": 135,
+          "minimum_non_hm": 3
+        },
+        {
+          "E": 2,
+          "b": 18,
+          "slack": 1115,
+          "gap": 135,
+          "minimum_non_hm": 3
+        }
+      ],
+      "excluded": [
+        {
+          "E": 3,
+          "b": 19,
+          "slack": 300,
+          "gap": 135,
+          "minimum_non_hm": 3,
+          "exclusion_input": "Theorem thm:three"
+        }
+      ],
+      "status": "unresolved sufficient test"
+    },
+    {
+      "n": 24,
+      "Q": 3,
+      "fold": 9,
+      "required_value": 66,
+      "remaining_mark_weights": [
+        {
+          "E": 1,
+          "b": 18,
+          "slack": 2057,
+          "gap": 152,
+          "minimum_non_hm": 3
+        },
+        {
+          "E": 2,
+          "b": 19,
+          "slack": 1089,
+          "gap": 152,
+          "minimum_non_hm": 3
+        }
+      ],
+      "excluded": [
+        {
+          "E": 3,
+          "b": 20,
+          "slack": 121,
+          "gap": 152,
+          "minimum_non_hm": 3,
+          "exclusion_input": "Theorem thm:three"
+        }
+      ],
+      "status": "unresolved sufficient test"
+    },
+    {
+      "n": 25,
+      "Q": 3,
+      "fold": 9,
+      "required_value": 69,
+      "remaining_mark_weights": [
+        {
+          "E": 1,
+          "b": 19,
+          "slack": 2141,
+          "gap": 170,
+          "minimum_non_hm": 3
+        },
+        {
+          "E": 2,
+          "b": 20,
+          "slack": 1002,
+          "gap": 170,
+          "minimum_non_hm": 3
+        }
+      ],
+      "excluded": [],
+      "status": "unresolved sufficient test"
+    },
+    {
+      "n": 26,
+      "Q": 3,
+      "fold": 9,
+      "required_value": 72,
+      "remaining_mark_weights": [
+        {
+          "E": 1,
+          "b": 20,
+          "slack": 2170,
+          "gap": 189,
+          "minimum_non_hm": 3
+        },
+        {
+          "E": 2,
+          "b": 21,
+          "slack": 841,
+          "gap": 189,
+          "minimum_non_hm": 3
+        }
+      ],
+      "excluded": [],
+      "status": "unresolved sufficient test"
+    },
+    {
+      "n": 27,
+      "Q": 2,
+      "fold": 5,
+      "required_value": 48,
+      "remaining_mark_weights": [
+        {
+          "E": 1,
+          "b": 21,
+          "slack": 2131,
+          "gap": 209,
+          "minimum_non_hm": 3
+        }
+      ],
+      "excluded": [
+        {
+          "E": 2,
+          "b": 22,
+          "slack": 592,
+          "gap": 209,
+          "minimum_non_hm": 3,
+          "exclusion_input": "Theorem thm:three"
+        }
+      ],
+      "status": "unresolved sufficient test"
+    },
+    {
+      "n": 28,
+      "Q": 2,
+      "fold": 5,
+      "required_value": 50,
+      "remaining_mark_weights": [
+        {
+          "E": 1,
+          "b": 22,
+          "slack": 2010,
+          "gap": 230,
+          "minimum_non_hm": 3
+        }
+      ],
+      "excluded": [
+        {
+          "E": 2,
+          "b": 23,
+          "slack": 240,
+          "gap": 230,
+          "minimum_non_hm": 3,
+          "exclusion_input": "Theorem thm:three"
+        }
+      ],
+      "status": "unresolved sufficient test"
+    },
+    {
+      "n": 29,
+      "Q": 2,
+      "fold": 5,
+      "required_value": 52,
+      "remaining_mark_weights": [
+        {
+          "E": 1,
+          "b": 23,
+          "slack": 1792,
+          "gap": 252,
+          "minimum_non_hm": 3
+        }
+      ],
+      "excluded": [],
+      "status": "unresolved sufficient test"
+    },
+    {
+      "n": 30,
+      "Q": 2,
+      "fold": 5,
+      "required_value": 54,
+      "remaining_mark_weights": [
+        {
+          "E": 1,
+          "b": 24,
+          "slack": 1461,
+          "gap": 275,
+          "minimum_non_hm": 3
+        }
+      ],
+      "excluded": [],
+      "status": "unresolved sufficient test"
+    },
+    {
+      "n": 31,
+      "Q": 2,
+      "fold": 5,
+      "required_value": 56,
+      "remaining_mark_weights": [
+        {
+          "E": 1,
+          "b": 25,
+          "slack": 1000,
+          "gap": 299,
+          "minimum_non_hm": 3
+        }
+      ],
+      "excluded": [],
+      "status": "unresolved sufficient test"
+    },
+    {
+      "n": 32,
+      "Q": 1,
+      "fold": 1,
+      "required_value": 26,
+      "remaining_mark_weights": [],
+      "excluded": [
+        {
+          "E": 1,
+          "b": 26,
+          "slack": 391,
+          "gap": 324,
+          "minimum_non_hm": 3,
+          "exclusion_input": "Theorem thm:three"
+        }
+      ],
+      "status": "excluded as first failure"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "n11-e1-pair-hole-outside-11",
+  "pair": [
+    1,
+    2
+  ],
+  "hole": [
+    0,
+    1,
+    3,
+    4
+  ],
+  "anchors": [
+    [
+      0,
+      1,
+      3,
+      5
+    ],
+    [
+      2,
+      4,
+      6,
+      7
+    ]
+  ],
+  "answer": false,
+  "statistics": {
+    "restarts": 9,
+    "conflicts": 9148,
+    "decisions": 13520,
+    "propagations": 1459738
+  },
+  "variables": 1650,
+  "clauses": 32784,
+  "cnf_sha256": "7212a21a4e0304f0b232209aac1e419532cbaca737778913fc9f1035bedf3bcc",
+  "drup_sha256": "1fb4f440dc9866011a34d699aa3d79b34a589354100f2d6227b8695bd4f936e8"
+}

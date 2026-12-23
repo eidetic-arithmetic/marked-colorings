@@ -1,0 +1,38 @@
+{
+  "name": "n11-e1-pair-hole-inside-10",
+  "pair": [
+    0,
+    1
+  ],
+  "hole": [
+    0,
+    2,
+    3,
+    4
+  ],
+  "anchors": [
+    [
+      0,
+      2,
+      3,
+      5
+    ],
+    [
+      1,
+      4,
+      6,
+      7
+    ]
+  ],
+  "answer": false,
+  "statistics": {
+    "restarts": 6,
+    "conflicts": 8146,
+    "decisions": 11807,
+    "propagations": 1428021
+  },
+  "variables": 1650,
+  "clauses": 32840,
+  "cnf_sha256": "396d09f2c4971cdc9cae93e91768a728088b9116652beb383808639c7ff11fe8",
+  "drup_sha256": "bd31d182f5208a45bdc43288aa0e0ae5e3352c7fd929f102fac07a3ba32a6b85"
+}

@@ -1,0 +1,58 @@
+{
+  "instance": "n11-e1-two-pair-loss-disjoint-outside",
+  "case": "disjoint-outside",
+  "pairs": [
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      4
+    ]
+  ],
+  "demand_convention": "max(0,1+1[0 in S]-1[T subset S]-1[U subset S])",
+  "n": 11,
+  "marks": [
+    1
+  ],
+  "colors": 5,
+  "variables": 1650,
+  "clauses": 32594,
+  "solver": "g4",
+  "conflict_budget": 100000,
+  "anchors": [
+    [
+      0,
+      1,
+      3,
+      5
+    ],
+    [
+      2,
+      4,
+      6,
+      7
+    ]
+  ],
+  "anchor_demands": [
+    2,
+    1
+  ],
+  "demand_histogram": {
+    "0": 55,
+    "1": 171,
+    "2": 104
+  },
+  "cnf_sha256": "9fdd719ba2ccc8b04d3fca5a30194aa682ace28981b44c8d1f684f41abc59bf9",
+  "answer": "UNSAT",
+  "statistics": {
+    "restarts": 19,
+    "conflicts": 11413,
+    "decisions": 16220,
+    "propagations": 1634871
+  },
+  "elapsed_search_seconds": 0.350799347001157,
+  "proof_sha256": "2c596a15a84440e42e311ac506131d861c65b12e3affaea48b1b67722b894bdf",
+  "proof_independently_checked": false
+}

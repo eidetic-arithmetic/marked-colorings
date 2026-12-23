@@ -1,0 +1,58 @@
+{
+  "instance": "n11-e1-two-pair-loss-overlap-leaf",
+  "case": "overlap-leaf",
+  "pairs": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "demand_convention": "max(0,1+1[0 in S]-1[T subset S]-1[U subset S])",
+  "n": 11,
+  "marks": [
+    1
+  ],
+  "colors": 5,
+  "variables": 1650,
+  "clauses": 32628,
+  "solver": "g4",
+  "conflict_budget": 100000,
+  "anchors": [
+    [
+      0,
+      2,
+      3,
+      4
+    ],
+    [
+      1,
+      5,
+      6,
+      7
+    ]
+  ],
+  "anchor_demands": [
+    2,
+    1
+  ],
+  "demand_histogram": {
+    "0": 36,
+    "1": 210,
+    "2": 84
+  },
+  "cnf_sha256": "5655cc9ca4274794763d8e6e582175d2c3fc52b8cb222a9c18d05b03fc6e9929",
+  "answer": "UNSAT",
+  "statistics": {
+    "restarts": 13,
+    "conflicts": 12339,
+    "decisions": 17667,
+    "propagations": 1961808
+  },
+  "elapsed_search_seconds": 0.4284033639996778,
+  "proof_sha256": "03134ff91247e461ae33054970baea26fe083151fb2c106a5b4bcff90e5eab58",
+  "proof_independently_checked": false
+}

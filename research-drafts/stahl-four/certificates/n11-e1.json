@@ -1,0 +1,15 @@
+{
+  "cnf_sha256": "585566b625162376131326642f79c03d0b8ec873b860b13f5d021c2129341dd8",
+  "cnf_bytes": 428732,
+  "drup_sha256": "8da0409041d2e6148aecc2b5e8a8c8c7b295499a465bcd9559a50f71ab3d2593",
+  "drup_bytes": 1703039,
+  "n": 11,
+  "marks": [
+    1
+  ],
+  "colors": 5,
+  "variables": 1650,
+  "clauses": 32988,
+  "proof_additions": 8961,
+  "proof_deletions": 11482
+}

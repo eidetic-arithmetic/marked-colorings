@@ -1,0 +1,280 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,longtable,geometry,hyperref}
+\geometry{margin=1in}
+\emergencystretch=2em
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\KG}{\operatorname{KG}}
+\newcommand{\HM}{\operatorname{HM}}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\title{Marked Residual Covers and the Size-Four Frontier\\of Stahl's Conjecture}
+\author{Jason Gray\thanks{Assisted by OpenAI Astra.}}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Stahl's formula at every fold for $\KG(11,4)$ and $\KG(12,4)$.
+In particular, $\chi_{13}(\KG(11,4))=38$, $\chi_{45}(\KG(11,4))=126$,
+and $\chi_{17}(\KG(12,4))=54$. The proof retains pointwise demand in the
+first-failure reduction: the residual intersecting families must cover each
+four-set $S$ at least $1+e(S)$ times. Complementary pairs, Schrijver subgraphs,
+and extremal degree spectra supply structural exclusions. Finite marked
+obstructions on eleven points are certified by independently reconstructed
+Boolean formulas and reverse-unit-propagation refutations. Their robustness
+under removed incidences and pair losses permits deletion of whole color
+classes. Maximal extensions, Frankl's nontrivial cross-intersection theorem,
+and the covering-number-three bound then transfer the obstruction to twelve
+points. The resulting exact marked price is $n-6+\sum_i e_i$ for arbitrary
+point marks on both eleven and twelve points; on nine through eleven points
+it remains unchanged after any one incidence is removed. Further pair-loss
+robustness proves the one-mark price on thirteen points. The original
+twenty-two sufficient tests are reduced to nineteen on ground sizes thirteen
+through thirty-one, with largest fold seventeen. These remaining tests are
+not settled here. An explicit fractional construction identifies the precise
+limitation of separate weighted family capacities.
+\end{abstract}
+\tableofcontents
+
+\section{The problem and the precise frontier}
+Vertices of $\KG(n,4)$ are the four-subsets of $[n]$, with disjointness as
+adjacency. A $t$-fold coloring assigns a $t$-element set of names to each vertex,
+disjoint on adjacent vertices. Write $\chi_t$ for its least palette size.
+Stahl's formula predicts
+\begin{equation}\label{eq:stahl}
+ \chi_{4q-r}(\KG(n,4))=qn-2r,\qquad 0\le r<4.
+\end{equation}
+Copying and two-name descent give the upper bound~\cite[Section 2]{HX}.
+The cases $r=0,1,2$ are known~\cite{HY,counts}. The December 21 counting
+comparison~\cite{counts} gives a useful sufficient finite
+frontier for $r=3$: twenty-two ground sizes with one fold per ground size.
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$n$&$Q$&$4Q-3$&predicted price\\\midrule
+11&4&13&38\\12&5&17&54\\13--15&6&21&$6n-6$\\
+16--20&5&17&$5n-6$\\21--24&4&13&$4n-6$\\
+25--28&3&9&$3n-6$\\29--32&2&5&$2n-6$\\\bottomrule
+\end{tabular}
+\end{center}
+These are sufficient tests as a collection. An exclusion of a first failure at
+one ground size does not settle that ground size if a smaller first failure
+remains possible. The least-order and least-fold quantifiers are kept explicit.
+Theorem~\ref{thm:eleven} and Corollary~\ref{cor:stahl-twelve} settle
+the eleven- and twelve-point cases at every fold.
+Corollary~\ref{cor:remaining} gives the smaller sufficient collection that
+remains for the global size-four problem.
+
+The preceding marked-coloring product theorem assumes $n\ge cs$, $c\ge3$,
+and has its stated truncation threshold. At $n=12,s=4,t=17$ it gives only
+$53\le\chi_{17}\le54$; it does not apply to $n=11<12$. We use the idea of
+preserving local marked demand, not an extension of that theorem beyond its
+proved threshold.
+
+\section{The residual demand}
+Suppose there is a failure of \eqref{eq:stahl} for $r=3$. Choose the least
+ground size $n$ admitting one at any fold, and then the least $q$. Pad its
+palette to $m=qn-7$. A color is a star if all four-sets carrying it have a common
+point; choose one center. Empty classes may be assigned arbitrary centers.
+Let $a_i$ be the number centered at $i$, and let $b$ count the other classes.
+
+\begin{lemma}[First-failure normalization]\label{lem:normalize}
+There are nonnegative integers $e_i=q-1-a_i$ such that
+\begin{equation}\label{eq:residual}
+ E:=\sum_i e_i=b+7-n,\qquad b=n+E-7,
+\end{equation}
+and the $b$ nonstar intersecting families cover every four-set $S$ at least
+$1+e(S)$ times, where $e(S)=\sum_{i\in S}e_i$. Moreover
+$\max_i e_i=q-1$, so $1\le q-1\le E$.
+\end{lemma}
+\begin{proof}
+If $a_i\ge q$, restrict to four-sets avoiding $i$ and delete $q$ colors. The
+result violates the formula on $n-1$ points. The boundary matching case is
+already known, so $a_i\le q-1$ for every $i$. If every $a_i$ were positive,
+delete one centered color at each point. Each four-set loses at most four names,
+giving a failure at fold $4(q-1)-3$, contrary to minimality; $q=1$ is excluded
+by the ordinary Kneser theorem. Thus some $a_i=0$. Since
+$\sum_i a_i=m-b=qn-7-b$, summing $q-1-a_i$ gives $b+7-n$.
+A four-set belongs to at most $\sum_{i\in S}a_i=4(q-1)-e(S)$ star classes.
+Its remaining demand is at least $4q-3-4(q-1)+e(S)=1+e(S)$.
+\end{proof}
+
+Conversely, such a residual cover gives a coloring at $q=1+\max_i e_i$:
+add $q-1-e_i$ full stars at each point and trim each list to $4q-3$.
+Its palette size is $qn-7$. Thus exhibiting a residual cover is an exact
+certificate interface, not merely a scalar relaxation.
+
+Set
+\[
+ A=\bin{n-1}{3},\quad D=\bin{n-5}{3}-1,\quad M=A-D,
+ \quad g=\bin{n-6}{2}-1.
+\]
+Hilton--Milner bounds each nonstar family by $M$. Counting demands gives
+\begin{equation}\label{eq:slack}
+ \bin n4+EA\le bM,\qquad
+ L(n,E):=(n+E-7)M-\bin n4-EA\ge0.
+\end{equation}
+Equivalently, the nonstar count satisfies
+\[
+ b\le U(n):=\left\lfloor\frac{(3n-28)A}{4D}\right\rfloor.
+\]
+For $11\le n\le32$ this gives $E\le5$. The exact rows are reproduced by
+the certificate program. The infinite tail is excluded by
+\[
+ P(n)=4(n-6)D-(3n-28)A.
+\]
+Its forward differences at $33$ are $1540,3852,832,88,4$, all positive.
+Newton's identity $P(33+j)=\sum_{i=0}^4\bin ji\Delta^iP(33)$ proves
+positivity at every later integer. Ground sizes eight and nine are settled by
+the classical matching and odd-graph results~\cite[Theorem 2.3(a)]{HX};
+the ten-point case is settled by~\cite[Theorem 4]{KMMOZ}.
+
+\input{structural}
+\input{three_families}
+\input{eleven}
+\input{four_families}
+\input{robust}
+\input{marked-price}
+\input{robust-all-weights}
+\input{pair-loss}
+\input{pair-hole}
+\input{two-mark-pair-loss}
+\input{two-pair-loss}
+\input{pair_transversals}
+\input{twelve-one-mark}
+\input{twelve}
+\input{twelve-two-marks}
+\input{twelve-pair-loss}
+\input{thirteen-one-mark}
+\input{dual_limits}
+
+\section{The remaining global finite frontier}
+\begin{corollary}\label{cor:remaining}
+Stahl's formula for all ground sizes and all folds at set size four follows
+if the following nineteen equalities hold, one at each indicated ground size:
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$n$&$Q$&test fold $4Q-3$&required value\\\midrule
+13--15&4&13&$4n-6$\\
+16&5&17&74\\
+17--22&4&13&$4n-6$\\
+23--26&3&9&$3n-6$\\
+27--31&2&5&$2n-6$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{corollary}
+\begin{proof}
+Suppose a failure exists and take its least ground size and then its least
+fold parameter. The known smaller cases, Theorem~\ref{thm:eleven}, and
+Corollary~\ref{cor:stahl-twelve} give $n\ge13$. The original capacity argument gives $n\le32$.
+Corollary~\ref{cor:U3} excludes $n=32$ and gives
+$q\le U_3(n)-n+8$ at every other surviving ground size.
+At $(n,E)=(14,4),(15,4)$ the residual palette sizes are 11 and 12.
+Theorem~\ref{thm:four} requires four non-HM classes, whereas their incidence
+slacks are respectively $88<4\cdot27$ and $119<4\cdot35$.
+Thus $E\le3$ and $q\le4$ at these two ground sizes, giving the displayed
+thresholds. Adding $Q-q$
+copies of the natural four-fold coloring on $n$ names would turn this
+failure into a failure of the listed equality. Thus the entire collection
+of listed equalities excludes every first failure.
+\end{proof}
+
+The corollary removes $n=32$ as a possible ground size of a first failure;
+it does not independently establish every price on thirty-two points.
+A failure at a smaller unresolved ground size would still invalidate
+the global conclusion. The outstanding question is to exclude all remaining
+marked residual covers, or to exhibit a cover disproving Stahl's formula.
+Replacing the one-mark certificate by a general structural theorem would
+give a particularly useful route to this question.
+
+\section{Verification and attribution}\label{sec:verification}
+Run \texttt{python3 verify\_all.py} for the complete certificate package.
+
+The component \path{verify_stahl_four.py} constructs four model families
+from their definitions, checks their intersecting and nonstar properties,
+computes their sizes and degree spectra, exhausts the degree sum implication,
+reproduces every residual capacity row, and checks the positive forward
+differences. Its output is \path{certificates.json}; it also reconstructs and replays
+the original one-mark refutation and rejects a deliberately invalid proof.
+The other component scripts check the two one-exception refutations,
+arbitrary-weight induction data, Schrijver joint counts, twelve-point
+templates, the current sufficient frontier, and the fractional construction. The classification of
+arbitrary families by the cited theorem and the written first-failure arguments
+remain mathematical dependencies; testing examples does not prove them.
+
+The one-mark certificate has a separate exact replay. Decompress
+\path{certificates/n11-e1.cnf.gz} and
+\path{certificates/n11-e1.drup.gz}; compile the standard C++ source
+\path{check_drup.cpp}; then pass the decompressed formula and proof
+as its two arguments. For example, from this folder:
+\begin{verbatim}
+g++ -O3 -std=c++17 check_drup.cpp -o /tmp/stahl-check-drup
+gzip -dc certificates/n11-e1.cnf.gz > /tmp/stahl-n11-e1.cnf
+gzip -dc certificates/n11-e1.drup.gz > /tmp/stahl-n11-e1.drup
+/tmp/stahl-check-drup /tmp/stahl-n11-e1.cnf /tmp/stahl-n11-e1.drup
+\end{verbatim}
+The accepted output reports 1650 variables, 32988 input clauses,
+8961 verified additions, 11482 ignored deletions, and the final empty
+clause. The generator \path{residual_sat.py} reconstructs the formula
+from the mathematical parameters. Its optional search requires PySAT;
+verification of the archived refutation requires only a C++ compiler.
+\texttt{CERTIFICATE-AUDIT.md} documents the independent encoding audit
+and explains why palette normalization covers all colorings. The checksums
+and decompressed byte counts are recorded with the certificate. They
+identify the artifacts; logical validity comes from the encoding argument
+and the replayed implication checks.
+
+The all-ground-size remainder-one range through set size eleven and
+remainder-two range through set size six occur in the 2008 paper~\cite{HY}.
+The December 21 comparison supplied the present finite frontier; its arithmetic
+deductions should not be described as discoveries of those older global ranges.
+Van den Heuvel and Xu~\cite{HX} formulate the star-deletion
+recurrences and finite reduction.
+
+The certificate settles a finite marked-demand lemma, and the structural
+arguments lift that lemma to all folds on eleven points. No claim of a
+solution of the remaining nineteen global tests or of a full Lean
+formalization is made.
+
+\begin{thebibliography}{99}
+\bibitem{EKR} P. Erd\H{o}s, C. Ko, and R. Rado,
+\emph{Intersection theorems for systems of finite sets},
+Quart. J. Math. Oxford Ser. (2) 12 (1961), 313--320.
+\url{https://doi.org/10.1093/qmath/12.1.313}.
+\bibitem{HY} \emph{Some Multiple Chromatic Numbers of Kneser Graphs},
+J. Combin. Math. Combin. Comput. 64 (2008), 23--32.
+\url{https://combinatorialpress.com/jcmcc-articles/volume-064/some-multiple-chromatic-numbers-of-kneser-graphs/}.
+\bibitem{KMMOZ} J. Kincses, G. Makay, M. Mar\'oti, J. Oszt\'enyi,
+and L. Z\'adori, \emph{A special case of the Stahl conjecture},
+European J. Combin. 34 (2013), 502--511.
+\url{https://doi.org/10.1016/j.ejc.2012.10.003}.
+\bibitem{Schrijver} A. Schrijver,
+\emph{Vertex-critical subgraphs of Kneser graphs},
+Nieuw Arch. Wisk. (3) 26 (1978), 454--461.
+\url{https://ir.cwi.nl/pub/9898/9898D.pdf}.
+\bibitem{HK} J. Han and Y. Kohayakawa,
+\emph{The maximum size of a non-trivial intersecting uniform family that is
+not a subfamily of the Hilton--Milner family}, Proc. Amer. Math. Soc. 145
+(2017), 73--87. \url{https://arxiv.org/abs/1509.05464}.
+\bibitem{HP} Y. Huang and Y. Peng,
+\emph{Stability of intersecting families}, arXiv:2205.05394v1, 2022.
+\url{https://arxiv.org/abs/2205.05394}.
+\bibitem{FW} P. Frankl and J. Wang,
+\emph{Intersecting families with covering number three II},
+arXiv:2605.08603v1, 2026. \url{https://arxiv.org/abs/2605.08603}.
+\bibitem{FranklCross} P. Frankl,
+\emph{On the maximum of the sum of the sizes of non-trivial
+cross-intersecting families}, Combinatorica 44 (2024), 15--35.
+\url{https://doi.org/10.1007/s00493-023-00060-5}.
+\bibitem{HX} J. van den Heuvel and X. Xu,
+\emph{Multi-Colouring of Kneser Graphs: Notes on Stahl's Conjecture},
+arXiv:2407.05730v2, 2025. \url{https://arxiv.org/abs/2407.05730}.
+\bibitem{counts} J. Gray and research collaborators,
+\emph{A counting comparison for Stahl's conjecture}, 21 December 2026,
+Math repository, \url{https://github.com/Jason1649/Math/blob/main/ops/repo-map-2026-12/literature-and-priority/dossiers/stahl-counts.md}.
+\end{thebibliography}
+\end{document}

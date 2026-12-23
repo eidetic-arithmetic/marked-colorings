@@ -1,0 +1,195 @@
+\section{Robust marked prices at every weight}
+\label{sec:robust-all-weights}
+
+The one-mark certificate can be completed by structural arguments to remove
+both the bound on the marks and the restriction on the exceptional vertex.
+For a four-set $B$, write
+\[
+ \rho_{e,B}(S)=1+\sum_{i\in S}e_i-\mathbf 1_{S=B},
+ \qquad E=\sum_i e_i.
+\]
+Every demand is nonnegative. The families in the following theorem are
+arbitrary intersecting families; stars are not excluded as a hypothesis.
+
+\begin{theorem}[Arbitrary marks with one missing incidence]
+\label{thm:robust-all-marks}
+For $n\in\{9,10,11\}$, every nonnegative integer vector $e$ on $[n]$,
+and every four-set $B$, the least number of intersecting families covering
+$\rho_{e,B}$ is
+\[
+                         n-6+E.
+\]
+\end{theorem}
+
+We first record the counting observation used with an exceptional demand.
+
+\begin{lemma}[Complementary pairs with one missing incidence]
+\label{lem:robust-pairs}
+Suppose a cover of $\rho_{e,B}$ has $H$ classes contained in
+Hilton--Milner families, with center multiplicities $h_i$, and $c$ other
+intersecting classes. Put $d_i=h_i-e_i$. For every eight-point set $W$,
+\[
+       35\max\{0,2-c-d(W)\}\le H+1.
+\]
+\end{lemma}
+\begin{proof}
+The 35 unordered complementary pairs of four-sets in $W$ each have total
+unmodified demand $2+e(W)$. Only the pair containing $B$, if $B\subseteq W$,
+loses one unit. Center contributions from the HM classes are at most
+$h(W)$ per pair; the other $c$ intersecting classes contribute at most $c$.
+Each HM exceptional four-set occurs in at most one complementary pair.
+Summing over all pairs gives
+$35(2+e(W))-1\le 35(h(W)+c)+H$. If the expression in braces is positive
+this is the claimed inequality; otherwise the claim is immediate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:robust-all-marks}]
+The upper bound is an ordinary $(n-6)$-coloring together with $e_i$ new full
+stars at each point $i$, followed by deletion of one incidence at $B$.
+We exclude a cover with $n-7+E$ classes.
+
+\paragraph{Star reduction.}
+This applies at each stage of the proof. If a class is a star centered at
+$y$ with $e_y>0$, remove that class and replace $e_y$ by $e_y-1$.
+The other classes cover the resulting one-exception demand. If $e_y=0$,
+restrict to the ground set avoiding $y$ and remove the class. The total
+mark weight is unchanged. If $B$ disappears under restriction, the new
+cover has no missing incidence and therefore also dominates a one-exception
+demand at any remaining four-set. Thus a star reduces either the total
+mark weight or the ground size. Empty classes may be treated as stars.
+
+\paragraph{Nine points, all weights.}
+The total demand is $126+56E-1$. Erd\H{o}s--Ko--Rado bounds the capacity of
+$2+E$ intersecting classes by $56(2+E)$. The difference is 13, so such a
+cover cannot exist.
+
+\paragraph{Ten points, weight zero.}
+The graph $\KG(10,4)$ remains four-chromatic after one vertex is removed:
+a uniformly relabeled $\mathrm{SG}(10,4)$ has 25 vertices among 210 and
+chromatic number four, so some copy avoids the removed vertex.
+
+\paragraph{Ten points, weight one.}
+There would be four classes covering total demand 293. Star reduction
+would contradict either the weight-zero ten-point case or the nine-point
+case. Hence all four classes are nonstar. Their HM capacity is 75, and a
+non-HM class has capacity at most 70 by Han--Kohayakawa~\cite{HK}.
+Two non-HM classes would give capacity at most 290. Thus at least three
+classes are contained in HM families. Treat these as $H=3$ and the fourth
+class as $c=1$. Then $\sum_i d_i=3-1=2$. The two largest integer entries
+of $d$ sum to at least2: if the second is positive this is immediate; if
+it is nonpositive, the total of all ten entries is at most the sum of the
+largest two. The other eight entries therefore have sum at most zero.
+Lemma~\ref{lem:robust-pairs} would give $35\le4$, a contradiction.
+
+\paragraph{Ten points, higher weights.}
+Proceed by induction on $E\ge2$. If all $E+3$ classes were nonstar, their
+capacity would be at most $75(E+3)$, while the demand is $209+84E$.
+Their difference is $9E-16>0$. A star therefore exists and the star
+reduction contradicts either the induction hypothesis or the nine-point
+case. This proves the ten-point assertion at every weight.
+
+\paragraph{Eleven points, weights zero and one.}
+Weight zero follows from a relabeled five-chromatic $\mathrm{SG}(11,4)$
+avoiding the one omitted vertex. Weight one is
+Theorem~\ref{thm:robust-eleven}, whose two proof certificates are independent
+of the present induction.
+
+\paragraph{Eleven points, weight two: stars and the number of non-HM classes.}
+There would be six classes covering demand 569. A star centered at a marked
+point reduces to the proved eleven-point weight-one case. A star centered
+at an unmarked point reduces to the proved ten-point weight-two case.
+Thus all six classes are nonstar.
+
+Suppose at least three classes are contained in HM families. Designate
+three of them as $H=3$ and treat the remaining three as arbitrary classes,
+$c=3$. Then $\sum d_i=1$. Lemma~\ref{lem:robust-pairs} forces every
+eight-point sum to be at least $-1$. Hence the three largest entries sum
+to at most2. The third largest must be zero: positivity would make that
+sum at least3, while negativity would make the total of all eleven
+entries at most $2-8<1$. Consequently the positive part of $d$ has total
+at most2, and the negative part has total at most1.
+
+If there are at least ten nonpositive coordinates, choose ten of them.
+After deleting the three possible HM exceptional vertices and $B$, the
+three arbitrary classes would color $\KG(10,4)$. A uniformly relabeled
+$\mathrm{SG}(10,4)$ meets any specified vertex with probability $25/210$,
+so four deletions cannot hit every copy. Otherwise the signed vector is,
+up to permutation, $(1,1,-1,0^8)$. Restrict to the negative point and the
+eight zero points. The demand after subtracting the HM center contributions
+is at least $182-1$, whereas the three arbitrary intersecting classes and
+three HM exceptions have capacity at most $3\cdot 56+3=171$. This is again
+impossible. There must therefore be at least four non-HM classes.
+
+Five such classes would have capacity at most $101+5\cdot 92=561<569$.
+Hence precisely two classes are HM-contained and four are non-HM.
+
+\paragraph{Eleven points, weight two: the near-equality certificate.}
+The capacity bound is $2\cdot 101+4\cdot 92=570$, only one above the demand.
+Thus every non-HM class has at least 91 members. Huang--Peng's third-level
+bound~\cite[Theorem 1.5(ii)]{HP} is 89 at $(n,s)=(11,4)$, so every one of
+these classes is contained in a copy of $J_2,G_2$, or $G_3$. Enlarge all six
+classes to their full templates. Their total size is 570. There is therefore
+a four-set $C$ such that their exact membership multiplicity at $S$ is
+\[
+              1+e(S)-\mathbf1_{S=B}+\mathbf1_{S=C}.
+\]
+At point $i$, their total degree is consequently
+\[
+       192+84e_i-\mathbf1_{i\in B}+\mathbf1_{i\in C}.
+\]
+The two HM degrees belong to $A=\{26,37,100\}$, and the other four degrees
+belong to $K=\{22,27,38,43,64,85,90\}$. Direct exact enumeration gives
+\[
+\begin{array}{c|c}
+\text{sum of two }A\text{-degrees and four }K\text{-degrees}
+ &\text{possible ordered HM degree pairs}\\\hline
+191&\varnothing\\
+192&\{(26,26)\}\\
+275&\varnothing\\
+276&\{(26,26)\}.
+\end{array}
+\]
+The standard-library checker \texttt{verify\_robust\_all\_weights.py}
+reconstructs the family spectra and verifies this table.
+
+Let $L=\{i:e_i\ge2\}$, which has at most one member. The impossible totals
+191 and 275 imply $B\setminus C\subseteq L$. Thus
+$|C\setminus B|=|B\setminus C|\le1$. Every point outside
+$L\cup(C\setminus B)$ has its unmodified degree 192 or 276 and hence has
+HM degree 26 in both HM templates. Every point in an HM exceptional four-set
+instead has HM degree 37. Such an exceptional four-set would therefore have
+to lie inside $L\cup(C\setminus B)$, a set of size at most two. This
+contradiction proves the weight-two assertion.
+
+\paragraph{Eleven points, weight three.}
+Star reduction again excludes every star, using weight two on eleven
+points or weight three on ten points. Seven nonstar classes must cover
+689 incidences. Since $7\cdot 101-689=18$, at most two classes can be non-HM.
+Choose five HM-contained classes as $H=5$ and treat the other two as
+arbitrary. Now $\sum d_i=2$, and Lemma~\ref{lem:robust-pairs} forces every
+eight-point sum to be nonnegative. The three largest entries sum to at
+most2; as above, the third is zero. It follows that $d$ is nonnegative
+and supported on at most two points. On nine zero coordinates the two
+arbitrary classes would color $\KG(9,4)$ after at most six exceptional
+vertices are removed. A random nine-vertex Schrijver odd cycle includes a
+specified vertex with probability $9/126=1/14$. Six deletions cannot hit
+every copy, a contradiction.
+
+\paragraph{Eleven points, all higher weights.}
+Induct on $E\ge4$. If all $E+4$ classes were nonstar, their capacity would
+be at most $101(E+4)$, while the required demand is $329+120E$. The
+difference is $19E-75>0$. A star exists, and the star reduction contradicts
+either the induction hypothesis on eleven points or the already proved
+ten-point theorem. This completes the proof.
+\end{proof}
+
+\begin{corollary}[One-incidence stability of the remaining Stahl residue]
+\label{cor:robust-stahl}
+For $n\in\{9,10,11\}$ and $q\ge1$, the minimum palette size is $qn-6$
+even if one specified vertex of $\KG(n,4)$ receives $4q-4$ names and every
+other vertex receives $4q-3$ names.
+\end{corollary}
+\begin{proof}
+Set $e_i=q-1$ for every point in
+Theorem~\ref{thm:robust-all-marks}.
+\end{proof}

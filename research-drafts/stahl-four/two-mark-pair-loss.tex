@@ -1,0 +1,84 @@
+\section{Two-mark pair-loss robustness on eleven points}
+\label{sec:two-mark-pair-loss}
+
+The pair-loss certificates extend to both partitions of a mark total of
+two. This statement concerns arbitrary intersecting-family covers; no
+Hilton--Milner, size, or covering-number restriction is imposed on an
+individual class.
+
+\begin{theorem}[Two marks with a pair loss]
+\label{thm:two-mark-pair-loss}
+Let $e\in\mathbb Z_{\ge0}^{11}$ have $\sum_i e_i=2$, and let $T$ be any
+pair of ground points. The least number of intersecting families covering
+every four-set $S$ at least
+\[
+             \rho_{e,T}(S)=1+e(S)-\mathbf 1_{\{T\subseteq S\}}
+\]
+times is seven. Zero demands are allowed.
+\end{theorem}
+\begin{proof}
+An ordinary five-coloring of $\KG(11,4)$ and two distinct star names,
+placed with the multiplicities specified by $e$, give the upper bound.
+For example, four successive point-star colors and the four-sets on the
+remaining seven points give the ordinary five-coloring. The latter
+four-sets are pairwise intersecting. This cover already supplies
+$1+e(S)$ names, so it also supplies the demand with a pair loss.
+
+For the lower bound, an arbitrary six-family cover can be trimmed
+independently at each vertex to its exact demand. This preserves the
+intersecting property. Under ground permutations there are exactly five
+orbits of $(e,T)$. If the mark partition is $(2)$, the pair contains the
+marked point or avoids it. If the partition is $(1,1)$, it contains both,
+one, or neither marked point. On the ground set $\{0,\ldots,10\}$, these
+are the representatives below. All unlisted mark coordinates are zero.
+
+There is one Boolean variable $z_{S,c}$ for every four-set and each of
+six names. At a vertex with demand $d$, impose all positive clauses of
+length $7-d$ on its six variables and all negative clauses of length
+$d+1$. These impose exactly $d$ true variables. In particular, demand
+zero gives no positive clause and gives six negative unit clauses.
+Every disjoint pair of four-sets receives six same-name conflict clauses.
+There are $\binom{11}{4}\binom74/2=5775$ such pairs.
+
+The final four clauses in each input fix the lists at the displayed
+disjoint anchors $A,B$ to consecutive disjoint sets of names, starting
+with name zero. Their actual post-loss demands sum to four. Every cover
+has disjoint name lists on disjoint vertices, so one palette permutation
+always realizes these units.
+\begin{center}
+\begin{tabular}{lllll}\toprule
+Orbit&Marks&$T$&$A;B$&$(\rho(A),\rho(B))$\\\midrule
+double-inside&$e_0=2$&$01$&$0234;1567$&$(3,1)$\\
+double-outside&$e_0=2$&$12$&$0134;2567$&$(3,1)$\\
+split-both&$e_0=e_1=1$&$01$&$0234;1567$&$(2,2)$\\
+split-one&$e_0=e_1=1$&$02$&$0134;2567$&$(3,1)$\\
+split-neither&$e_0=e_1=1$&$23$&$0124;3567$&$(3,1)$\\\bottomrule
+\end{tabular}
+\end{center}
+Here strings such as $0234$ denote the corresponding subsets, not
+integers. Each formula has 1980 variables. The independently checked
+refutations have the following sizes:
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Orbit&Input clauses&RUP additions\\\midrule
+double-inside&41470&18551\\
+double-outside&41302&19402\\
+split-both&41974&31995\\
+split-one&41806&21103\\
+split-neither&41764&20518\\\bottomrule
+\end{tabular}
+\end{center}
+Every replay verifies a final empty clause.
+
+The files with stems
+\path{certificates/n11-e2-pair-loss-}\emph{orbit} contain the inputs,
+proofs, and generation receipts. The independent standard-library
+verifier \path{verify_two_mark_pair_loss.py} reconstructs each input
+clause for clause, tests all 64 assignments at each local six-variable
+cardinality block, checks the anchors and hashes, and replays the proofs
+using \path{check_drup.cpp}. Neither the input audit nor proof replay
+uses a SAT solver. The report
+\path{two-mark-pair-loss-certificates.json} records the successful
+audits. The five orbits exhaust all possibilities and prove the lower
+bound.
+\end{proof}

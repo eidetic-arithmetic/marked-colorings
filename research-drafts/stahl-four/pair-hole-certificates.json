@@ -1,0 +1,352 @@
+{
+  "theorem": "The demand max(0,1+[x in S]-[T subset S]-[S=B]) on eleven points has price six",
+  "orbit_cardinalities": {
+    "inside-11": 36,
+    "inside-10": 84,
+    "inside-01": 84,
+    "inside-00": 126,
+    "outside-12": 8,
+    "outside-11": 56,
+    "outside-10": 56,
+    "outside-02": 28,
+    "outside-01": 112,
+    "outside-00": 70
+  },
+  "omitted_orbit": "outside-02: hole has zero demand already; certified by verify_pair_loss.py",
+  "negative_proof_control": "PASS: invalid empty-clause proof rejected",
+  "orbits": {
+    "inside-00": {
+      "pair": [
+        0,
+        1
+      ],
+      "hole": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "anchors": [
+        [
+          0,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          5,
+          6,
+          7
+        ]
+      ],
+      "variables": 1650,
+      "clauses": 32838,
+      "disjoint_pairs": 5775,
+      "demand_histogram": {
+        "0": 1,
+        "1": 245,
+        "2": 84
+      },
+      "input_audit": "independent exact clause-for-clause reconstruction",
+      "local_cardinalities": "all 32 assignments checked for every local block",
+      "proof_replay": "VERIFIED UNSAT: 1650 variables; 32838 input clauses; 8560 RUP additions; 13756 ignored deletions; final empty clause"
+    },
+    "inside-01": {
+      "pair": [
+        0,
+        1
+      ],
+      "hole": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "anchors": [
+        [
+          0,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          5,
+          6,
+          7
+        ]
+      ],
+      "variables": 1650,
+      "clauses": 32838,
+      "disjoint_pairs": 5775,
+      "demand_histogram": {
+        "0": 1,
+        "1": 245,
+        "2": 84
+      },
+      "input_audit": "independent exact clause-for-clause reconstruction",
+      "local_cardinalities": "all 32 assignments checked for every local block",
+      "proof_replay": "VERIFIED UNSAT: 1650 variables; 32838 input clauses; 11579 RUP additions; 8612 ignored deletions; final empty clause"
+    },
+    "inside-10": {
+      "pair": [
+        0,
+        1
+      ],
+      "hole": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "anchors": [
+        [
+          0,
+          2,
+          3,
+          5
+        ],
+        [
+          1,
+          4,
+          6,
+          7
+        ]
+      ],
+      "variables": 1650,
+      "clauses": 32840,
+      "disjoint_pairs": 5775,
+      "demand_histogram": {
+        "0": 0,
+        "1": 247,
+        "2": 83
+      },
+      "input_audit": "independent exact clause-for-clause reconstruction",
+      "local_cardinalities": "all 32 assignments checked for every local block",
+      "proof_replay": "VERIFIED UNSAT: 1650 variables; 32840 input clauses; 8146 RUP additions; 10856 ignored deletions; final empty clause"
+    },
+    "inside-11": {
+      "pair": [
+        0,
+        1
+      ],
+      "hole": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "anchors": [
+        [
+          0,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          5,
+          6,
+          7
+        ]
+      ],
+      "variables": 1650,
+      "clauses": 32838,
+      "disjoint_pairs": 5775,
+      "demand_histogram": {
+        "0": 1,
+        "1": 245,
+        "2": 84
+      },
+      "input_audit": "independent exact clause-for-clause reconstruction",
+      "local_cardinalities": "all 32 assignments checked for every local block",
+      "proof_replay": "VERIFIED UNSAT: 1650 variables; 32838 input clauses; 9676 RUP additions; 10693 ignored deletions; final empty clause"
+    },
+    "outside-00": {
+      "pair": [
+        1,
+        2
+      ],
+      "hole": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "anchors": [
+        [
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          2,
+          5,
+          6,
+          7
+        ]
+      ],
+      "variables": 1650,
+      "clauses": 32782,
+      "disjoint_pairs": 5775,
+      "demand_histogram": {
+        "0": 29,
+        "1": 189,
+        "2": 112
+      },
+      "input_audit": "independent exact clause-for-clause reconstruction",
+      "local_cardinalities": "all 32 assignments checked for every local block",
+      "proof_replay": "VERIFIED UNSAT: 1650 variables; 32782 input clauses; 12341 RUP additions; 8247 ignored deletions; final empty clause"
+    },
+    "outside-01": {
+      "pair": [
+        1,
+        2
+      ],
+      "hole": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "anchors": [
+        [
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          2,
+          5,
+          6,
+          7
+        ]
+      ],
+      "variables": 1650,
+      "clauses": 32782,
+      "disjoint_pairs": 5775,
+      "demand_histogram": {
+        "0": 29,
+        "1": 189,
+        "2": 112
+      },
+      "input_audit": "independent exact clause-for-clause reconstruction",
+      "local_cardinalities": "all 32 assignments checked for every local block",
+      "proof_replay": "VERIFIED UNSAT: 1650 variables; 32782 input clauses; 8504 RUP additions; 9191 ignored deletions; final empty clause"
+    },
+    "outside-10": {
+      "pair": [
+        1,
+        2
+      ],
+      "hole": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "anchors": [
+        [
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          2,
+          5,
+          6,
+          7
+        ]
+      ],
+      "variables": 1650,
+      "clauses": 32784,
+      "disjoint_pairs": 5775,
+      "demand_histogram": {
+        "0": 28,
+        "1": 191,
+        "2": 111
+      },
+      "input_audit": "independent exact clause-for-clause reconstruction",
+      "local_cardinalities": "all 32 assignments checked for every local block",
+      "proof_replay": "VERIFIED UNSAT: 1650 variables; 32784 input clauses; 12116 RUP additions; 10058 ignored deletions; final empty clause"
+    },
+    "outside-11": {
+      "pair": [
+        1,
+        2
+      ],
+      "hole": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "anchors": [
+        [
+          0,
+          1,
+          3,
+          5
+        ],
+        [
+          2,
+          4,
+          6,
+          7
+        ]
+      ],
+      "variables": 1650,
+      "clauses": 32784,
+      "disjoint_pairs": 5775,
+      "demand_histogram": {
+        "0": 28,
+        "1": 191,
+        "2": 111
+      },
+      "input_audit": "independent exact clause-for-clause reconstruction",
+      "local_cardinalities": "all 32 assignments checked for every local block",
+      "proof_replay": "VERIFIED UNSAT: 1650 variables; 32784 input clauses; 9148 RUP additions; 14293 ignored deletions; final empty clause"
+    },
+    "outside-12": {
+      "pair": [
+        1,
+        2
+      ],
+      "hole": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "anchors": [
+        [
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          2,
+          5,
+          6,
+          7
+        ]
+      ],
+      "variables": 1650,
+      "clauses": 32782,
+      "disjoint_pairs": 5775,
+      "demand_histogram": {
+        "0": 29,
+        "1": 189,
+        "2": 112
+      },
+      "input_audit": "independent exact clause-for-clause reconstruction",
+      "local_cardinalities": "all 32 assignments checked for every local block",
+      "proof_replay": "VERIFIED UNSAT: 1650 variables; 32782 input clauses; 8310 RUP additions; 10034 ignored deletions; final empty clause"
+    }
+  }
+}

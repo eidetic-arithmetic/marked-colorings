@@ -1,0 +1,147 @@
+\section{The limitation of separate weighted capacities}\label{sec:dual-limits}
+
+The marked demands suggest weighting four-sets unequally in the incidence
+count. The following exact relaxation explains why such weights alone do
+not improve the HM/Han--Kohayakawa capacity inequality in this frontier.
+The assertion concerns separate single-family capacities. Constraints on
+several families at once, including the complementary-pair and signed-core
+arguments, are not part of this relaxation.
+
+Fix integers $h,c\ge0$ with $h+c>0$. There are $h$ labeled HM slots and
+$c$ labeled $J_2$ slots. In the relaxation, each slot may be a probability
+distribution over actual full families of its specified type. Its
+contribution at a four-set $S$ is the probability that its chosen family
+contains $S$. A fractional slot cover means that the sum of these
+contributions is at least $1+e(S)$ at every $S$. Thus each slot is a
+convex combination of genuine intersecting families of one fixed type;
+there is no relaxation of the meaning of an individual family.
+
+Write
+\[
+ N=\binom n4,\qquad A=\binom{n-1}{3},\qquad
+ V_0=\binom{n-1}{4}=N-A,\qquad K=M-g.
+\]
+Here $M$ is the full HM size and $K$ is the full $J_2$ size. As above,
+$n\ge9$. For clarity, if $x\notin C$, $|C|=3$, and the distinct pages
+$y,z$ avoid $C\cup\{x\}$, the designated-center version of $J_2$ is
+\[
+ \begin{split}
+ J_2(x,C,\{y,z\})={}&
+ \{S:x\in S,\ S\cap C\ne\varnothing\}\\
+ &\cup\{S:\{x,y,z\}\subseteq S\}
+ \cup\{C\cup\{y\},C\cup\{z\}\}.
+ \end{split}
+\]
+All sets in this display have size four. Exactly two members avoid $x$.
+For HM exactly one member avoids its designated center.
+
+\begin{theorem}[Exact feasibility of the slot relaxation]
+\label{thm:dual-limit}
+Let $n\ge9$, $e\in\mathbb Z_{\ge0}^{n}$, and $E=\sum_i e_i$.
+Suppose $h+c>0$ and $h+2c<V_0$. The fractional slot cover exists if and
+only if
+\begin{equation}\label{eq:slot-capacity}
+             hM+cK\ge N+EA.
+\end{equation}
+If the inequality holds, there is such a cover with expected coverage
+exactly $1+e(S)+\delta$ at every four-set $S$, where
+\[
+             \delta=\frac{hM+cK-N-EA}{N}\ge0.
+\]
+\end{theorem}
+\begin{proof}
+Necessity follows by summing coverage over all four-sets. Every HM slot
+has total expected incidence $M$, every $J_2$ slot has total expected
+incidence $K$, and the total required incidence is $N+EA$.
+
+For sufficiency, first fix a point $i$. Uniformly relabel all other
+points in a fixed template with designated center $i$. The resulting
+HM membership probabilities are
+\[
+ r_H=\frac{M-1}{A}\quad(i\in S),\qquad
+ s_H=\frac1{V_0}\quad(i\notin S).
+\]
+Indeed, the center lies in $M-1$ members, and there is one member avoiding
+it; the stabilizer of $i$ acts transitively on the $A$ four-sets containing
+$i$ and on the $V_0$ four-sets avoiding it. The same argument for $J_2$
+gives
+\[
+ r_J=\frac{K-2}{A}\quad(i\in S),\qquad
+ s_J=\frac2{V_0}\quad(i\notin S).
+\]
+Put
+\[
+ v_H=r_H-s_H,\qquad v_J=r_J-s_J,\qquad
+ u=hs_H+cs_J=\frac{h+2c}{V_0},\qquad
+ \kappa=\frac{1+\delta-u}{4}.
+\]
+The hypotheses give $\kappa>0$. The identity $V_0/A=(n-4)/4$ implies
+\[
+ M/A=v_H+\frac n4s_H,\qquad
+ K/A=v_J+\frac n4s_J.
+\]
+Consequently
+\begin{equation}\label{eq:slot-normalizer}
+ W:=hv_H+cv_J
+   =\frac{hM+cK}{A}-\frac n4u
+   =E+n\kappa>0.
+\end{equation}
+Define a probability distribution on designated centers by
+\[
+                 p_i=\frac{e_i+\kappa}{W}.
+\]
+All entries are positive and sum to one by~\eqref{eq:slot-normalizer}.
+In every slot first choose its center with probabilities $p_i$, and then
+use the uniform relabeling of that slot's template with this fixed center.
+The expected total coverage of a four-set is
+\[
+ \begin{split}
+ h\bigl(s_H+v_H\sum_{i\in S}p_i\bigr)
+ +c\bigl(s_J+v_J\sum_{i\in S}p_i\bigr)
+ &=u+W\sum_{i\in S}p_i\\
+ &=u+e(S)+4\kappa=1+e(S)+\delta.
+ \end{split}
+\]
+This constructs the required distributions on actual families.
+\end{proof}
+
+\begin{corollary}[Scope of a weighted-capacity certificate]
+\label{cor:weighted-capacity-limit}
+In every original frontier row $11\le n\le32$, take $b=n+E-7\le26$
+and any $0\le c\le b$. If $(b-c)M+cK\ge N+EA$, then for every
+nonnegative weighting $w_S$ of four-sets,
+\begin{equation}\label{eq:weighted-capacity-limit}
+ \sum_S w_S(1+e(S))
+ \le (b-c)\max_{\mathcal H\text{ full HM}}
+                 \sum_{S\in\mathcal H}w_S
+       +c\max_{\mathcal J\text{ full }J_2}
+                 \sum_{S\in\mathcal J}w_S.
+\end{equation}
+The inequality also holds if the second maximum is taken over all
+nonstar families not HM-contained. Therefore no weighting of the coverage
+inequalities combined only with these separate single-family capacities
+can exclude a row that passes its corresponding scalar capacity test.
+\end{corollary}
+\begin{proof}
+The slot theorem applies with $h=b-c$: here
+$h+2c=b+c\le52<\binom{10}{4}\le V_0$. Its expected cover gives the
+left side at most the expected sum of weighted family sizes, since
+$w_S\ge0$ and $\delta\ge0$. Each slot's expectation is at most its
+type-specific maximum, proving~\eqref{eq:weighted-capacity-limit}.
+Full $J_2$ families belong to the larger class in the final assertion.
+\end{proof}
+
+This is a limitation of the specified convex relaxation, not a
+nonexistence statement for other weighted arguments. In particular,
+weights coupled to conditions on simultaneous centers, exceptions,
+intersections, or integral degree sums may impose additional restrictions.
+The exact degree obstruction on eleven points provides a concrete
+illustration: the corresponding slot relaxation is feasible, while its
+integral realization is impossible.
+
+The standard-library program \path{verify_dual_limits.py} checks the
+template sizes and center probabilities by direct enumeration. It then
+checks the construction using exact rational arithmetic for every original
+frontier mark partition and every scalar-feasible integer value of $c$.
+Permutations of equally unmarked points are accounted for by the complete
+list of possible marked subsets of a four-set.

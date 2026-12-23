@@ -1,0 +1,61 @@
+{
+  "instance": "n11-e2-pair-loss-double-outside",
+  "case": "double-outside",
+  "n": 11,
+  "colors": 6,
+  "variables": 1980,
+  "clauses": 41302,
+  "solver": "g4",
+  "conflict_budget": 100000,
+  "cnf_sha256": "051ffbc32cd33b3a8c40153b73d799234fe260a1bf6ec1f8d346f023c5afd4de",
+  "marks": [
+    2
+  ],
+  "pair": [
+    1,
+    2
+  ],
+  "demand_histogram": {
+    "0": 28,
+    "1": 182,
+    "2": 8,
+    "3": 112
+  },
+  "anchors": [
+    [
+      0,
+      1,
+      3,
+      4
+    ],
+    [
+      2,
+      5,
+      6,
+      7
+    ]
+  ],
+  "anchor_indices": [
+    8,
+    240
+  ],
+  "anchor_demands": [
+    3,
+    1
+  ],
+  "clause_blocks": {
+    "local_cardinality": 6648,
+    "disjointness": 34650,
+    "palette_units": 4
+  },
+  "answer": "UNSAT",
+  "statistics": {
+    "restarts": 20,
+    "conflicts": 19402,
+    "decisions": 28767,
+    "propagations": 3528024
+  },
+  "elapsed_search_seconds": 0.8591790289992787,
+  "proof_sha256": "3452d1e143014a4a9fe18da5550df80445219d80286fedd81108b4d7c8a01f78",
+  "proof_independently_checked": false
+}

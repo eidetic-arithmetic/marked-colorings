@@ -68,3 +68,7 @@ The Lean formalization, code, and certificate data use the [MIT License](LICENSE
 ## Research draft — logarithmic girth and treewidth-three threshold
 
 [Read the expanded Paper I research draft](https://github.com/eidetic-arithmetic/marked-colorings/tree/main/research-drafts/paper-one-revision). The December 23 draft contains Theorems U and AE–AF, with related work through AN. Its new full-edition Lean replay is not yet recorded; the older public release and formal library above are unchanged.
+
+## Research draft — all folds of KG(11,4) and KG(12,4)
+
+[Marked Residual Covers and the Size-Four Frontier of Stahl's Conjecture](research-drafts/stahl-four/README.md), by Jason Gray, establishes the all-fold prices and exact affine marked price on eleven and twelve points using structural arguments and 26 independently reconstructed CNF/RUP refutations. The paper, checker sources, canonical certificates, and recorded replay are included. The nineteen remaining global sufficient tests and the separation from a full Lean proof are explicit.

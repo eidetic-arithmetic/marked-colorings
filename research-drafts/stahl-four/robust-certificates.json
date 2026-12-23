@@ -1,0 +1,35 @@
+{
+  "theorem": "No five-color cover of the one-mark n11 residual even after one demand unit is deleted at any vertex",
+  "orbits": {
+    "inside": {
+      "exception": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "exception_demand": 1,
+      "variables": 1650,
+      "clauses": 32984,
+      "disjoint_pairs": 5775,
+      "input_audit": "independent exact clause-for-clause reconstruction",
+      "local_cardinalities": "all 32 assignments checked for every local clause block",
+      "proof_replay": "VERIFIED UNSAT: 1650 variables; 32984 input clauses; 11481 RUP additions; 10547 ignored deletions; final empty clause"
+    },
+    "outside": {
+      "exception": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "exception_demand": 0,
+      "variables": 1650,
+      "clauses": 32982,
+      "disjoint_pairs": 5775,
+      "input_audit": "independent exact clause-for-clause reconstruction",
+      "local_cardinalities": "all 32 assignments checked for every local clause block",
+      "proof_replay": "VERIFIED UNSAT: 1650 variables; 32982 input clauses; 10987 RUP additions; 13065 ignored deletions; final empty clause"
+    }
+  }
+}

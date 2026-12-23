@@ -1,0 +1,67 @@
+{
+  "theorem": "The eleven-point demand 1+[x in S]-[T subset S], for any pair T, has price six",
+  "orbits": {
+    "inside": {
+      "pair": [
+        0,
+        1
+      ],
+      "anchors": [
+        [
+          0,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          5,
+          6,
+          7
+        ]
+      ],
+      "variables": 1650,
+      "clauses": 32844,
+      "disjoint_pairs": 5775,
+      "demand_histogram": {
+        "0": 0,
+        "1": 246,
+        "2": 84
+      },
+      "input_audit": "independent exact clause-for-clause reconstruction",
+      "local_cardinalities": "all 32 assignments checked for every local clause block",
+      "proof_replay": "VERIFIED UNSAT: 1650 variables; 32844 input clauses; 11000 RUP additions; 14395 ignored deletions; final empty clause"
+    },
+    "outside": {
+      "pair": [
+        1,
+        2
+      ],
+      "anchors": [
+        [
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          2,
+          5,
+          6,
+          7
+        ]
+      ],
+      "variables": 1650,
+      "clauses": 32788,
+      "disjoint_pairs": 5775,
+      "demand_histogram": {
+        "0": 28,
+        "1": 190,
+        "2": 112
+      },
+      "input_audit": "independent exact clause-for-clause reconstruction",
+      "local_cardinalities": "all 32 assignments checked for every local clause block",
+      "proof_replay": "VERIFIED UNSAT: 1650 variables; 32788 input clauses; 10005 RUP additions; 9961 ignored deletions; final empty clause"
+    }
+  }
+}

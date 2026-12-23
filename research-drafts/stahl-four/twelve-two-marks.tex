@@ -1,0 +1,172 @@
+\section{One missing incidence and two marks on twelve points}
+\label{sec:twelve-two-marks}
+
+The pair-core obstruction remains valid after one additional incidence
+is removed. This robustness eliminates every Hilton--Milner class
+from a hypothetical two-mark cover, where the next extremal gap is
+already decisive.
+
+\begin{theorem}[A one-mark price with one missing incidence]
+\label{thm:twelve-one-mark-hole}
+Let $x$ be a point and $B$ a four-set in a twelve-point ground set.
+The least number of intersecting families covering the demands
+\[
+ \rho_{x,B}(S)=1+\mathbf1_{x\in S}-\mathbf1_{S=B}
+\]
+is seven.
+\end{theorem}
+\begin{proof}
+An ordinary six-coloring together with one additional full star at
+$x$ gives the upper bound. Suppose six intersecting classes supply
+the stated demands, and enlarge each independently to a maximal
+intersecting family.
+
+Suppose that a class $\mathcal F$ has distinct pair transversals
+$\{y,a\}$ and $\{y,b\}$. Write $T=\{a,b\}$. Every member of
+$\mathcal F$ avoiding $y$ contains $T$.
+
+If $y\ne x$, remove $y$ from the ground set and discard the class
+$\mathcal F$. When $y\notin B$, the remaining five classes cover
+on eleven points at least
+\[
+ \max\{0,1+\mathbf1_{x\in S}
+                -\mathbf1_{T\subseteq S}-\mathbf1_{S=B}\}
+\]
+names at each four-set $S$. Lemma~\ref{lem:pair-hole-eleven}
+excludes such a cover. The maximum with zero accounts for the
+possible overlap of the pair loss and the exceptional loss at a
+set avoiding $x$. When $y\in B$, the exceptional vertex disappears
+under restriction, and the original pair-loss obstruction,
+Lemma~\ref{lem:pair-loss-eleven}, applies instead.
+
+If $y=x$, discard $\mathcal F$ while keeping all twelve points.
+Every four-set not containing $T$, other than possibly $B$, still
+has at least one name. Indeed, sets containing $x$ had an extra
+name, while sets avoiding $x$ and not containing $T$ did not
+belong to $\mathcal F$. Choose any pair $Q\subseteq B$.
+Lemma~\ref{lem:cycle-two-pairs} gives a cyclic ordering in which
+both $T$ and $Q$ are consecutive pairs. No stable four-set can
+contain $T$, and $B$ itself is not stable because it contains $Q$.
+The five remaining classes therefore color a copy of
+$\operatorname{SG}(12,4)$, contradicting its chromatic number six.
+
+Thus no enlarged class has two pair transversals meeting at a
+point. Its pair-transversal graph is intersecting by maximality,
+as in Lemma~\ref{lem:pair-transversal-graph}; hence this graph has
+at most one edge. No enlarged class is star-contained. A class of
+covering number two has a unique pair transversal and has at most
+101 members by Lemma~\ref{lem:unique-pair-bound}. A class of
+covering number at least three has at most 87 members by
+Frankl--Wang~\cite[Theorem 1.9]{FW}. Thus every class has size at
+most 101, giving total capacity at most $606$. The required total
+is instead
+\[
+ \sum_S\rho_{x,B}(S)
+ =\binom{12}{4}+\binom{11}{3}-1=659.
+\]
+This contradiction proves the lower bound.
+\end{proof}
+
+\begin{theorem}[Two marked incidences on twelve points]
+\label{thm:twelve-two-marks}
+Let $e\in\mathbb Z_{\ge0}^{12}$ have total weight $\sum_i e_i=2$.
+The least number of intersecting families covering every four-set
+$S$ at least $1+e(S)$ times is eight. Consequently there is no
+twelve-point residual cover of total mark weight two.
+\end{theorem}
+\begin{proof}
+Six names for an ordinary coloring and two additional full-star
+names give the upper bound, with a star at $i$ repeated $e_i$
+times. Suppose that seven intersecting classes cover the stated
+demands.
+
+First consider a class contained in a Hilton--Milner family with
+center $y$ and exceptional four-set $C$, where $y\notin C$.
+Its indicator on a four-set $S$ is at most
+\[
+                  \mathbf1_{y\in S}+\mathbf1_{S=C}.
+\]
+If $e_y=0$, restrict to the eleven points avoiding $y$ and discard
+this class. The remaining six classes cover
+\[
+                  1+e(S)-\mathbf1_{S=C}.
+\]
+The restricted marks still have total weight two.
+Theorem~\ref{thm:robust-all-marks} requires seven names for this
+eleven-point one-hole demand, giving a contradiction.
+
+If $e_y\ge1$, put $e'=e-\mathbf1_y$, a nonnegative mark vector of
+total weight one, and discard the class without changing the
+ground set. The remaining six classes cover
+\[
+                  1+e'(S)-\mathbf1_{S=C}.
+\]
+Theorem~\ref{thm:twelve-one-mark-hole} requires seven names, again
+a contradiction. These arguments also exclude a star-contained
+class: its incidence indicator is bounded by $\mathbf1_{y\in S}$,
+so the remaining cover dominates the same one-hole demand after
+choosing any appropriate four-set $C$.
+
+Thus all seven classes are neither star-contained nor
+Hilton--Milner-contained. Han--Kohayakawa~\cite[Theorem 1.6]{HK}
+bounds every such four-uniform family on twelve points by
+\[
+ \binom{11}{3}-\binom73-\binom62+2=117.
+\]
+Their total capacity is at most $7\cdot117=819$, while the total
+required incidence is
+\[
+ \binom{12}{4}+2\binom{11}{3}=825.
+\]
+The resulting contradiction proves the theorem for both mark
+partitions $(2)$ and $(1,1)$.
+\end{proof}
+
+\begin{corollary}[Stahl's formula on twelve points]
+\label{cor:stahl-twelve}
+For every integer $q\ge1$ and $0\le r<4$,
+\[
+              \chi_{4q-r}(\KG(12,4))=12q-2r.
+\]
+In particular, the original twelve-point frontier test is settled:
+$\chi_{17}(\KG(12,4))=54$.
+\end{corollary}
+\begin{proof}
+The residues $r=0,1,2$ are already known, as recorded in the
+introduction. Every smaller ground size is now settled, including
+eleven points by Theorem~\ref{thm:eleven}. A least-fold failure on
+twelve points in residue $r=3$ would therefore have the normalized
+nonstar residual of Lemma~\ref{lem:normalize}, with
+$b=5+E$ and $E\ge1$.
+
+At $n=12$, the capacity constants are $A=165$, $M=131$, and
+$g=14$. Thus the incidence slack is
+\[
+       L(12,E)=(5+E)131-495-165E=160-34E.
+\]
+Nonnegativity gives $E\le4$. The two-class gap in
+Corollary~\ref{cor:gap} excludes $E=4$, since $24<2g=28$.
+The remaining values $E=1,2,3$ are excluded respectively by
+Theorems~\ref{thm:twelve-one-mark},
+\ref{thm:twelve-two-marks}, and
+\ref{thm:twelve-three-marks}. No first failure exists, proving the
+remaining residue and hence the formula.
+\end{proof}
+
+The additional finite input is precisely
+Lemma~\ref{lem:pair-hole-eleven}: nine independently checked
+pair-plus-hole refutations, together with the pair-loss certificate
+for the redundant zero-demand orbit. The transfer to twelve points
+uses maximal intersecting extensions, the two prescribed cycle
+edges, and the stated extremal theorems; it requires no direct
+twelve-point SAT refutation.
+
+
+
+\begin{corollary}[All point weights on twelve points]
+\label{cor:twelve-all-marks}
+For every $e\in\mathbb Z_{\ge0}^{12}$, $\pi_{12}(e)=6+\sum_i e_i$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:marked-equivalence} to Corollary~\ref{cor:stahl-twelve}.
+\end{proof}
