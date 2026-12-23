@@ -47,38 +47,66 @@ def sg(n, h, q, t, p=0):
     return True
 
 @cache
-def check(n, w, h=0, q=0, t=0):
+def check(n, w, h=0, q=0, t=0, v=0):
+    """Return None if impossible, otherwise an unresolved state."""
     b = n + w - 7
     A = C(n - 1, 4)
-    H = h + q * (n - 4) + t * 2
+    H = h + q * (n - 4) + t * 2 + v * 4
     D = 2 * C(n, 5) + w * A - H
     if D > b * A:
         return None
-    if w == 0 and ((sg(n,h,q,t) or (h and sg(n,h-1,q,t)) or (n>=12 and t and sg(n,h,q,t-1))) or H * n * C(n - 5, 5) < (n - 5) * C(n, 5)):
-        return None
-    if not w and n == 12 and (H < 69):
-        return None
-    if n < 12:
-        return (n, w, h, q, t)
-    if w:
-        for x in (0, 1):
-            fail = check(n - 1 + x, w - x, h, q, t)
-            if fail:
-                return fail
-    T = caps(n)
-    if w and b * T[5] < D:
-        return None
     if not w:
-        return (n, w, h, q, t)
-    for level, dh, dq, dt in [(5, 1, 0, 0), (4, 0, 1, 0), (3, 0, 0, 1)]:
-        if b * max(T[:level + 1]) < D:
-            break
-        for x in (0, 1):
-            fail = check(n - 1 + x, w - x, h + dh, q + dq, t + dt)
-            if fail:
-                return fail
+        if n == 12 and H < 69:
+            return None
+        if H * n * C(n - 5, 5) < (n - 5) * C(n, 5):
+            return None
+        if (sg(n,h,q+v,t) or (h and sg(n,h-1,q+v,t))
+                or (n >= 12 and t and sg(n,h,q+v,t-1))):
+            return None
+        return (n,w,h,q,t,v)
+    if n < 12:
+        return (n,w,h,q,t,v)
+    for x in (0, 1):
+        fail = check(n-1+x, w-x, h, q, t, v)
+        if fail:
+            return fail
+
+    T = caps(n)
+    big = A - C(n-5,4) + n-5
+    assert big <= T[4]
+
+    @cache
+    def batch(a, c, f):
+        j = b-a-c-f
+        if j < 4 or j == b or h+a+6*(q+f)+2*t+4*(v+c) >= 126:
+            return False
+        return all(check(m, j+7-m, h+a, q+f, t, v+c) is None
+                   for m in range(11, min(n,j+7)+1))
+
+    # Exact counts of type 5, small type 4 and large type 4.
+    for a in range(b+1):
+        if a*T[5] + (b-a)*T[4] < D or batch(a,0,0):
+            continue
+        for c in range(b-a+1):
+            subtotal = a*T[5] + c*T[4]
+            if subtotal + (b-a-c)*max(big,T[3]) < D or batch(a,c,0):
+                continue
+            for f in range(b-a-c+1):
+                if not a+c+f or subtotal + f*big + (b-a-c-f)*T[3] < D:
+                    continue
+                if not any(batch(i,l,r) for i in range(a,-1,-1)
+                           for l in range(c,-1,-1) for r in range(f,-1,-1)):
+                    return (n,w,h,q,t,v,a,c,f)
+
+    # No types 4 or 5. Remove a type 3 with two exceptions if present.
+    if b*T[3] < D:
+        return None
+    for x in (0, 1):
+        fail = check(n-1+x, w-x, h, q, t+1, v)
+        if fail:
+            return fail
     if b * max(*T[:3],3*C(n-3,3)+C(n-3,2), min(T[3], weak(n))) >= D:
-        return (n, w, h, q, t)
+        return (n,w,h,q,t,v)
 
 @cache
 def profile(m):
@@ -158,7 +186,7 @@ def verify():
             while (b := n+2*d-11+w)*T[5] >= d*C(n,5)+w*A:
                 f = outside(b,d)
                 assert f <= b <= (25 if d == 2 else 71)
-                if (b-f)*T[5]+f*T[4] >= d*C(n,5)+w*A:
+                if d == 2 or (b-f)*T[5]+f*T[4] >= d*C(n,5)+w*A:
                     if d == 2:
                         if check(n,w) is not None:
                             largest = w
@@ -173,7 +201,7 @@ def verify():
                 tests[n] = largest+1
         print('residue',5-d,'sufficient Q by order',tests)
         if d == 2:
-            assert min(tests) == 20 and max(tests) == 29
+            assert not tests
         else:
             assert max(tests) == 42
 

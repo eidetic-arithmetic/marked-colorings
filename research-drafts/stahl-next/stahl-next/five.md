@@ -2,11 +2,11 @@
 
 ## Theorems
 
-For $10\le n\le19$ and every positive integer $q$,
+For $n\ge10$ and every positive integer $q$,
 $$\chi_{5q-3}(KG(n,5))=qn-6.$$
 For all these orders the same uniform demand plus arbitrary nonnegative integer point weights costs exactly $qn-6$ plus their sum. Indeed complete all the point weights to their maximum by adding full stars, then apply the uniform result at the increased fold. This also gives every smaller residue $0,1,2$ by two-name descent.
 
-For the full $r=3$ conjecture only **ten sufficient tests** remain by this argument. At orders 20–21, 22–23, 24–26 and 27–29 respectively, take $Q=5,4,3,2$ and ask for price $Qn-6$ at fold $5Q-3$. For $r=4$ the corresponding interval of possible first failures shrinks from 12–79 to **12–42**, with the individual sufficient $Q$ in [five.txt](five.txt). This is a joint reduction. No unconditional price above an unresolved smaller order follows from the absence of a first failure there.
+There are no remaining tests for $r=3$. For $r=4$ the corresponding interval of possible first failures shrinks from 12–79 to **12–42**, with the individual sufficient $Q$ in [five.txt](five.txt). This is a joint reduction. No unconditional price above an unresolved smaller order follows from the absence of a first failure there.
 
 ## Normalization and capacities
 
@@ -48,11 +48,25 @@ Consequently process prescriptions in increasing size. At zero-based step $i$ of
 
 ## The double-demand recursion
 
-The routine **check** excludes states by decreasing $b=n+W-7$. It allows $h$ isolated losses, $q'$ blocks of losses through a quadruple, and $t'$ groups of at most two losses sharing a triple. Their total is bounded by $H=h+(n-4)q'+2t'$. Subtract $H$ in the capacity test. Always try Erdős–Ko–Rado first. For $W=0$ use the cycle lemma or a random stable copy, with stable fraction $n\binom{n-5}5/((n-5)\binom n5)$. At twelve points with $H<69$, a star or a class of type 4 or 5 can be discarded by deleting its center. This leaves eleven points and at most $H+8<84$ losses, impossible by Erdős–Ko–Rado. The other five classes together have capacity at most $5\cdot303=1515<1584-H$ if all classes have type at most three.
+The routine **check** excludes states by decreasing $b=n+W-7$. It allows $h$ isolated losses, $q'$ blocks of losses through a quadruple, up to $v$ blocks of at most four losses each through a quadruple, and $t'$ groups of at most two losses sharing a triple. Their total is bounded by $H=h+(n-4)q'+2t'+4v$. Subtract $H$ in the capacity test. Always try Erdős–Ko–Rado first. For $W=0$ use the cycle lemma (treating short blocks like full quadruples) or a random stable copy, with stable fraction $n\binom{n-5}5/((n-5)\binom n5)$. At twelve points with $H<69$, a star or a class of type 4 or 5 can be discarded by deleting its center. This leaves eleven points and at most $H+8<84$ losses, impossible by Erdős–Ko–Rado. The other five classes together have capacity at most $5\cdot303=1515<1584-H$ if all classes have type at most three.
 
 A useful refinement of descent allows us to omit one isolated loss when choosing the cycle, or one entire triple group on at least twelve points. The two losses of a single group occur on distinct sets, so no vertex on the cycle loses both names. In general a double coloring with $b$ names and at most $b-3$ singleton lists gives an ordinary coloring on $b-2$ names. Reserve all singleton names and color every list meeting them by a reserved name it contains. At least three names remain, and the disjoint pairs on those names admit ordinary descent saving two. Here $b=n-7$, so the omission still contradicts Schrijver.
 
-For positive weight, discard a star by consuming one mark at its center or deleting an unmarked center. Test both possibilities recursively before using nonstar bounds. Next do the same for type 5 at cost one, then type 4 at cost one quadruple, then type 3 with $|B|=2$ at cost one triple group. At each stage if all classes of the remaining types have insufficient capacity the branch ends. Restriction only shrinks each loss block. A state not excluded by this procedure returns an unresolved tuple.
+For positive weight, discard a star by consuming one mark at its center or deleting an unmarked center. Test both possibilities recursively before using nonstar bounds. Now count the classes of type 5, type 4 with $|B|\le4$, and type 4 with $|B|>4$ separately. Their capacities are $T_5,T_4,L_n(4)+n-5$ respectively, since in the last case $P$ is empty. Every other class costs at most $T_3$ in the capacity test. Enumerate all count triples whose total capacity reaches the adjusted demand $D$. The early skips in **check** use the most generous possible bound on the unspecified counts or a successful batch using only the specified counts.
+
+### Batch deletion
+
+From the three counts choose any subcounts $a,c,f$ with positive total, leaving $j=b-a-c-f\ge4$ classes. Subtract one full star for each chosen class, charging its exceptional sets to the losses. This changes the loss parameters to
+$$(h+a,q'+f,t',v+c).$$
+This is a relaxation even when multiple losses coincide. Require
+$$h+a+6(q'+f)+2t'+4(v+c)<126.$$
+This bounds the losses on **any ten points**, even when a full quadruple block has many more members globally.
+
+Sort the center counts of the chosen stars minus the marks as $x_1\le\cdots\le x_n$. They sum to $n-7-j$. The remaining demand before losses is $2-x(S)$. Among the 126 complementary pairs on the first ten points some pair has no losses. The $j$ classes supply at most $j$ incidences there, so the first ten entries sum to at least $4-j$. Consequently $x_{11}\le0$, since otherwise the total would be at least $n-6-j$.
+
+Take $m$ equal to the smaller of $j+7$ and the number of nonpositive entries. On the first $m$ points the marks $-x_i$ total at least $j+7-m$. This is immediate for $m=j+7$ and otherwise follows by subtracting the positive tail. Trim to exactly this weight. The $j$ arbitrary classes would witness a child state with order $m$, weight $j+7-m$ and the updated losses. Thus one choice of subcounts works if every child for $11\le m\le\min(n,j+7)$ is excluded. The recursion tries different choices for different count triples. In particular it can stop before deleting all exceptional classes if retaining some gives a better loss bound.
+
+Finally when both high types are absent, discard a type 3 with $|B|=2$ if present, at cost one triple group, consuming a mark or deleting the center as for a star. Otherwise use the remaining capacity bounds below. Every call decreases the number of classes. The double-demand checker runs on **every** positive weight passing preliminary capacity, independently of the earlier lower bounds on classes outside HM. Its empty output table proves the theorem.
 
 Here is the last size bound **weak** for type 3 with $|B|\ge3$. Regard $B$ as a graph on $N=n-4$ points. Empty $P$ was treated above and $\binom N2\le N+\binom{N-1}3-\binom{N-3}3$. A vertex of degree at least five is in every covering four-set, so use the common-point bound above. Otherwise $|B|\le16$ by a covering four-set. An intersecting graph must be a triangle, costing $3\binom{N-3}2+N$ including its three edges. Two disjoint edges leave $a=\binom N4-2\binom{N-2}4+\binom{N-4}4$ covering four-sets. A further edge joining them removes $\binom{N-4}2$ choices, disjoint removals for distinct joining edges. A further edge with one or two outside endpoints removes respectively $2\binom{N-5}2+N-5$ or $4\binom{N-6}2+4(N-6)+1$ by counting covers avoiding its endpoints. For three edges add three to $a$ minus the least removal. For four through thirteen add thirteen but count at least two removals if all further edges join the original edges. For fourteen through sixteen edges some two points of a covering four-set have degree four, since $4+3+3+3=13$. A cover missing a degree-four point must be its exact neighborhood. Hence at most $\binom{N-2}2+2$ covers exist. Even adding sixteen gives at most $N+\binom{N-1}3-\binom{N-3}3$ for $N\ge8$. This gives the implemented maximum.
 
@@ -67,3 +81,7 @@ $$xD+yQ+\min_G\big((S-x)I_5(G)+p|E(G)|\big).$$
 Here $G$ ranges over graphs on $m$ points. The [cloning argument](../stahl-four/pair-prices.tex) works at any uniformity. Moreover only **balanced** unions of cliques are needed. For two parts of fixed sum the objective is affine in their product. Among minimizers use the fewest parts. A nonnegative coefficient allows merging, so it must be negative and the two sizes differ by at most one. This proves the formula in **profile**. The checker requires a strictly positive deficit against the maximum bills respecting the HM count. All arithmetic is integral.
 
 At twelve points also remove supports of size at most two by the [local palette theorem](neighborhoods.md), checked before the arithmetic. Finally $q\le W-z+2$ on the surviving supports. The routine **verify** prints the corresponding sufficient thresholds, using $W+1$ for the double-demand recursion. The computation uses no solver or floating-point decisions. An unresolved branch is not a construction.
+
+## Formalized part
+
+[StahlBatch.batch](Batch.lean) proves the arithmetic of the batch step with arbitrary residue $r$ and base demand $d$, at rank $r+d$. Give the nonpositive surpluses first and the positive ones last. The proof only needs the complementary bound on the first $2(r+d)$ points. It constructs the trimmed marks with their pointwise bounds and exact sum. Specialize to $r=3,d=2$ here. This verification covers the reduction from the two numerical hypotheses, not the derivation of those hypotheses or the finite checker.

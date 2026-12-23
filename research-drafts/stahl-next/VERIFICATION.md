@@ -1,24 +1,21 @@
-# Verification record — 23 December 2026
+# Verification record — 23 December 2026, second edition
 
-The release preserves every original continuation file, including the original Markdown statements, checkers, price rows and archived output files. The 28 needed sibling dependency files match their previously published all-orders source blobs. Exact Git identity and SHA-256 are recorded in `SOURCE-BLOBS.tsv`; all included payload and generated reader-guide files are covered by `SHA256SUMS`.
+All 18 continuation source files are exact copies from Math `b6bdffb0f13657ca668bdb71f3e35d6654f0da00`. The sibling dependency files remain the exact previous public blobs. See SOURCE-BLOBS.tsv and SHA256SUMS.
 
-## Reproduce the finite computations
+## Fresh independent finite computation replay
 
-From this directory, using Python 3.10+ with assertions enabled:
+From this draft directory:
 ```sh
 sha256sum -c SHA256SUMS
 cd stahl-next
-python3 check_radius.py
-python3 neighborhoods.py
-python3 five.py
-python3 four.py
+python3 -B five.py > five.replayed && cmp five.txt five.replayed
+python3 -B four.py > four.replayed && cmp four.txt four.replayed
+python3 -B neighborhoods.py
+python3 -B check_radius.py
+python3 -B radius_core.py
+python3 -B triangle_radius.py
 ```
 
-The four scripts are standard-library only. The fresh independent computational replay on this date executed the exact Python source strings and numeric input files in an in-memory harness with Python assertions enabled and no filesystem writes. Imports and `Path.read_text()` for the two named price files were mapped to the corresponding exact source/input bytes, not implemented afresh or replaced by numerical approximations. All four routines exited successfully. The printed five.py and four.py output matched `five.txt` and `four.txt` byte for byte. See [the full fresh replay log](REPLAY.txt).
+All six scripts passed on the transferred exact source/input bytes. five.py and four.py matched their original outputs byte-for-byte. The five-subset checker verified 713 positive separating margins, no remaining residue-three tests, and the narrowed residue-four first-failure frontier 12–42. All additional outputs are reproduced in REPLAY.txt.
 
-- Radius construction checks passed through rank eight.
-- The local palette search passed for ranks two through five, including the five-subset ten-point split condition.
-- The five-subset checker verifies 713 exact positive separating margins and reproduces the remaining sufficient-test frontiers. These are unresolved tests, not successful witnesses or a proof of the full size-five case.
-- The four-subset checker replayed both cycle-completion checks, the integer capacity and profile calculations including 12 total two-view restorations (11 profiles at order 15 and one at order 16); all orders excluded.
-
-These checks support the finite steps only. The full written combinatorial proof depends on the cited and linked structural results and their hypotheses. The independent audit and Lean progress in the earlier all-orders draft does not automatically carry over to this new stronger result. No new formal Lean proof or full human referee review is claimed.
+The written theorem uses the stated structural and extremal results and the exact recursion; the finite computation is not a full proof audit. Batch.lean proves the integer surplus and trimming implication under its explicit premises; the private research README records a successful Lean run. No fresh Lean replay or full combinatorial Lean formalization is asserted here. In particular, the graph incidence hypotheses and their finite recursion remain outside the lemma.

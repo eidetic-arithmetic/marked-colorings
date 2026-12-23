@@ -8,7 +8,7 @@ def C(n, k):
 
 
 def check(k, r, n):
-    m = k+1 if r == 1 else 2*r+3
+    m = k+1 if r == 1 else (10 if r == 3 else 2*r+3)
     b = m-2*r-1
     traces = [set(T) for j in range(k+1) for T in combinations(range(m),j)]
     if r == 1:
@@ -24,7 +24,7 @@ def check(k, r, n):
     def gap(T):
         return max(0,len(T)-r-sum(accepts(i,T) for i in range(b)))
     assert all(not gap(T) for T in traces if len(T) <= r)
-    assert sum(gap(T) for T in traces if len(T)==r+1) == [0,3,9,33][r]
+    assert sum(gap(T) for T in traces if len(T)==r+1) == [0,3,9,27][r]
     value = sum(gap(T)*C(n-m,k-len(T)) for T in traces)
     if r == 1:
         assert value == (3*C(n-4,k-2)+4*C(n-4,k-3)+2*C(n-4,k-4)
@@ -36,6 +36,6 @@ def check(k, r, n):
 if __name__ == '__main__':
     for k in range(2,9):
         for r in range(1,min(k,4)):
-            for n in [2*k+1, 3*k, 100]:
+            for n in [max(10,2*k+1), 3*k, 100]:
                 check(k,r,n)
     print('Trace intersections and loss counts checked through rank eight.')
