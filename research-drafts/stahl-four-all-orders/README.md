@@ -33,3 +33,7 @@ latexmk -pdf -halt-on-error Stahl-Four.tex
 [Counting comparison](COUNTING-COMPARISON.md) and its supplementary arithmetic Lean lemmas in [counting/](counting/) explain the earlier sufficient frontier and its cited dependencies. Those Lean lemmas do **not** establish the all-orders theorem. The new full proof is undergoing an independent adversarial audit and Lean formalization; no fresh complete replay, formal certificate of the headline theorem, or external peer review is claimed by this publication.
 
 The PDF and original source files are reproduced exactly. Their identities are recorded in [SOURCE-BLOBS.tsv](SOURCE-BLOBS.tsv).
+
+## Independent verification progress
+
+[Lean 4.36 checkpoint and audit scope](independent-audit-2026-12-23/README.md): marked-cover semantics, explicit full-star padding and the exact equivalence of the final-residue and arbitrary-mark lower-bound statements have compiled independently. Neither equivalent lower bound is established unconditionally by this checkpoint.
