@@ -1,18 +1,33 @@
 # Independent verification — size-four Stahl research draft
 
-This is a separate ongoing mathematical and Lean verification, not a certificate of the all-orders theorem.
+**Substantial independent verification completed; full all-orders Lean theorem remains open.**
 
-- [Structural audit and concrete execution scope](AUDIT.md)
+- [Structural audit and verified scope](AUDIT.md)
 - [Fresh complete original 15-component replay receipt](independent-replay-receipt.json)
-- [Native Lean trace checkpoint](native-replay-checkpoint.log)
-- [Marked covers, padding, equivalence and normalized residual](StahlFour.lean)
-- [Kernel-proved LRUP checker](RUP.lean), [untrusted converter](convert_drup.cpp), [replay script](replay_all.sh)
+- [Full native replay of all 26 explicit-hint traces, with SHA256s](native-replay-all.log)
+- [Integrated Lean build and exact one-mark formula comparison](formal-bridge.log)
+- [Detailed remaining proof obligations and handoff](OBLIGATIONS.md)
 
-Lean 4.36.0 (commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) compiled both Lean files without sorries or nonstandard axioms. The graph interface uses Boolean membership masks on Fin n with exactly four true points, intersecting-family palettes, arbitrary marked demand, and complete-star classes. The formal statements prove the marked/uniform lower-bound equivalence with n≥8, and incidence and palette normalization for already separated full stars. The independent executable LRUP checker has a proved soundness theorem, and the concrete archived unmarked-vertex/one-mark refutation was accepted by that checker. The complete original 26 RUP certificates and all exact arithmetic checks were also independently rerun in their existing non-Lean verifier. The concrete results of the new Lean checker are native execution, not kernel checks of every giant trace as a proof term. The actual graph encoding, minimality argument and remaining all-orders structural proof still require formalization.
+## Checked formal code
+
+- [Marked covers, padding, equivalence and normalized residual](StahlFour.lean)
+- [Star separation and smaller-fold deletion](StarSeparation.lean)
+- [Kernel-proved LRUP checker](RUP.lean), [untrusted converter](convert_drup.cpp), [native replay script](replay_all.sh)
+- [Actual graph-cover → exact-cardinality anchored CNF bridge](CNFBridge.lean) and the [concrete eleven-point one-mark encoding](OneMark.lean)
+- [Independent integer pair-price arithmetic](PairPrices.lean)
+- [Independent small-graph stress tests](check_structural_small.py)
+
+Lean **4.36.0** (commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) compiled the integrated package. The graph interface uses actual Boolean four-set membership masks, intersecting-family palettes, arbitrary marked demand, and complete-star classes. No audited theorem uses a nonstandard axiom or `sorryAx`; the full eight-margin theorem uses no axioms.
+
+The fresh original verifier passed all 15 components. In addition, the kernel-proved sound indexed LRUP algorithm independently accepted all 26 original concrete proof traces, a total of 331,050 additions and 896,714 input clauses. The Lean-generated one-mark CNF exactly matches the archived 32,988-clause input; its theorem `no_one_mark_five_cover` takes the explicit concrete acceptance premise `checkProof cnf proof = true`. That premise was verified by native execution, not by kernel normalization of the entire 43 MB hint stream. The remaining concrete semantic instantiations, ground-size minimality lemma, general structural/core arguments and cited classical results still need theorem-level formalization. Neither the full all-orders theorem nor each concrete certificate has yet been proved as a closed kernel term.
+
+## Reproduction
 
 ```sh
-lean StahlFour.lean
-lean RUP.lean
 export LEAN_BIN=/path/to/lean-4.36.0/bin
+bash verify_bridge.sh ../certificates
 bash replay_all.sh ../certificates
+python3 check_structural_small.py
 ```
+
+The native checker regenerates the explicit hints from the archived DRUP proofs, verifies the original checksums, and rejects invalid proof steps. Generated binary and hint files are not part of this research draft.

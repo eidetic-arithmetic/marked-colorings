@@ -1,0 +1,26 @@
+'StahlRUP.checkProof_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlFour.star_intersecting' does not depend on any axioms
+'StahlFour.cover_append_stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlFour.marked_lower_from_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlFour.marked_iff_last_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlFour.residual_of_separated_stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlFour.separate_stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlFour.separated_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlFour.remove_one_each_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNF.exactBlock_sound' depends on axioms: [propext, Quot.sound]
+'StahlCNF.trimmed_cover_exact' depends on axioms: [propext, Quot.sound]
+'StahlCNF.trimmed_conflict_safe' depends on axioms: [propext]
+'StahlCNF.cover_model' depends on axioms: [propext, Quot.sound]
+'StahlCNF.no_cover_of_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlCNF.anchored_cover_model' depends on axioms: [propext, Quot.sound]
+'StahlCNF.no_anchored_cover_of_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlOneMark.anchors_A' depends on axioms: [propext]
+'StahlOneMark.anchors_B' depends on axioms: [propext]
+'StahlOneMark.no_one_mark_five_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+330
+32988
+'StahlPrices.first_margin' does not depend on any axioms
+'StahlPrices.first_eight_margins' does not depend on any axioms
+57
+true
+EXACT MATCH: reconstructed Lean one-mark CNF, 32988 clauses
