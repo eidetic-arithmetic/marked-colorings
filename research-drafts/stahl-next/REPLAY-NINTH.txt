@@ -5,4 +5,26 @@ seven-traces: 21 systems passed; final profile 192 words, 1878 splits, 1211980 t
 six_triples: 148873 rows, all hit by paths (2.99s).
 two-fourteen-4: 226536 inputs, 38859 additions, empty clause (11.6s).
 three-fourteen-43: 135288 inputs, 48975 additions, empty clause (12.3s).
-The exact compressed original for case 43 was independently replayed before splitting. The case 4 old fixture is now included intact. No assertion failure was seen. Other new branches remain source-reported pending independent replay; earlier cases 1–3 ran in the eighth edition.
+The exact compressed original for case 43 was independently replayed before splitting. The case 4 old fixture is now included intact. No assertion failure was seen. Other new branches were then independently checked in the public replay below.
+
+Fresh public replay at 7df56156331e289d1d42a07b466ac4048c320754, using checked exact bytes and in-memory file streams:
+Public fixture identities and exact case-43 reassembly passed
+two-fourteen-1 23860 inputs, 1094 additions, empty clause
+two-fourteen-2 64871 inputs, 8385 additions, empty clause
+two-fourteen-3 101956 inputs, 8527 additions, empty clause
+two-fourteen-4 226536 inputs, 38859 additions, empty clause
+three-fourteen-53A 14136 inputs, 728 additions, empty clause
+three-fourteen-44A 20060 inputs, 2470 additions, empty clause
+three-fourteen-511 10794 inputs, 184 additions, empty clause
+three-fourteen-52 98670 inputs, 19058 additions, empty clause
+three-fourteen-43 135288 inputs, 48975 additions, empty clause
+ALL NINE REFUTATIONS VERIFIED
+
+Updated palette_growth.py (public exact source SHA256 verified):
+10 4 7 116
+11 6 9 16
+12 8 12 115
+11 5 8 190
+12 7 10 26
+13 9 13 190
+Exit 0 (includes silent margin-114 assertion).
