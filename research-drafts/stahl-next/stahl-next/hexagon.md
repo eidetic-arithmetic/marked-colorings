@@ -13,6 +13,9 @@ arbitrarily many other losses are confined to sets containing a
 pair of a single matching. These statements concern unmarked demand.
 For arbitrary marks see [five losses on every matching](five-losses.md#theorem).
 
+For the stronger ordinary bound allowing all extensions of a
+four-set at cost two, see [covering by squares](square-cover.md#theorem).
+
 ## Complementary palettes
 
 Use the [six-dimensional cube](matching-cube.md#from-a-coloring-to-signs).

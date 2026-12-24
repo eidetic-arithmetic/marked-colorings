@@ -1,0 +1,21 @@
+Fresh independent finite check (JavaScript integer bitmask enumeration).
+Enumerate all perfect matchings by pairing the least unmatched point with every other unmatched point and recursing; a site is retained exactly if it contains no full matching edge. For the prescribed masks 15,113,402,676, keep matchings that hit each quadruple with an internal edge. Count the number retaining each of the 792 five-site masks; remove the matchings retaining either site at maximum frequency and repeat. Also count retention of any fixed five-site and four-set; vertex permutation symmetry gives the corresponding fractions for each fixed site/quadruple.
+
+{
+  "total": 10395,
+  "k": 318,
+  "peak": 186,
+  "sites": [
+    1864,
+    2888
+  ],
+  "after": 72,
+  "peak2": 32,
+  "survival": [
+    2520,
+    5040
+  ]
+}
+ 
+Checked: 11*32 < 6*72; 2520/10395 = 8/33; 5040/10395 = 16/33.
+The entire new C++ enumerations are not included in this independent local check.

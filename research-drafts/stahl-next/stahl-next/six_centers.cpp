@@ -121,6 +121,23 @@ struct Counts {
             all &= ~retained[a];
         }
         int peak = most(fives,all);
+        // Four or five arbitrary quadruple groups plus individual sites.
+        // Repetitions of the quadruples only decrease the trace count.
+        if (t <= 5) {
+            int single = t <= 4 ? 11 : 8;
+            if (single*peak >= 6*int(all.count())) {
+                assert(h == Row({15,113,402,676}) && all.count() == 318 && peak == 186);
+                Matchings thin = all;
+                int removed = 0;
+                for (int f : fives) if (frequency(f,all) == peak) {
+                    thin &= ~retained[f];
+                    ++removed;
+                }
+                assert(removed == 2 && thin.count() == 72 && most(fives,thin) == 32);
+                assert(single*most(fives,thin) < 6*int(thin.count()));
+                cout << "Four traces plus eleven sites, reduced pool 72, peak 32" << endl;
+            }
+        }
         // Three lists plus twelve sites. With a prescribed pair,
         // three lists plus two sites still fit.
         if (t <= 3) {

@@ -88,6 +88,24 @@ the least remaining point with each possible mate in turn.
 | 5 | 4771 | 0 | 4766 | 5 | 0 | 0 |
 | 6 | 140767 | 2 | 140733 | 33 | 0 | 1 |
 
+## Arbitrary sites beside four or five quadruples
+
+In the same calculation we can insist on an internal edge in
+each of **four prescribed quadruples and allow eleven arbitrary
+sites**, or in each of **five and allow eight sites**. Some
+matching retains at most five of the sites, counting repetitions.
+This strengthens the four-quadruple entry of the
+[uniform table](no-surplus.md#mixed-prescriptions-on-twelve-points).
+
+Indeed collapse repeated quadruples and use the same uniform pool
+of matchings hitting them all. Its peak frequency $m$ satisfies
+$11m<6k$ for at most four distinct quadruples and $8m<6k$ for
+five, with just one exception. The exceptional masks on bits zero
+through eleven are $15,113,402,676$. There $k=318$ and $m=186$.
+Remove matchings retaining either of the two sites of frequency
+186. The 72 remaining matchings have peak 32, with $11\cdot32<6\cdot72$.
+This uses the [same replay](#counting-perfect-matchings).
+
 ## A triple mark at fourteen
 
 Take a [first failure](fourteen-centers.md#result) at fourteen

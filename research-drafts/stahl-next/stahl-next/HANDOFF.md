@@ -200,6 +200,9 @@ leave 43 rows with $j=6,7,8$ small classes, and exactly $j-5$ mark
 units left after replacing the large ones by stars. The exceptions
 still count as losses. Run `python3 -B mixed_matchings.py` and
 `leancap-run python3 -B no_surplus.py`.
+[Thinning the matching pool](six-centers.md#arbitrary-sites-beside-four-or-five-quadruples)
+allows eleven arbitrary sites with four prescribed quadruples, or
+eight with five, on the same twelve points.
 Of the remaining classes, [each of size at least 517](wide-fourteen.md#theorem)
 is a triangle or has a triple in all but two exceptions. Down
 to 503 members, the [gap in diversity](wide-fourteen.md#variance-and-shadows)
@@ -421,6 +424,11 @@ number of signed coordinates. Run `leancap-run bash replay-six-losses.sh`. With 
 ordinary colors at twelve the [hexagon calculation](hexagon.md#theorem)
 allows nine more losses on the matching or 41 arbitrary losses.
 Run `python3 -B hexagon.py`.
+For losses through fixed four-sets, [charge whole squares](square-cover.md#theorem).
+Each four-set costs just two sites on the matching and four in the
+whole-ground bound. Run `leancap-run bash replay-square-cover.sh`.
+The [coupled choices](square-cover.md#choosing-whole-squares)
+matter because a local half-square fixes its other endpoint.
 
 At thirteen the shortfall budget from stars is 693. The
 [large-class reduction](large-thirteen.md#result) and
