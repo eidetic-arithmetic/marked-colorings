@@ -145,3 +145,8 @@ bash replay-five-losses.sh
 ```
 
 These are finite ingredients of written research-draft arguments; they do not replace an audit of the structural reductions, cited extremal results or the new signed-face parity argument. No complete Lean verification is claimed. The remaining last residue and sharp single-saving distance are open.
+
+
+## Ninth-edition extension (Math `ee1e016fc3357e36bd9ee1ba35bb594c18ab3206`)
+
+The separate [three-mark theorem](stahl-next/three-marks.md) and six updated source files are included exactly; the initial ninth edition at `4390bd102e709424fd6c2d8a5e9fc53643979aa5` remains available. This is a written signed-face proof asserting price $n-8+W$ for support at most three for every order, including smaller cases through core counting. It does not require the earlier smaller-order three-mark, two-mark or one-mark results. The updated five.py removes all residual profiles with support at most three; the exact source output still gives 782 certified profiles, no residue-three tests, and sufficient last-residue folds 26 at orders 14–22 and 21 at orders 23–36. The six-case palette-growth calculation is included in the source. The frontier is first failure with at least four distinct marks, not a complete size-five solution. No independent proof audit or full new Lean replay is asserted.

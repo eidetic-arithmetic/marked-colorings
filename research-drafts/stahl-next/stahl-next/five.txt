@@ -8,6 +8,12 @@ rank 5 vertices 252 search nodes 307
 2 01 02 03 04 12 13 14 2187 labelings, 0 survive
 2 01 02 03 04 12 13 24 2187 labelings, 0 survive
 2 01 02 03 12 13 23 729 labelings, 0 survive
+10 4 7 116
+11 6 9 16
+12 8 12 115
+11 5 8 190
+12 7 10 26
+13 9 13 190
 heavy mark exclusions 714
 weight six last cases [(17, 2, False, 3, 6, 5, 2, 34), (18, 2, False, 3, 6, 6, 2, 26)]
 cross four, ordered witnesses [21, 54]

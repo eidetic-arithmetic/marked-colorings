@@ -230,8 +230,6 @@ triples of empty intersection, the [two blocks](weighted-cube.md#consequence-for
 again have total size at least nine.
 
 [Two marked points are settled at every order](two-marks.md#theorem).
-A first failure needs **at least three distinct residual marks**
-and [at least four at order fourteen](three-fourteen.md#theorem).
 The [ordinary-pair theorem](ordinary-pairs.md#theorem) forces a
 common point on every pair with exceptions. At nine block points
 an [odd cycle](ordinary-pairs.md#the-odd-cycle-at-nine) replaces
@@ -247,9 +245,10 @@ For three marks, the [two-group lemma](optimal-traces.md#a-version-with-two-grou
 can force two disjoint traces simultaneously missing an entire
 inside palette of minimum size.
 
-With three designated marks and $m\ge11$ ordinary points, every
-choice of ordinary names in a saving has **$m-3$ ordinary points
-seeing $m-7$ names**. Use the [eleven-point theorem](chain-eleven.md#consequence-for-three-marks-at-fourteen)
+[Three marks are settled at every order](three-marks.md#theorem).
+A first failure needs **at least four distinct residual marks**.
+When the $m$ ordinary points alone are considered, the first step
+forces $m-3$ points seeing $m-7$ names for $m\ge11$. Use the [eleven-point theorem](chain-eleven.md#consequence-for-three-marks-at-fourteen)
 at eleven. For $m\ge12$ use [alternating pairs](rainbow-pairs.md#consequence-for-three-marks).
 Chen's ordinary alternative coloring lemma assumes global optimality.
 [Local growth](palette-growth.md#theorem) and the
@@ -258,8 +257,15 @@ only need a local palette bound and give a path keeping the same
 colors all the way to the reversed pair. This also shortens the
 one-mark proof since either side of a rainbow pair sees all $m-8$
 names on its complement. Run `python3 -B palette_growth.py`.
-The remaining three-mark case has a palette of $m-7$ names on
-$m-3$ points, unchanged on adding any one ordinary point.
+The [one-symbol argument](three-marks.md#one-extra-symbol) handles
+both palette sizes at once. The marked vectors orient pairs of
+four-sets with the same $m-8$ names in their complements. Two
+disjoint triples seeing the same $m-7$ names in their complements
+cannot extend to such a pair. This rules out the last possible
+obstruction to filling all dual cells. For four marks the analogous
+test has up to $m-6$ names after a single deletion. A four-set
+and a triple can now see $m-7$ common names. Compare the two
+palettes at each pair of marks on opposite triples.
 
 The first open order is fourteen. [All supports at twelve](twelve.md#theorem)
 are settled. For total mass at least four the diversity budget forces
@@ -376,6 +382,7 @@ This formulation explains why marks keep returning. Stripping full stars from a 
 |---|---|---|
 | [Rank four](four.md#theorem) | Price $qn-2r+W$ survives $\max(5,12-b)$ arbitrary losses, here $b=qn+W-7$ | All $n\ge8$, folds and nonnegative integer marks. SAT-free, computer-assisted |
 | [Rank five](five.md#theorems) | Price $qn-6+W$ at fold $5q-3$, and the corresponding formulas for residues 0, 1, 2 | All $n\ge10$ and all marks. Residue 4 remains open |
+| [Three marks](three-marks.md#theorem) | Price $n-8+W$ for demand $1+e(S)$ | All $n\ge10$ at rank five, arbitrary mass on up to three points |
 | [Local palettes](winding.md) | At $2k+2$ points, demand $1+e(S)$ costs $4+W$ for marks on at most two points | Every $k\ge2$, arbitrary mass on that support |
 | [Unrestricted rank-four distance](radius-core.md#residue-three) | Universal minimum between **6 and 27**. A strict improvement over 27 reduces to 12–17 points, at most three mark units and eleven names | Base demand one. The bounds on order, mass and names are simultaneous upper bounds, not a Cartesian search prescription |
 | [Sharp restricted distance](triangle-radius.md) | Exactly 27 from order ten onward | Unmarked. Every class either has a point missing at most three members, or lies in a triple-majority class |

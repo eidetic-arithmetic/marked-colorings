@@ -27,6 +27,8 @@ def margin(n, limit, target):
 
 
 def verify():
+    # The earlier starting order in three-marks.md.
+    assert margin(10, 5, 9) == 114
     for m in (12, 13):
         limit = m - 8
         for n, target in ((m - 2, m - 5), (m - 1, m - 3), (m, m)):
