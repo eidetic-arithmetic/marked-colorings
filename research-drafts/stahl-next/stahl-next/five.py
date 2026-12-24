@@ -55,6 +55,8 @@ from short_tails import verify as verify_short_tails
 from unpaid_fifteen import verify as verify_unpaid_fifteen
 from sorted_link import verify as verify_sorted_link
 from paid_centers import verify as verify_paid_centers
+from triple_mass import verify as verify_triple_mass
+from triple_units import verify as verify_triple_units
 
 def caps(n):
     A = C(n - 1, 4)
@@ -368,6 +370,8 @@ def verify():
     assert all(n <= 22 and q <= 6 for n, q, z in weight_five)
     verify_sorted_link(caps)
     verify_paid_centers(caps)
+    verify_triple_mass(caps)
+    verify_triple_units(caps)
     prices = unit_cases() | verify_forty(caps, profile, multi_crossing)
     prices |= verify_thirtynine(caps, profile, multi_crossing)
     prices |= verify_thirtyeight(caps, profile, multi_crossing)
@@ -416,7 +420,10 @@ def verify():
                             if z <= 4:  # four-marks.md
                                 continue
                             if (n,w,z) not in prices:
-                                largest = max(largest,min(3, w-z+1))  # paid-centers.md
+                                # paid-centers.md, triple-mass.md and triple-units.md
+                                triple = w == z+2 and 7 <= w <= 9 and n >= (17 if w == 8 else 18)
+                                cap = 3 if triple else 2
+                                largest = max(largest,min(cap, w-z+1))
                 w += 1
             if largest:
                 tests[n] = largest+1
@@ -425,7 +432,7 @@ def verify():
             assert not tests
         else:
             assert (min(tests), max(tests)) == (16, 31)
-            assert tests[16] == 4
+            assert tests[16] == 3
             assert all(crossing_test(n) for n in (41,42))
 
 

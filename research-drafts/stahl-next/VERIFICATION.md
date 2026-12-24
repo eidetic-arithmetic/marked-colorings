@@ -1,4 +1,4 @@
-# Verification record — 23–24 December 2026, nineteenth edition
+# Verification record — 23–24 December 2026, twentieth edition
 
 The third edition contained 23 continuation source files from Math `5f55c4b58c4c184373ffebab660592a9c71a0adb`. The fourth edition updates the guide and adds nine exact proof/checker files pinned to Math `111f0fc7c6839a2a9378f3f46237720e068086a6`; all other source bytes are unchanged. The sibling dependency files remain the exact previous public blobs. See SOURCE-BLOBS.tsv and SHA256SUMS. The second edition pinned to Math `b6bdffb0f13657ca668bdb71f3e35d6654f0da00` remains available at public commit `ebf55dabcc3c9766d1f227f15d34d8f1fa500fd3`.
 
@@ -252,3 +252,19 @@ for script in paid_centers.py sorted_link.py retained_five.py thirtyfive.py thir
 done
 ```
 All ten targeted Python checks completed with assertions enabled. The paid-center counts total 29,179. The four new order exclusions cover 80+38+77+289=484 price rows with positive margins, and the smaller numerical tests include 81,454 aligned configurations, 1,386 graph-and-mark samples, 33,867 labelled small graphs, and 114 sampled graphs. See [REPLAY-NINETEENTH.txt](REPLAY-NINETEENTH.txt). The latest cumulative `five.py | diff -u five.txt -` equivalent was independently executed with pinned numeric text and exact source imports; captured five.verify() output matched the whole archive exactly, with no normalization or truncation (13,221 ASCII bytes, 862 certified profiles; exit 0). The eighteenth-edition full replay remains separately documented. The new written column arguments, like other general proofs, are not newly independently verified. No complete Lean or written-proof audit is claimed.
+
+## Twentieth-edition independent check
+
+The 19 changed continuation source blobs are pinned to Math `1fee9b58346bb47f35f4e9ff61bc80d26871fd02`; their exact Git identities and SHA-256 values appear in the manifests. The previous nineteenth edition with cumulative replay remains at `f8a013b5a15a9ec95ccf352aabe9dadf47359cdf`.
+
+From `stahl-next/` run:
+```sh
+for script in triple_mass.py triple_units.py paid_centers.py; do
+  python3 -B "$script"
+done
+for src in rainbow_greedy rainbow_triples; do
+  g++ -O3 -std=c++17 -Wall -Wextra "$src.cpp" -o "/tmp/$src"
+  "/tmp/$src"
+done
+```
+All three Python targeted checks completed with assertions enabled: 12,909 triple-mass comparisons, 48,355 triple-unit comparisons, final 216 prefixes, and 29,179 paid-center comparisons. Both C++ rainbow checks independently reran from exact Git blobs with exit 0 and zero terminal-depth survivors. See [REPLAY-TWENTIETH.txt](REPLAY-TWENTIETH.txt). The full cumulative current `five.py | diff -u five.txt -` comparison is pending. The earlier full replay used different source text; the rainbow written implications and general marked-palette proofs are not independently audited. No complete Lean or written-proof audit is claimed.

@@ -1,0 +1,17 @@
+Twentieth edition, 24 December 2026. Exact Math pin 1fee9b58346bb47f35f4e9ff61bc80d26871fd02.
+Fresh Python checks (assertions enabled; exact pinned sources and dependencies loaded in memory):
+triple mark, mass at least ten [((10, '10'), 10), ((10, '11'), 10231), ((10, '12'), 387), ((10, 'charges'), 957), ((11, '11'), 1177), ((11, '12'), 62), ((11, 'six'), 16), ((12, '11'), 69)]
+triple mark, other marks all units [(7, 442), (8, 18814), (9, 29099)] last row (16, 8, 5, 2, 8, 0, 0, 5) prefixes 216
+weight at least four, paid centers [((8, '10'), 198), ((8, '11'), 5747), ((8, 'HM'), 872), ((8, 'four'), 515), ((9, '10'), 266), ((9, '11'), 13203), ((9, '12'), 36), ((9, 'HM'), 1261), ((9, 'four'), 50), ((10, '11'), 6552), ((10, '12'), 8), ((10, 'HM'), 251), ((10, 'matching'), 1), ((11, '11'), 219)]
+ALL TARGETED PASS
+
+Fresh independent C++ replays, each g++ -O3 -std=c++17 -Wall -Wextra, with assertions enabled and exact Git blob identities:
+rainbow_greedy.cpp d6a676ef86bdfb8e0c82324c918973fc45e26323
+ordinary vertices 0..11: [1,1,10,105,1256,16124,191296,1635499,7601124,14806577,8513887,0]
+exit 0, real 4.928s.
+rainbow_triples.cpp 813303b3de93751e094cf12ff2deeaa557c789e6
+ordinary vertices 0..9: [1,1,10,105,1275,17864,265979,2810197,7306207,0]
+exit 0, real 4.378s.
+
+These rainbow checks concern the separate five-mark least-order bound and restrictions, not the entire unrestricted Stahl first-failure range.
+The exact archived five.txt at this pin records 862 certified profiles, Q3 at 16 and Q4 at orders 17–31. Full cumulative fresh replay is pending at this checkpoint. The nineteenth-edition full replay matched a different archived output. No full independent written proof or Lean certification is claimed.

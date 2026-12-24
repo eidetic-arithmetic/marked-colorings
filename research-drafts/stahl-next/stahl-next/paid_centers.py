@@ -45,12 +45,14 @@ def allowances(rows, m):
     return D, F
 
 
-def profiles(n, W, caps, local):
+def profiles(n, W, caps, local, max_assigned=None):
     """j small, d other large, a with four common points, u Hilton--Milner."""
     b = n-9+W
     total = C(n, 5)+W*C(n-1, 4)
     T = caps(n)
-    for u in range(n-12+LIMIT.get(W, W-4)):
+    if max_assigned is None:
+        max_assigned = LIMIT.get(W, W-4)
+    for u in range(n-12+max_assigned):
         for j in range(b-u+1):
             need = total-j*triangle(n)-u*T[5]
             if (b-u-j)*T[4] < need:
