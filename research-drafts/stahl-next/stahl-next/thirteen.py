@@ -47,10 +47,12 @@ def force_points(g, limit, miss, need, points=12, slopes=((0, 0), (1, 5), (4, 5)
                 total = 5*g-sum(top)-d
                 if (points-1-t)*d < total:
                     continue
-                pairs = [(b, r) for b in low if b <= d
+                n = points-1-t
+                pairs = [(b, r) for b in low if total-(n-1)*d <= b <= d
                          for r in range(max(0, d+b-g), b+1)
                          if two_point_shadow(g, d, b, r, k) <= D]
-                if not pairs:
+                # The remaining codegrees sum to at most 4d. See size-375.md.
+                if not pairs or n*min(r for b, r in pairs) > 4*d:
                     continue
                 room = 4*D-sum(map(lower, top))-lower(d)
                 assert any((points-1-t)*min(lower(b)-x*b-y*r for b, r in pairs)
@@ -71,8 +73,8 @@ def short_data(points, k):
     return sets, forbid, {s: [a for a in masks(points, k) if s & a == a] for s in sets}
 
 
-def small(g, limit, k, miss, points=12):
-    """A k-set lies in all but at most miss exceptions. Greedy search."""
+def small(g, limit, k, miss, points=12, also=None):
+    """A k-set misses at most miss exceptions, or the optional cover works."""
     bound = g+limit
     sets, forbid, inside = short_data(points, k)
     nodes = 0
@@ -84,11 +86,16 @@ def small(g, limit, k, miss, points=12):
             return
         if len(family) == g:
             counts = Counter(a for s in family for a in inside[s])
-            assert max(counts.values()) >= g-miss, (g, limit, family)
+            assert max(counts.values()) >= g-miss or (also and also(family)), (g, limit, family)
             return
         if len(family) >= 3:
             # A core working on all remaining candidates also works on any subset.
-            for a in inside[family[0]]:
+            if also and also(family+pool):
+                return
+            cores = inside[family[0]]
+            if also:
+                cores = {a for s in family[:miss+1] for a in inside[s]}
+            for a in cores:
                 if sum(s & a != a for s in family+pool) <= miss:
                     return
         cells = [sum(1 << i for i, s in enumerate(family) if s >> v & 1)

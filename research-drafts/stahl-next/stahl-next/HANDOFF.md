@@ -273,10 +273,48 @@ classes have marked centers and at least two exceptions. Run
 `leancap-run bash replay-mixed-lists.sh` and
 `leancap-run python3 -B two_surpluses.py`. The function
 `survivors` returns all eight distributions with their possible
-charge and loss totals. Test how two large classes at a unit
-mark can share their exceptions. In the other branch there is
-at most one surplus point and a deletion of three points can
-use at least two small classes.
+charge and loss totals. [Disjoint or identical triples](strict-lists.md#disjoint-or-identical-triples)
+and [counting complementary pairs](strict-lists.md#four-triples-and-complementary-pairs)
+exclude the last two distributions, with a surplus at the double.
+Run `leancap-run bash replay-strict-lists.sh` and
+`leancap-run python3 -B strict_surplus.py`. The
+[size-375 threshold](size-375.md#theorem) forces any such
+restriction to use [the sole unpaid point](unit-surpluses.md#a-single-unpaid-point)
+in both remaining distributions with a double and the one with
+six units. This leaves **exactly five unit marks** if there are
+two surplus points. Run `leancap-run python3 -B size_375.py`
+and `leancap-run python3 -B unit_surpluses.py`.
+In the three remaining distributions the four lists at the
+two surplus points [cannot all use common four-sets](four-cores-fifteen.md#theorem).
+The [five-pair price](paired-thirteen.md#theorem) applies because
+the two cores at one center are equal or disjoint and any core
+with two marks has the same property across centers. Run
+`leancap-run python3 -B paired_thirteen.py`.
+The [size-369 bound](size-369.md#theorem) gives a pair with at
+most one outlier, two four-sets or at most thirteen exceptions.
+Run `leancap-run python3 -B size_369.py`. Try using the other
+surviving lists to constrain which pairs can occur together.
+
+[An unpaid mark](paid-fifteen.md#result) is now necessary also
+with zero or one surplus point. This excludes 284 distributions.
+[Seven pairs on fourteen](paired-fourteen.md#theorem) handle
+the large lists left by the forest schedule. Run
+`leancap-run bash replay-cycle-cover.sh 6` and
+`leancap-run python3 -B paid_fifteen.py`. The larger budgets
+`7` and `12` in that shell script give **23 at fourteen and
+[26 at thirteen](cycle-cover.md#theorem)** for the number of
+arbitrary sites hidden in one cycle. With one unpaid mark,
+try assigning a small class there or deleting several small
+classes at full centers.
+
+[A double now requires exactly one surplus point](filled-double.md#result).
+The [price of the three cheapest classes](filled-double.md#pricing-three-classes-with-full-choices)
+uses the maximum price over possible centers of a triangle.
+To bound a sum of small prices from above, cap the number of
+occurrences of each price by a one-point deletion. Run
+`leancap-run python3 -B filled_double.py`. With a single surplus
+try the same calculation for two medium classes on fourteen,
+allowing for the exceptions of the deleted surplus classes.
 
 The [graph estimate](star-prices.md#independence-with-designated-stars)
 retains the star sizes when deleting an ordinary vertex. The

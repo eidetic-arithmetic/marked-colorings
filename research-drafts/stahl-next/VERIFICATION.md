@@ -1,4 +1,4 @@
-# Verification record — 23–24 December 2026, sixteenth edition
+# Verification record — 23–24 December 2026, seventeenth edition
 
 The third edition contained 23 continuation source files from Math `5f55c4b58c4c184373ffebab660592a9c71a0adb`. The fourth edition updates the guide and adds nine exact proof/checker files pinned to Math `111f0fc7c6839a2a9378f3f46237720e068086a6`; all other source bytes are unchanged. The sibling dependency files remain the exact previous public blobs. See SOURCE-BLOBS.tsv and SHA256SUMS. The second edition pinned to Math `b6bdffb0f13657ca668bdb71f3e35d6654f0da00` remains available at public commit `ebf55dabcc3c9766d1f227f15d34d8f1fa500fd3`.
 
@@ -206,3 +206,16 @@ for script in losses_eleven.py low_fifteen.py doubles_fifteen.py four_small.py t
 done
 ```
 All five checks freshly completed with assertions enabled (exit 0, Python 3.12). The eight remaining distributions come from 468 unit-weight and 232 one-double rows with two surplus points, not the whole problem. The checker retains 744 and 26 comparisons respectively. See [REPLAY-SIXTEENTH.txt](REPLAY-SIXTEENTH.txt). The new C++ searches (`cycle_cover.cpp`, `mixed_lists.cpp`, `triple_lists.cpp`, updated `six_centers.cpp`), `pair_paths.py` and the five mixed-two clause refutations were not freshly replayed. Exact compressed fixtures are included. No full mathematical proof audit or Lean verification is asserted; earlier verification records remain unchanged.
+
+## Seventeenth-edition independent check
+
+The 39 changed continuation source blobs are pinned to Math `cc14ab5bdbdfd958c8e161bde687431d49e091d8`; all are exact source blobs and their SHA-256 values appear in the manifests. The sixteenth edition remains available at public commit `19e17ef721919ce8c6d24ddaabefdd7b071aba0e`.
+
+From `stahl-next/` run:
+```sh
+bash replay-last-triples.sh
+for script in filled_double.py paid_fifteen.py strict_surplus.py unit_surpluses.py size_375.py size_369.py mixed_thirteen.py; do
+  python3 -B "$script"
+done
+```
+The last-triples C++ checker completed the 53,748 and 661,508 comparisons, with one refinement at three four-sets, none at four. All eight Python checks completed exit 0 with assertions enabled. The paired-thirteen RUP refutation is included as its exact source fixture; it was not freshly replayed. The other new C++ computations (strict-lists, cycle-cover seven-pair variant, mixed-lists) remain source-reported. See [REPLAY-SEVENTEENTH.txt](REPLAY-SEVENTEENTH.txt). The previously published replay records are unchanged. No full independent mathematical proof audit or new Lean verification is claimed.

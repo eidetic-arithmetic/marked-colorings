@@ -1,25 +1,33 @@
-// Completion of a matching on thirteen points. See cycle-cover.md.
+// Cycle completions. See cycle-cover.md and paired-fourteen.md.
 #include <algorithm>
 #include <array>
 #include <cassert>
 #include <cstdint>
 #include <iostream>
+#include <string>
 #include <utility>
 using namespace std;
 #ifdef NDEBUG
 #error Assertions required
 #endif
 
-constexpr int words = 360;  // 23040 cycles after identifying reversals
-constexpr int sites = 832;
-constexpr int budget = 11;
+// At order 13, point 12 is free. At order 14, 12 and 13 are paired.
+#ifdef SEVEN_PAIRS
+constexpr bool seven = true;
+#else
+constexpr bool seven = false;
+#endif
+constexpr int pairs = seven ? 7 : 6;
+constexpr int words = seven ? 720 : 360;
+constexpr int sites = seven ? 1232 : 832;
+constexpr int maximum = 12;
 using Cycles = array<uint64_t, words>;
-using History = array<int, 12>;
+using History = array<int, 2*pairs>;
 using Candidates = array<int, sites>;
 
 alignas(64) Cycles stable[sites];
 int points[sites], cost[sites];
-uint64_t nodes[budget+1];
+uint64_t nodes[maximum+1];
 
 int size_of(int s) { return __builtin_popcount(s); }
 int gain(const Cycles &remaining, int i) {
@@ -31,17 +39,17 @@ int gain(const Cycles &remaining, int i) {
 
 void setup() {
     int n = 0;
-    for (int k : {4,5}) for (int s = 0; s < 8192; ++s) {
-        if (size_of(s) != k || (s & (s >> 1) & 0x555)) continue;
+    for (int k : {4,5}) for (int s = 0; s < (seven ? 16384 : 8192); ++s) {
+        if (size_of(s) != k || (s & (s >> 1) & (seven ? 0x1555 : 0x555))) continue;
         assert(n < sites);
         points[n] = s;
-        cost[n++] = 7-k-(s >> 12);
+        cost[n++] = seven ? 6-k : 7-k-(s >> 12);
     }
     assert(n == sites);
     int m = 0;
     array<int,6> p{0,1,2,3,4,5};
     do {
-        if (p[0] > p[5]) continue;
+        if (!seven && p[0] > p[5]) continue;
         for (int b = 0; b < 64; ++b) {
             assert(m < 64*words);
             int edge[7], last = 1<<12;
@@ -50,7 +58,7 @@ void setup() {
                 edge[i] = last | (1 << (x+side));
                 last = 1 << (x+1-side);
             }
-            edge[6] = last | (1<<12);
+            edge[6] = last | (1 << (seven ? 13 : 12));
             for (int j = 0; j < sites; ++j) {
                 bool ok = true;
                 for (int a : edge) if ((points[j] & a) == a) {
@@ -63,15 +71,18 @@ void setup() {
         }
     } while (next_permutation(p.begin(),p.end()));
     assert(m == 64*words);
-    for (int i = 0; i < sites; ++i)
-        assert(gain(stable[i],i) == cost[i]*(size_of(points[i]) == 4 ? 4032 : 3360));
+    for (int i = 0; i < sites; ++i) {
+        bool quad = size_of(points[i]) == 4;
+        int count = seven ? (quad ? 24192 : 13440) : cost[i]*(quad ? 4032 : 3360);
+        assert(gain(stable[i],i) == count);
+    }
 }
 
 // Each endpoint has a bit string of memberships in earlier choices.
 // Orient each pair by those strings. Sort choices inside equal pair types.
 bool representative(const History &history, int s) {
-    int marks[6];
-    for (int i = 0; i < 6; ++i) {
+    int marks[pairs];
+    for (int i = 0; i < pairs; ++i) {
         int a = history[2*i], b = history[2*i+1], v = (s >> (2*i)) & 3;
         if (a == b && v == 2) return false;
         if (a > b) {
@@ -106,7 +117,7 @@ void search(const Cycles &remaining, int size, int room, int depth,
         value[i] = g;
     }
     // An upper bound even when future sites are allowed to overlap.
-    int limit[budget+1]{};
+    int limit[maximum+1]{};
     for (int j = 1; j <= room; ++j)
         for (int c = 1; c <= min(j,3); ++c)
             limit[j] = max(limit[j], best[c]+limit[j-c]);
@@ -125,13 +136,15 @@ void search(const Cycles &remaining, int size, int room, int depth,
         Cycles next;
         for (int k = 0; k < words; ++k) next[k] = remaining[k] & ~stable[i][k];
         History h;
-        for (int k = 0; k < 12; ++k)
+        for (int k = 0; k < 2*pairs; ++k)
             h[k] = 2*history[k]+((points[i] >> k) & 1);
         search(next,size-g,room-c,depth+1,h,tail,t);
     }
 }
 
-int main() {
+int main(int argc, char **argv) {
+    assert(argc == 1 || (argc == 2 && string(argv[1]) == (seven ? "7" : "12")));
+    const int budget = (seven ? 6 : 11)+(argc-1);
     setup();
     Cycles all;
     all.fill(~uint64_t{0});
@@ -139,6 +152,6 @@ int main() {
     for (int i = 0; i < sites; ++i) pool[i] = i;
     search(all,64*words,budget,0,{},pool,sites);
     cout << "Cycle cover, budget " << budget << ", prefixes";
-    for (auto n : nodes) cout << " " << n;
+    for (int i = 0; i <= budget; ++i) cout << " " << nodes[i];
     cout << endl;
 }

@@ -1,0 +1,48 @@
+Seventeenth edition, 24 December 2026. Exact Math pin cc14ab5bdbdfd958c8e161bde687431d49e091d8.
+Fresh independent replay, assertions enabled; Python 3.12 in-memory exact source import; all Python checks below completed exit 0. Last-triples C++ compiled independently with g++ -std=c++17 -O3 -march=native -Wall -Wextra and executed exit 0. Source identities recorded in SOURCE-BLOBS.tsv. The paired-thirteen RUP refutation, other C++ searches (strict-lists, cycle-cover 7, mixed-lists) and the complete written proofs are not freshly certified.
+
+filled_double.verify:
+fifteen, no surplus with one double [((7, 'cycles'), 1604), ((7, 'direct'), 737), ((7, 'few triangles'), 690), ((7, 'refine'), 33), ((7, 'rows'), 14), ((8, 'cycles'), 180), ((8, 'direct'), 122), ((8, 'rows'), 10), ((9, 'cycles'), 3), ((9, 'direct'), 1), ((9, 'rows'), 1)]
+paid_fifteen.verify:
+fifteen, no shortfall (1, 0, 'forest') 5203
+fifteen, no shortfall (1, 0, 'pairs') 1
+fifteen, no shortfall (1, 0, 'rows') 30
+fifteen, no shortfall (1, 1, 'forest') 60065
+fifteen, no shortfall (1, 1, 'matching') 1176
+fifteen, no shortfall (1, 1, 'rows') 165
+fifteen, no shortfall (2, 0, 'forest') 4113
+fifteen, no shortfall (2, 0, 'rows') 12
+fifteen, no shortfall (2, 1, 'forest') 121027
+fifteen, no shortfall (2, 1, 'matching') 1763
+fifteen, no shortfall (2, 1, 'rows') 77
+last_triples.verify:
+Two surpluses before four-leaf exclusion [(5, 558), (6, 174), (7, 10)]
+Small count, four large classes at surplus, remaining charge [(6, (1000, 590, 315, 6, 3), 138), (6, (1020, 604, 324, 4, 4), 118), (7, (1020, 604, 324, 4, 4), 58)]
+last_triples.cpp:
+3 four-sets, lists 30, cases 53748, refinements 1
+4 four-sets, lists 317, cases 661508, refinements 0
+strict_surplus.verify:
+Double surplus, small count, (sites, quadruples) [((5, (3, 5)), 12), ((5, (4, 5)), 4), ((5, (10, 3)), 5), ((6, (3, 5)), 1)]
+unit_surpluses.verify:
+Slack, capacity with at most two unrestricted, need [((113, 748, 806), 1), ((117, 778, 797), 1), ((117, 778, 802), 1), ((117, 778, 804), 1), ((127, 778, 829), 1), ((145, 697, 829), 1)]
+Two surpluses, five units, small count [(5, 558), (6, 174), (7, 10)]
+Size 375, diversity 14 through 22, prefixes [24732, 39012, 38485, 52910, 54349, 55557, 72340, 100133, 100251]
+Size 369, largest two degrees, comparisons by outliers [(0, 74), (1, 21)]
+Size 369, diversity 14 through 22, prefixes [94055, 156852, 161325, 346166, 261979, 357363, 352822, 508576, 553770]
+13 exception prefixes 1204
+ten exceptions, charge 97, prefixes 308
+14 through 19 exceptions, prefixes [4910, 4812, 7165, 8028, 13144, 13640]
+marks 1111 small 5 large 3 selected through 110
+marks 1111 small 6 large 2 selected through 105
+marks 1111 small 7 large 1 selected through 101
+marks 1111 small 8 large 0 selected through 96
+marks 1112 small 5 large 4 selected through 101
+marks 1112 small 6 large 3 selected through 97
+marks 1112 small 7 large 2 selected through 92
+marks 1122 small 5 large 5 selected through 93
+marks 11111 small 5 large 4 selected through 111
+marks 11111 small 6 large 3 selected through 101
+marks 11111 small 7 large 2 selected through 92
+marks 11112 small 5 large 5 selected through 97
+ALL PASS
+

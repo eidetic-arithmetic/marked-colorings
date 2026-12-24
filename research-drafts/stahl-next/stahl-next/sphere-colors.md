@@ -92,7 +92,8 @@ many colors. For a fixed column $I$, putting the names in any
 order and taking the first name of $M_I(D)$ gives **at most
 three colors opposite any pair**, since these entries all lie
 in the complement in $N$ of the site on that pair with the
-other three marks. Its size is $d_I+2$. The two observations
+other three marks. Its size is $d_I+2$, so the least element
+of any $d_I$-subset is one of its first three. The two observations
 by themselves do not give a single coloring as in the theorem.
 
 ### Proof of (1)

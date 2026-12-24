@@ -6,14 +6,15 @@ Given $a$ five-sets and $q$ four-sets on thirteen points, there
 is a cyclic order in which every prescribed set contains two
 consecutive points if
 $$
-                  a+3q\le24 .
+                  a+3q\le26 .
 $$
-With at least one four-set, **25** in place of 24 also works.
+With at least one four-set, **27** in place of 26 also works.
+A shorter replay gives 24 and 25 respectively.
 
 Thus four intersecting families on thirteen points **miss at
-least 25 five-sets**. If the missing sites can be covered by $a$
+least 27 five-sets**. If the missing sites can be covered by $a$
 individual sites and the extensions of $q>0$ four-sets, then
-$a+3q\ge26$. Indeed Schrijver's theorem requires five colors
+$a+3q\ge28$. Indeed Schrijver's theorem requires five colors
 on the stable sites for any cyclic order.
 
 ## Pairing first
@@ -29,14 +30,14 @@ cost, depending on whether it contains $v$.
 | 4 | 3 | 2 |
 
 A cycle completing the six pairs can meet every remaining
-prescription of **total cost at most eleven**. We prove this
-finite assertion below.
+prescription of **total cost at most twelve**, or eleven for
+the shorter replay. We prove this finite assertion below.
 
 For a uniform pairing, the probability of retaining a $k$-set
 of paired points is $2^k\binom6k/\binom{12}k$. Thus the expected
 cost of a five-set is $16/33$, that of a four-set $48/33$,
-in both columns. If $a+3q\le24$ the expected cost is less than
-twelve.
+in both columns. If $a+3q\le26$ the expected cost is less than
+thirteen. At $a+3q\le24$ it is less than twelve.
 
 For $q\ge1$ choose $v$ outside one prescribed four-set and use
 a uniform pairing hitting that four-set. Among the 10395
@@ -60,12 +61,22 @@ Divide by $5355/10395$.
 For $k=3,4,5$ and all $0\le r\le\min(k,4)$ these probabilities
 give expected costs at most $64/119$ for a five-set and at most
 $186/119$ for a four-set. The latter is less than $3\cdot64/119$.
-The first four-set costs zero. If $a+3q\le25$ this leaves at
-most $22\cdot64/119<12$ in expectation.
+The first four-set costs zero. If $a+3q\le27$ this leaves at
+most $24\cdot64/119<13$ in expectation. For $a+3q\le25$ the
+corresponding bound is $22\cdot64/119<12$.
+
+With an additional pair or triple take the free point off it
+and prescribe one internal edge uniformly. The [conditional
+costs](two-surpluses.md#when-centers-coincide) are at most
+$16/21,2$ for a site and four-set respectively beside a pair,
+and $16/27,12/7$ beside a triple. Thus the longer check works
+if $16a+42q<273$ beside a pair, or $112a+324q<2457$ beside
+a triple.
 
 ## Covering all completions
 
-Run `leancap-run bash replay-cycle-cover.sh`. The proof in
+Run `leancap-run bash replay-cycle-cover.sh 12`, omitting the
+argument for the shorter calculation. The proof in
 [cycle_cover.cpp](cycle_cover.cpp) gives the six pairs labels
 $\{2i,2i+1\}$, $0\le i<6$, and $v=12$. Enumerate every ordering
 of the six pairs after $v$, up to reversing the order, and every
@@ -75,8 +86,8 @@ prescriptions store the cycles on which it is stable as a bit
 set. Only seven edges need checking since no prescription
 contains a pairing edge.
 
-A counterexample is a cover of all cycles by these bit sets at
-cost at most eleven. Repetitions cannot help. For each candidate
+A counterexample is a cover of all cycles by these bit sets
+within budget. Repetitions cannot help. For each candidate
 $i$ with cost $c_i$, let $g_i$ count how many of the $N$ cycles
 still uncovered it covers. With budget $b$ remaining compute
 $$
@@ -107,9 +118,12 @@ the previous prescriptions individually, hence also every
 earlier ratio cut and the set of remaining cycles. Thus the
 test `representative` cannot remove all solutions.
 
-The prefix counts including the root, through the last nonempty
-level, are
+The prefix counts include the root through the last nonempty level.
 
-`1, 4, 97, 4163, 96113, 1035796, 2622753, 57132, 155`.
+| Budget | Prefixes |
+|---|---|
+| 11 | 1, 4, 97, 4163, 96113, 1035796, 2622753, 57132, 155 |
+| 12 | 1, 4, 106, 5786, 252144, 4867941, 41252292, 95781861, 2406450, 2592 |
 
-No prefix covers all completions within budget.
+No prefix covers all completions within budget. The same
+checker treats [seven pairs on fourteen points](paired-fourteen.md#theorem).
