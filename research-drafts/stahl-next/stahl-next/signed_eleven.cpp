@@ -1,41 +1,6 @@
 // The residual search and the one-exception prices in signed-eleven.md.
 #include "eleven_demand.hpp"
 
-// Place one family, in cell order. The two quotas are on two
-// supports, which need not exhaust the vertex set.
-template<class Accept>
-struct Place {
-    const vector<vector<int>> &cells;
-    const Type &type;
-    const Family &small, &full;
-    Accept accept;
-    int image[N]{}, used[N]{};
-
-    void run(int i, int from, int a, int b, Family f) {
-        if (a < 0 || b < 0) return;
-        if (i == N) {
-            accept(f);
-            return;
-        }
-        for (int j = type.same[i] ? from : 0; j < int(cells.size()); ++j) {
-            if (used[j] == int(cells[j].size())) continue;
-            int bit = image[i] = 1 << cells[j][used[j]];
-            int l = a, r = b;
-            Family add;
-            for (auto [x, y, z] : type.completed[i]) {
-                int v = index_of[bit | image[x] | image[y] | image[z]];
-                if (!small[v] && --l < 0) break;
-                if (!full[v] && --r < 0) break;
-                add.set(v);
-            }
-            if (l < 0 || r < 0) continue;
-            ++used[j];
-            run(i + 1, j, l, r, f | add);
-            --used[j];
-        }
-    }
-};
-
 struct Catalog {
     const vector<Type> types;
     // All labelings for short, repeated scans near the end.

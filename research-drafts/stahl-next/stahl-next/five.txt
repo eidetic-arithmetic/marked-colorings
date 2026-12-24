@@ -1,5 +1,9 @@
 rank 5 vertices 462 search nodes 392
 rank 5 vertices 252 search nodes 307
+13 exception prefixes 1204
+13 charge 99 greedy prefixes 5927
+13 charge 106 greedy prefixes 20814
+13 charge 111 greedy prefixes 26034
 41 2 net crossing margin 6779042
 41 3 net crossing margin 76639512
 41 4 net crossing margin 108125406
@@ -14,6 +18,18 @@ rank 5 vertices 252 search nodes 307
 39 1 unit margin 850
 39 2 unit margin 2223
 39 3 unit margin 5562
-744 certified profiles
+pair purchase bounds at 38 (7450, 7113, 5960, 7268, 7093, 7447)
+38 1 unit margin 909
+38 2 unit margin 1400
+38 3 unit margin 2304
+38 4 unit margin 1092
+38 5 unit margin 199
+pair purchase bounds at 37 (6500, 6159, 5080, 6291, 6223, 6506)
+37 1 unit margin 1631
+37 2 unit margin 1786
+37 3 unit margin 1563
+37 4 unit margin 178
+37 5 unit margin 285
+782 certified profiles
 residue 3 sufficient Q by order {}
-residue 4 sufficient Q by order {13: 12, 14: 16, 15: 17, 16: 17, 17: 16, 18: 16, 19: 16, 20: 15, 21: 14, 22: 14, 23: 13, 24: 12, 25: 12, 26: 11, 27: 10, 28: 10, 29: 9, 30: 9, 31: 8, 32: 7, 33: 7, 34: 6, 35: 6, 36: 5, 37: 4, 38: 4}
+residue 4 sufficient Q by order {14: 15, 15: 17, 16: 17, 17: 16, 18: 16, 19: 16, 20: 15, 21: 14, 22: 14, 23: 13, 24: 12, 25: 12, 26: 11, 27: 10, 28: 10, 29: 9, 30: 9, 31: 8, 32: 7, 33: 7, 34: 6, 35: 6, 36: 5}

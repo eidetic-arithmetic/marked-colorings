@@ -5,6 +5,10 @@ from math import comb as C
 from functools import cache
 from forty import verify as verify_forty
 from thirtynine import verify as verify_thirtynine
+from thirtyeight import verify as verify_thirtyeight
+from thirtyseven import verify as verify_thirtyseven
+from large_thirteen import verify as verify_large_thirteen
+from thirteen import verify as verify_thirteen
 
 def caps(n):
     A = C(n - 1, 4)
@@ -184,9 +188,9 @@ def crossing_test(n,holes=0):
     return True
 
 
-def multi_crossing(n,z,y,p,u,extra=0,leaves=3,approx=None):
-    """Unit marks, allowing one of them to have weight two."""
-    assert extra in (0, 1) and leaves in (3, 4)
+def multi_crossing(n,z,y,p,u,extra=0,leaves=3,approx=None,cross_link=None):
+    """Unit marks with up to two extra units, accounting for every distribution."""
+    assert extra in (0, 1, 2) and leaves in (1, 2, 3, 4)
     scale = 10000
     m, b = n-z, n+z+extra-9
     def L(v,t):
@@ -207,13 +211,27 @@ def multi_crossing(n,z,y,p,u,extra=0,leaves=3,approx=None):
         for j in range(min(z, 5)+1):
             add(L(n,5)+tail, L(n,5), L(m,5-j), 5-j, j, 0)
         T[:2] = [zero, L(n,1)+one]
+    if cross_link:
+        # A unique crossing transversal pair. See thirtyseven.md.
+        one, tail = cross_link
+        add(L(n,1)+one, L(n,1), 0, 0, 1, 0)
+        for j in range(1,min(z,5)+1):
+            add(L(n,5)+tail, L(n,5), L(m,5-j), 5-j, j, 0)
     for t,c in enumerate(T):
         for j in range(min(t,z)+1):
             a = t-j
-            add(c,L(n,t),L(m,a),a,j,0)
-            if j<z and t<=leaves:
+            if not (cross_link and t == j == 1):
+                add(c,L(n,t),L(m,a),a,j,0)
+            if j<z and t<=leaves and not (cross_link and t == 1 and j == 0):
                 # A transversal pair of marks puts the whole class on the marked side.
-                add(c,c if j else L(n,t),0,0,a,a*C(m-1,3)-C(m,4)+C(m-a,4))
+                marked = c if j else L(n,t)
+                if t >= 2:
+                    # If there are only unmarked leaves, bound the exceptions
+                    # missing the center separately from the through-center link.
+                    h = n-1-t
+                    outside = C(h,5-t) - (C(h-4,3) if t == 2 else 0)
+                    marked = max(marked, c-outside)
+                add(c,marked,0,0,a,a*C(m-1,3)-C(m,4)+C(m-a,4))
     tri = 3*C(n-3,3)+C(n-3,2)
     for j in range(min(z,3)+1):
         a = C(3-j,2)
@@ -224,7 +242,14 @@ def multi_crossing(n,z,y,p,u,extra=0,leaves=3,approx=None):
     double = max(u*r-y*C(r,4) for r in range(m+1)) if extra else 0
     floor = min(scale*i+p*k for k,i in profile(m))
     demand = C(n,5)+(z+extra)*C(n-1,4)-C(m,5)
-    return floor+y*demand-b*max(bills)-(z-extra)*rebate-double
+    cost = z*rebate
+    if extra == 1:
+        cost = (z-1)*rebate+double
+    if extra == 2:
+        cost = (z-1)*rebate+u*m
+        if z >= 2:
+            cost = max(cost, (z-2)*rebate+2*double)
+    return floor+y*demand-b*max(bills)-cost
 
 
 def unit_cases():
@@ -253,8 +278,12 @@ def verify():
         raise RuntimeError('Assertions required')
     local_check(5,False)
     local_check(5,True)
+    verify_large_thirteen(forest)
+    verify_thirteen()
     prices = unit_cases() | verify_forty(caps, profile, multi_crossing)
     prices |= verify_thirtynine(caps, profile, multi_crossing)
+    prices |= verify_thirtyeight(caps, profile, multi_crossing)
+    prices |= verify_thirtyseven(caps, profile, multi_crossing)
     for line in Path(__file__).with_name('prices.txt').read_text().splitlines():
         n,w,z,x,y,p = map(int,line.split())
         assert margin(n,w,z,x,y,p) > 0, line
@@ -289,9 +318,9 @@ def verify():
                             largest = w
                     elif (n,w,0) not in prices:
                         for z in range(1,min(n,w)+1):
-                            if n == 12:  # All marks by twelve.md
+                            if n in (12, 13):  # twelve.md and thirteen.md
                                 continue
-                            if n == 13 and z <= 3:  # three-thirteen.md
+                            if n == 14 and z == 1:  # one-fourteen.md
                                 continue
                             if (n,w,z) not in prices:
                                 largest = max(largest,w-z+1)
@@ -302,7 +331,7 @@ def verify():
         if d == 2:
             assert not tests
         else:
-            assert max(tests) == 38
+            assert (min(tests), max(tests)) == (14, 36)
             assert all(crossing_test(n) for n in (41,42))
 
 

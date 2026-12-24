@@ -1,7 +1,8 @@
-// One mark on eleven points. Also tests demand after relaxing a
-// partly placed family to a single star. See one-eleven.md.
+// Residual search for one and two marks. See one-eleven.md and
+// two-eleven.md. The two cancellations are handled by restore_eleven.cpp.
 #include "eleven_demand.hpp"
 #include "two_colors.hpp"
+#include <string>
 
 struct Degrees {
     int single[N]{}, pair[N][N]{};
@@ -30,11 +31,13 @@ struct Shape : Degrees {
 };
 
 vector<Shape> shapes;
-uint64_t nodes[5]{}, tail_tests, two_tests, nine_tests;
-Family choice[5], prior[5];
-int gain[5], ordinary[5];
+uint64_t nodes[6]{}, tail_tests, two_tests, nine_tests;
+Family choice[6], prior[6], unmarked;
+int gain[6], ordinary[6];
+int colors, loss, top, minimum_sum, marked_points;
 
 void check_two(const Row &d) {
+    assert(loss == 26 && top == 101);
     ++two_tests;
     TwoColors<192> solver;
     bitset<192> all;
@@ -79,9 +82,9 @@ struct Bound {
     bool possible(const Row &d, int exceptions, const Family &stars) {
         if (exceptions < low) return false;
         if (exceptions >= high) return true;
-        Family r = (d[0] & ~stars) | d[1];
-        int budget = 26 + exceptions - int((d[1] & ~stars).count());
-        if (one_color(r, budget)) {
+        Row r = pay(d, stars);
+        int budget = loss + exceptions - int(r[1].count()) - int(r[2].count());
+        if (one_color(r[0], budget)) {
             high = exceptions;
             return true;
         }
@@ -97,15 +100,15 @@ struct Search {
     Bound single[N];
     int image[N]{}, label[N]{}, used[N]{}, length[N]{}, cell[N][N]{}, groups = 0;
 
-    Search(int level, const Row &d) : depth(level), k(5-level),
-        need((mass(d)-26+k-1)/k), demand(d) {}
+    Search(int level, const Row &d) : depth(level), k(colors-level),
+        need((mass(d)-loss+k-1)/k), demand(d) {}
 
     void make_cells() {
-        // Point zero is marked. Test transpositions against the full
-        // prefix to preserve earlier gains as well as residual demand.
+        // Test transpositions against the marks and the full prefix
+        // to preserve earlier gains as well as residual demand.
         for (int a = 0; a < N; ++a) {
             auto fits = [&](int b) {
-                if (!b) return false;
+                if (b < marked_points) return false;
                 for (int t = 0; t < depth; ++t) {
                     const auto &f = choice[t];
                     for (auto i = f._Find_first(); i < V; i = f._Find_next(i))
@@ -123,7 +126,7 @@ struct Search {
     bool allowed(const Shape &t, int i, int x, int waste) {
         int a = t.single[i]-available.single[x];
         if (a > waste) return false;
-        if (k == 2 && i == 0) {
+        if (k == 2 && i == 0 && colors == 5) {
             int outside = t.type.size - t.single[i];
             if (outside < 25 && !single[x].possible(demand, outside, star[x])) return false;
         }
@@ -143,20 +146,25 @@ struct Search {
             int prior_score = (f & prior[j]).count();
             if (prior_score > gain[j]) return;
             if (prior_score == gain[j] &&
-                int((f & prior[j] & ~star[0]).count()) > ordinary[j]) return;
+                int((f & prior[j] & unmarked).count()) > ordinary[j]) return;
         }
         choice[depth] = f;
         gain[depth] = score;
-        ordinary[depth] = (f & demand[0] & ~star[0]).count();
-        if (replaceable(depth)) return;
+        ordinary[depth] = (f & demand[0] & unmarked).count();
+        if (top == 101 && replaceable(depth)) return;
+        if (minimum_sum) {
+            int size = (k-1)*gain[0];
+            for (int j = 0; j <= depth; ++j) size += choice[j].count();
+            if (size < minimum_sum) return;
+        }
         Row d = pay(demand, f);
         if (k == 2) {
             ++tail_tests;
-            assert(!one_color(d[0], 26 - int(d[1].count())));
+            assert(!one_color(d[0], loss - int(d[1].count()) - int(d[2].count())));
             return;
         }
         if (k == 3) {
-            for (const Family &u : nine) if ((d[0] & u).count() >= 123) {
+            for (const Family &u : nine) if (int((d[0] & u).count()) > 96 + loss) {
                 ++nine_tests;
                 return;
             }
@@ -206,7 +214,7 @@ struct Search {
         prior[depth] = demand[0];
         make_cells();
         available.measure(demand[0]);
-        int cap = depth == 0 ? 101 : gain[0];
+        int cap = depth == 0 ? top : gain[0];
         for (const auto &t : shapes) {
             if (t.type.size < need) break;
             if (t.type.size > cap) continue;
@@ -214,23 +222,45 @@ struct Search {
             place(t,0,0,waste,waste,{});
             if (depth == 0) {
                 cout << "First size " << t.type.size << ", prefixes";
-                for (int i=1;i<=3;++i) cout << " " << nodes[i];
+                for (int i=1;i<=colors-2;++i) cout << " " << nodes[i];
                 cout << ", two-color " << two_tests << ", one-color " << tail_tests << endl;
             }
         }
     }
 };
 
+void search(const Row &d, int marked, int number, int budget, int maximum, int total) {
+    fill(nodes, nodes+6, 0);
+    tail_tests = two_tests = nine_tests = 0;
+    marked_points = marked;
+    unmarked = ~d[1];
+    colors = number;
+    loss = budget;
+    top = maximum;
+    minimum_sum = total;
+    cout << number << " colors, marked points " << marked << ", budget " << loss << endl;
+    Search root(0, d);
+    root.run();
+    cout << nine_tests << " discarded on nine, no solution\n";
+}
+
 int main(int argc, char **argv) {
-    assert(argc == 2);
+    assert(argc == 2 || (argc == 3 && string(argv[2]) == "two"));
     prepare();
     const auto types = read_types(argv[1]);
     for (const auto &t : types) if (t.size >= 74) shapes.emplace_back(t);
     Family all;
     all.set();
-    Search root(0,{all,star[0],{}});
-    root.run();
-    assert(nodes[1] == 21 && nodes[2] == 14200 && nodes[3] == 2888856);
-    assert(nine_tests == 109098 && two_tests == 10808 && tail_tests == 4173);
-    cout << nine_tests << " discarded on nine, no solution with one mark\n";
+    if (argc == 2) {
+        search({all,star[0],{}}, 1, 5, 26, 101, 0);
+        assert(nodes[1] == 21 && nodes[2] == 14200 && nodes[3] == 2888856);
+        assert(nine_tests == 109098 && two_tests == 10808 && tail_tests == 4173);
+    } else {
+        search({all,star[0],star[0]}, 1, 6, 26, 92, 544);
+        assert(nodes[4] == 1688550 && !tail_tests);
+        search({all,star[0] | star[1],star[0] & star[1]}, 2, 6, 26, 92, 544);
+        assert(nodes[4] == 9847068 && !tail_tests);
+        search({all,star[0],{}}, 1, 5, 27, 92, 443);
+        assert(nodes[3] == 1581147 && tail_tests == 2171);
+    }
 }

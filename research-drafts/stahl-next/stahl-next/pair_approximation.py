@@ -18,9 +18,9 @@ def covers(m, k, p, delta):
 
 
 @cache
-def hit(m, k, p, rank=4):
+def hit(m, k, p, rank=4, first=None):
     """k-covers of a nontrivial family of rank at most rank with at most p pair covers."""
-    sizes = [m-2-i-j for i in range(rank) for j in range(rank)]
+    sizes = [m-2-i-j for i in range(first or rank) for j in range(rank)]
     bonuses = sorted((C(s-rank, k-2) for s in sizes), reverse=True)
     return sum(C(s, k-2) for s in sizes) - sum(bonuses[p:])
 
@@ -42,7 +42,7 @@ def four_cover(n):
     return 4*hit(m, 4, 0) + 3*paired + 4*m + 1
 
 
-def three_cover(n, triples):
+def three_cover(n, triples, pair_cost=None):
     """Three nontrivial patterns. Enumerate supports of two-point traces."""
     ground = frozenset(''.join(triples))
     m = len(ground)
@@ -76,20 +76,31 @@ def three_cover(n, triples):
                     bound = min(bound, M+1+price(tuple(x for x in tail if x != q)))
             return bound
 
-        def cost(a):
-            if any(a.isdisjoint(t) for t in triples):
-                return 0
-            return R if opposite(a) else T
+        def bill(chosen):
+            def bought(a):
+                return any(p <= a for p in chosen)
 
-        total = price(support) + C(m, 4)*h + C(m, 5)
-        for triple in combinations(sorted(ground), 3):
-            a = frozenset(triple)
-            if m == 6:
-                if '1' in a:
-                    total += min(T, cost(a)+cost(ground-a))
-            else:
-                total += cost(a)
-        best = max(best, total)
+            def cost(a):
+                if bought(a) or any(a.isdisjoint(t) for t in triples):
+                    return 0
+                return R if opposite(a) else T
+
+            total = len(chosen)*(pair_cost or 0) + price(tuple(p for p in support if p not in chosen))
+            for k in range(3, 6):
+                for subset in combinations(sorted(ground), k):
+                    a = frozenset(subset)
+                    if k > 3:
+                        if not bought(a):
+                            total += C(h, 5-k)
+                    elif m == 6:
+                        if '1' in a:
+                            total += min(T, cost(a)+cost(ground-a))
+                    else:
+                        total += cost(a)
+            return total
+
+        best = max(best, min(bill(q) for count in range(1 if pair_cost is None else 3)
+                            for q in combinations(support, count)))
     return best
 
 

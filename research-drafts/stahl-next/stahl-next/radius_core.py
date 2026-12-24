@@ -4,9 +4,9 @@ from math import comb
 from four import costs, leaves
 
 
-def separated(n, weight, support):
+def separated(n, weight, support, saving=1, loss=26):
     m = n-support
-    b = n-7+weight
+    b = n-6-saving+weight
     demand = comb(n,4)+weight*comb(n-1,3)-comb(m,4)
     rows = []
     for j in range(1,m+1):
@@ -23,7 +23,7 @@ def separated(n, weight, support):
         for k,i in rows:
             for t,v in enumerate(bills):
                 # Need p*(k-b*t) > rhs for all rows and types.
-                rhs = 2600+b*v-100*i-x*demand
+                rhs = 100*loss+b*v-100*i-x*demand
                 if k > b*t:
                     low = max(low,Fraction(rhs,k-b*t))
                 elif k < b*t:

@@ -107,17 +107,30 @@ def zero_bound(t, s):
     return v, (0, -v*C(k+1, 2), 3*v*k, -4*v-2*u*(k-1), 10*u)
 
 
+def zero_test(t, test, price, z):
+    """Give each repeated edge a budget of price/z at this mark."""
+    tests = test if isinstance(test, tuple) else (test,)
+    eta = min(Fraction(1), Fraction(price, z*C(t-2, 2)))
+    row = [Fraction(0) for _ in range(5)]
+    row[3] = 2*(1-eta)
+    for s in tests:
+        v, w = (1, (0, 0, 0, 2, 0)) if s == 99 else zero_bound(t, s)
+        for i, x in enumerate(w):
+            row[i] += eta*Fraction(x, len(tests)*v)
+    from math import lcm
+    d = lcm(*(x.denominator for x in row))
+    return d, tuple(int(x*d) for x in row)
+
+
 def unit_bound(z, profile, n=40, price=PRICE, cap=CAP, slopes=SLOPES, tests=TESTS):
     m = n-z
-    # Repeated unmarked edges can discharge at most this many extra units.
-    assert price >= z*C(m-2, 2)
     lines = affine_bounds(z, m, price, slopes)
     first = m+1-len(tests[z])
     bill = (n-9+z)*cap
     # Smaller t have at least m-first+1 crossing occurrences for this mark.
     margin = min(i+price*e for e, i in profile(m)) + z*price*(m-first+1) - bill
     for t, s in enumerate(tests[z], first):
-        v, (c, b2, b3, b4, b5) = zero_bound(t, s)
+        v, (c, b2, b3, b4, b5) = zero_test(t, s, price, z)
         for a in profiles(t, t):
             main = max(base+z*dot(w, a) for w, base in lines)
             extra = c+b2*a[2]+b3*a[3]+b4*a[4]+b5*a[5]

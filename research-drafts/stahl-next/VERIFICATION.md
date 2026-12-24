@@ -1,4 +1,4 @@
-# Verification record — 23–24 December 2026, sixth edition
+# Verification record — 23–24 December 2026, seventh edition
 
 The third edition contained 23 continuation source files from Math `5f55c4b58c4c184373ffebab660592a9c71a0adb`. The fourth edition updates the guide and adds nine exact proof/checker files pinned to Math `111f0fc7c6839a2a9378f3f46237720e068086a6`; all other source bytes are unchanged. The sibling dependency files remain the exact previous public blobs. See SOURCE-BLOBS.tsv and SHA256SUMS. The second edition pinned to Math `b6bdffb0f13657ca668bdb71f3e35d6654f0da00` remains available at public commit `ebf55dabcc3c9766d1f227f15d34d8f1fa500fd3`.
 
@@ -81,3 +81,31 @@ The previous fifth-edition replay already independently checked the unmarked nin
 ### Eleven-point fresh replay boundary
 
 All four new C++ programs compiled with assertions enabled. The independent `check_two.cpp` exhaustive comparison passed 248,832 labeled graph/list instances with six deletion budgets each; `large_eleven.py` reproduced 1,913 and 3,683 closed states and 284 primary links. The `eleven.cpp` run completed: 50,261 placements, 818 exclusions on nine points, 49,443 residual graphs, 54,687,185 search nodes, none feasible; all 17 pair cases and the 2,334-pair projection test also reproduced. The larger `signed_eleven.cpp` run was still incomplete at this edition checkpoint (first row returned 1, 5, 706, 4 nodes and zero final price tests). `one_eleven.cpp` compiled but had not yet been independently executed at this checkpoint. Their full source-reported replays and counts are in [signed-eleven.md](stahl-next/signed-eleven.md) and [one-eleven.md](stahl-next/one-eleven.md); these are copied as research-draft claims, not freshly verified outputs. No failure was reported among the completed fresh checks.
+
+## Seventh-edition verification (Math `e5a498adf2510bcc9871ce90a02df2e2d68354e7`)
+
+The seventh edition adds 38 new source/fixture files and updates 15 exact source files (53 changed source blobs in total). The previous handoff remains a historical snapshot. All changed source and fixture Git blob IDs and SHA-256 hashes were checked against their exact private source; the six new compressed certificates were also fetched back from the public Git objects independently and matched in both SHA-256 and Git blob identity. All older source rows remain unchanged. The sixth public edition at `b79de8bdd1d6edbeac3f8161dac8633172709dd1` remains available.
+
+Fresh independent exact checks with assertions enabled:
+
+- `five.py` matched the new `five.txt` byte-for-byte: 782 profiles and empty residue-three table, remaining first-failure orders 14–36. This replay includes the six-profile reduction and thirteen-point exception counts 1,204, 5,927, 20,814 and 26,034, and all reported integer pair-purchase/crossing margins at orders 37–42. No independent re-derivation of every written reduction is claimed.
+- `square_cube.py`, `seven_fourteen.py`, and `one_fourteen.py` replayed all six new gzip clause certificates with the exact source checkers, without relying on their producing solver. Every branch reached the empty clause. Counts (inputs/additions): 8,149/4,434, 5,307/1,032, 7,685/2,744; 75,672/7,919; 79,453/8,310; 83,857/7,130. Both earlier thirteen-point local proofs and their prior certificates remain unchanged.
+- `radius_core.py`, `neighborhood_price.py`, `retained_pairs.py` and `two_savings.py` passed. The neighborhood test improved the final marked lower bound to 361 against upper 351; the restricted pair-gap checks passed at orders 9–13 and the ten affine gap expressions were reproduced. The two-saving exact checker reproduced each price bound and overlap table, including orders 10–17.
+- `three_loss.py` and `three_loss.cpp` completed their exact chain. The C++ program compiled with GNU C++17, `-O3 -march=native -Wall -Wextra`. It reproduced the 251, 352, 378, 343, 346 configuration counts at orders 10–14 and all 60 last-color exclusions. The original source retains its written reduction from arbitrary order/mass and the explicit constrained-minimum qualification.
+
+These are finite replays, not an independent specialist review of the imported extremal results and all proof reductions. No whole new Lean proof is claimed. The earlier source-reported and fresh computation scopes remain separate. See [REPLAY-SEVENTH.txt](REPLAY-SEVENTH.txt) for raw outputs.
+
+Replay from this directory (check SHA256SUMS first):
+
+```sh
+cd stahl-next
+python3 -B five.py | diff - five.txt
+for f in square_cube.py seven_fourteen.py one_fourteen.py radius_core.py neighborhood_price.py retained_pairs.py two_savings.py; do python3 -B "$f"; done
+bash replay-three.sh
+bash replay27.sh
+bash replay11.sh
+```
+
+### Larger C++ checks and limits
+
+The new `restore_eleven.cpp` compiled and completed independently on a freshly generated eleven-point catalogue: 1,913/3,683 closed states, 284 primary links; 10,345 final pair placements, 6 feasible two-color states, 42,014,811 calls, 17,578 third candidates, 14 relaxed cases, 9 single restorations and 24 double tests. The complete double-restoration branch passed. The updated `one_eleven.cpp` and `signed_eleven.cpp` compiled but their full placement replays (including the new zero/one-removal search) were not freshly run in this edition. The `marked_small.cpp boundary` strengthened nonstar calculation compiled and reproduced its first branch (9,417 terminal rows, 542 subground exclusions, 432,003 last-color tests), then reached the 90-second execution limit before its second branch completed. That is an unfinished replay, not a failed mathematical check. The earlier ordinary marked nine/ten program replay was recorded in the sixth edition; the revised full program was not rerun here. The source-reported exact counts in [two-eleven.md](stahl-next/two-eleven.md) and [nonstar-ten.md](stahl-next/nonstar-ten.md) supply the remaining draft claims and must not be mistaken for completed independent replays. No actual assertion failure occurred in these fresh checks.

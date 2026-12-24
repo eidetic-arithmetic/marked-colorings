@@ -76,3 +76,47 @@ last-color tests exclude a loss of 29.
 Run [marked_small.cpp](marked_small.cpp) with the [replay commands](marked-ten.md#replay).
 The nine-point computation runs first and is independent of the earlier
 nine-point flow argument and of the ten-point theorem.
+
+## Extending an equality pair
+
+**Lemma.** Let two intersecting families on nine points cover 96
+four-sets. For **each** uncovered four-set $E$ there is a triple $T$
+disjoint from $E$ such that each family has a member disjoint from $T$.
+Thus on adding a new point $z$, the extension $T+z$ is forbidden to
+both colors by their old members.
+
+Suppose otherwise. Assign each triple in the five-set outside $E$
+to a color whose entire family it meets. Add all six four-set
+extensions of that triple on the nine points to its color. This is
+legal because the assigned triples all meet one another. Enlarge
+the two families to maximal ones. The union cannot grow by the
+[theorem](#theorem), so $E$ stays uncovered. Neither family can lie
+in a star since on the other eight points the second family alone
+would leave at least 35 misses.
+
+One family has size at least 49. Indeed if both have size at most 48,
+they have size 48 and are disjoint as families. Two triples differing
+by a swap must then be assigned the same color since their union is
+a common extension. The swap graph on triples of a five-set is
+connected. A family meeting all ten triples has at least three points
+of that five-set in each member and hence has size at most
+$\binom53\cdot4+\binom54=45$, a contradiction.
+
+Use the [large-family list](#zero-or-one-mark-unit) for the larger
+family $A$. Try each $E$ outside it. Whenever $A$ does not contain
+all six extensions of $T$, the other family must meet $T$. Keep
+as possible new coverage just the sets outside $A$ other than $E$
+meeting all such triples. Charge every other set outside $A$ as a
+miss. The [same last-color test](marked-ten.md#one-and-two-units)
+on the possible sets rules out a total of 30 misses in all 1,824
+cases from the 24 relabeled families. Only 530 require a vertex-cover
+test after charging the forced misses. See the function
+`equality_nine` in [marked_small.cpp](marked_small.cpp).
+
+**Application.** Mark $z$ once on ten points. If two of the four
+colors have at most one member each away from $z$, the loss is at
+least **29**. Otherwise the other two colors cover 96 sets on the
+nine old points, both exceptions are distinct old misses, and no
+loss through $z$ is affordable. Apply the lemma to one exception.
+Its forbidden extension through $z$ is also disjoint from that
+exception. Only one color is left for two units there.

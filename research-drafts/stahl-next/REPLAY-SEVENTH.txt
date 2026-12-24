@@ -1,0 +1,183 @@
+Independent seventh-edition replay of exact pinned sources (assertions enabled)
+Math pin e5a498adf2510bcc9871ce90a02df2e2d68354e7
+53 new/changed source identities verified, 6 compressed certificates downloaded by exact public Git object and hash verified.
+HASH PASS local-certificates/cube-corner.txt.gz 385168
+HASH PASS local-certificates/cube-vertex.txt.gz 609674
+HASH PASS local-certificates/one-fourteen-pair.txt.gz 3319580
+HASH PASS local-certificates/one-fourteen-wedge.txt.gz 2817294
+HASH PASS local-certificates/cube-across.txt.gz 151989
+HASH PASS local-certificates/seven-fourteen.txt.gz 2386053
+
+
+RUN five; exit 0
+rank 5 vertices 462 search nodes 392
+rank 5 vertices 252 search nodes 307
+13 exception prefixes 1204
+13 charge 99 greedy prefixes 5927
+13 charge 106 greedy prefixes 20814
+13 charge 111 greedy prefixes 26034
+41 2 net crossing margin 6779042
+41 3 net crossing margin 76639512
+41 4 net crossing margin 108125406
+41 5 net crossing margin 148775261
+42 2 net crossing margin 105699926
+42 3 net crossing margin 179436650
+42 4 net crossing margin 211357470
+40 1 unit margin 165
+40 2 unit margin 1437
+40 3 unit margin 2123
+40 4 unit margin 1685
+39 1 unit margin 850
+39 2 unit margin 2223
+39 3 unit margin 5562
+pair purchase bounds at 38 (7450, 7113, 5960, 7268, 7093, 7447)
+38 1 unit margin 909
+38 2 unit margin 1400
+38 3 unit margin 2304
+38 4 unit margin 1092
+38 5 unit margin 199
+pair purchase bounds at 37 (6500, 6159, 5080, 6291, 6223, 6506)
+37 1 unit margin 1631
+37 2 unit margin 1786
+37 3 unit margin 1563
+37 4 unit margin 178
+37 5 unit margin 285
+782 certified profiles
+residue 3 sufficient Q by order {}
+residue 4 sufficient Q by order {14: 15, 15: 17, 16: 17, 17: 16, 18: 16, 19: 16, 20: 15, 21: 14, 22: 14, 23: 13, 24: 12, 25: 12, 26: 11, 27: 10, 28: 10, 29: 9, 30: 9, 31: 8, 32: 7, 33: 7, 34: 6, 35: 6, 36: 5}
+
+
+RUN square_cube; exit 0
+cube-vertex 8149 inputs, 4434 additions, empty clause
+cube-across 5307 inputs, 1032 additions, empty clause
+cube-corner 7685 inputs, 2744 additions, empty clause
+
+
+RUN seven_fourteen; exit 0
+seven-fourteen 75672 inputs, 7919 additions, empty clause
+
+
+RUN small; exit 0
+Unmarked bills [7920, 7541, 6776, 6873, 7928, 6783] loss at least 31 after excluding star replacements
+Marked profiles at capacity 1688255 surviving 1
+Last upper bound 351, improved lower bound 361
+EXIT:0
+RUN:retained_pairs.py
+7 points outside transversal, 806 closed states
+9 points, gap 1 checked 3 closed links
+8 points outside transversal, 313 closed states
+10 points, gap 3 checked 4 closed links
+9 points outside transversal, 164 closed states
+11 points, gap 6 checked 4 closed links
+10 points outside transversal, 91 closed states
+12 points, gap 10 checked 4 closed links
+11 points outside transversal, 85 closed states
+13 points, gap 15 checked 4 closed links
+0 1 gain 4 + 1 times (m-9)
+0 2 gain 7 + 3 times (m-9)
+0 3 gain 7 + 3 times (m-9)
+0 4 gain 5 + 1 times (m-9)
+1 2 gain 6 + 3 times (m-9)
+1 3 gain 8 + 4 times (m-9)
+1 4 gain 7 + 3 times (m-9)
+2 3 gain 5 + 2 times (m-9)
+2 4 gain 6 + 2 times (m-9)
+3 4 gain 4 + 1 times (m-9)
+EXIT:0
+RUN:two_savings.py
+Upper weights {10: 1, 11: 2, 12: 2, 13: 2, 14: 2, 15: 1, 16: 1, 17: 0, 18: 0}
+8 points outside transversal, 313 closed states
+10 points, gap 3 checked 4 closed links
+10 overlap table [[0, 1, 2, 3], [0, 2, 4, 6], [0, 3, 6, 9]] minimum loss at least 77
+10 points, 0 units, required bound 77 verified
+9 points outside transversal, 164 closed states
+11 points, gap 6 checked 4 closed links
+11 overlap table [[0, 1, 2, 3, 4, 5, 6], [0, 2, 4, 6, 8, 10, 12], [0, 3, 6, 9, 12, 15, 18]] minimum loss at least 78
+11 points, 0 units, required bound 76 verified
+10 points outside transversal, 91 closed states
+12 points, gap 10 checked 4 closed links
+12 overlap table [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [0, 2, 4, 6, 8, 10, 12, 14, 16, 17], [0, 3, 6, 9, 12, 15, 18, 21, 23, 24]] minimum loss at least 78
+12 points, 0 units, required bound 75 verified
+11 points outside transversal, 85 closed states
+13 points, gap 15 checked 4 closed links
+13 overlap table [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10], [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 19, 19, 19], [0, 3, 6, 9, 12, 15, 18, 21, 24, 26, 27, 27, 27]] minimum loss at least 75
+13 points, 0 units, required bound 74 verified
+13 points, 1 units, required bound 73 verified
+14 points, 0 units, required bound 73 verified
+14 points, 1 units, required bound 72 verified
+15 points, 0 units, required bound 72 verified
+15 points, 1 units, required bound 71 verified
+16 points, 0 units, required bound 71 verified
+16 points, 1 units, required bound 70 verified
+17 points, 0 units, required bound 70 verified
+EXIT:0
+
+
+RUN one_fourteen; exit 0
+one-fourteen-pair 79453 inputs, 8310 additions, empty clause
+one-fourteen-wedge 83857 inputs, 7130 additions, empty clause
+
+
+RUN three; exit 0
+9 slack [-7, -5, -3, -1]
+10 slack [-11, -6, -1, 4]
+8 points outside transversal, 313 closed states
+10 points, gap 3 checked 4 closed links
+10 points, 3 marked classes, 251 configurations
+11 slack [-16, -7, 2, 11]
+9 points outside transversal, 164 closed states
+11 points, gap 6 checked 4 closed links
+11 points, 2 marked classes, 48 configurations
+11 points, 3 marked classes, 304 configurations
+12 slack [-25, -11, 3, 17]
+10 points outside transversal, 91 closed states
+12 points, gap 10 checked 4 closed links
+12 points, 2 marked classes, 48 configurations
+12 points, 3 marked classes, 330 configurations
+13 slack [-42, -22, -2, 18]
+11 points outside transversal, 85 closed states
+13 points, gap 15 checked 4 closed links
+13 points, 3 marked classes, 343 configurations
+14 slack [-72, -45, -18, 9]
+12 points outside transversal, 81 closed states
+14 points, gap 21 checked 4 closed links
+14 points, 3 marked classes, 346 configurations
+15 slack [-121, -86, -51, -16]
+10 points, 251 configurations, nodes 0 0 0 0 251 19534 19967, complete lists 64, last-color tests 60
+11 points, 352 configurations, nodes 0 0 48 5567 329903 201827 22026, complete lists 0, last-color tests 0
+12 points, 378 configurations, nodes 0 48 5922 408105 1171191 125482 28, complete lists 0, last-color tests 0
+13 points, 343 configurations, nodes 0 343 59746 750989 181154 336 0, complete lists 0, last-color tests 0
+14 points, 346 configurations, nodes 346 63391 342547 14200 0 0 0, complete lists 0, last-color tests 0
+
+
+RUN cpp-marked; exit 124
+10 points
+38760 link pairs
+75 members: 1260
+70 members: 13560
+68 members: 16800
+67 members: 37800
+66 members: 25200
+65 members: 221760
+63 members: 1096200
+62 members: 655200
+4 colors left, loss 28, rows 1 -> 25 -> 9417, subgrounds 542, last-color tests 432003, two colors 0 (0 calls)
+
+
+RUN cpp-eleven; exit 0
+COMPILED
+9 points outside transversal, 1913 closed states
+Covering number 2 [(68, 152), (69, 4), (71, 47), (72, 1), (73, 1), (74, 33), (75, 3), (77, 13), (80, 6), (83, 6), (86, 1), (89, 1), (92, 3), (101, 1)]
+8 points outside transversal, 3683 closed states
+284 primary links
+Covering number 3 [(68, 14), (69, 1), (71, 5), (74, 1)]
+RUN:restore
+Largest 92, pairs 178, nine-point 0, feasible 5, two-color calls 2499888, thirds 10763, relaxed 13, single restorations 8, double tests 23
+Largest 92, pairs 707, nine-point 0, feasible 6, two-color calls 5607976, thirds 17578, relaxed 14, single restorations 9, double tests 24
+Largest 92, pairs 4685, nine-point 0, feasible 6, two-color calls 23132251, thirds 17578, relaxed 14, single restorations 9, double tests 24
+Largest 89, pairs 9510, nine-point 0, feasible 6, two-color calls 39086080, thirds 17578, relaxed 14, single restorations 9, double tests 24
+Largest 86, pairs 10345, nine-point 0, feasible 6, two-color calls 42014811, thirds 17578, relaxed 14, single restorations 9, double tests 24
+EXIT:0
+
+
+The boundary run timed out after 90 seconds, not an assertion failure. signed_eleven and one_eleven compiled but not freshly run; restore_eleven passed. No fresh whole Lean proof or full independent specialist review.

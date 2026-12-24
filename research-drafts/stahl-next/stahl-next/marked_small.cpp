@@ -1,8 +1,9 @@
 // The short nine-point proof and the marked ten-point calculation.
-// See marked-nine.md and marked-ten.md. GNU C++17 with assertions enabled.
+// See marked-nine.md, marked-ten.md and nonstar-ten.md. GNU C++17.
 #ifdef NDEBUG
 #error "The assertions are part of the proof."
 #endif
+#include "two_colors.hpp"
 #include <algorithm>
 #include <array>
 #include <bitset>
@@ -10,6 +11,7 @@
 #include <cstdint>
 #include <iostream>
 #include <numeric>
+#include <string>
 #include <unordered_set>
 #include <utility>
 #include <vector>
@@ -169,6 +171,41 @@ struct Small {
              << ", last-color tests " << last << '\n';
     }
 
+    // At equality, can all triples outside one miss still meet one
+    // entire color? See marked-nine.md, "Extending an equality pair".
+    void equality_nine() {
+        static_assert(N == 9);
+        States rows;
+        for (int n = cutoff; n <= maximum; ++n)
+            for (const auto &f : families[n]) rows.insert(relabel({f, {}, {}}));
+        int tests = 0, covers = 0;
+        for (const auto &d : rows) {
+            const Family &a = d[0];
+            for (int i = 0; i < vertices; ++i) if (!a[i]) {
+                ++tests;
+                Family possible = ~a;
+                possible.reset(i);
+                for (int t = 0; t < (1 << N); ++t) {
+                    if (count_bits(t) != 3 || (t & vertex[i])) continue;
+                    // If a triple is assigned to the first color, all
+                    // its extensions were included before maximization.
+                    bool full = true;
+                    for (int j = 0; j < N; ++j) if (!(t >> j & 1))
+                        if (!a[index_of[t | (1 << j)]]) full = false;
+                    if (full) continue;
+                    for (int v = 0; v < vertices; ++v)
+                        if (!(t & vertex[v])) possible.reset(v);
+                }
+                int budget = 30 - int((~(a | possible)).count());
+                if (budget < 0) continue;
+                ++covers;
+                assert(!can_delete(possible, budget));
+            }
+        }
+        assert(rows.size() == 24 && tests == 1824);
+        cout << tests << " equality tests, " << covers << " vertex covers\n";
+    }
+
     // After four one-exception deletions at weight three.
     void projections() {
         States reps;
@@ -214,71 +251,110 @@ struct Small {
                (degree <= k && can_delete(r & ~conflicts[v], k - degree));
     }
 
-    void check_ten(int weight, States rows) {
-        cout << "Weight " << weight << ", rows " << rows.size();
-        for (int j = 3 + weight; j > 2; --j) {
+    uint64_t two_calls = 0;
+    void check_two(const Demand &d, int loss) {
+        TwoColors<160> solver;
+        bitset<160> all;
+        int site[160], count = 0;
+        assert(mass(d) <= 160 && d[2].none());
+        for (const auto &f : d)
+            for (auto i = f._Find_first(); i < vertices; i = f._Find_next(i)) {
+                site[count] = i;
+                all.set(count);
+                for (int j = 0; j < count; ++j)
+                    if (int(i) == site[j] || conflicts[i][site[j]])
+                        solver.adj[count].set(j), solver.adj[j].set(count);
+                ++count;
+            }
+        assert(!solver.possible({}, {}, all, loss));
+        two_calls += solver.calls;
+    }
+
+    void check_ten(int colors, States rows, int loss, int top) {
+        cout << colors << " colors left, loss " << loss << ", rows " << rows.size();
+        for (int j = colors; j > 2; --j) {
             States next;
             for (const auto &d : rows) {
-                int need = (mass(d) - 26 + j - 1) / j;
+                int need = (mass(d) - loss + j - 1) / j;
                 assert(need >= cutoff);
-                for (int n = maximum; n >= need; --n)
+                for (int n = top; n >= need; --n)
                     for (const auto &f : families[n])
                         if (int((d[0] & f).count()) >= need) next.insert(relabel(pay(d, f)));
             }
             rows.swap(next);
             cout << " -> " << rows.size();
         }
-        long long subgrounds = 0, last = 0;
+        long long subgrounds = 0, last = 0, two = 0;
+        two_calls = 0;
         for (const auto &d : rows) {
             // Two colors miss at least 30 ordinary four-sets on nine points.
             if (any_of(star.begin(), star.end(), [&](const Family &s) {
-                return (~d[0] & ~s).count() <= 3;
+                return int((~d[0] & ~s).count()) + loss < 30;
             })) {
                 ++subgrounds;
                 continue;
             }
-            int total = mass(d), need = (total - 26 + 1) / 2;
+            int total = mass(d), need = (total - loss + 1) / 2;
             if (need < cutoff) {
                 // On eight points two colors together supply at most 70.
                 bool found = false;
                 for (int i = 0; i < N; ++i) for (int j = 0; j < i; ++j) {
                     Family u = ~(star[i] | star[j]);
-                    if ((u & d[0]).count() + (u & d[1]).count() + (u & d[2]).count() >= 97)
+                    if (int((u & d[0]).count() + (u & d[1]).count() + (u & d[2]).count())
+                        > 70 + loss)
                         found = true;
                 }
-                assert(found);
-                ++subgrounds;
+                if (found) ++subgrounds;
+                else {
+                    assert(loss == 28);
+                    ++two;
+                    check_two(d, loss);
+                }
                 continue;
             }
-            for (int n = maximum; n >= need; --n) for (const auto &f : families[n]) {
+            for (int n = top; n >= need; --n) for (const auto &f : families[n]) {
                 int gain = (d[0] & f).count();
                 if (gain < need) continue;
                 Family support = (d[0] & ~f) | d[1];
                 int repeated = total - gain - int(support.count());
                 ++last;
-                assert(!can_delete(support, 26 - repeated));
+                assert(!can_delete(support, loss - repeated));
             }
         }
-        cout << ", subgrounds " << subgrounds << ", last-color tests " << last << '\n';
+        cout << ", subgrounds " << subgrounds << ", last-color tests " << last
+             << ", two colors " << two << " (" << two_calls << " calls)" << endl;
     }
 
-    void run() {
+    void run(bool boundary = false) {
         cout << N << " points\n";
         generate();
         if constexpr (N == 9) {
             check_nine(false);
             check_nine(true);
+            equality_nine();
         } else {
-            projections();
             Family all;
             all.set();
-            check_ten(1, {{all, star[0], {}}});
-            check_ten(2, {{all, star[0], star[0]}, {all, star[0] | star[1], star[0] & star[1]}});
+            Demand single{all, star[0], {}};
+            if (boundary) {
+                check_ten(4, {single}, 28, second);
+                States first;
+                for (const auto &f : families[maximum])
+                    if ((f & ~star[0]).count() == 1) first.insert(relabel(pay(single, f)));
+                assert(first.size() == 1);
+                check_ten(3, first, 28, second);
+            } else {
+                projections();
+                check_ten(4, {single}, 26, maximum);
+                check_ten(5, {{all, star[0], star[0]},
+                              {all, star[0] | star[1], star[0] & star[1]}}, 26, maximum);
+            }
         }
     }
 };
 
-int main() {
-    Small<9>().run();
-    Small<10>().run();
+int main(int argc, char **argv) {
+    assert(argc == 1 || (argc == 2 && string(argv[1]) == "boundary"));
+    if (argc == 1) Small<9>().run();
+    Small<10>().run(argc == 2);
 }

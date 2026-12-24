@@ -160,4 +160,6 @@ g++ -std=c++17 -O3 -march=native -Wall -Wextra marked_small.cpp -o /tmp/marked_s
 The calculation uses no solver. Its extremal inputs and the reductions
 above are written proofs. The [eleven-point proof](eleven.md#theorem)
 extends the generation to transversal triples and finishes with
-two unrestricted colors.
+two unrestricted colors. Run `/tmp/marked_small boundary` for the
+[stronger ten-point bounds](nonstar-ten.md#theorem) when every
+color has empty total intersection.
