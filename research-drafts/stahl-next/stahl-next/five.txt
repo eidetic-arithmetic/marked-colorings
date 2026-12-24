@@ -142,7 +142,7 @@ fifteen, small count 9 [('assignment', 200240), ('budgets', 15), ('four', 354), 
 weight five, sorted link [((4, 'capacity'), 152), ((4, 'small ground'), 66), ((4, 'sorted link'), 13), ((5, 'six marks'), 432), ((5, 'small ground'), 28), ((5, 'sorted link'), 3), ((6, 'small ground'), 29), ((6, 'sorted link'), 10)]
 weight at least four, paid centers [((8, '10'), 198), ((8, '11'), 5747), ((8, 'HM'), 872), ((8, 'four'), 515), ((9, '10'), 266), ((9, '11'), 13203), ((9, '12'), 36), ((9, 'HM'), 1261), ((9, 'four'), 50), ((10, '11'), 6552), ((10, '12'), 8), ((10, 'HM'), 251), ((10, 'matching'), 1), ((11, '11'), 219)]
 triple mark, mass at least ten [((10, '10'), 10), ((10, '11'), 10231), ((10, '12'), 387), ((10, 'charges'), 957), ((11, '11'), 1177), ((11, '12'), 62), ((11, 'six'), 16), ((12, '11'), 69)]
-triple mark, other marks all units [(7, 442), (8, 18814), (9, 29099)] last row (16, 8, 5, 2, 8, 0, 0, 5) prefixes 216
+triple mark, other marks all units [(7, 442), (8, 20014), (9, 29099)] last row (16, 8, 5, 2, 8, 0, 0, 5) prefixes 216
 41 2 net crossing margin 6779042
 41 3 net crossing margin 76639512
 41 4 net crossing margin 108125406
@@ -175,6 +175,8 @@ pair purchase bounds at 37 (6500, 6159, 5080, 6291, 6223, 6506)
 33 profiles 18 rows 77 minimum margin 264539753
 Retained five-set gaps 20 least new-pair gain 11
 32 profiles 22 rows 289 minimum margin 5556070 (7, 0, 0, 0) 68 68
-862 certified profiles
+Retained five-set gaps 20 least new-pair gain 11
+31 profiles 19 rows 212 minimum margin 6046312 (6, 0, 5, 5, 0, 280) 37 40
+881 certified profiles
 residue 3 sufficient Q by order {}
-residue 4 sufficient Q by order {16: 3, 17: 4, 18: 4, 19: 4, 20: 4, 21: 4, 22: 4, 23: 4, 24: 4, 25: 4, 26: 4, 27: 4, 28: 4, 29: 4, 30: 4, 31: 4}
+residue 4 sufficient Q by order {16: 3, 17: 3, 18: 4, 19: 4, 20: 4, 21: 4, 22: 4, 23: 4, 24: 4, 25: 4, 26: 4, 27: 4, 28: 4, 29: 4, 30: 4}

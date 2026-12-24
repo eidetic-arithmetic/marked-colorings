@@ -5,7 +5,7 @@
 In a [minimum-mass first failure](heavy.md#theorem) of the
 last rank-five residue, if a mark has weight three, **every
 other mark is a unit**. The following table gives necessary
-conditions. The numbers $k,f$ count assignments of
+conditions, using the [exclusion at 31](thirtyone.md#result). The numbers $k,f$ count assignments of
 Hilton–Milner classes and then classes with four common points
 in their exceptions, as in [the charge proof](paid-centers.md#assigning-classes-to-marks).
 Each assigned class uses one weight unit at its center.
@@ -13,8 +13,16 @@ Each assigned class uses one weight unit at its center.
 | Weights | Possible orders | Assignments |
 |---|---|---|
 | $3,1^4$ | 18–26 | $k=f=0$ |
-| $3,1^5$ | 17–31 | $k=0,\ f\ge3$ or $k=1,\ f\le1$ |
-| $3,1^6$ | 18–31 | $1\le k\le2,\ k+f\ge5$ |
+| $3,1^5$ | 17–30 | $k=0,\ f\ge3$ or $k=1,\ f\le1,\ n\ge20-f$ |
+| $3,1^6$ | 18–30 | $1\le k\le2,\ k+f\ge5$ |
+
+[Moving centers among seven marks](seven-centers.md#result)
+further forces $k=1$ in the last row, and
+[three simultaneous repairs](seven-three.md#result) exclude
+that row altogether. At mass eight
+[a unit Hilton–Milner center](six-traces.md#result) can always
+be obtained at the same weights. Thus we may impose $k=1$ in
+that row, leaving **19–30** with $f=1$ necessary at 19.
 
 In particular the sufficient test at order sixteen is now
 $\chi_{11}(KG(16,5))=40$. Complete the weights to two with
@@ -233,7 +241,7 @@ and local filters in [the profile enumeration](paid-centers.md#replay),
 using $U<n-12$ as before. It tests only assignments outside
 the result's necessary conditions, with the support and order
 consequences applied afterwards. For masses seven, eight and
-nine the comparisons cover 442, 18814 and 29099 assignment
+nine the comparisons cover 442, 20014 and 29099 assignment
 profiles respectively. The prefix test at sixteen visits
 216 nodes. The calculation uses the separately checked
 [matching](mixed-lists.md#choosing-a-pool) and

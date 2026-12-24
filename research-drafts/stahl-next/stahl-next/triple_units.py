@@ -24,7 +24,8 @@ def target(n, W, k, f):
     if W == 7:
         return n >= 18
     if W == 8:
-        return n >= 17 and (k > 0 or f >= 3)
+        # Six-traces forces an alternative with k = 1.
+        return n >= 20-f if k else n >= 17 and f >= 3
     return n >= 18 and k > 0 and k+f >= 5
 
 

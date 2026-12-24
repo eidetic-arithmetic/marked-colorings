@@ -17,6 +17,8 @@ names $O$. Give each five-set of $V$ at least one name, and
 each $X+a,X+b$ for $X\in\binom V4$ at least two, all in $O$.
 Require disjoint palettes on disjoint sets. Suppose deleting
 any point $v\in V$ loses at least one name among all these sites.
+If $N\ge9$, we may require just one name in each column at
+**one** designated four-set $Q$.
 
 **Some name in $O$ is unused on the five-sets of $V$.**
 
@@ -35,11 +37,16 @@ the block sizes alone.
 
 For $r=1$ the block has size four or five. Take four points
 including exactly three of it if its size is four, and any four
-of it if its size is five. In either case at most one name is
+of it if its size is five, choosing a four-set different from
+$Q$. In either case at most one name is
 available. For $r\ge2$ choose eight points including as many
 of the $s$ as possible, and split them into two four-sets, neither
 containing a repeated block. Indeed we can keep two points of
-each block, one per side, since $r\le3$. The first four-set
+each block, one per side, since $r\le3$. If $Q$ lies in the
+union of the blocks we can use two of its points in a single
+block as the two to separate. Otherwise omit a point of $Q$
+outside that union, possible since $N\ge9$ when $Q$ is present.
+The first four-set
 with $a$ and the second with $b$ need four different names, so
 $$
                        h+\max(0,8-s)\ge4 .
@@ -50,7 +57,9 @@ If $s\le8$ the left side is $5-r\le3$. Thus $s\ge9$.
 
 For $s=10,11$ we have $h\le5$, since two blocks have at most
 ten points. Take ten points keeping an edge in each block and
-complete the edges to a perfect matching. On the retained sites
+complete the edges to a perfect matching. Again if $Q$ lies in
+the union use an edge inside $Q$ in one of the blocks. Thus no
+transversal four-set is $Q$. On the retained sites
 the [two columns on a cube](paired-columns.md#theorem) require
 six free names.
 
@@ -58,6 +67,8 @@ For $s\ge12$ there are three blocks. Any two together have at
 least $s-5\ge7$ points. Thus the
 [extra color from two columns](spare-column.md#theorem) requires
 at least $s-5$ free names, whereas $h=s-6$.
+The [omitted trace rule](spare-column.md#omitting-some-traces)
+applies since $Q$ if present contains two points of one block.
 
 ### An odd cycle with only four names
 
@@ -65,7 +76,10 @@ There remains $s=9$. The four-name inequality forces $r=2$,
 $h=4$, with block sizes four and five. Order the nine points
 cyclically with the first four a mixture
 of the blocks and without four consecutive points of the smaller
-block, for instance by alternating until the last point. Write
+block, by alternating until the last point. Permute within
+blocks so $Q$ is not a four-point window. Indeed every window
+is mixed, and every mixed split of four admits at least twenty
+sets with that split, against just nine windows. Write
 $A(X),B(X)$ for the two-name choices in the columns $a,b$ on a
 window $X$ of four consecutive points. Only the same four free
 names are available. Passing forward by four points gives a

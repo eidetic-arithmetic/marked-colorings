@@ -12,6 +12,7 @@ from thirtyfive import verify as verify_thirtyfive
 from thirtyfour import verify as verify_thirtyfour
 from thirtythree import verify as verify_thirtythree
 from thirtytwo import verify as verify_thirtytwo
+from thirtyone import verify as verify_thirtyone
 from large_thirteen import verify as verify_large_thirteen
 from thirteen import verify as verify_thirteen
 from heavy import verify as verify_heavy
@@ -381,6 +382,7 @@ def verify():
     prices |= verify_thirtyfour(caps)
     prices |= verify_thirtythree(caps)
     prices |= verify_thirtytwo(caps, forest)
+    prices |= verify_thirtyone(caps, forest)
     for line in Path(__file__).with_name('prices.txt').read_text().splitlines():
         n,w,z,x,y,p = map(int,line.split())
         assert margin(n,w,z,x,y,p) > 0, line
@@ -417,11 +419,11 @@ def verify():
                         for z in range(1,min(n,w)+1):
                             if n in (12, 13, 14, 15):  # through unpaid-fifteen.md
                                 continue
-                            if z <= 4:  # four-marks.md
+                            if z <= 4 or (z == 5 and n >= 27):  # four-marks.md, rainbow-greedy.md
                                 continue
                             if (n,w,z) not in prices:
-                                # paid-centers.md, triple-mass.md and triple-units.md
-                                triple = w == z+2 and 7 <= w <= 9 and n >= (17 if w == 8 else 18)
+                                # triple-units.md, seven-three.md and six-traces.md
+                                triple = w == z+2 and (w == 7 and 18 <= n <= 26 or w == 8 and n >= 19)
                                 cap = 3 if triple else 2
                                 largest = max(largest,min(cap, w-z+1))
                 w += 1
@@ -431,7 +433,7 @@ def verify():
         if d == 2:
             assert not tests
         else:
-            assert (min(tests), max(tests)) == (16, 31)
+            assert (min(tests), max(tests)) == (16, 30)
             assert tests[16] == 3
             assert all(crossing_test(n) for n in (41,42))
 

@@ -7,8 +7,8 @@ nonnegative integral weights $w_i$ of sum $W$. Choose three
 ordinary points $H$. Require $1+e(S)$ names per five-set with
 the following two changes.
 
-* Omit **all three** sites consisting of $1,2,3$ and a pair in
-  $H$.
+* Omit **all six** sites consisting of $1,2$, one of $3,4$
+  and a pair in $H$.
 * On a site consisting of mark $4$ and four ordinary points
   meeting $H$ exactly once, require **one additional name**.
 
@@ -26,9 +26,9 @@ Put $p=m-8$. Suppose $p+3+W$ names suffice. Use the
 name on each ordinary site. Trim the marked palettes to the usual
 demands, reserving the extra name on the indicated sites in
 column four. Write $\widetilde V_4(X)$ for the column on a
-four-set $X$ including any reserved name. The list $K_4(I)$ is
-missing just for pairs $I$ of $H$. Call them bad pairs. All
-$K_i$ with $i=1,2,3$ are intact.
+four-set $X$ including any reserved name. The lists $K_3(I)$
+and $K_4(I)$ are missing just for pairs $I$ of $H$. Call them
+bad pairs. All $K_i$ with $i=1,2$ are intact.
 
 Use the [two-omission proof](two-omissions.md#keeping-two-columns-at-a-time)
 through [replacement at two pairs](two-omissions.md#replacement-at-two-pairs).
@@ -65,7 +65,8 @@ four-set opposite varying $Y,Y'\supset F$ with
 $$
                      P(X)=P(Y)=P(Y')=C=D'-\{c\}.
 $$
-We have (2) of that comparison for $j=2,3$. Even with the
+We have (2) of that comparison for $j=2$, and for $j=3$
+whenever $F$ is intact. Even with the
 reserved name, $\widetilde V_4(X)$ avoids $C$ and $c$, since
 $c$ is in the union of the varying first columns.
 
@@ -108,12 +109,17 @@ of the stable sites with $p+3$ names, contradicting Schrijver.
 We have proved (3) of the original comparison, $V_1(X)=L$.
 The argument through (4) uses only column one. For (5) use
 [the last comparison with two columns](two-columns.md#the-last-comparison).
-In its second case the columns $V_j(Y_0)$ avoid $a$ and hence
-contain $d$ for **both** $j=2,3$, since $K_2(E),K_3(E)$ are
-intact. These two occurrences suffice to exclude $d$ from
-every column of $X_0$. Thus in either case we have
-$V_1(X_0)=L$ and $V_2(X_0)=L_2$, which give (5) by the
-complementary pair rule. The comparison orders now force every
+Choose $j=2$ if $E$ is intact and $j=3$ otherwise. Then
+$K_j(F)$ is intact since $E,F$ are disjoint. In the first
+case of that comparison we have $V_1(X_0)=L$ and $V_j(X_0)=L_j$.
+In its second case we know $a\in H(A)$. For $i\ne1$ with
+$K_i(E)$ intact the column $V_i(Y_0)$ avoids $a$ and hence
+contains $d$. Use $i=3$ if $E$ is intact and $i=2$ otherwise.
+Since $i$ differs from both $1,j$, this excludes $d$ from
+both required columns of $X_0$, giving the same equalities.
+Thus $L\subseteq H(A)$ and $L_j\subseteq M_{1j}(A)$. The
+disjointness $L_j\cap R=\varnothing$ from (2) gives (5) by
+the size of $M_{1j}(A)$. The comparison orders now force every
 $\gamma$ at a triple opposite a pair to point toward $E$.
 [Removing the signs from two triples](four-marks.md#removing-the-signs-from-two-triples)
 uses only $K_1$ and column two and fills the chosen cell.

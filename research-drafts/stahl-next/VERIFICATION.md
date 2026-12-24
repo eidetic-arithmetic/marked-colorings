@@ -1,4 +1,4 @@
-# Verification record — 23–24 December 2026, twentieth edition
+# Verification record — 23–24 December 2026, twenty-first edition
 
 The third edition contained 23 continuation source files from Math `5f55c4b58c4c184373ffebab660592a9c71a0adb`. The fourth edition updates the guide and adds nine exact proof/checker files pinned to Math `111f0fc7c6839a2a9378f3f46237720e068086a6`; all other source bytes are unchanged. The sibling dependency files remain the exact previous public blobs. See SOURCE-BLOBS.tsv and SHA256SUMS. The second edition pinned to Math `b6bdffb0f13657ca668bdb71f3e35d6654f0da00` remains available at public commit `ebf55dabcc3c9766d1f227f15d34d8f1fa500fd3`.
 
@@ -268,3 +268,15 @@ for src in rainbow_greedy rainbow_triples; do
 done
 ```
 All three Python targeted checks completed with assertions enabled: 12,909 triple-mass comparisons, 48,355 triple-unit comparisons, final 216 prefixes, and 29,179 paid-center comparisons. Both C++ rainbow checks independently reran from exact Git blobs with exit 0 and zero terminal-depth survivors. See [REPLAY-TWENTIETH.txt](REPLAY-TWENTIETH.txt). The full cumulative current `five.py | diff -u five.txt -` equivalent completed independently using exact pinned Python inputs and data. Captured output matched the complete archive exactly, with no normalization or truncation (13,528 ASCII bytes, 862 certified profiles, Q3 at 16 and Q4 at 17–31). Exit 0. The earlier full replay used different source text; the rainbow written implications and general marked-palette proofs are not independently audited. No complete Lean or written-proof audit is claimed.
+
+## Twenty-first-edition independent check
+
+The 33 changed continuation source blobs (including the new exact compressed proof fixture) are pinned to Math `e82b5816799e611d24a616a2018163e4116a6809`; their exact Git identities and SHA-256 values appear in the manifests. The previous twentieth edition and cumulative replay remain at `a32dd14224405b92d426847aae05097b62700f0a`.
+
+From `stahl-next/` run:
+```sh
+for script in triple_units.py thirtyone.py check_paired_marks.py rainbow_slots.py; do
+  python3 -B "$script"
+done
+```
+All four targeted checks freshly completed with assertions enabled. The order-31 checker covers 19 profiles/212 price rows with strictly positive minimum scaled margin 6,046,312. The triple-unit comparison counts total 49,555, paired-mark checks cover 129,024 labelled graphs and 864 grouped samples, and the rainbow-slots certificate verifies 9,355 inputs, 33,668 additions, empty clause, xz integrity and exit 0. See [REPLAY-TWENTY-FIRST.txt](REPLAY-TWENTY-FIRST.txt). The full current cumulative `five.py | diff -u five.txt -` comparison is pending. No implied new Lean or independent full written-proof verification.

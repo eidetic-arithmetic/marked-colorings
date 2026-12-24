@@ -18,15 +18,31 @@ works with no blocks. It uses a chain map commuting with sign
 reversal, then compares it with one which can omit any chosen
 name by using the second choices in the columns.
 
+### Omitting some traces
+
+One can restrict the second requirement to a collection of
+admissible $(k-1)$-sets, leaving the first requirement unchanged.
+It suffices that
+
+* each $k$-set containing a block has a retained $(k-1)$-subset,
+* there is a linear order in which each block and each omitted
+  $(k-1)$-set contains a consecutive pair.
+
+In particular an individual $(k-1)$-set containing two points
+of a block may be omitted. A $k$-set containing a block has at
+least two admissible deletions, and we can use a consecutive
+pair in the omitted set as the prescribed pair in its block.
+
 ## The allowed signs
 
 Write $r=k-1$, $h=s-2r+2$, and suppose $h$ names suffice.
 Write $A(T),B(T)$ for the two lists over $T$ of size $r$.
 For a subset $X$ of the original ground put
 $$
- M(X)=\bigcup_{T\subseteq X,\ |T|=r,\ T\ \mathrm{admissible}}
+ M(X)=\bigcup_{T\subseteq X,\ |T|=r,\ T\ \mathrm{retained}}
            \big(A(T)\cup B(T)\big).
 $$
+By default retain every admissible $r$-set.
 
 Use the [signed faces and dual cells](rainbow-pairs.md#signed-faces-and-alternating-words)
 on $s$ points, over $\mathbb F_2$. A face $\sigma=(X,Y)$ has
@@ -73,7 +89,8 @@ The permitted complex has dimension $h-|M|-1$. The boundary is
 zero by dimension unless $|X|=|Y|=k$ and $|M|=4$.
 
 In this last case each of $X,Y$ contains exactly one block.
-Choose $x,y$ from those respective blocks. The $d$ remaining
+Choose $x,y$ from those respective blocks so that $X-x,Y-y$
+are retained, possible by the first condition. The $d$ remaining
 points $i$ give admissible sets
 $$
                X-x+i,\qquad Y-y+i.
@@ -81,7 +98,7 @@ $$
 Indeed $X+i$ and $Y+i$ each have room for only one block.
 Likewise $X-x+y$ is admissible. Its name $c$ lies outside $M$
 since it misses $Y-y$, whose two lists together exhaust $M$.
-To see this exhaustion, all admissible $r$-subsets of $Y$ have
+To see this exhaustion, all retained $r$-subsets of $Y$ have
 the same $A$ list, forced by the complementary $B$ list at
 $X-x$, and likewise for $B$. In particular $d=h-4\ge1$.
 
@@ -130,9 +147,11 @@ chain.
 
 ## The parity contradiction
 
-Order the points with each forbidden block consecutive.
+Use the order in the second condition, for instance with each
+forbidden block consecutive when all admissible traces are retained.
 Every alternating face of size at least $2r-1$ is active,
-since neither side contains a block. For $0\le d\le h-1$
+since one side has size at least $r$ and no side contains a
+consecutive pair. For $0\le d\le h-1$
 sum the $F_\sigma$ over faces of size $s-d$ alternating from
 positive, obtaining $x_d$. By the
 [alternating word identity](rainbow-pairs.md#signed-faces-and-alternating-words)

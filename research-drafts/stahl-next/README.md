@@ -1,8 +1,23 @@
 # Marked losses and higher uniformity — research draft
 
-Public research-draft snapshot of the continuation of Jason Gray's marked-coloring program, 23–24 December 2026 (twentieth edition, fold 11 sufficient at sixteen and five-mark least-order bound 26). The source notes and computations are preserved exactly from the pinned research revision. This is an additional draft, not a replacement of the earlier [all-orders size-four manuscript](../stahl-four-all-orders/README.md) or its [independent audit](../stahl-four-all-orders/independent-audit-2026-12-23/AUDIT.md).
+Public research-draft snapshot of the continuation of Jason Gray's marked-coloring program, 23–24 December 2026 (twenty-first edition, first failures 16–30 and fold 11 sufficient at sixteen and seventeen). The source notes and computations are preserved exactly from the pinned research revision. This is an additional draft, not a replacement of the earlier [all-orders size-four manuscript](../stahl-four-all-orders/README.md) or its [independent audit](../stahl-four-all-orders/independent-audit-2026-12-23/AUDIT.md).
 
 [Original continuation guide](stahl-next/README.md) · [Research handoff](stahl-next/HANDOFF.md) · [Four-subset theorem](stahl-next/four.md) · [Five-subset theorem and frontier](stahl-next/five.md) · [Distance to a cheaper cover](stahl-next/robustness.md) · [Local palette theorem](stahl-next/neighborhoods.md) · [Verification](VERIFICATION.md) · [Source and checksum manifest](SOURCE-BLOBS.tsv) · [Large fixture reassembly](SPLIT-FIXTURES.md)
+
+## Twenty-first-edition advances (24 December)
+
+**Order 31 is excluded as a first failure**, so the unrestricted possible first-failure range is **16–30**. The [order-31 comparison](stahl-next/thirtyone.md#result) eliminates 19 profiles in 212 exact price rows, with minimum margin 6,046,312 at scale $10^6$. It uses a sharper account of ordinary paths, exceptions and payments through pairs of unit marks.
+
+The sufficient test at both sixteen and seventeen is now **11-fold**:
+$\chi_{11}(KG(16,5))=40,\qquad \chi_{11}(KG(17,5))=43.$
+Both remain **open**. At orders 18–30 the sufficient test remains $\chi_{16}(KG(n,5))=4n-8$. Neither order 16 nor 17 is closed.
+
+- New [six-mark trace result](stahl-next/six-traces.md#result) ensures that for weights $3,1^5$ one may obtain a unit Hilton–Milner center at the same weights. Along with the refined [triple-unit test](stahl-next/triple-units.md#result), this excludes the weight-three alternative through order 18 for these six-mark weights; the possible six-mark triple-weight orders are 19–30, with $f=1$ necessary at 19. The [seven-three result](stahl-next/seven-three.md#result) eliminates total mass nine with a triple mark. Thus any triple mark in a first failure leaves total mass seven or eight. The separate five-mark branch remains at 18–26.
+- The new [ordinary-hole theorem](stahl-next/ordinary-holes.md#a-separate-symbol-for-a-missing-site) permits omission of any three ordinary five-sets with three marked points and $m\ge14$ ordinary points, preserving exact price $m-5+W$. [Joint repair](stahl-next/joint-repair.md#result), [compensated three-mark prices](stahl-next/three-compensated.md#theorem), [two-exception units](stahl-next/two-exception-units.md#result) and the [unit-column bounds](stahl-next/unit-columns.md#result) give further structural reductions under their stated hypotheses.
+- [Rainbow slots](stahl-next/rainbow-slots.md#result) proves that in a least-order saving at 26 supported on five marks, some outside exception meets one side of a rainbow pair in at least two points. This is not a closure of order 26, nor a claim about the unrestricted 16–30 range. Its finite RUP proof freshly replayed: 9,355 inputs, 33,668 additions, empty clause. Exact compressed proof fixture included.
+- Updated numerical checks passed: 49,555 triple-unit comparisons and the last 216-prefix test, the 212 order-31 rows, retained-five 20 gaps/minimum gain 11, and paired-mark samples of 129,024 labelled graphs and 864 grouped samples. See [REPLAY-TWENTY-FIRST.txt](REPLAY-TWENTY-FIRST.txt).
+
+Full current cumulative replay is pending; the prior twentieth-edition exact 862-profile comparison belongs to its earlier source pin. The new written results are research-draft claims, not a complete independent written-proof audit or a Lean certification. All historical statements below about the earlier 16–31 frontier and older sufficient fold at 17 are superseded.
 
 ## Twentieth-edition advances (24 December)
 

@@ -151,9 +151,9 @@ deficit histogram. A heuristic miss in `seek27.cpp` gives no lower bound.
 
 Prove the price $qn-8$ for fold $5q-4$, or find a saving. Read
 [five.md](five.md#theorems) and the first-failure qualification below.
-The [current tests](triple-units.md#result) are
-$\chi_{11}(KG(16,5))=40$ and
-$\chi_{16}(KG(n,5))=4n-8$ for $17\le n\le31$.
+The [current tests](six-traces.md#orders) are
+$\chi_{11}(KG(n,5))=3n-8$ at 16 and 17 and
+$\chi_{16}(KG(n,5))=4n-8$ for $18\le n\le30$.
 [All folds at fifteen](unpaid-fifteen.md#theorem) now hold.
 [Counting long lists before deleting them](paid-centers.md#counting-long-lists-before-deleting-them)
 works across the interval. Keep the classes paying for a mark
@@ -164,8 +164,38 @@ intermediate restriction, limiting later losses. Run
 [separating the two-exception classes](triple-mass.md#using-the-two-charges-together)
 leaves mass seven through nine. [Counting companions at
 repeated centers](triple-units.md#repeated-centers-and-companions)
-forces all other marks to be units. At mass nine at least
-five units pay for classes of the two largest types.
+forces all other marks to be units. At mass nine
+[moving centers among seven marks](seven-centers.md#result)
+forces exactly one unit Hilton–Milner center and at least
+four more units assigned classes with a common four-set of
+exceptions. [Three simultaneous repairs](seven-three.md#result)
+exclude mass nine. Thus the only remaining patterns with a
+triple mark are $3,1^4$ at 18–26 and $3,1^5$ at 19–30.
+The [directed transfer](joint-repair.md#choosing-the-names)
+handles repeated ordinary traces. For six marked points,
+[a unit Hilton–Milner center](six-traces.md#result) can be
+obtained at the same weights, leaving at most one further
+unit assigned a class with four common points in its
+exceptions. At 19 this further assignment is necessary.
+The proof treats [distinct traces](distinct-traces.md#result),
+[repeated traces](equal-traces.md#result) and
+[traces through other centers](internal-units.md#result).
+[The same comparisons](unit-columns.md#six-marks) limit
+four-leaf classes with an ordinary leaf to two unit centers
+also for six units or a double and five units at $n\ge17$.
+For general support $z$, [erasing down to three marks](unit-columns.md#erasure-down-to-three-marks)
+bounds the number of units with four ordinary leaves by $z-4$.
+Leaving four marks changes the comparison. In
+[the four-mark notation](four-signs.md#palettes) a column
+opposite the other three marks has room for $p+2+w_i$ names.
+At a common $p$-list one extra name on the single-mark side
+fills that allowance exactly. The contradiction using any
+opposite triple in the three-mark proof therefore stops here.
+[Two exceptions at a unit](two-exception-units.md#result) force
+both sites to be ordinary and limit these centers to one,
+apart from the four-common-point case at six marks. The
+[extra sign for a missing ordinary site](ordinary-holes.md#a-separate-symbol-for-a-missing-site)
+works whenever there is room in the total dimension count.
 Run `leancap-run python3 -B triple_mass.py` and
 `leancap-run python3 -B triple_units.py`. The next issue is
 to price the exceptions of classes assigned to the triple mark
@@ -203,7 +233,7 @@ this removes weight five at 16 through 22. Run
 [Grouped stars](star-prices.md#result) lower the sufficient fold
 to **21 for orders 23 through 31**. [Pricing ordinary degrees](thirtysix.md#result)
 excludes 36 as a first failure and [counting ordinary exceptions](thirtyfive.md#result)
-excludes 35. [Charging triangles](thirtyfour.md#result) excludes 34 and [counting additional payments](thirtythree.md#result) excludes 33. [Pricing the ordinary restrictions](thirtytwo.md#result) excludes 32. At 14 the [two surplus centers](fourteen-centers.md#result)
+excludes 35. [Charging triangles](thirtyfour.md#result) excludes 34 and [counting additional payments](thirtythree.md#result) excludes 33. [Pricing the ordinary restrictions](thirtytwo.md#result) excludes 32. [Using pairs of marks](thirtyone.md#result) excludes 31. At 14 the [two surplus centers](fourteen-centers.md#result)
 give fold 16, and [two successive restrictions](retained-fourteen.md#result)
 give fold 11. The [double-mark exclusion](unit-fourteen.md#result)
 gives fold 6, with price 20. [Assigning the last units](fourteen.md#theorem) proves this price. Four large classes at once
@@ -607,7 +637,7 @@ Thus [all the squares fill](five-squares.md#theorem).
 For arbitrary weights on five points a saving would force
 a rainbow pair of ordinary four-sets with **all three remaining
 names on both sides**, even with the restricted lists. The
-five alternating points are no longer required. [Order the exceptions of the outside names](rainbow-exceptions.md#a-general-ordering-argument) by deleting a remaining set of indices if they all miss its complement. Each chosen exception uses at most three earlier points, giving at most sixteen outside points. [Keep one side, omit one mark](rainbow-exceptions.md#independent-points-and-the-equality-case) and charge the opposite site before applying the twelve-point matching theorem. This leaves at most fourteen outside points. [Four groups](rainbow-greedy.md#result) exclude equality, so the least failure on five marks has order at most 26. [Take the individual marks first](rainbow-greedy.md#the-forest-after-two-choices). The remaining forest forces the first two groups each to have three ordinary vertices, contradicting [ten greedy counts on eleven points](rainbow-greedy.md#eleven-vertices-with-two-predecessors). At thirteen outside points [every first singleton takes exactly three](rainbow-triples.md#result), using the actual predecessor lists. Take a four-set that can accept one mark. After deleting it [try a new order](rainbow-triples.md#reordering-after-deletion) on the remaining nine points. A nonempty set must withstand deleting points of degree plus cost at most two. Even without a new order, [complementary pairs](rainbow-triples.md#complementary-marked-pairs) on the remaining four marks and the [eleven-point cycle](rainbow-triples.md#the-cycle-excluding-a-cheap-four) still give separate tests. The open
+five alternating points are no longer required. [Order the exceptions of the outside names](rainbow-exceptions.md#a-general-ordering-argument) by deleting a remaining set of indices if they all miss its complement. Each chosen exception uses at most three earlier points, giving at most sixteen outside points. [Keep one side, omit one mark](rainbow-exceptions.md#independent-points-and-the-equality-case) and charge the opposite site before applying the twelve-point matching theorem. This leaves at most fourteen outside points. [Four groups](rainbow-greedy.md#result) exclude equality, so the least failure on five marks has order at most 26. [Take the individual marks first](rainbow-greedy.md#the-forest-after-two-choices). The remaining forest forces the first two groups each to have three ordinary vertices, contradicting [ten greedy counts on eleven points](rainbow-greedy.md#eleven-vertices-with-two-predecessors). At thirteen outside points [every first singleton takes exactly three](rainbow-triples.md#result), using the actual predecessor lists. Take a four-set that can accept one mark. After deleting it [try a new order](rainbow-triples.md#reordering-after-deletion) on the remaining nine points. A nonempty set must withstand deleting points of degree plus cost at most two. The [singleton projections](rainbow-slots.md#four-groups-of-outside-points) would group the indices into four cliques. A group missed by every run must have just one point, and [a clause proof](rainbow-slots.md#a-singleton-group) excludes it. The remaining problem has an exception with an extra point on at least one side. Use the [two cycle tests](rainbow-slots.md#two-cycle-tests) for any choice of the witnesses. Even without a new order, [complementary pairs](rainbow-triples.md#complementary-marked-pairs) on the remaining four marks and the [eleven-point cycle](rainbow-triples.md#the-cycle-excluding-a-cheap-four) still give separate tests. The open
 problem at general order is the two-sphere at size eight. In fact
 [an odd number of rainbow pairs](sphere-parity.md#why-the-links-have-odd-total-degree)
 have nonzero degree. Use each ordinary complement of size $p$
@@ -797,7 +827,7 @@ This formulation explains why marks keep returning. Stripping full stars from a 
 | [Sharp restricted distance](triangle-radius.md) | Exactly 27 from order ten onward | Unmarked. Every class either has a point missing at most three members, or lies in a triple-majority class |
 | [All ranks](robustness.md) | Finite eventual polynomial description of the distance. [Leading coefficient](radius-core.md) reduces to rank $r+1$ | The smaller-trace constraints in the marked problem are essential to the lifting argument |
 
-**Read the rank-five frontier as a first-failure statement.** If residue four fails, the least failing order is between 16 and 31. The last line of [five.txt](five.txt) gives one sufficient $Q$ per order. At that order test the uniform price $Qn-8$ at fold $5Q-4$. A saving at a smaller $q$ propagates to $Q$ by adding natural layers. For example at 16 the test is fold 16 at price 56, and at 31 it is fold 16 at price 116. These are sufficient tests jointly. Eliminating 32–42 as *first* failures does not establish unconditional prices there while smaller orders remain open.
+**Read the rank-five frontier as a first-failure statement.** If residue four fails, the least failing order is between 16 and 30. The last line of [five.txt](five.txt) gives one sufficient $Q$ per order. At that order test the uniform price $Qn-8$ at fold $5Q-4$. A saving at a smaller $q$ propagates to $Q$ by adding natural layers. At 16 the test is fold 11 at price 40, and at 30 it is fold 16 at price 112. These are sufficient tests jointly. Eliminating 31–42 as *first* failures does not establish unconditional prices there while smaller orders remain open.
 
 ## What actually changed the proofs
 
@@ -836,6 +866,12 @@ At the high end [the order-40 argument](forty.md#result) separates one double ma
 [Retain the ordinary points together with the marked leaves](retained-five.md#theorem) to cap the unforced ordinary part by $T_t(m+k)-L_{m+k}(t)$ when a pair star at an ordinary center has $t$ leaves, $k$ marked. The proof covers arbitrary restrictions on at least twelve points, including those that become stars.
 
 [At 32](thirtytwo.md#result) keep the ordinary restriction in three ways. Bound the unforced members as above, [hide traces from a common cycle](thirtytwo.md#hiding-classes-on-a-cycle) and [price points, pairs and exceptions together](thirtytwo.md#pricing-deletion-of-ordinary-points). Run `leancap-run python3 -B thirtytwo.py`. At 31 the same bounds leave gaps even for five unit marks. [Grouping the outside points](rainbow-greedy.md#result) separately excludes support five at 27 through 31. A useful next step is to count what the classes with many ordinary transversal edges can pay at a mark when the ordinary degrees are known. For the graph calculation include the class whose **only** transversal pair joins two marks. Counting single edges only at ordinary centers fails already at seven marks on 36 points.
+
+[Two ordinary leaves](ordinary-paths.md#two-paths) require a path through their center on the cycle. At six marks and five or more such classes two paths fit. [Separate the four-leaf classes](ordinary-paths.md#four-leaves-at-a-mark) before using the trace table. The case with no quadruple traces can still have a class at a mark with four ordinary leaves if every exception also uses a mark. [A choice of saving](ordinary-paths.md#a-choice-at-six-marks) excludes four marked leaves in the six-mark case without a marked Hilton–Milner center.
+
+[Two unit marks](paired-marks.md#result) can have at most three common transversal colors. Work on ordinary triples after setting those colors aside. Discard the ordinary edges in colors with a crossing group at **either** mark. Keeping them in the waste estimate would count payments twice. [The deficit and excess prices](paired-marks.md#linking-the-two-marks-to-their-individual-layers) use the same degrees as the single-mark calculation. Run `leancap-run python3 -B check_paired_marks.py` to compare with direct enumeration on 129,024 small cases and 864 larger grouped samples.
+
+[At 31](thirtyone.md#result) the [212 rows](thirtyone.txt) cover 19 profiles. Run `leancap-run python3 -B thirtyone.py`. At 30 the same calculation leaves gaps with six unit marks, including the case without a marked Hilton–Milner class. [Three distinct traces](distinct-traces.md#result) restrict the four-leaf classes at different marks. A further issue is how many can have the **same** four-set when the ordinary cycle has little room for absent classes.
 
 ## Verification and publication boundary
 

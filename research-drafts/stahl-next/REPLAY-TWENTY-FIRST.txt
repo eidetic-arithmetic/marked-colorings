@@ -1,0 +1,16 @@
+Twenty-first edition, 24 December 2026. Exact Math pin e82b5816799e611d24a616a2018163e4116a6809.
+Fresh Python targeted checks on exact pinned source and numeric input, assertions enabled, completed successfully:
+triple mark, other marks all units [(7, 442), (8, 20014), (9, 29099)] last row (16, 8, 5, 2, 8, 0, 0, 5) prefixes 216
+Retained five-set gaps 20 least new-pair gain 11
+31 profiles 19 rows 212 minimum margin 6046312 (6, 0, 5, 5, 0, 280) 37 40
+Labelled graphs with sorted hits, grouped samples 129024 864
+ALL TARGETED PASS
+
+Fresh exact RUP replay:
+rainbow_slots.py ce06d62fe9d397bba84465e4d54e162138307d20
+local_thirteen.py e7828e38335ffa016b950fefbe0c1373e9310daf
+local-certificates/rainbow-slots.txt.xz 850492ecaca070be9205c8ff9759d24f2709e513
+xz integrity pass. python3 -B rainbow_slots.py with assertions: rainbow-slots 9355 inputs, 33668 additions, empty clause. Exit 0, real 0.868s.
+This proves the supplied finite clause refutation, not the complete written rainbow-slots implications or unrestricted order-26 result.
+
+The archived five.txt at this pin records 881 certified profiles, Q3 at 16 and 17 and Q4 at 18–30. Full cumulative fresh replay is pending at this checkpoint. The preceding twentieth-edition 862-profile replay remains separately documented; no full independent written proof or Lean audit is claimed.

@@ -32,6 +32,18 @@ by the mark. This proves the assertion. As in the
 [shared-pair argument](layers.md#erasing-a-mark-without-increasing-any-loss),
 all existing individual losses are allowed.
 
+### Keeping the surviving exceptions
+
+We can instead **keep the mark** and replace $F$ by the family
+of the final survivors together with all sets through $x$
+meeting every survivor. This preserves the cover even if some
+exceptions survive. Indeed every processed color originally
+contained every final survivor, so all its drops meet them all.
+The replacement thus pays each drop as well as retaining every
+original member through $x$. The drops are distinct and outside
+the old $F$. This leaves all unprocessed classes other than
+$F$ unchanged.
+
 ## One exception
 
 In a cover with no losses, suppose $F$ has just one exception $E$.

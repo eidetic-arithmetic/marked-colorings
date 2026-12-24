@@ -8,8 +8,7 @@ exceptions](rainbow-exceptions.md#the-two-four-sets). Start with
 any mark, then take each outside point in order if its exception
 misses all points taken so far. **Exactly three outside points**
 are taken, for every starting mark. Use the actual traces of the
-exceptions on the marks and outside
-points for these runs.
+exceptions on the marks and outside points for these runs.
 
 We also give two restrictions at any order. The [sites with one
 mark](#a-bipartite-graph-of-sites) on the outside points using
