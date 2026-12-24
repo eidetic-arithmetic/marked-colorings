@@ -110,6 +110,26 @@ use the complementary pairs directly for every fold. The full
 price is attained without losses by the usual Stahl construction
 and the extra stars.
 
+## Replay
+
+From this directory run `leancap-run bash replay-distance.sh`
+with Python assertions enabled and a C++17 compiler. The
+[driver](replay-distance.sh) also accepts one stage at a time.
+
+| Stage | Checks |
+|---|---|
+| `bounds` | The [basic estimates](four.md#theorem), triangle losses, finite thresholds, pinned marks and neighborhood prices |
+| `small` | The unmarked and weighted bounds at nine through eleven |
+| `middle` | [Two savings](two-savings.md#theorem), center and layer counts, deletion and return bounds |
+| `last` | Regression tests and [all six retained targets](retained-search.md#replay) at twelve and thirteen |
+
+The first three stages took about two hours together in the
+full replay and the last about four hours. In the unmarked row
+at twelve the unrestricted two-color test leaves six candidates.
+All six fail the regular pool test. With one mark and a marked
+Hilton–Milner center at thirteen, the two packings account for
+$98247+4=98251$ final prefixes. No graph remains.
+
 ## Consequences in higher ranks
 
 At residue three the [rank-independent minimum](radius-core.md#proof-and-finite-bounds)

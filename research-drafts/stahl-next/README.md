@@ -1,8 +1,20 @@
 # Marked losses and higher uniformity — research draft
 
-Public research-draft snapshot of the continuation of Jason Gray's marked-coloring program, 23–24 December 2026 (seventeenth edition, exclusion of both surplus points at fifteen and full mixed-site pricing). The source notes and computations are preserved exactly from the pinned research revision. This is an additional draft, not a replacement of the earlier [all-orders size-four manuscript](../stahl-four-all-orders/README.md) or its [independent audit](../stahl-four-all-orders/independent-audit-2026-12-23/AUDIT.md).
+Public research-draft snapshot of the continuation of Jason Gray's marked-coloring program, 23–24 December 2026 (eighteenth edition, all folds at fifteen and exclusion of thirty-six as a first failure). The source notes and computations are preserved exactly from the pinned research revision. This is an additional draft, not a replacement of the earlier [all-orders size-four manuscript](../stahl-four-all-orders/README.md) or its [independent audit](../stahl-four-all-orders/independent-audit-2026-12-23/AUDIT.md).
 
 [Original continuation guide](stahl-next/README.md) · [Research handoff](stahl-next/HANDOFF.md) · [Four-subset theorem](stahl-next/four.md) · [Five-subset theorem and frontier](stahl-next/five.md) · [Distance to a cheaper cover](stahl-next/robustness.md) · [Local palette theorem](stahl-next/neighborhoods.md) · [Verification](VERIFICATION.md) · [Source and checksum manifest](SOURCE-BLOBS.tsv) · [Large fixture reassembly](SPLIT-FIXTURES.md)
+
+## Eighteenth-edition breakthrough (24 December)
+
+**Stahl's formula at size five now holds at every fold on fifteen points.** The [closing theorem](stahl-next/unpaid-fifteen.md#theorem) proves exact price $7+W$ for base-one demand on the five-sets with arbitrary nonnegative integral point weights of total $W$. Consequently
+$\chi_{5q-4}(KG(15,5))=15q-8\qquad(q\ge1).$
+Together with previously proved smaller residues, this gives all folds (and their marked prices) at order 15. The remaining eight- and nine-small-class cases are exhausted by the deletion/reassignment argument, in which an imperfect triple of exceptions can instead be treated by a [shorter list](stahl-next/short-tails.md#theorem).
+
+Separately, [the saturated four-set and low-degree argument](stahl-next/thirtysix.md#result) excludes order 36 as a first failure. The interval of possible first failures is therefore now **16–35**, with sufficient $Q=6$ at orders 16–22 and $Q=5$ at orders 23–35. In particular at sixteen the sufficient test is $\chi_{26}(KG(16,5))=88$, **open**. This is not a solution of size five at every order.
+
+The crucial fresh Python checks cover the 219 and 15 final budget rows at fifteen (690 and 147 placements respectively), the six short-tail prefix bounds, and all 32 integer-comparison rows for the 11 remaining order-36 profiles. The smallest scaled margin for order 36 is 232440626 at scale $10^6$. See [the replay record](REPLAY-EIGHTEENTH.txt) for scope. These are computer-assisted research-draft theorems; full written-proof review and Lean formalization are distinct. The new [distance replay wrapper](stahl-next/replay-distance.sh) organizes existing size-four proof checks; its inclusion does not imply a new exhaustive run.
+
+The seventeenth and older edition sections below are retained as historical snapshots; all former statements that fifteen or 36 remain possible first failures are superseded by this edition.
 
 ## Seventeenth-edition additions (24 December)
 

@@ -1,4 +1,4 @@
-"""Finite sufficient tests for the two unsettled five-subset residues."""
+"""Rank five, the double-demand proof and remaining single-demand tests."""
 from pathlib import Path
 from neighborhoods import check as local_check
 from math import comb as C
@@ -7,6 +7,7 @@ from forty import verify as verify_forty
 from thirtynine import verify as verify_thirtynine
 from thirtyeight import verify as verify_thirtyeight
 from thirtyseven import verify as verify_thirtyseven
+from thirtysix import verify as verify_thirtysix
 from large_thirteen import verify as verify_large_thirteen
 from thirteen import verify as verify_thirteen
 from heavy import verify as verify_heavy
@@ -30,6 +31,24 @@ from surplus_fifteen import verify as verify_surplus_fifteen
 from middle_fifteen import verify as verify_middle_fifteen
 from wide_fifteen import verify as verify_wide_fifteen
 from triple_fifteen import verify as verify_triple_fifteen
+from losses_eleven import verify as verify_losses_eleven
+from low_fifteen import verify as verify_low_fifteen
+from doubles_fifteen import verify as verify_doubles_fifteen
+from four_small import verify as verify_four_small
+from two_surpluses import verify as verify_two_surpluses
+from strict_surplus import verify as verify_strict_surplus
+from size_375 import verify as verify_size_375
+from unit_surpluses import verify as verify_unit_surpluses
+from paid_fifteen import verify as verify_paid_fifteen
+from filled_double import verify as verify_filled_double
+from six_double import verify as verify_six_double
+from unit_fifteen import verify as verify_unit_fifteen
+from last_triples import verify as verify_last_triples
+from filled_units import verify as verify_filled_units
+from six_units import verify as verify_six_units
+from two_unpaid import verify as verify_two_unpaid
+from short_tails import verify as verify_short_tails
+from unpaid_fifteen import verify as verify_unpaid_fifteen
 
 def caps(n):
     A = C(n - 1, 4)
@@ -322,10 +341,29 @@ def verify():
     verify_middle_fifteen(caps)
     verify_wide_fifteen()
     verify_triple_fifteen(caps, forest)
+    verify_losses_eleven()
+    verify_low_fifteen()
+    verify_doubles_fifteen(caps, forest)
+    verify_four_small()
+    verify_two_surpluses()
+    verify_strict_surplus()
+    verify_size_375()
+    verify_unit_surpluses()
+    verify_paid_fifteen(caps, forest)
+    verify_filled_double(caps, forest)
+    verify_six_double(caps, forest)
+    verify_unit_fifteen()
+    verify_last_triples()
+    verify_filled_units(caps, forest)
+    verify_six_units(caps, forest)
+    verify_two_unpaid(caps, forest)
+    verify_short_tails()
+    verify_unpaid_fifteen(forest)
     prices = unit_cases() | verify_forty(caps, profile, multi_crossing)
     prices |= verify_thirtynine(caps, profile, multi_crossing)
     prices |= verify_thirtyeight(caps, profile, multi_crossing)
     prices |= verify_thirtyseven(caps, profile, multi_crossing)
+    prices |= verify_thirtysix(caps)
     for line in Path(__file__).with_name('prices.txt').read_text().splitlines():
         n,w,z,x,y,p = map(int,line.split())
         assert margin(n,w,z,x,y,p) > 0, line
@@ -360,14 +398,12 @@ def verify():
                             largest = w
                     elif (n,w,0) not in prices:
                         for z in range(1,min(n,w)+1):
-                            if n in (12, 13, 14):  # twelve.md, thirteen.md, fourteen.md
+                            if n in (12, 13, 14, 15):  # through unpaid-fifteen.md
                                 continue
                             if z <= 4:  # four-marks.md
                                 continue
                             if (n,w,z) not in prices:
                                 h = 5 if (n,w-5,z-1) in weight_five else 4
-                                if n == 15:
-                                    h = 2  # triple-fifteen.md
                                 largest = max(largest,min(h, w-z+1))  # laminar.md
                 w += 1
             if largest:
@@ -376,8 +412,8 @@ def verify():
         if d == 2:
             assert not tests
         else:
-            assert (min(tests), max(tests)) == (15, 36)
-            assert tests[15] == 3
+            assert (min(tests), max(tests)) == (16, 35)
+            assert tests[16] == 6
             assert all(crossing_test(n) for n in (41,42))
 
 

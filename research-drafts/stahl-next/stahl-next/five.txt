@@ -84,6 +84,61 @@ fifteen, triple mark, surplus and small (1, 5) rows 13 schedules 20945 maximum 0
 fifteen, triple mark, surplus and small (1, 6) rows 4 schedules 2160 maximum 16
 fifteen, triple mark, surplus and small (2, 5) rows 5 schedules 0 maximum [0, 767]
 fifteen, triple mark, surplus and small (2, 6) rows 2 schedules 0 maximum [349, 582]
+eleven, triangle outliers by size 189 through 196 [9, 8, 7, 4, 1, 0, 0, 0]
+fifteen, largest weight 1 tests [('input', 2859), ('order 13', 333), ('order 14', 1176)]
+fifteen, remaining by doubles and surpluses [((0, 0), 67), ((0, 1), 356), ((0, 2), 927)]
+fifteen, largest weight 2 tests [('eleven', 15), ('input', 5583), ('matching', 63), ('order 12', 187), ('order 13', 1137), ('order 14', 3382), ('ordinary', 1), ('short', 5), ('six', 49), ('squares', 11)]
+fifteen, remaining by doubles and surpluses [((1, 0), 37), ((1, 1), 204), ((1, 2), 459), ((2, 1), 4), ((2, 2), 16), ((3, 1), 2), ((3, 2), 11)]
+fifteen, several doubles, rows [((1, 5), 6), ((2, 4), 16), ((2, 5), 9), ((2, 6), 2)]
+fifteen, cycle tests [('forest', 536), ('nine', 2)] maxima [('11', 349), ('12', 535), ('triple', 232)]
+fifteen, four small, maximum weight 1 rows 459 [('charge', 11043), ('charge 340', 103), ('cycle', 438565), ('five lists', 357), ('one on fifteen', 3236), ('one on fourteen', 101), ('three on fifteen', 13141)]
+fifteen, four small, maximum weight 2 rows 227 [('charge', 11808), ('cycle', 196274), ('five lists', 66), ('one on fifteen', 784), ('only double', 2), ('three after lower charges', 44), ('three on fifteen', 9487), ('two on fourteen', 10)]
+small, at double, at units (5, None, (2, 2, 1, 1, 0)) remaining 558
+small, at double, at units (6, None, (2, 2, 1, 0, 0)) remaining 174
+small, at double, at units (7, None, (2, 2, 0, 0, 0)) remaining 10
+small, at double, at units (5, None, (2, 2, 1, 1, 1, 0)) remaining 2
+maximum mark 1 [('all marks 13', 2), ('all marks 15', 170), ('charge', 49125), ('left', 744), ('order 13', 56086), ('order 14', 4), ('order 15', 663), ('rows', 468)]
+small, at double, at units (5, 1, (2, 2, 1, 1)) remaining 3
+small, at double, at units (6, 0, (2, 2, 1, 1)) remaining 1
+small, at double, at units (5, 3, (2, 1, 1, 0)) remaining 21
+small, at double, at units (6, 3, (2, 1, 0, 0)) remaining 1
+maximum mark 2 [('all marks 15', 7), ('charge', 36519), ('left', 26), ('order 13', 18934), ('order 15', 1318), ('rows', 232)]
+Double surplus, small count, (sites, quadruples) [((5, (3, 5)), 12), ((5, (4, 5)), 4), ((5, (10, 3)), 5), ((6, (3, 5)), 1)]
+Size 375, diversity 14 through 22, prefixes [24732, 39012, 38485, 52910, 54349, 55557, 72340, 100133, 100251]
+Slack, capacity with at most two unrestricted, need [((113, 748, 806), 1), ((117, 778, 797), 1), ((117, 778, 802), 1), ((117, 778, 804), 1), ((127, 778, 829), 1), ((145, 697, 829), 1)]
+Two surpluses, five units, small count [(5, 558), (6, 174), (7, 10)]
+fifteen, no shortfall (1, 0, 'forest') 5203
+fifteen, no shortfall (1, 0, 'pairs') 1
+fifteen, no shortfall (1, 0, 'rows') 30
+fifteen, no shortfall (1, 1, 'forest') 60065
+fifteen, no shortfall (1, 1, 'matching') 1176
+fifteen, no shortfall (1, 1, 'rows') 165
+fifteen, no shortfall (2, 0, 'forest') 4113
+fifteen, no shortfall (2, 0, 'rows') 12
+fifteen, no shortfall (2, 1, 'forest') 121027
+fifteen, no shortfall (2, 1, 'matching') 1763
+fifteen, no shortfall (2, 1, 'rows') 77
+fifteen, no surplus with one double [((7, 'cycles'), 1604), ((7, 'direct'), 737), ((7, 'few triangles'), 690), ((7, 'refine'), 33), ((7, 'rows'), 14), ((8, 'cycles'), 180), ((8, 'direct'), 122), ((8, 'rows'), 10), ((9, 'cycles'), 3), ((9, 'direct'), 1), ((9, 'rows'), 1)]
+fifteen, one double and six small classes [('cycles', 34630), ('fifteen', 1725), ('fourteen', 25), ('rows', 80)]
+fifteen, double with at least seven small [((7, 'centers'), 13), ((7, 'initial'), 43), ((8, 'initial'), 1)]
+fifteen, double with support 5 rows, comparisons, counts, price [4, 4, 6, 4, 10]
+fifteen, double with support 6 rows, comparisons, counts, price [5, 15, 6, 4, 16]
+Two surpluses before four-leaf exclusion [(5, 558), (6, 174), (7, 10)]
+Small count, four large classes at surplus, remaining charge [(6, (1000, 590, 315, 6, 3), 138), (6, (1020, 604, 324, 4, 4), 118), (7, (1020, 604, 324, 4, 4), 58)]
+fifteen, all units and no surplus, small count 7 [('budgets', 366), ('prices', 8815), ('rows', 7), ('schedules', 1596), ('shared', 1044), ('short lists', 1)]
+fifteen, all units and no surplus, small count 8 [('budgets', 79), ('prices', 1184), ('rows', 5), ('schedules', 489), ('shared', 180), ('short lists', 2)]
+fifteen, all units and no surplus, small count 9 [('budgets', 16), ('prices', 132), ('rows', 2), ('schedules', 124), ('shared', 30)]
+fifteen, all units and no surplus, small count 10 [('budgets', 2), ('prices', 10), ('rows', 1), ('schedules', 20)]
+fifteen, one surplus and six small unit classes [('budgets', 5914), ('last', 1), ('pair', 17), ('partial', 231), ('restricted', 31), ('schedules', 15816), ('triple', 103)]
+fifteen, two unpaid units [('budgets', 1365), ('fifteen', 802), ('fourteen', 1), ('to refine', 128)]
+15 charge 289 from 4 outliers 0 prefixes 874
+15 charge 309 from 5 outliers 1 prefixes 3369
+15 charge 329 from 6 outliers 2 prefixes 53373
+14 charge 170 from 4 outliers 0 prefixes 454
+14 charge 184 from 5 outliers 1 prefixes 1773
+14 charge 198 from 6 outliers 2 prefixes 9952
+fifteen, small count 8 [('assignment', 201237), ('budgets', 219), ('four', 33), ('full', 1923), ('off U', 104), ('placements', 690)]
+fifteen, small count 9 [('assignment', 200240), ('budgets', 15), ('four', 354), ('full', 12274), ('off U', 15), ('placements', 147)]
 41 2 net crossing margin 6779042
 41 3 net crossing margin 76639512
 41 4 net crossing margin 108125406
@@ -110,6 +165,7 @@ pair purchase bounds at 37 (6500, 6159, 5080, 6291, 6223, 6506)
 37 3 unit margin 1563
 37 4 unit margin 178
 37 5 unit margin 285
-782 certified profiles
+36 profiles 11 rows 32 minimum margin 232440626
+793 certified profiles
 residue 3 sufficient Q by order {}
-residue 4 sufficient Q by order {15: 3, 16: 6, 17: 6, 18: 6, 19: 6, 20: 6, 21: 6, 22: 6, 23: 5, 24: 5, 25: 5, 26: 5, 27: 5, 28: 5, 29: 5, 30: 5, 31: 5, 32: 5, 33: 5, 34: 5, 35: 5, 36: 4}
+residue 4 sufficient Q by order {16: 6, 17: 6, 18: 6, 19: 6, 20: 6, 21: 6, 22: 6, 23: 5, 24: 5, 25: 5, 26: 5, 27: 5, 28: 5, 29: 5, 30: 5, 31: 5, 32: 5, 33: 5, 34: 5, 35: 5}

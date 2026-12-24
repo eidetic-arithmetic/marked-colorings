@@ -1,4 +1,4 @@
-# Verification record — 23–24 December 2026, seventeenth edition
+# Verification record — 23–24 December 2026, eighteenth edition
 
 The third edition contained 23 continuation source files from Math `5f55c4b58c4c184373ffebab660592a9c71a0adb`. The fourth edition updates the guide and adds nine exact proof/checker files pinned to Math `111f0fc7c6839a2a9378f3f46237720e068086a6`; all other source bytes are unchanged. The sibling dependency files remain the exact previous public blobs. See SOURCE-BLOBS.tsv and SHA256SUMS. The second edition pinned to Math `b6bdffb0f13657ca668bdb71f3e35d6654f0da00` remains available at public commit `ebf55dabcc3c9766d1f227f15d34d8f1fa500fd3`.
 
@@ -219,3 +219,21 @@ for script in filled_double.py paid_fifteen.py strict_surplus.py unit_surpluses.
 done
 ```
 The last-triples C++ checker completed the 53,748 and 661,508 comparisons, with one refinement at three four-sets, none at four. All eight Python checks completed exit 0 with assertions enabled. The paired-thirteen RUP refutation is included as its exact source fixture; it was not freshly replayed. The other new C++ computations (strict-lists, cycle-cover seven-pair variant, mixed-lists) remain source-reported. See [REPLAY-SEVENTEENTH.txt](REPLAY-SEVENTEENTH.txt). The previously published replay records are unchanged. No full independent mathematical proof audit or new Lean verification is claimed.
+
+## Eighteenth-edition independent check
+
+The 34 changed continuation source blobs are pinned to Math `6bc08e0ca611f21a192b65c35b4c29328e2b9994`; their exact Git identity and SHA-256 appear in the manifests. Previous seventeenth edition remains at `cbd666d6183e24b71ddb8225898f6e390963eece`.
+
+From `stahl-next/` run:
+```sh
+python3 -B unpaid_fifteen.py
+python3 -B thirtysix.py
+python3 -B short_tails.py
+python3 -B check_degree_prices.py
+python3 -B filled_units.py
+python3 -B six_double.py
+python3 -B six_units.py
+python3 -B seven_units.py
+python3 -B five.py | diff -u five.txt -
+```
+The first eight Python checks completed their output with assertions enabled: the final unpaid fifteen-point budgets, 11 profiles at 36, six short-tail prefix lists, degree placement and rebate checks, and the subsidiary class-distribution bounds. See [REPLAY-EIGHTEENTH.txt](REPLAY-EIGHTEENTH.txt). Full independent five.py comparison is pending at this checkpoint. The new size-four replay-distance.sh wrapper and new five_edges.cpp computation are not independently rerun. No full Lean or specialist proof audit is claimed; previous receipts remain intact.
