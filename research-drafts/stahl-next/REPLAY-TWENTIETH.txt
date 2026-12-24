@@ -14,4 +14,7 @@ ordinary vertices 0..9: [1,1,10,105,1275,17864,265979,2810197,7306207,0]
 exit 0, real 4.378s.
 
 These rainbow checks concern the separate five-mark least-order bound and restrictions, not the entire unrestricted Stahl first-failure range.
-The exact archived five.txt at this pin records 862 certified profiles, Q3 at 16 and Q4 at orders 17–31. Full cumulative fresh replay is pending at this checkpoint. The nineteenth-edition full replay matched a different archived output. No full independent written proof or Lean certification is claimed.
+Full fresh cumulative replay completed exit 0 using exact pinned Python source modules and pinned numerical inputs; all assertions enabled. The entire captured five.verify() output matched archived five.txt exactly, without normalization or truncation. Output: FULL FIVE MATCH 13528. Final lines:
+862 certified profiles
+residue 3 sufficient Q by order {}
+residue 4 sufficient Q by order {16: 3, 17: 4, 18: 4, 19: 4, 20: 4, 21: 4, 22: 4, 23: 4, 24: 4, 25: 4, 26: 4, 27: 4, 28: 4, 29: 4, 30: 4, 31: 4} The nineteenth-edition full replay matched a different archived output. No full independent written proof or Lean certification is claimed.
