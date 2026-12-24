@@ -98,5 +98,5 @@ the trace conditions gives a lower bound on $R(n,e)$, since the
 original palette is one choice. The constrained minimum gives an
 upper bound. Both optimizations reduce to at most 17 points, at
 most two mark units, and at most one unit at 17, for any value
-below 27. Proving the unrestricted lower bound 27 would settle both
-optimizations and all finite orders from ten.
+below 27. The [unrestricted theorem](distance.md#consequences-in-higher-ranks) now evaluates both
+optimizations for every input by using zero retained marks.

@@ -42,6 +42,8 @@ def prefixes(n):
         if g == 3:
             if lost < charge + g and len(set.intersection(*family)) < 3:
                 assert n in (14, 15)
+                if n == 14:
+                    assert len(set.intersection(*family)) == 2
                 assert lost-3 >= {14: 157, 15: 270}[n]
                 # Two exceptions share a quadruple. The third gets its own.
                 assert any(len(s & t) == 4 for s, t in combinations(family, 2))

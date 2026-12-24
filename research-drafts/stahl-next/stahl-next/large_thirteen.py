@@ -18,7 +18,7 @@ def shadow(g, k, d):
     return size
 
 
-def classify():
+def classify(inspect=None):
     """Record minimum charges by diversity and intersection of the exceptions."""
     sets = [frozenset(s) for s in combinations(range(12), 5)]
     traces = [frozenset(s) for s in combinations(range(12), 4)]
@@ -35,6 +35,8 @@ def classify():
         if charge < 90:
             t = len(frozenset.intersection(*family))
             costs[g, t] = min(costs.get((g, t), 90), charge)
+            if inspect is not None:
+                inspect(family, charge)
         if g == 9:
             return
         cells = [sum(1 << i for i, s in enumerate(family) if v in s) for v in range(12)]

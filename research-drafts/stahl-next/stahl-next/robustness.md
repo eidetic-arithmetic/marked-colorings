@@ -82,4 +82,4 @@ The first term after subtraction is $9,8,8,10$ for $m=7,8,9,10$ and increases th
 
 For the matching leading coefficient choose seven positive unit weights, two disjoint triples on them and one class per triple taking sets containing at least two of its points. No smaller trace is deficient, and on the seven points exactly $35-2\cdot13=9$ triples are missed. This proves the estimate uniformly in all input weights. At rank four the construction costs $9n-37$ losses.
 
-For $r=3$ the [five-loss theorem](four.md) gives leading coefficient at least six. At most **27** suffices by taking ten positive unit weights and the three disjoint triangle classes in the [sharp restricted theorem](triangle-radius.md). On traces of size at most three the demand is nonpositive. At size four exactly 27 sets are uncovered.
+For $r=3$ the [unrestricted four-set theorem](distance.md#theorem) gives leading coefficient **27**. For equality take ten positive unit weights and the three disjoint triangle classes in the [sharp restricted theorem](triangle-radius.md). On traces of size at most three the demand is nonpositive. At size four exactly 27 sets are uncovered.

@@ -209,5 +209,12 @@ In each row no survivor passed the pool test.
 | 12 | 1,0 direct | 29 | 18 / 14363 / 13308445 / 19101087 | 2 | 0 | 1280 | 0 |
 | 12 | 1,0 | 32 | 18 / 18965 / 23455419 / 107515597 | 271 | 0 | 174433 | 0 |
 | 12 | 1,1 | 29 | 522 / 744285 / 17763331 | 141 | 0 | 35399 | 0 |
+| 13 | 0,0 | 29 | 27 / 90441 / 107076119 / 445815240 | 1194 | 0 | 149894 | 0 |
 | 13 | 1,0 | 29 | 8 / 1181 / 87764 / 1383505 / 939 | 0 | 0 | 0 | 0 |
 | 13 | 1,1 | 29 | 439 / 480184 / 140901942 / 98251 | 0 | 0 | 0 | 0 |
+
+This completes the six exclusions used in the
+[unrestricted distance theorem](distance.md#lower-bound).
+At thirteen with no mark the two successful packing counts were
+445125912 and 688134. The final price cut removed no further
+prefixes, leaving exactly 1194 graphs to test.

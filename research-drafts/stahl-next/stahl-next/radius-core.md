@@ -24,7 +24,7 @@ This follows by Hilton–Milner. Here $A>M$ and $M$ has degree at most $s-2$, so
 
 ## Residue three
 
-The [ten-point construction](triangle-radius.md) replaces $B$ by 27 whenever ten points are available. Any strict improvement reduces to **13–17 points, at most one mark unit, and at most eleven names**. After removing ordinary Hilton–Milner centers [only thirteen points with regular classes remain](retained-search.md#replay). The universal minimum over all orders and marks is attained by order 17 at the latest. At higher ranks the constrained tables give the leading coefficient. At rank four they give the exact distance for unmarked inputs and for [all inputs of order at least 39](outside-points.md#an-explicit-bound-at-rank-four). The marked finite-order reverse inequality for the constrained tables alone needs proof at intermediate orders. Evaluating the remaining minimum is open.
+The [exact rank-four theorem](distance.md#consequences-in-higher-ranks) gives $L_*=35,30,27$ at orders eight, nine and ten or more respectively, independently of the marks. At rank four this equals the true distance even at finite order. For $k\ge5$ the sharp leading term is $27\binom n{k-4}$. Here are the reductions used on the way to that theorem.
 
 Here are the preliminary weight bounds for a strict improvement by order, from [radius_core.py](radius_core.py).
 

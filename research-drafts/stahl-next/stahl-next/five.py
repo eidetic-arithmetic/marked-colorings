@@ -14,6 +14,8 @@ from link import verify as verify_link
 from laminar import verify as verify_laminar
 from block_paths import verify as verify_block_paths
 from palette_growth import verify as verify_growth
+from fourteen_centers import verify as verify_centers
+from retained_fourteen import verify as verify_retained
 
 def caps(n):
     A = C(n - 1, 4)
@@ -290,6 +292,8 @@ def verify():
     verify_heavy(caps, outside)
     verify_link(caps)
     weight_five = verify_laminar(caps, profile, forest)
+    verify_centers(caps)
+    verify_retained(caps, forest)
     prices = unit_cases() | verify_forty(caps, profile, multi_crossing)
     prices |= verify_thirtynine(caps, profile, multi_crossing)
     prices |= verify_thirtyeight(caps, profile, multi_crossing)
@@ -330,10 +334,12 @@ def verify():
                         for z in range(1,min(n,w)+1):
                             if n in (12, 13):  # twelve.md and thirteen.md
                                 continue
-                            if z <= 3:  # three-marks.md
+                            if z <= 4:  # four-marks.md
                                 continue
                             if (n,w,z) not in prices:
                                 h = 5 if (n,w-5,z-1) in weight_five else 4
+                                if n == 14:
+                                    h = min(h, 2)  # retained-fourteen.md
                                 largest = max(largest,min(h, w-z+1))  # laminar.md
                 w += 1
             if largest:
