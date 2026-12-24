@@ -30,3 +30,7 @@ The [finite template theorem](robustness.md#a-finite-theorem-for-all-ranks) hand
 [Independent sets retained during cloning](radius-core.md#retaining-an-independent-set-in-the-price-calculation) leaves nine possible class profiles at order 19. Run `python3 pinned.py`.
 
 [Endpoint deletion](endpoints.md) excludes all nine profiles. Run `python3 endpoints.py`. The unrestricted minimum is attained by order 18 at the latest.
+
+[The cost of sharing a triple](six.md) proves sharp 27 under either of two unmarked hypotheses, diversity at most eight mixed with majorities, or three mutually intersecting transversal pairs per class. On ten points one majority alone suffices and two extremal miss patterns occur. Replay `six.py`, `seven.py`, `eight.py`, `common.py` and `dominant.py` with Python assertions enabled. The marked search in `seek27.cpp` is heuristic. The unrestricted question remains open.
+
+[Three marked points](trace-bound.md) gives a necessary orientation condition for arbitrary masses. Run `python3 trace_bound.py` for the eight-point bound. This does not settle the price.

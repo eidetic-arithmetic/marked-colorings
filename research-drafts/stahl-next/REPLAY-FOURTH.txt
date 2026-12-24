@@ -1,0 +1,58 @@
+Independent replay of exact Python sources (assertions enabled)
+Math pin: 111f0fc7c6839a2a9378f3f46237720e068086a6
+RUN six.py
+8 0 1
+8 1 4
+9 1 2
+9 2 15
+10 2 7
+10 3 81
+11 3 16
+11 4 399
+12 5 1822
+PASS six.py 3.16
+RUN seven.py
+8 0 1
+8 1 3
+9 1 2
+9 2 18
+10 2 7
+10 3 96
+11 3 16
+11 4 551
+12 5 3383
+six triangles on thirteen points 87
+PASS seven.py 5.85
+RUN eight.py
+8 0 1
+8 1 3
+9 1 3
+9 2 18
+10 2 7
+10 3 96
+11 3 16
+11 4 551
+12 4 93
+12 5 3383
+six triangles on thirteen points 87
+PASS eight.py 5.96
+RUN common.py
+9 0
+10 0
+11 2
+12 2
+13 5
+14 8
+15 5
+16 2
+17 1
+18 0
+PASS common.py 1.92
+RUN dominant.py
+6127 Counter({10: 3185, 11: 2100, 12: 630, 13: 175, 7: 30, 15: 7})
+15 Counter({22: 3420, 23: 1780, 25: 1102, 24: 344, 26: 9})
+All equality pairs classified
+PASS dominant.py 6.92
+RUN trace_bound.py
+17
+PASS trace_bound.py 0.0
