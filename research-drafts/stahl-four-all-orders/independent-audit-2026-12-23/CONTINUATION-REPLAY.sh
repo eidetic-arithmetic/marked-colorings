@@ -10,4 +10,12 @@ for m in StarSeparation GroundReduction GroundNine GroundTen UpperDescent CNFMor
   "$LEAN_BIN/lean" -o "$m.olean" "$m.lean"
 done
 LEAN="$LEAN_BIN/lean" sh PriceKernelReplay.sh
+# Compile dependencies in this folder for the new graph proof modules.
+for m in PairPrices PriceKernelBase PriceKernelRowBase PriceKernelPartitions PriceKernelMinimum PriceKernelPairBalance PriceKernelUnsorted; do
+  "$LEAN_BIN/lean" -o "$m.olean" "$m.lean"
+done
+for m in HMCoreRepresentation HMCoreNonHM HMCoreCapacity HMCoreMasks HMCoreNumeric HMCoreSlack HMCoreDegrees HMCoreExact HMCoreEquality GroundTenAllParity GroundTenAllBridge GroundTenAllAssembly GraphCloneCore GraphCloneReduction GraphClonePrice GraphCloneSets GraphCloneMasks GraphCloneCharging GraphCloneAggregate RUPKernel RUPKernelLocal; do
+  "$LEAN_BIN/lean" -o "$m.olean" "$m.lean"
+done
+# Actual generated RUP kernel steps: follow RUPKernelCheckpoint.md separately.
 # Separate native acceptance check: bash replay_all.sh ../certificates

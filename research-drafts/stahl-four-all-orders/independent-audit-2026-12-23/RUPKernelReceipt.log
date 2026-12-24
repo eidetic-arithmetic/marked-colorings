@@ -1,0 +1,34 @@
+Pinned Lean version: Lean 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release.
+Generated proof-source hashes and compiler axiom/error output:
+4d6d3af29f91a8c8bd9ea97616dbf85c63c8cc44a25ee1a56a9a6d8d5ab5b126  RUPKernelConcreteSeparate.lean
+fef7613381b5582cb46c690723df8bb3ede3e05368c11034d0fa0ebfc61c3d6b  RUPKernelConcreteSeparateSmall.lean
+efe8f294ee89e7653a82331af8a72cdc977c70955517fab13f9a2b0e9a1f38d1  RUPKernelFive.lean
+873480f1b9771dcb6b5d84453da6924102a1bab400eee882313bc1f45450a358  RUPKernelHint16.lean
+f293aae3b744b3684195c8a50f3688207bea9e0c744efe690dd053b94042558b  batches/RUPKernelInput.lean
+a948c8ef6a2681a4a815aff7289e785215efa98e59c38335577b3ab1166f551f  batches/RUPKernelBatch00000.lean
+4c16798cfd55d73cab317fcf972dbde00484f6628d30ab3e2f5d8cb41f28891e  batches/RUPKernelBatch00001.lean
+==== separate
+'StahlRUP.Archive.step0' depends on axioms: [propext, Classical.choice, Quot.sound]
+0
+==== separatemini
+'StahlRUP.Archive.step0' depends on axioms: [propext, Classical.choice, Quot.sound]
+0
+==== five
+'StahlRUP.Archive.step0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlRUP.Archive.step1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlRUP.Archive.step2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlRUP.Archive.step3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlRUP.Archive.step4' depends on axioms: [propext, Classical.choice, Quot.sound]
+0
+==== hint16
+'StahlRUP.Archive.step0' depends on axioms: [propext, Classical.choice, Quot.sound]
+0
+==== batch
+'StahlRUP.Archive.step0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StahlRUP.Archive.step1' depends on axioms: [propext, Classical.choice, Quot.sound]
+real	0m54.030s
+user	2m8.579s
+sys	0m9.172s
+0
+
+Successful command exit status for all logged runs: 0 (including full exact input first addition). No sorry, custom axiom, or native_decide used.
