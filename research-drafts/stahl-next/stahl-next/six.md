@@ -1,10 +1,19 @@
 # The cost of sharing a triple
 
-The unmarked bound of 27 below now has three separate sufficient hypotheses.
+**Three arbitrary intersecting families on ten points miss at least 27 four-sets.** This is sharp. At nine points two families miss at least 30, also sharply, and arbitrary nonnegative marks at nine preserve the lower bound 27. The unrestricted minimum over orders and marks remains open.
+
+Run `bash replay27.sh` in this directory for the computer-assisted nine- and ten-point proofs. This uses Python 3.10 or later and GNU C++17 with assertions. The script checks the finite statements. The reductions and external extremal results are mathematical inputs.
+
+### Proof guide
+
+1. [One majority and the two equality geometries](#one-majority-two-unrestricted-families-and-a-second-equality-pattern) gives the dominant-triple argument. [Nine points](#nine-points-without-any-class-restriction) adds paths of incompatible color requirements. [Three color mergers](#no-marked-improvement-at-nine-points) treats point marks.
+2. [Seven exceptions to a majority](#seven-exceptions-to-a-majority-with-the-other-two-classes-arbitrary), [three layers](#a-105-vertex-obstruction-from-three-layers) and [two transversal pairs](#two-transversal-pairs-and-the-simultaneous-trace-test) constrain one class while leaving the other two unrestricted.
+3. [The single-pair argument and capacity bound](#one-transversal-pair-and-the-unrestricted-ten-point-theorem) finish ten points. [Higher orders](#what-remains-at-higher-orders) gives the residual problem.
+
+The earlier arguments below apply at all orders under additional hypotheses.
 
 * [Eight exceptions](#eight-exceptions-and-a-second-count-of-profit) permits a mixture of triple majorities and classes of diversity at most eight.
 * [Common triples](#three-mutually-intersecting-transversal-pairs-suffice-with-no-diversity-cap) permits arbitrarily many exceptions sharing a triple in each centered class, mixed with majorities.
-* [One majority on ten points](#one-majority-two-unrestricted-families-and-a-second-equality-pattern) leaves both other classes unrestricted and classifies the two possible shapes of the missed sets at equality.
 
 These hypotheses cannot simply be mixed across theorems. In particular, after maximal enlargement a strict unmarked improvement needs both a nonmajority class of diversity at least nine and a class with at most two transversal pairs. They could be different classes. The [marked search](#search-for-a-strict-improvement) is exploratory. The unrestricted minimum remains between 6 and 27.
 
@@ -185,3 +194,237 @@ Compile [seek27.cpp](seek27.cpp) with `g++ -O3 -std=c++17 seek27.cpp -o seek27` 
 | `./seek27 all warm` | Same profiles, disjoint majorities plus stars | 88 | 27 |
 
 The last run starts at 27 for orders at least ten and 33 at nine. No run found a strict improvement. In particular even the best empty-start runs missed the known optimum of the restricted problem. These experiments give no lower bound.
+
+
+## Nine points without any class restriction
+
+**Theorem.** Two arbitrary intersecting families of four-sets on nine points miss at least **30**, sharply. Take disjoint groups of sizes three and five and a spare point. Their strict majorities miss exactly the sets with one from the first group, two from the second and the spare, giving $3\binom52=30$.
+
+The two equality patterns on ten points suggested retaining the seven points that remain after removing the majority triple. Here we remove only two points. The third copy disappears. The sets through both removed points now play a decisive role in carrying incompatibility between blocks.
+
+Take a partial red-blue coloring with exactly 29 misses, discarding extra memberships and coverage if necessary. For a pair $M$ write $U$ for its seven-point complement. Form 35 blocks consisting of the two copies $T+x$ for $x\in M$ and the complement $C_T=U\setminus T$, one block per triple $T$ of $U$. There are also 21 sets $P_e=M\cup e$ indexed by pairs $e$ of $U$.
+
+### Choosing the pair
+
+Some choice has at least twelve completely covered blocks. Indeed each miss spoils at most one block per choice of $M$, and none when it contains $M$, so its total charge is 30. Two missed copies in one block save at least one charge, even when the complement is also missed. Each pair of misses intersecting in three points contributes just such a saving at the pair formed by their symmetric difference. There are at least $4\cdot29-\binom93=32$ such pairs by counting triples in the misses. Thus the sum of full block counts is at least $36\cdot35-30\cdot29+32=422>36\cdot11$.
+
+### Loss beyond the block count
+
+Fix this pair. Let $A,B$ be the triples with both copies red, respectively both blue. These are disjoint intersecting families. Every full block is dominant because its complement touches both copies by disjointness. Write $a=N(A), b=N(B)$ for disjointness neighborhoods on triples. A copy over $a$ cannot be red and a copy over $b$ cannot be blue. For $m=|A|+|B|\ge12$ the baseline loss is
+$$35-m+|a\cap b|.$$
+Indeed every nondominant block loses at least one and over $a\cap b$ both copies are absent.
+
+Equality with the baseline in a block requires a **red** complement on $R=B\cup(a\setminus b)$ and a **blue** one on $S=A\cup(b\setminus a)$. For example, in $a\setminus b$ either both copies are blue or at most one is blue and no copy is red. In the latter case one blue copy and the red complement are necessary to lose only one. On $a\cap b$ the complement must be present but its color is free. These three sets of indices are disjoint.
+
+Join each required or flexible complement to the three pair vertices indexed by its subpairs. These are disjointness edges since $P_e$ misses $C_T$ exactly when $e\subset T$. Every path from a red requirement to a blue requirement through pair vertices and flexible complements costs one additional loss. Otherwise the endpoints have opposite colors along an even, fully colored path. A failed endpoint requirement costs an additional loss in that block even if the complement has the wrong color rather than being absent. Internally disjoint paths with distinct endpoints charge disjoint losses.
+
+### Finite certificate
+
+Run from this directory with assertions enabled.
+
+```bash
+set -eo pipefail
+g++ -O3 -std=c++17 -Wall -Wextra nine_flow.cpp -o /tmp/stahl-nine-flow
+python3 nine_orbits.py | /tmp/stahl-nine-flow
+```
+
+Exchange colors so $|A|\ge|B|$. The [orbit generator](nine_orbits.py) uses the maximal-family enumeration from [the ten-point check](dominant.py), takes every subfamily of size at least six of one maximal representative per orbit, then quotients again by all 5040 permutations. This gives 530 representatives. The [flow checker](nine_flow.cpp) tries every intersecting $B$ outside $A$ with $12-|A|\le |B|\le|A|$. After taking a triple it excludes all disjoint triples from later choices. No maximality is required of either actual family.
+
+Of 74,906,915 pairs, only 2,737 survive the baseline and greedy disjoint paths of length two. For each survivor the checker restarts with the full graph, splits each internal vertex into input and output with capacity one and gives each endpoint unit capacity at the source or sink. It augments along residual paths until the baseline plus flow reaches 30. All cases reach that threshold. Integral flow decomposes into the required disjoint paths after cycles are removed. This excludes 29 misses. The argument here concerns unmarked order nine.
+
+
+## Seven exceptions to a majority with the other two classes arbitrary
+
+**Theorem.** On ten points a strict unmarked improvement must have at least eight members outside **every** triple majority in **each** class.
+
+Assume green has at most seven members outside the majority on $M$. Choose one color per covered set and suppose at most 26 misses. Keep the ten-point blocks on $U$ and form $A,B$ using red and blue after ignoring green. Use $Z,a,b$ for the nondominant triples and the two disjointness neighborhoods as before. The red-blue baseline on the blocks satisfies
+$$27\le L=2|Z|+|a\cap b|\le33.$$
+The upper bound counts all seven possible green repairs. There is one additional baseline unit on each triple of $a\cap b$ because all copies there lack red and blue.
+
+### A separate count for each of the three indices
+
+For $x\in M$ let $D_x$ consist of dominant triples whose copy at $x$ lacks the dominant color. These sets are pairwise disjoint, and each entry costs at least one red-blue loss in its block. Even a copy switched to the opposite color costs one, since the complement must then lack both colors. Let $G_x$ consist of the triples in $Z$ whose copy at $x$ is green.
+
+For $D\subseteq A\cup B$ let $E(D)$ contain the pairs $e$ on $U$ avoided by some triple of $A\setminus D$ and by some triple of $B\setminus D$. For $G\subseteq Z$ put
+$$K(D,G)=\{e\in E(D): e\text{ is disjoint from some }T\in G\}.$$
+For every $e\in K(D_x,G_x)$ the set $(M\setminus\{x\})\cup e$ is missed. The three differently colored witnesses to its exclusion all use the **same** index $x$. These sets for different indices are distinct and lie outside the blocks.
+
+Write $k_x=|K(D_x,G_x)|$. Two necessary inequalities are
+$$\sum_x (|D_x|+k_x)\le33-L,\qquad
+\sum_x (|G_x|-k_x)+|Z\setminus(a\cup b)|\ge L-26.$$
+For the first, erase green on the blocks, adding at most seven losses. For the second, count actual misses. The gain over baseline on a nondominant triple is at most its green copy count, except for a possible extra unit when the complement is green. A green complement excludes green copies. If one neighborhood hits the triple, only one copy can then be colored, by nondominance. If both hit, none can be colored. Thus the extra unit is possible only outside both neighborhoods. Dominant blocks cannot improve on their zero baseline.
+
+### Exact test and final two obstructions
+
+Compile [ten.cpp](ten.cpp) with assertions and feed it the same representatives as before.
+
+```bash
+set -eo pipefail
+g++ -O3 -std=c++17 -Wall -Wextra ten.cpp -o /tmp/stahl-ten
+python3 nine_orbits.py | /tmp/stahl-ten
+```
+
+Since $|Z|\le16$, the larger dominant family has size at least ten. The checker enumerates disjoint pairs as before, now with union size at least 19, retaining 50,228 pairs with $L\le33$. For each it enumerates each possible single-index $D$ of size at most $33-L$ and every $G\subseteq Z$. At each cost $|D|+|K|$ retain the maximum positive gain $|G|-|K|$, or zero as a relaxation. Add three such bounds within budget. The code deliberately allows the same choice three times at this stage.
+
+Nine pairs survive, all with $Z\subseteq a\cup b$.
+
+* Four have $L=29$. Every index must gain one. The checker intersects all positive-gain choices of $G$ and finds a common triple outside $a\cap b$. Its three copies would all be green, but this block has baseline only two. The gain bound therefore overcounts by at least one.
+* Five have $L=27$, so the earlier equality classification applies to the dominant pair. Every positive-gain index gains just one and spends the full cost six. Thus the other two indices have no deviations or forced misses. The second inequality has no slack. In particular no dominant block can have an actual miss, and there can be no additional misses among the majority sets.
+
+For the latter case fix the positive index $x$, writing $D,G,K$ for its data. For each tested positive choice the checker finds more than $|K|$ triples $T\in D$ satisfying both conditions below.
+
+1. Some pair inside $T$ belongs to $E(\varnothing)$.
+2. Some pair disjoint from $T$ belongs to $E(D)\setminus K$.
+
+The deviating copy cannot be green, since condition 2 would give an additional missed majority set at $x$. If the copy takes the opposite color its complement must be green. But condition 1 then gives an additional missed majority set at either other index: the pair lies inside $T$, hence avoids $C_T$, and the other two colors are excluded by the undeviated copies there. Leaving either set uncovered also costs a miss. Even one such triple contradicts equality. This closes the seven-exception test.
+
+
+## No marked improvement at nine points
+
+**Theorem.** On nine points, for every nonnegative integral point weighting, $2+W$ colors miss at least 27 demanded incidences. Thus a strict improvement anywhere reduces to orders **10 through 18**, after star stripping. The numerical gap between 30 and 27 in the unmarked theorem is useful in its own right here.
+
+Fill and strip any star-contained class, consuming a mark or restricting to eight points as usual. At eight, each complementary pair needs one more name than available. We may induct on mass at nine. For nonstars [Hilton–Milner](https://www.renyi.hu/~pfrankl/FP_Hilton_Milner170818.pdf) bounds each class by $56-4+1=53$. Thus losses are at least $126+56W-53(2+W)=20+3W$. Only masses one and two remain.
+
+### Three mergers for one mark
+
+Let $p$ be the marked point and $V$ the other eight. Keep one color at every covered outer set (a four-set in $V$), with $h$ outer sets empty. Opposite sets in each complementary pair must have different colors if both covered. For each triple $T$ of $V$, let $r_T$ count the distinct colors on outer sets disjoint from $T$. At $T+p$ take up to two of the remaining colors. These choices are independent since the inner sets share $p$. The resulting loss is
+$$D=h+\sum_T(r_T-1)_+.$$
+Suppose $D\le26$. For colors $i,j$ let $c_{ij}$ count complementary pairs using those two colors and $d_{ij}$ count triples seeing both among the disjoint outer sets.
+
+Merge $i,j$, erasing one endpoint of each conflicting pair. On the resulting two-color outer palette the inner demand is now one. The inner loss before the erasures decreases by exactly $d_{ij}$, and erasures cannot increase it. Thus the unmarked result gives
+$$30\le D+c_{ij}-d_{ij}.$$
+Every $c_{ij}$ is at least four. Each outer color therefore occurs at least eight times. If $q$ complementary pairs are entirely empty, summing gives
+$$3(30-D)\le 35-h+q-\sum d_{ij}\le35+q-D,$$
+since $\binom r2\ge(r-1)_+$. Hence $q\ge55-2D\ge3$. The largest color size is at most $35-q\le32$, and the second largest at most 28 since the sizes sum to at most 64 and the smallest is at least eight.
+
+Complement each color's outer sets inside $V$, giving families $F_i$ of sizes $s_i$. Their lower shadows count exactly the $r_T$ incidences. Consequently
+$$D\ge h+\sum_i |\partial F_i|-56
+=14+\sum_i (|\partial F_i|-s_i).$$
+By Kruskal–Katona the excess is at least five for $8\le s\le28$ and at least three through 32. To check the arithmetic, in order from 8 to 32 the minima are
+
+```
+8 7 8 8 7 7 6 5 7 8 8 7 8 8 7 7 6 5 6 6 5 5 4 3 3
+```
+
+These follow by writing $s=\sum_j\binom{a_j}j$ greedily starting at $j=4$ and replacing $j$ by $j-1$ in each lower index for the shadow. We obtain $D\ge14+5+5+3=27$, a contradiction.
+
+### Two marks and the equality case of capacity
+
+A loss of 26 requires four classes of size 53 with no excess at any set. By the equality case of Hilton–Milner for rank four each has a center and one exceptional four-set, and takes every set through its center meeting that exception. Let $m_i$ count centers at $i$. Since $\sum_i(m_i-e_i)=2$, either one point has surplus at least two or two distinct points have positive surplus.
+
+In the first case select $e_i+2$ classes at that center and complete it to a four-set avoiding all other marks and meeting all selected exceptions. If $e_i\le1$, choose one available point per exception. If $e_i=2$, among four exceptions on eight remaining points two intersect, so three points still suffice. Pad as necessary.
+
+In the second case select $e_i+1,e_j+1$ classes at the two centers. Ignore exceptions already met. Choose two more points avoiding all other marks. For two selected classes one point each suffices. For three, the remaining exceptions if all three are needed have size at least three on six available points, so two intersect. For four, no marks remain to avoid and the remaining four-sets on seven points intersect pairwise, so group them into pairs. In all cases the constructed set gets more than its demand. This contradicts zero excess and finishes the reduction.
+
+
+## A 105-vertex obstruction from three layers
+
+On nine points partitioned into a triple $I$ and a six-set $F$, keep just the four-sets meeting $I$ in one or two points. **Any two colors miss at least 27 of these 105 vertices.** This is sharp by using the majorities of two disjoint triples partitioning $F$.
+
+Use layer $i\in I$ for the sets $\{i\}\cup T$ with $T$ a triple of $F$, and $(I\setminus\{i\})\cup e$ with $e$ a pair of $F$. Choose one color on covered sets. Let $m$ count uncolored triples, $s$ complementary pairs of triples with both positions the same color, and $u$ complementary pairs with both positions empty. Let $b$ count pairs $e$ disjoint from a red and a blue triple of the layer. All these $b$ pair positions must be missed. The single-layer inequality is
+$$2(m+b+s)-u\ge18.$$
+For $m\ge12$ use $u\le m/2$. Otherwise [ternary.cpp](ternary.cpp) takes every occupied mask $X$ on twenty triples and each red submask containing its last bit, with blue the rest. The complementary triple reverses the six-point lexicographic list. The intersection of the two masks of avoided pairs counts $b$. Subtracting opposite-color splits from all fully occupied splits gives $s$. Compile with optimization and assertions enabled. The 1,720,774,656 tests give minimum 18.
+
+A same-color split in one layer forces the corresponding split empty in both others by disjointness. Hence $\sum u\ge2\sum s$, and summing proves the bound.
+
+**Application to ten points.** If a class has three transversal pairs through a center, take the three leaves for $I$ and delete the center. Every member of this class surviving deletion contains all of $I$, so the other two classes face the full obstruction. Together with the majority theorem this excludes even one class with three or more transversal pairs after maximal enlargement. A strict improvement would have at most two pairs in **every** class, independently of diversity.
+
+
+## Two transversal pairs and the simultaneous trace test
+
+At ten unmarked points, even **one** maximal class with two distinct transversal pairs excludes an improvement. There is no assumption on the other classes.
+
+Suppose first that the green class has exactly two such pairs, meeting at $x$ with leaves $a,b$. Put $M=\{x,a,b\}$ and $U=[10]\setminus M$. On $U$ let $H$ consist of the pairs $e$ with $\{a,b\}\cup e$ green. Deleting $x$ and using the nine-point theorem gives $|H|\ge4$. No point meets every edge, since it would give a third transversal pair with $x$.
+
+The green sets with just one point of $M$ are exactly $x+T$ for triples $T$ covering $H$. Necessity follows by disjointness and sufficiency by maximality. Write $\mathcal C$ for these triples. We have $|\mathcal C|\ge8$ by the seven-exception theorem. The pairs meeting every member of $\mathcal C$ are exactly $H$, again by maximality: any other green set through $x$ already contains a leaf. The [checker](two_pairs.cpp) enumerates all graphs on seven labeled vertices. Exactly 3150 meet these tests, and each has at most ten covering triples.
+
+### The test in a reusable form
+
+The following weaker hypotheses suffice, without any maximality requirement. Keep every $C_T=U\setminus T$ in the two-color problem. Keep two of the three copies at each $T\in\mathcal C$ and all three elsewhere. For each $e\notin H$ keep **one** set consisting of $e$ and two points of $M$. Choices can vary with the triple or pair. We need only that all retained positions are unavailable to green.
+
+Use the dominant families $A,B$, with dominance still requiring two copies. A nondominant block with $k$ retained copies has baseline $k-1$ misses, plus one if hit by both neighborhoods. The required complement colors are exactly as in the nine-point path argument. Indeed if just one neighborhood hits then at most one copy can be colored, and its color forces the opposite complement. With $L=2|Z|+|N(A)\cap N(B)|$ the baseline is now
+$$L-|Z\cap\mathcal C|.$$
+A possible improvement requires $L\le36$, hence union size at least 17. Enumerate the larger family up to permutation and the other family as before, trying all labeled profiles. For every pair $e\notin H$ join one unused required red complement and one unused required blue complement containing $e$ in their **indices**, whenever both exist. The retained position at $e$ is disjoint from both complements, so each such path adds a loss. Using the first available indices suffices in all 11,309,269 tests passing the baseline. Compile with assertions enabled and pipe the output of `nine_orbits.py` into the executable built from `two_pairs.cpp`.
+
+For our green class the retained positions are available by construction, taking $\{a,b\}\cup e$ for $e\notin H$. Three or more transversal pairs were covered earlier. Thus at ten points a strict improvement requires **at most one transversal pair in each maximal class**.
+
+
+## One transversal pair and the unrestricted ten-point theorem
+
+**Theorem.** Three arbitrary intersecting families of four-sets on ten points miss at least 27. Equality is attained by the two patterns above. We do not claim that those patterns exhaust unrestricted equality.
+
+### Double occupancy
+
+Suppose there is a strict improvement and green has a transversal pair $\{a,b\}$. On the other eight points $V$, let $D$ consist of triples $T$ with **both** $a+T,b+T$ green. Write $F$ for all triples meeting every member of $D$. Then $D$ is intersecting and any triple with even one green copy belongs to $F$.
+
+We have $|D|\ge4$. Keep the red-blue coloring of the four-sets of $V$. In an auxiliary two-color problem on nine points add a single new point and color its extension of a triple whenever some color is absent from the disjoint outer sets. These choices do not conflict. If $h$ outer sets are missed and $z$ triples see both colors, then $h+z\ge30$. In the original problem both extensions of each such triple are unavailable to red and blue. Unless it is in $D$, at least one is missed. Hence $26\ge h+z-|D|$.
+
+### If the double triples have a common point
+
+Suppose all contain $x$. On $U=V\setminus\{x\}$ let $H$ be the graph of pairs remaining after deleting $x$ from the doubles. Use $M=\{a,b,x\}$. Outside its majority all green sets are single copies of triples covering $H$, with at most one green copy per triple. Thus there are at least eight covering triples by the seven-exception theorem.
+
+If $H$ has no common point, close it by adding all pairs meeting every covering triple. This leaves the covering triples unchanged. The simultaneous trace test applies: all complements on $U$ are nongreen, the $x$ copy is always nongreen and both other copies survive outside the covering triples. At every pair outside the closure at least one of its extensions by $\{x,a\},\{x,b\}$ is nongreen by the definition of $D$. This gives the contradiction.
+
+If $H$ has common point $y$, the doubles contain $x,y$ and at least four distinct third points. Thus every green triple trace on $V$ meets $\{x,y\}$. Put $W=V\setminus\{x,y\}$. All extensions of triples of $W$ by one of $x,y,a$ are nongreen. For each pair $e$ of $W$ use three distinct nongreen positions:
+
+* for layer $a$, use $e+\{x,y\}$;
+* for layer $x$, use $e+y$ extended by whichever of $a,b$ is nongreen;
+* for layer $y$, use $e+x$ extended by whichever of $a,b$ is nongreen.
+
+Both choices exist since the underlying triples are not doubles. Each position avoids its own layer index, which is all the three-layer proof requires in addition to distinctness. It gives 27 misses again.
+
+### The nonstar doubles
+
+For each candidate $x\in V$ put $U=V\setminus\{x\}$. Record the pairs $H$ obtained from doubles through $x$, and the restrictions $C=F|_U,\ J=D|_U$. These restrictions retain triples wholly in $U$. Outside the majority on $M=\{a,b,x\}$ green has at most $|C|+|J|$ members. Choose $x$ minimizing this sum, breaking ties by minimizing $|C|+|D|$. The sum must be at least eight.
+
+[The profile generator](pair_profiles.py) grows intersecting families of triples by adding one triple at a time, sorting points by degree and trying all permutations within ties. A nonstar has at most 16 members by Hilton–Milner. To generate every such family we can skip stars of size at least five: start with one triple and at most three further members excluding its three points, so some ordering becomes nonstar by size four. There are 240 surviving representatives. The largest $|C|+|J|$ is 15 and $|H|+|C|+|J|\le21$. All permutations on $U$ give 379,239 distinct labeled profiles.
+
+Keep all complements. At each triple retain three copies outside $C$, two in $C\setminus J$ and just the $x$ copy in $J$, always nongreen. For each $e\notin H$ retain one nongreen extension by $\{x,a\}$ or $\{x,b\}$. The dominant families avoid $J$. The baseline becomes
+$$L'=L-|Z\cap C|-|J|.$$
+The complement requirements used earlier still hold with one copy. For example if red is forbidden on it and blue is allowed, baseline zero requires a blue copy and a red complement.
+
+The [joint enumeration](one_pair.cpp) uses $L\le41$, hence union size at least 15. For each dominant pair, greedily pack the earlier length-two paths using all pairs before removing $H$. If $m$ paths are found, at least $m-|H|$ survive. This allows skipping profiles unless $|H|+|C|+|J|\ge L+m-26$. Try the greedy packing again with $H$ removed. There remain 4922 cases.
+
+The [last check](pair_requirements.py) uses the same block twice. For each retained pair position, list the blocks that forbid red there at baseline. Include a required red complement whose index contains the pair. Also include a red dominant triple outside $C$ disjoint from the pair: at baseline all three copies are red, so one is disjoint from the retained position regardless of the choice between its two possible extensions. Do the same for blue. Each red and blue witness combination forces an extra loss in one of the two blocks or at the pair position. Build a three-element constraint on those positions. Disjoint constraints give a lower bound; otherwise branch on the three possible payments in an uncovered constraint, removing all constraints paid by that one position. No case admits a payment set of size $26-L'$.
+
+### The capacity coincidence
+
+Enlarge the three classes to maximal intersecting families. The preceding arguments exclude even a single transversal pair in any one of them. Now [Frankl and Wang, Theorem 1.9](https://arxiv.org/pdf/2605.08603) applies at rank four and order ten, since each covering number is at least three. The [rank-four formula](../stahl-four/pair_transversals.tex) gives at most
+$$\binom93-\binom63-\binom53+\binom23+4+3=61$$
+members per class. Thus even without charging any overlap the misses number at least
+$$\binom{10}4-3\cdot61=27.$$
+
+### Replay of the single-pair calculation
+
+```bash
+set -eo pipefail
+work=$(mktemp -d)
+python3 pair_profiles.py > "$work/profiles"
+g++ -O3 -std=c++17 -Wall -Wextra one_pair.cpp -o "$work/check"
+python3 nine_orbits.py | "$work/check" "$work/profiles" | python3 pair_requirements.py
+```
+
+Run the earlier checks as well. This is an exact computer-assisted proof in the unmarked problem. The last capacity step would leave only 34 sets at order eleven with four classes of covering number at least three, but the ten-point single-pair reduction uses the two other colors essentially.
+
+
+## What remains at higher orders
+
+For a smallest strict improvement strip stars and enlarge the remaining classes to maximal intersecting families. At order $n$ and mass $W$ put $b=n-7+W$, $A=\binom{n-1}3$, $M=A-\binom{n-5}3+1$ and $F=13n-69$. The number of classes with a transversal pair is at least
+$$\left\lceil\frac{\binom n4+WA-26-bF}{M-F}\right\rceil.$$
+This follows from Hilton–Milner and Frankl–Wang, and is positive on the entire remaining finite range. Thus the following reduction necessarily applies.
+
+Take such a class, green, and a transversal $\{a,b'\}$. Write $V$ for the remaining points and fix the outer classes on four-sets of $V$. Green has no outer members. For every color $i$ let $W_i$ be the triples of $V$ meeting every outer member of $i$. In particular $W_{\rm green}$ is the whole triple layer.
+
+**Exact extension rule.** For each color choose an intersecting subfamily $D_i\subset W_i$. Use that color on both copies of each member of $D_i$. Exclude every triple disjoint from some member of $D_i$. On the remaining triples of $W_i$ outside $D_i$, delete any subset, then choose one endpoint per connected component of the disjointness graph and use that endpoint throughout the component. Finally take every set containing both endpoints for every color whose outer members it meets.
+
+Every choice is legal. Conversely start with any extension. Its doubles and singles have the stated compatibility, but some allowed traces might have been left empty, separating oppositely oriented components. This is why deletion precedes the component choices. Equivalently pick disjoint sets of single-copy positions with no disjointness edge crossing between the two endpoint choices. With this deletion option the representation is exhaustive, since only opposite copies at disjoint triples can conflict. Filling both-endpoint positions is always harmless. Minimizing the original positive-part cost in this representation is exact.
+
+For two **unmarked** endpoints there is a useful lower bound before solving those coupled choices. Write $h$ for outer losses and $r_T$ for the number of nongreen colors with $T\in W_i$. Define $z_T=(1+e(T)-r_T)_+$ and $Z=\{T:z_T>0\}$. Contract the endpoints to a single point and drop green. Every available color can be used simultaneously on the new star, so $h+\sum z_T$ is the cost of a legal smaller palette with the same marks.
+
+In the original instance green may repair a copy at each endpoint over $Z$. On a disjoint pair $T,T'$ it cannot repair both $a+T$ and $b'+T'$. Let $\nu$ be the maximum matching size in the bipartite graph on two copies of $Z$ with disjointness across. At most $2|Z|-\nu$ repairs are possible by König's theorem, with equality for green considered alone. Thus the original loss is at least
+$$h+2\sum_{T\in Z}(z_T-1)+\nu.$$
+The ignored both-endpoint losses can be added independently. At a first failure, Hall's theorem now forces a subfamily $X\subseteq Z$ with
+$$|X|-|N_Z(X)|\ge1+\sum_{T\in Z}(z_T-1).$$
+One can take $X$ intersecting: replace it by $X\setminus N_Z(X)$, whose neighbors all lie in $N_Z(X)\setminus X$. This is a quantitative version of the double-occupancy obstruction. It also records the limitation of the contraction: a large Hall deficiency need not admit simultaneous compatible choices for the other colors. For marked endpoints the exact extension rule still applies, but the identical-deficit calculation does not.
+
+The remaining first-failure possibilities are positive mass at ten points and the remaining [order and mass bounds](radius-core.md#residue-three) at 11–18. The ternary argument proves the sharp result at the order of the construction. It does not yet establish the uniform lower bound.

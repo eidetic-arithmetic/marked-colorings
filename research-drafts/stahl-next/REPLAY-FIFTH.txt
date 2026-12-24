@@ -1,0 +1,46 @@
+Independent fifth-edition replay of exact pinned sources (assertions enabled)
+Math pin: b3add2b10568814ef4824be327fc3ba8287d01ae
+All fifteen changed/new source Git blob hashes and lengths matched the supplied private source identities.
+RUN trace_bound.py
+17
+PASS trace_bound.py 0.004 (includes six-trace regression and all one-trace deletions)
+RUN layers.py
+15392 graph, multiplicity and demand instances
+1 colors 15 outer + [0]
+2 colors 15 outer + [0, 22]
+PASS layers.py 1.256
+RUN nine_orbits.py
+generated 530 lines, SHA256 3e56bd55396596963f99b521b5071a244206aad22b95f7a77fdb35f0fb8a50e6
+PASS nine_orbits.py 2.411
+RUN pair_profiles.py
+generated 240 lines, SHA256 267e6d702b11943ad1ca2d134f2f54a6361fffc10989ab19b8a074c37ae1a6f0
+PASS pair_profiles.py 0.816
+
+Full C++ certificate chain, compiled with g++ -O3 -march=native -std=c++17 -Wall -Wextra; NDEBUG not defined.
+PASS dominant.py 7.14
+PASS nine_orbits.py 2.92
+PASS pair_profiles.py 1.214
+COMPILED nine_flow 2.087
+COMPILED ten 1.975
+COMPILED ternary 0.616
+COMPILED two_pairs 1.974
+COMPILED one_pair 2.472
+RUN nine_flow
+530 representatives, 74906915 pairs, 2737 flow tests
+PASS nine_flow 1.527
+RUN ten
+530 orbits, 50228 tests, 5 + 4 final cases
+PASS ten 23.676
+RUN ternary
+1720774656 tests, minimum 18
+PASS ternary 4.116
+RUN two_pairs
+530 orbits, 3150 profiles, 11309269 joint tests
+PASS two_pairs 0.953
+RUN one_pair
+379239
+4922
+4922 profiles excluded by joint requirements
+PASS one_pair 4.407
+
+Exit status zero for all checks and the final 4,922-profile pipeline. Earlier independent replay receipts retained separately. No fresh Lean replay, no new heuristic search, and no full independent written-proof audit on this turn.

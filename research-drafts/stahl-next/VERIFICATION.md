@@ -1,4 +1,4 @@
-# Verification record — 23–24 December 2026, fourth edition
+# Verification record — 23–24 December 2026, fifth edition
 
 The third edition contained 23 continuation source files from Math `5f55c4b58c4c184373ffebab660592a9c71a0adb`. The fourth edition updates the guide and adds nine exact proof/checker files pinned to Math `111f0fc7c6839a2a9378f3f46237720e068086a6`; all other source bytes are unchanged. The sibling dependency files remain the exact previous public blobs. See SOURCE-BLOBS.tsv and SHA256SUMS. The second edition pinned to Math `b6bdffb0f13657ca668bdb71f3e35d6654f0da00` remains available at public commit `ebf55dabcc3c9766d1f227f15d34d8f1fa500fd3`.
 
@@ -31,3 +31,23 @@ done
 All six scripts completed with exit status zero on their exact source text, using the unchanged `triangle_radius.py` dependency. The six/seven/eight exception finite tables passed, the common-triple check covered 25 remaining cases, and the ten-point dominant-palette checker enumerated 6,127 maximal intersecting triple families in 15 permutation orbits and classified all equality pairs. The trace bound returned 17. See `REPLAY-FOURTH.txt`. The heuristic C++ search was not rerun; the source manuscript records the original runs and expressly disclaims optimality. These finite replay results are not a full audit of the new written proof or a Lean formalization.
 
 A separate source-repository audit reproduced the earlier all-orders size-four six-checkpoint Lean compilation, all 26 native refutations, and the first full-input concrete kernel addition (not the full 8,146-addition refutation). Its public proof boundary remains unchanged in [the corresponding public checkpoint guide](../stahl-four-all-orders/independent-audit-2026-12-23/CONTINUATION.md).
+
+
+## Fifth-edition independent check
+
+The fifth edition updates four continuation source files and adds eleven new files (fifteen source changes total) pinned to Math `b3add2b10568814ef4824be327fc3ba8287d01ae`. The previous handoff is retained as a historical snapshot, not replaced by the new speculative handoff. Every source blob identity and SHA-256 is recorded in SOURCE-BLOBS.tsv; the public guides and the replay record are listed in SHA256SUMS. The earlier fourth edition is preserved at public commit `460285dbdd435d64e7993776c58b72a7761307eb`.
+
+The full newly relevant finite chain passed independently on the exact source bytes with assertions enabled, including compilation of all five C++ programs with `g++ -O3 -march=native -std=c++17 -Wall -Wextra`. The deterministic orbit generator produced all 530 representatives, the nine-point flow check reproduced 74,906,915 pairs and 2,737 full flow tests, and the seven-exception test reproduced 50,228 tests and its 5 + 4 last cases. The three-layer check evaluated 1,720,774,656 cases with minimum 18. The two-pair test reproduced 3,150 profiles and 11,309,269 joint tests. The nonstar-double profile generator produced 240 representatives, the one-pair checker reproduced 379,239 labeled profiles and 4,922 survivors, and the independent requirement-search script excluded all 4,922. The shared-transversal script replayed 15,392 demand instances and the 15 + 22 fixed-data result. The six-trace obstruction regression and all its one-trace deletions passed, and the auxiliary trace bound returned 17. Raw results appear in [REPLAY-FIFTH.txt](REPLAY-FIFTH.txt).
+
+Reproduce this computational chain from this draft directory (the independent replay ran the same commands separately):
+
+```sh
+sha256sum -c SHA256SUMS
+cd stahl-next
+bash replay27.sh
+python3 -B layers.py
+python3 -B trace_bound.py
+```
+
+These computations reproduce the finite ingredients of the new computer-assisted written proofs at orders nine and ten; they are not a full independent review of the reductions or imported extremal results. The marked nine-point theorem uses the asserted unmarked nine-point result, the Hilton–Milner equality classification and Kruskal–Katona shadow bound. The ten-point proof uses the Frankl–Wang capacity theorem with its hypotheses as stated in the source. No fresh Lean replay, no new heuristic search, and no claim of general marked ten-point or higher-order optimality are made.
+
