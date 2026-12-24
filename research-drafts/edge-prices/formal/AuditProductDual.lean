@@ -1,0 +1,47 @@
+/- The weighted product inequality with reserved rows. -/
+import FracDenom.ProductDualReserve
+
+#print axioms FracDenom.ProductDual.is_open
+#print axioms FracDenom.ProductDual.convex
+#print axioms FracDenom.ProductDual.excludes
+#print axioms FracDenom.ProductDual.sep
+#print axioms FracDenom.ProductDual.Separator.zero
+#print axioms FracDenom.ProductDual.Separator.positive
+#print axioms FracDenom.ProductDual.Separator.weak
+#print axioms FracDenom.ProductDual.Separator.mono
+#print axioms FracDenom.ProductDual.Separator.one_set
+#print axioms FracDenom.ProductDual.Separator.unit
+#print axioms FracDenom.ProductDual.prices_sum
+#print axioms FracDenom.ProductDual.Separator.total
+#print axioms FracDenom.ProductDual.exists_weights
+#print axioms FracDenom.ProductDual.sign_value
+#print axioms FracDenom.ProductDual.Free.out
+#print axioms FracDenom.ProductDual.nonneg
+#print axioms FracDenom.ProductDual.bound
+#print axioms FracDenom.ProductDual.mono
+#print axioms FracDenom.ProductDual.union
+#print axioms FracDenom.ProductDual.complement
+#print axioms FracDenom.ProductDual.count
+#print axioms FracDenom.ProductDual.capacity
+#print axioms FracDenom.ProductDual.overlap
+#print axioms FracDenom.ProductDual.residual
+#print axioms FracDenom.ProductDual.expansion
+#print axioms FracDenom.ProductDual.solo_free
+#print axioms FracDenom.ProductDual.twice_free
+#print axioms FracDenom.ProductDual.no_across
+#print axioms FracDenom.ProductDual.no_along
+#print axioms FracDenom.ProductDual.separate
+#print axioms FracDenom.ProductDual.tensor_pos
+#print axioms FracDenom.ProductDual.total
+#print axioms FracDenom.ProductDual.by_row
+#print axioms FracDenom.ProductDual.by_col
+#print axioms FracDenom.ProductDual.covered
+#print axioms FracDenom.ProductDual.partition
+#print axioms FracDenom.ProductDual.across_cost
+#print axioms FracDenom.ProductDual.along_cost
+#print axioms FracDenom.ProductDual.charge
+#print axioms FracDenom.ProductDual.restricted
+#print axioms FracDenom.ProductDual.enlarge_free
+#print axioms FracDenom.ProductDual.enlarge_solo
+#print axioms FracDenom.ProductDual.reserve
+#print axioms FracDenom.ProductDual.product_value

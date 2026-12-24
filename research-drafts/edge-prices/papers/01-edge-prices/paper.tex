@@ -1,0 +1,356 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,tikz,hyperref}
+\definecolor{ink}{HTML}{153F52}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\title{\textbf{The price of separating two vertices\\in graph multicoloring}}
+\author{Nick Etz\footnotemark[1] \and Jason Gray\thanks{Assisted by OpenAI Astra and Anthropic Claude.}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound the increase in the fractional chromatic number after
+adding an edge in terms of the common neighborhood of its ends.
+For a fixed proper coloring identifying the ends, one extremal graph
+attains the largest palette requirement for every pair of prescribed
+lists. At three colors a single test at fold three forces a unique
+twenty-edge obstruction up to isolated vertices. We also recover an
+arbitrary one-vertex demand function from a two-vertex extension problem.
+\end{abstract}
+\section{The price of an edge}
+All graphs are finite and simple. An $s$-fold coloring assigns an
+$s$-element set of names to each vertex, with disjoint sets on
+adjacent vertices. Let $\chi_s$ denote the least possible palette
+size and $\chi_f=\min_{s>0}\chi_s/s$. This minimum exists by
+rational linear programming on independent sets. Fix distinct
+nonadjacent vertices $a,b$ and let $K$ be the graph induced by their
+common neighbors. At distance $D=|A\setminus B|$ we prescribe the
+two lists $A,B$, each of size $s$. Their extension price depends
+only on $s,D$ by permutation of the palette. The case $D=s$ gives
+exactly the price after adding $ab$.
+
+\begin{theorem}\label{jump}
+Let $p=\chi_f(G)\ge2$ and $k=\chi_f(K)$. Then
+\[
+ \chi_f(G+ab)-p\le \frac12+\frac{k}{2(p-1)} .
+\]
+The increase is one exactly when $k=p-1$. For every rational
+$p\ge3$ and each fractional graph value $k\le p-1$, one graph
+attains the bound, including the linear interpolation at all
+rational distances after a common scaling.
+\end{theorem}
+Take an \(s\)-fold coloring on \(n\ge 2s\) names, \(s>0\). Let \(z\) be the number common to \(a,b\). With \(h=2(n-s)\) we have
+
+\[\chi_{hs}(G+ab)\le hn+z(n-z)+\chi_{sz}(K).                         \qquad (1)\]
+
+To see this, make \(h-z\) copies of the old palette. Keep all memberships off the marks. Split the \((h-z)z\) shared names between the two marks so that \(a\) loses \(z(n-z-s)\) and \(b\) loses \(z(n-s)\) names. These numbers are nonnegative and have the right sum. Give \(a\) a further \(z(n-z)\) names and \(b\) a further \(zn\), all distinct. They now have \(hs\) each, disjoint.
+
+The names added at \(b\) can represent \(z\) entire copies of the old palette, restricted to all ordinary vertices missing \(b\). Here ordinary means outside \(K\) and the two marks. Those ordinary vertices adjacent to \(b\) must miss \(a\) and use none of the old shared names. Cover them from the extra names of \(a\) by \(z\) copies of the old palette with the shared names omitted. Give \(K\) the remaining \(sz\) memberships separately. This gives (1), since \((h-z)n+z(n-z)+zn=hn+z(n-z)\).
+
+Take a tight fold and write \(p=\chi_f(G)\ge2\), \(x=z/s\), and \(k=\chi_f(K)\). By replication choose the scale in (1) so \(sz\) is tight on \(K\). It follows that
+
+\[\chi_f(G+ab)-p
+       \ \le\ \frac{x(p+k-x)}{2(p-1)}
+       \ \le\ \frac12+\frac{k}{2(p-1)}.                              \qquad (2)\]
+
+The second inequality uses \(0\le x\le1\) and \(p+k\ge2\). Also \(k\le p-2+x\) from the original palette. So the first expression improves the overlap bound \(x\) whenever \(x>0\) and the common neighborhood does not already need all the mass avoiding both marks. Equality of the increase to one is equivalent to \(k=p-1\) by joining \(K\) to the edge \(ab\).
+
+Indeed, the joined edge together with $K$ needs at least $2+k$
+in normalized units. We prove attainability in Section~3.
+\section{Fixing the coloring on the common neighborhood}
+\begin{theorem}\label{rows}
+Fix $K$ and its row coloring as below. Among graphs admitting
+the specified proper coloring, a single graph attains the upper
+envelope at every pair of lists.
+\end{theorem}
+Fix a proper \((r+1)\)-coloring using one distinguished color on \(a,b\), with \(r\ge1\). Give \(K\) its inherited proper coloring \(\rho:V(K)\to[r]\). For an integer vector \(t\ge0\) of length \(r\), let \(P_\rho(t)\) be the minimum number of names to assign \(t_{\rho(v)}\) names to each \(v\in K\), disjoint across edges. Write \(|t|\) for the sum of its entries. For two lists of size \(s\) at distance \(d\) the sharp upper bound on the palette size needed is
+
+\[(r+1)s+d-\max_{2|t|\le d}\{|t|-P_\rho(t)\}.                 \qquad (3)\]
+
+The same graph realizes equality for every \(s,d\) and every choice of the names. In particular put \(d=s\) to get the entire price sequence after joining the marks.
+
+\textbf{Construction.} Add \(a,b,c\) to \(K\), independent, and two vertices \(x_i,y_i\) for each \(i\in[r]\). The latter pairs occupy distinct rows, and \(v\in K\) lies in row \(\rho(v)\). Make every \(x_i,y_i\) adjacent to every vertex in every other row. The vertex \(c\) sees all rows, \(a\) sees \(K\) and the \(x_i\), and \(b\) sees \(K\) and the \(y_i\). Keep precisely the original edges within \(K\). The common neighborhood is exactly \(K\). The graph has fractional value \(r+1\) by the clique consisting of \(c\) and the \(x_i\) and the displayed proper coloring. Every graph in the problem maps to it fixing the marks and \(K\). Send other vertices of the distinguished color to \(c\), and vertices of row \(i\) outside \(K\) to \(x_i\) or \(y_i\) according to which mark they see, with either choice if neither.
+
+\textbf{Upper bound.} Mark the lists \(A,B\) of size \(s\) and distance \(d\). Reserve \(|t|\) symbols from each private difference and split each reserve into groups of sizes \(t_i\). Give \(c\) any \(s\) remaining symbols of \(A\cup B\). Give row \(i\) a private block of \(s-t_i\) new symbols. Use this whole block at every vertex of that row. Complete \(x_i,y_i\) from the groups reserved in \(B\setminus A,A\setminus B\), respectively. Complete \(K\) with its extra \(P_\rho(t)\) names. This costs (3) for any maximizing vector.
+
+\textbf{Lower bound.} In any extension let \(\ell\) count the names at \(c\) outside \(A\cup B\). Remove the lists of \(a,b,c\) from the palette. Among what remains let \(m_i\) be the number of different names seen by \(x_i\) or \(y_i\) and \(m_0\) the number seen by none. These pieces are disjoint. Set \(t_i=(s-m_i)_+\). Every \(x_i\) requires at least \(t_i\) symbols of \(B\setminus A\) outside the list of \(c\), and similarly for \(y_i\). Thus \(2|t|\le d+\ell\). Every vertex of \(K\) has at least \(t_{\rho(v)}\) names among the \(m_0\), so \(P_\rho(t)\le m_0\). Consequently the palette has size at least
+
+\[(s+d+\ell)+rs-|t|+P_\rho(t).\]
+
+If \(2|t|>d\), decrease the entries to sum to \(\lfloor d/2\rfloor\). This costs at most \(\ell\) in the sum, and cannot increase the price on \(K\). This proves the lower bound. Empty \(K\), unused rows, and \(s=0\) are allowed.
+\section{Sharpness along the whole interval}
+For completeness, any reduced $n/d\ge2$ occurs as a fractional
+graph value. On the residues modulo $n$ join points at cyclic
+distance at least $d$. Each interval of length $d$ is independent.
+In an independent set translated to contain zero the only other
+possibilities are $\pm1,\ldots,\pm(d-1)$. Each pair $i,i-d$ for
+$1\le i<d$ contributes at most one. Thus the independence number
+is $d$, and the $n$ translates of an interval give equality.
+The template has a stronger form. Write \(r=p-1\). Let \(H,L\) be arbitrary finite graphs of fractional values \(r\ge1\) and \(0\le k\le r\) respectively. In particular all rational \(p\ge3\) are allowed. Take rows indexed by \(H\), a left and a right vertex in each. The common neighbors are now the categorical product \(H\times L\), a vertex \((i,v)\) belonging to row \(i\). Replace ``every other row'' in the construction by ``every adjacent row of \(H\).'' Keep \(a,b,c\) and their adjacencies unchanged. Edges among the common neighbors are exactly the product edges. The order is \(3+2|H|+|H||L|\).
+
+At normalized distance \(d\in[0,1]\) the exact fractional palette cost is
+
+\[p+\left(\frac12+\frac{k}{2r}\right)d.             \qquad (4)\]
+
+More precisely every \(s\)-fold extension at distance \(D\) requires at least \(ps+(1/2+k/(2r))D\) names. Equality holds simultaneously after multiplying \(s,D\) by any sufficiently divisible integer. The graph starts at \(p\) and its common neighborhood has value \(k\). This also gives sharpness of (2) without any ordinary coloring hypothesis whenever \(p-1\) is itself a fractional graph value.
+
+\textbf{The counting inequality.} Give \(H,L\) optimal fractional vertex weights \(\mu,\nu\) of totals \(r,k\), so every independent set weighs at most one. An independent set \(A\) of \(H\) has open neighborhood weighing at least \((r-1)\mu(A)\). Indeed every independent set \(I\) disjoint from \(A\) and its neighborhood has weight at most \(1-\mu(A)\), by adjoining \(A\). A fractional coloring of weight \(r\) covers that remainder and proves the assertion. The same applies in \(L\).
+
+If \(U\) is independent in \(H\) and \(S\) is independent in \(H\times L\) with no first coordinate adjacent to \(U\), then
+
+\[(r-k)\mu(U)+(\mu\times\nu)(S)\ \le\ r.                     \qquad (5)\]
+
+First include \(U\times V(L)\) in \(S\). In each column mark as private each occupied cell with no occupied \(H\)-neighbor in its column. They form an independent set in that column. The other occupied cells form an independent set in each row, since each has a repeat across an \(H\)-edge. Let the two masses be \(A,B\). Charge the missing cells adjacent in their column to a private cell, and the missing cells adjacent in their row to a repeated cell. The two bills cannot overlap. Such an overlap would put a product edge between the two charging cells. Hence
+
+\[rk \ge A+B+(r-1)A+(k-1)B=rA+kB.\]
+
+Every cell over \(U\) is private, so \(A\ge k\mu(U)\). This proves (5) when \(k>0\), and the empty case is immediate. At \(U=\varnothing\) this is the fractional product bound of Zhu~\cite{zhu}. The additional term measures exactly how much room compatible ordinary rows can use.
+
+\textbf{Lower bound.} Use the counts from Section 2. A single name shared by several ordinary rows counts with total row weight at most one, since those rows are independent. The private differences give \(2\sum\mu_i t_i\le D+\ell\). At each name outside the three top lists take \(U\) to be the rows whose ordinary vertices use it, and \(S\) the common vertices using it. Summing (5) shows that the number of such names is at least
+
+\[\frac{r-k}{r}\sum_i\mu_i m_i+ks
+ \ \ge\ rs-\frac{r-k}{2r}(D+\ell).\]
+
+Adding \(s+D+\ell\) proves (4). Inequality (5) at \(U=\varnothing\) also certifies the common neighborhood value, since the projection supplies the upper bound.
+
+\textbf{Construction at equality.} Split each private difference into a reserve of size \(D/2\) and a remainder. Give the center the whole union less the two reserves. Put a tight coloring of \(H\) of fold \(D/(2r)\) in each reserve for the opposite side. Use a fresh tight coloring of \(H\) of fold \(s-D/(2r)\) for the whole rows. Complete the common neighbors from \(L\) at fold \(D/(2r)\) on a separate palette. A common multiple clears all divisibilities, including the tight orders of both graphs.
+
+A direct certificate is useful for composing (4). For one independent set put \(X,Y\) equal to its left and right rows and \(S\) equal to its common vertices. Use \(c_0,u\) for the indicators of containing \(c\) and meeting \(\{a,b\}\). Then
+
+\[(r-k)\big(\mu(X)+\mu(Y)+c_0\big)+2(\mu\times\nu)(S)+(r+k)u \le 2r .\]
+
+For \(u=c_0=0\) use (5) with \(U=X\cup Y\). A marked set excludes \(S\) and at least one whole side. The center excludes both sides and \(S\). Summation over all names proves (4), since \(u\) sums to \(s+D\). This certificate only charges the \textbf{union} of the marked lists. After joining the marks it becomes an ordinary optimal vertex weighting.
+\section{An arbitrary vertex demand inside one pair of marked lists}\label{an-arbitrary-vertex-demand-inside-one-pair-of-marked-lists}
+
+There is an exact change of variables behind the common-neighborhood constructions. Start with \textbf{any} finite graph \(J\) and one vertex \(o\). Let \(F=J-o\), \(K=N_J(o)\), \(U=V(F)\setminus K\). Write \(B_J(s,m)\) for the minimum price with \(s\) names at every vertex of \(F\) and \(m\) at \(o\). In particular \(B_J(s,0)=\chi_s(F)\).
+
+Make a graph \(T\) by keeping \(K\), doubling each vertex of \(U\), and lifting all edges of \(F\) between the corresponding groups. Add three independent vertices \(a,b,c\). All three see \(K\), \(a\) sees the left copies, \(b\) the right copies, and \(c\) sees both copies. Thus the graph has \(3+|K|+2|U|\) vertices and common neighborhood exactly \(J[K]\).
+
+For any prescribed lists of size \(s\) at the two marks and distance \(D\), put \(m=\lfloor D/2\rfloor\). The exact palette size is
+
+\[C_T(s,D) = s+\lceil D/2\rceil+B_J(s,m).                  \qquad (6)\]
+
+Consequently \(C_T(s,2m+1)=C_T(s,2m)+1\) whenever both are defined. At the next step a name is needed precisely when increasing the single demand from \(m\) to \(m+1\) raises the price of \(J\). This encodes the whole range \(0\le m\le s/2\) at every fold, with no loss of integral information.
+
+\textbf{Proof.} Put \(A,B\) at the marks. Choose \(m\) names in each of \(A\setminus B\) and \(B\setminus A\). Give \(c\) any \(s\) names in the union outside the chosen sets. Take a minimum \((s,m)\) coloring of \(J\). Assign each name outside the list of \(o\) a new name off \(A\cup B\), and lift all its memberships. Match each name of \(o\) to one chosen name in each difference. It occurs only at vertices of \(U\) off \(o\). Use its representative from \(B\setminus A\) on their left copies and the other representative on their right copies. This uses \(s+D+B_J(s,m)-m\) names.
+
+Conversely let \(\ell\) count the names of \(c\) off \(A\cup B\) and let \(q\) count the names outside all three lists. For the left copies the only available names in the union lie in \(B\setminus A\) outside the list of \(c\), and correspondingly on the right. The two available sets together have size at most \(D+\ell\). Keep the side with fewer available names, say \(j\le m+\ell\). This side together with \(K\) colors \(F\) with \(q+j\) names. The \(j\) names are all available at \(o\), since they never occur at \(K\). A palette of size \(q+\max(j,m)\) suffices for \(J\). Thus \(B_J(s,m)\le q+\ell+m\) and the asserted lower bound follows.
+
+\subsection{The simpler full-range version}\label{the-simpler-full-range-version}
+
+The encoding in isolation takes just \textbf{one} additional vertex. Add \(a\) adjacent to every vertex except \(o\), and mark \(a,o\). The price at distance \(D\) is exactly \(s+B_J(s,D)\). Delete the \(s\) names of \(a\) everywhere. This leaves demand \(D\) at \(o\) and \(s\) elsewhere, and the operation reverses by relabeling. This also describes the two-copy construction with \(c\) deleted, since either of its sides already gives the lower bound and duplicating the root names in opposite differences gives the upper bound.
+
+The role of \(c\) in (6) is to give a second operation \textbf{at fixed common neighborhood}. It changes an arbitrary one-vertex price profile by substituting \(\lfloor D/2\rfloor\) and adding \(\lceil D/2\rceil\). The two operations keep the same old value \(1+\chi_f(F)\) and the same induced graph on the common neighbors.
+
+When \(K\) is empty, (6) gives \(s+\lceil D/2\rceil+\chi_s(F)\) as soon as \(F\) is nonempty.
+\section{Half the distance at the original fold}\label{half-the-distance-at-the-original-fold}
+
+Let \(a,b\) be distinct nonadjacent marked vertices. Suppose that a particular \(s\)-fold coloring on \(n\) names puts their lists at distance \(d\). Let \(g\) count the names used neither at a mark nor at any common neighbor of the marks. The distance can be increased by any \(0\le j\le s-d\) on at most
+
+\[n+j-\min(g,\lfloor j/2\rfloor)                              \qquad (7)\]
+
+names. In particular, if \(a,b\) have no common neighbor then at fixed fold
+
+\[C_s(d+j)\ \le\
+           \max\{s+d+j,\ C_s(d)+\lceil j/2\rceil\}.                      \qquad (8)\]
+
+Here \(C_s(d)\) is the least price for any prescribed pair of lists at distance \(d\). The term \(s+d+j\) accounts for the size of their union.
+
+\textbf{Proof.} For a step of two pick one of the \(g\) names. Split it into two copies, one of them new. Every ordinary vertex using it can keep one copy that will not be used at an adjacent mark, since it misses at least one mark. Assign one copy at each mark and discard a different shared name at each. This costs one new name and leaves at least \(g-1\) available for repetition. Single steps use one new name and discard one shared name at one mark. This proves (7). With no common neighbor \(g=n-s-d\), giving (8).
+
+Both bounds in (8) can be tight. The edgeless pair needs exactly its union. For sharpness of the second term starting at zero, take the doubled graph of an isolated root over any nonempty graph \(F\). Its exact prices are \(s+\chi_s(F)+\lceil d/2\rceil\). The example with \(F\) a single edge stays planar after joining the two marks.
+
+The converse is a local coverage test. If two further units of distance cost two rather than one at some fold, every coloring at the original price must put \textbf{every} name outside the two lists at a common neighbor. The test sees the entire union of lists on the common neighborhood.
+\clearpage
+\section{The sharp jumps at three colors}
+\begin{theorem}\label{three}
+Suppose a proper three-coloring gives $a,b$ the same color.
+The table gives the largest extension price in each class. The
+last column gives the smallest order attaining the indicated
+fractional value after joining. Degrees refer to the joined graph.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+Restriction & Price & Joined value & Order\\\midrule
+Empty $K$ & $3s+\lceil D/2\rceil$ & $7/2$ & 7\\
+Independent $K$, one mark of degree $\le4$
+ & $3s+\lceil 2D/3\rceil$ & $11/3$ & 8\\
+Independent $K$ & $3s+\lceil 3D/4\rceil$ & $15/4$ & 9\\\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+The first and last examples stay planar after the join and have maximum degrees four and five respectively after it. The middle example has maximum degree four. There is also a planar example at the middle value with one mark of degree four and the other of degree four, with another vertex of degree five. These two middle witnesses are different graphs.
+
+The orders are minimal for attaining the respective joined values under the stated hypotheses. A joined value above \(11/3\) forces \textbf{both} marks to have joined degree at least five. A joined value above \(7/2\) forces at least eight vertices.
+
+If \(K\) has an edge, the exact price is \(3s+D\) by the two common lists, matched by the three-coloring. If the marks can instead be separated in a proper three-coloring then the joined value is already at most three.
+
+\subsection{Witnesses}\label{witnesses}
+
+Use vertices \(0,1,\ldots\) in order, with \(0,1\) the marks. Edge lists omit \(01\).
+
+\begin{itemize}
+
+\item
+  Seven vertices have edges \(03,05,14,16,23,24,25,26,35,46\).
+\item
+  Nine vertices add \(07,08,17,18,28,38,48,57,67\). The edge \(27\) is optional. With it the joined drawing has 21 edges. Without it the maximum degree is five.
+\item
+  Eight vertices have edges \(03,06,07,14,16,17,23,24,25,35,37,45,47,56\) and \textbf{one} of \(26,27\). Choose \(26\) for maximum degree four or \(27\) for the planar witness.
+\end{itemize}
+
+For the lower bound, assign weight once to a color meeting the marks, even if it meets both. In order of example size the weights on the marked union and then on \(2,3,\ldots\) are
+
+\[(1;1,1,1,1,1),\qquad
+ (2;1,1,1,1,1,2),\qquad
+ (3;1,1,1,1,1,2,2).\]
+
+Every independent set weighs at most \(2,3,4\) respectively. This is a finite check on at most nine vertices. Summing over the palette and using \(|A\cup B|=s+D\) gives the lower bounds.
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[x=0.34cm,y=0.45cm]
+\coordinate (p0) at (0,0);
+\coordinate (p1) at (5,5);
+\coordinate (p2) at (8,2);
+\coordinate (p3) at (8,1);
+\coordinate (p4) at (4,3);
+\coordinate (p5) at (10,0);
+\coordinate (p6) at (6,4);
+\draw[ink] (p0) -- (p3);
+\draw[ink] (p0) -- (p5);
+\draw[ink] (p1) -- (p4);
+\draw[ink] (p1) -- (p6);
+\draw[ink] (p2) -- (p3);
+\draw[ink] (p2) -- (p4);
+\draw[ink] (p2) -- (p5);
+\draw[ink] (p2) -- (p6);
+\draw[ink] (p3) -- (p5);
+\draw[ink] (p4) -- (p6);
+\draw[red!75!black,dashed,thick] (p0) -- (p1);
+\node[fill=white,draw=ink,circle,inner sep=0.8pt,font=\scriptsize] at (p0){0};
+\node[fill=white,draw=ink,circle,inner sep=0.8pt,font=\scriptsize] at (p1){1};
+\node[fill=white,draw=ink,circle,inner sep=0.8pt,font=\scriptsize] at (p2){2};
+\node[fill=white,draw=ink,circle,inner sep=0.8pt,font=\scriptsize] at (p3){3};
+\node[fill=white,draw=ink,circle,inner sep=0.8pt,font=\scriptsize] at (p4){4};
+\node[fill=white,draw=ink,circle,inner sep=0.8pt,font=\scriptsize] at (p5){5};
+\node[fill=white,draw=ink,circle,inner sep=0.8pt,font=\scriptsize] at (p6){6};
+\end{tikzpicture}
+\begin{tikzpicture}[x=0.34cm,y=0.45cm]
+\coordinate (p0) at (0,0);
+\coordinate (p1) at (10,1);
+\coordinate (p2) at (5,4);
+\coordinate (p3) at (6,6);
+\coordinate (p4) at (8,3);
+\coordinate (p5) at (7,5);
+\coordinate (p6) at (12,0);
+\coordinate (p7) at (3,2);
+\draw[ink] (p0) -- (p3);
+\draw[ink] (p0) -- (p6);
+\draw[ink] (p0) -- (p7);
+\draw[ink] (p1) -- (p4);
+\draw[ink] (p1) -- (p6);
+\draw[ink] (p1) -- (p7);
+\draw[ink] (p2) -- (p3);
+\draw[ink] (p2) -- (p4);
+\draw[ink] (p2) -- (p5);
+\draw[ink] (p3) -- (p5);
+\draw[ink] (p3) -- (p7);
+\draw[ink] (p4) -- (p5);
+\draw[ink] (p4) -- (p7);
+\draw[ink] (p5) -- (p6);
+\draw[ink] (p2) -- (p7);
+\draw[red!75!black,dashed,thick] (p0) -- (p1);
+\node[fill=white,draw=ink,circle,inner sep=0.8pt,font=\scriptsize] at (p0){0};
+\node[fill=white,draw=ink,circle,inner sep=0.8pt,font=\scriptsize] at (p1){1};
+\node[fill=white,draw=ink,circle,inner sep=0.8pt,font=\scriptsize] at (p2){2};
+\node[fill=white,draw=ink,circle,inner sep=0.8pt,font=\scriptsize] at (p3){3};
+\node[fill=white,draw=ink,circle,inner sep=0.8pt,font=\scriptsize] at (p4){4};
+\node[fill=white,draw=ink,circle,inner sep=0.8pt,font=\scriptsize] at (p5){5};
+\node[fill=white,draw=ink,circle,inner sep=0.8pt,font=\scriptsize] at (p6){6};
+\node[fill=white,draw=ink,circle,inner sep=0.8pt,font=\scriptsize] at (p7){7};
+\end{tikzpicture}
+\begin{tikzpicture}[x=0.34cm,y=0.45cm]
+\coordinate (p0) at (0,0);
+\coordinate (p1) at (4,3);
+\coordinate (p2) at (7,6);
+\coordinate (p3) at (14,0);
+\coordinate (p4) at (6,5);
+\coordinate (p5) at (11,1);
+\coordinate (p6) at (8,4);
+\coordinate (p7) at (10,2);
+\coordinate (p8) at (7,7);
+\draw[ink] (p0) -- (p3);
+\draw[ink] (p0) -- (p5);
+\draw[ink] (p1) -- (p4);
+\draw[ink] (p1) -- (p6);
+\draw[ink] (p2) -- (p3);
+\draw[ink] (p2) -- (p4);
+\draw[ink] (p2) -- (p5);
+\draw[ink] (p2) -- (p6);
+\draw[ink] (p3) -- (p5);
+\draw[ink] (p4) -- (p6);
+\draw[ink] (p0) -- (p7);
+\draw[ink] (p0) -- (p8);
+\draw[ink] (p1) -- (p7);
+\draw[ink] (p1) -- (p8);
+\draw[ink] (p2) -- (p8);
+\draw[ink] (p3) -- (p8);
+\draw[ink] (p4) -- (p8);
+\draw[ink] (p5) -- (p7);
+\draw[ink] (p6) -- (p7);
+\draw[red!75!black,dashed,thick] (p0) -- (p1);
+\node[fill=white,draw=ink,circle,inner sep=0.8pt,font=\scriptsize] at (p0){0};
+\node[fill=white,draw=ink,circle,inner sep=0.8pt,font=\scriptsize] at (p1){1};
+\node[fill=white,draw=ink,circle,inner sep=0.8pt,font=\scriptsize] at (p2){2};
+\node[fill=white,draw=ink,circle,inner sep=0.8pt,font=\scriptsize] at (p3){3};
+\node[fill=white,draw=ink,circle,inner sep=0.8pt,font=\scriptsize] at (p4){4};
+\node[fill=white,draw=ink,circle,inner sep=0.8pt,font=\scriptsize] at (p5){5};
+\node[fill=white,draw=ink,circle,inner sep=0.8pt,font=\scriptsize] at (p6){6};
+\node[fill=white,draw=ink,circle,inner sep=0.8pt,font=\scriptsize] at (p7){7};
+\node[fill=white,draw=ink,circle,inner sep=0.8pt,font=\scriptsize] at (p8){8};
+\end{tikzpicture}
+\caption{The three plane witnesses. The dashed edge joins the marks.
+The middle drawing uses $27$ and the right drawing omits it.}
+\end{figure}
+\subsection{The compression and its consequences}\label{the-compression-and-its-consequences}
+
+Compress into the nine positions. The first color gives positions \(0,1,2\) for the two marks and everything else of that color. The other two colors give \(3,5\) on the left, \(4,6\) on the right, and \(7,8\) on the common neighborhood. A vertex outside the common neighborhood goes to the side of the mark it sees, with a free choice if it sees neither. This is a homomorphism to the nine-vertex graph with the three extra edges \(27,36,45\). Denote the target with \(01\) present by \(P\).
+
+A \(q\)-fold coloring of the joined graph on \(4q-1\) names implies the bound \(3s+D-\lfloor D/q\rfloor\) on every marked list price. Use \(s-D\) equal copies from the three-coloring, \(\lfloor D/q\rfloor\) disjoint blocks, and ordinary disjoint copies for the remainder.
+
+The following finite certificates suffice.
+
+\begin{itemize}
+
+\item
+  \(P\) has a 4-fold on 15 names. Deleting a common position permits a 2-fold on 7. Deleting both common positions and one additional position among \(2,\dots,6\) permits three colors.
+\item
+  Deleting any two positions from \(2,\dots,8\) permits a 2-fold on 7 names.
+\item
+  Deleting any single edge of \(P\) except \(01,27,28,36,45\) permits a 3-fold on 11 names. Deleting both \(27\) and \(28\) also permits a 3-fold on 11 names.
+\end{itemize}
+
+Thus a joined price above \(11\) at fold three forces the image of \textbf{every} compression to contain all edges of a nine-vertex witness, up to interchange of the two ordinary color classes. Each preimage of a mark is a singleton. This forces the two degree bounds, at least nine vertices and at least twenty edges after joining. The nine-vertex planar example with \(27\) omitted attains all three lower bounds. The two-position deletion test proves the eight-vertex lower bound at \(11/3\). The test deleting three positions proves the seven-vertex lower bound at \(7/2\) with empty common neighborhood.
+
+For a short check of the lower bounds, when neither mark is used cover the other vertices with cliques of multiplicities given by the weights. In the seven-vertex example use \(235,246\) (covering the center twice is harmless). In the eight-vertex example use \(65,73,74\), inserting the center \(2\) into the first or second clique according as \(26\) or \(27\) is present. In the nine-vertex example use \(75,76,832,84\). A color meeting a mark can occur off the marks only in one clique of unit-weight vertices.
+
+\subsection{Equality in the edge bound}\label{equality-in-the-edge-bound}
+\begin{theorem}\label{unique}
+Assume the marks agree in a proper three-coloring and $K$ is independent.
+If $G+ab$ has no three-fold coloring on eleven names, then it has at
+least twenty edges and at least nine vertices. At twenty edges its
+nonisolated part is the displayed nine-vertex graph with $01$ added
+and $27$ omitted, up to isomorphism preserving the marks. At either
+size equality the entire price table is $3s+\lceil3D/4\rceil$.
+\end{theorem}
+Choose a compression and interchange the two colors if necessary. The image edges include all twenty edges of this pattern, so the induced map on edges is bijective. The pattern has maximum degree five. Every active original vertex has degree at least three. Indeed, removing the edges at a vertex of smaller positive degree would allow a three-fold coloring on eleven names by the edge bound. It would extend over the removed vertex since at most six names are forbidden there. The two marks already have degree at least five. Now if two active vertices had the same image, their incident edges would give at least six different edges at that image. Thus the map on active vertices is also bijective.
+
+At nine vertices, regardless of the number of edges, the projection must be bijective if the third price exceeds eleven. Hence the pair contains the displayed witness on the same vertices. Its entire named table is forced. The witness gives the lower bound by restriction, and the four-fold coloring gives the matching upper bound.
+
+\begin{thebibliography}{1}
+\bibitem{zhu} X. Zhu, \emph{The fractional version of Hedetniemi's
+conjecture is true}, European Journal of Combinatorics 32 (2011),
+1168--1175. \url{https://doi.org/10.1016/j.ejc.2011.03.004}.
+\end{thebibliography}
+\end{document}

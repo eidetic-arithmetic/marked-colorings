@@ -67,7 +67,7 @@ The Lean formalization, code, and certificate data use the [MIT License](LICENSE
 
 ## Research draft — logarithmic girth and treewidth-three threshold
 
-[Read the expanded Paper I research draft](https://github.com/eidetic-arithmetic/marked-colorings/tree/main/research-drafts/paper-one-revision). The December 23 draft contains Theorems U and AE–AF, with related work through AN. Its new full-edition Lean replay is not yet recorded; the older public release and formal library above are unchanged.
+[Read the expanded Paper I research draft](https://github.com/eidetic-arithmetic/marked-colorings/tree/main/research-drafts/paper-one-revision). The December 23 draft contains Theorems U and AE–AF, with related work through AN. Its [full-edition Lean replay](research-drafts/paper-one-revision/README.md#verification-and-scope) is now recorded; the older public release and formal library above are unchanged.
 
 ## Research draft — all orders and folds at set size four
 
@@ -80,3 +80,7 @@ The Lean formalization, code, and certificate data use the [MIT License](LICENSE
 ## Research draft — marked losses and higher uniformity
 
 [Marked losses and higher uniformity (23 December 2026)](research-drafts/stahl-next/README.md) presents a separate continuation. At size four, the full affine price persists after five arbitrary incidence losses at every order and fold. The latest size-five draft gives the residue-three formula at every order and all smaller residues; only residue four remains open, with possible first failures confined to orders 12–40. The base-one rank-four distance is between 6 and 27, with exact unmarked distances 30 at nine points and 27 at ten and a lower bound of 27 at nine for every mark vector. Any strict improvement now requires positive mark mass at ten or an outstanding profile at orders 11–18. Simultaneous center deletion eliminates all ten previous residue-three tests. The fifth research-draft edition also gives an exact shared-transversal matching price and a minimal six-trace failure of local orientation sufficiency. See the linked verification record for the finite replay scope. The new Lean file proves the arithmetic surplus and trimming lemma under its stated premises, not the whole combinatorial theorem. The earlier draft and all-orders size-four independent audit remain separate.
+
+## Research draft — the price of separating two vertices
+
+[The price of separating two vertices in graph multicoloring](research-drafts/edge-prices/README.md), Nick Etz and Jason Gray, gives a sharp common-neighborhood fractional price bound, exact named-list extension envelopes and the three-color rigidity theorem: failure at fold three on eleven names forces at least nine vertices and twenty joined edges under the stated hypotheses, with the unique nonisolated marked graph at the edge bound. Includes the supplement manuscript, proof map and six-subject verification overlay; the combined staging replay is recorded, while the public overlay has not yet had a fresh full replay.
