@@ -53,3 +53,6 @@ StructureCoreThirtyFive.lean	8d02b2fd4b17c5fa5d003c20cf63c2e66e8c81f9	research/m
 UpperDescent.lean	8d02b2fd4b17c5fa5d003c20cf63c2e66e8c81f9	research/marked-coloring-costs/stahl-four/independent-audit-2026-12-23/UpperDescent.lean	7e7147a3c0d3115de3b73997c329f6043685a95d	15244
 UpperDescent.log	8d02b2fd4b17c5fa5d003c20cf63c2e66e8c81f9	research/marked-coloring-costs/stahl-four/independent-audit-2026-12-23/UpperDescent.log	d8ee2c54f388b3d0b6b5cb4d0da4b52fcbd49749	1419
 UpperDescent.md	8d02b2fd4b17c5fa5d003c20cf63c2e66e8c81f9	research/marked-coloring-costs/stahl-four/independent-audit-2026-12-23/UpperDescent.md	8849652afdc412fa13297103b57d28c3b0f69019	2620
+GroundTen.lean	e7f9d1f7003bba8a34d00472987708935e3ac356	research/marked-coloring-costs/stahl-four/independent-audit-2026-12-23/GroundTen.lean	81e74a09c2045f939eef6ffeaa17e1f61199c019	104728
+GroundTen.md	e7f9d1f7003bba8a34d00472987708935e3ac356	research/marked-coloring-costs/stahl-four/independent-audit-2026-12-23/GroundTen.md	6f63759df2dcb1288ff7dd11df3b747d1b60399b	1787
+GroundTenGenerate.py	e7f9d1f7003bba8a34d00472987708935e3ac356	research/marked-coloring-costs/stahl-four/independent-audit-2026-12-23/GroundTenGenerate.py	93b38ba001174b06effa0ea406da984851fc804e	862
