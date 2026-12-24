@@ -234,6 +234,9 @@ python3 -B filled_units.py
 python3 -B six_double.py
 python3 -B six_units.py
 python3 -B seven_units.py
+python3 -B two_unpaid.py
+python3 -B five_edges.py
+python3 -B unit_fifteen.py
 python3 -B five.py | diff -u five.txt -
 ```
-The first eight Python checks completed their output with assertions enabled: the final unpaid fifteen-point budgets, 11 profiles at 36, six short-tail prefix lists, degree placement and rebate checks, and the subsidiary class-distribution bounds. See [REPLAY-EIGHTEENTH.txt](REPLAY-EIGHTEENTH.txt). Full independent five.py comparison is pending at this checkpoint. The new size-four replay-distance.sh wrapper and new five_edges.cpp computation are not independently rerun. No full Lean or specialist proof audit is claimed; previous receipts remain intact.
+The eleven independent targeted Python checks completed successfully with assertions enabled: the final unpaid fifteen-point budgets, 11 profiles at 36, six short-tail prefix lists, degree placement and rebate checks, and the subsidiary class-distribution bounds. See [REPLAY-EIGHTEENTH.txt](REPLAY-EIGHTEENTH.txt). Full independent five.py comparison is pending at this checkpoint. The new size-four replay-distance.sh wrapper and new five_edges.cpp computation are not independently rerun. No full Lean or specialist proof audit is claimed; previous receipts remain intact.

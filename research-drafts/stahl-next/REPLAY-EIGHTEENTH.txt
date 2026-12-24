@@ -1,5 +1,5 @@
 Eighteenth edition, 24 December 2026. Exact Math pin 6bc08e0ca611f21a192b65c35b4c29328e2b9994.
-Fresh Python assertion-enabled checks using exact pinned source text with dependency modules loaded in memory and pinned numerical input text. The following completed without assertion failures:
+Fresh Python assertion-enabled checks using exact pinned source text with dependency modules loaded in memory and pinned numerical input text. The following eleven targeted checks completed without assertion failures:
 fifteen, small count 8 [('assignment', 201237), ('budgets', 219), ('four', 33), ('full', 1923), ('off U', 104), ('placements', 690)]
 fifteen, small count 9 [('assignment', 200240), ('budgets', 15), ('four', 354), ('full', 12274), ('off U', 15), ('placements', 147)]
 36 profiles 11 rows 32 minimum margin 232440626
@@ -19,4 +19,11 @@ fifteen, one double and six small classes [('cycles', 34630), ('fifteen', 1725),
 fifteen, one surplus and six small unit classes [('budgets', 5914), ('last', 1), ('pair', 17), ('partial', 231), ('restricted', 31), ('schedules', 15816), ('triple', 103)]
 fifteen, seven or eight small with no surplus [('cycles', 2687), ('direct', 324), ('four triangles', 1), ('refine', 144), ('rows', 14), ('short lists', 24), ('sums', 383457), ('two expensive triples', 7)]
 
-The exact five.txt archived output from the source records 793 certified profiles and the sufficient Q table from order 16 to 35. Full independent replay is pending at this checkpoint, as are further targeted checks. The newly supplied replay-distance.sh and five_edges.cpp have not been freshly replayed. This receipt is evidence of the finite check execution, not a complete written-proof audit or Lean proof.
+fifteen, two unpaid units [('budgets', 1365), ('fifteen', 802), ('fourteen', 1), ('to refine', 128)]
+Fourteen, one extra trace beside large classes [('five edges', 675), ('five triples', 1), ('forest', 18049), ('pair', 111), ('triple', 1092)]
+fifteen, double with at least seven small [((7, 'centers'), 13), ((7, 'initial'), 43), ((8, 'initial'), 1)]
+fifteen, double with support 5 rows, comparisons, counts, price [4, 4, 6, 4, 10]
+fifteen, double with support 6 rows, comparisons, counts, price [5, 15, 6, 4, 16]
+ALL TARGETED PASS
+
+The exact five.txt archived output from the source records 793 certified profiles and the sufficient Q table from order 16 to 35. Full independent replay is pending at this checkpoint; all eleven targeted checks completed. The newly supplied replay-distance.sh and five_edges.cpp have not been freshly replayed. This receipt is evidence of the finite check execution, not a complete written-proof audit or Lean proof.
