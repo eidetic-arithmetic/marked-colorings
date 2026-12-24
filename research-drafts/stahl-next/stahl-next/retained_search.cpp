@@ -1,12 +1,13 @@
 // Regular completions at the last two retained orders.
 // Compile with -DRETAINED_ORDER=12 or 13 and run with list, mass, center flag.
+// Append "direct" to test budget 29 without using a smaller ground.
 #include "retained_prices.hpp"
 #include "retained_tail.hpp"
 #include <string>
 
 struct Search {
     const vector<Generated> &types;
-    int mass_flag, hm, colors, loss;
+    int mass_flag, hm, colors, loss, four_from;
     Family forbidden, witness, ordinary, prior[8];
     int gain[8]{}, secondary[8]{}, ordinal[8]{};
     uint64_t nodes[8]{}, cuts[8]{};
@@ -14,8 +15,12 @@ struct Search {
     Packing pack;
     Tail tail;
 
-    Search(const vector<Generated> &t, int w, int j) : types(t), mass_flag(w), hm(j),
-        colors(N-7+w-j), loss(29-4*j) {
+    Search(const vector<Generated> &t, int w, int j, bool direct)
+        : types(t), mass_flag(w), hm(j), colors(N-7+w-j), loss(29-4*j), four_from(N) {
+        if (!direct && w && !j) {
+            if (N == 12) loss = 32;
+            else four_from = 1;  // use the 12-point bound away from the mark
+        }
         ordinary.set();
         if (w) ordinary &= ~star[0];
         if (j) for (int i = 0; i < V; ++i) {
@@ -37,7 +42,7 @@ struct Search {
         ++nodes[left];
         if (left == 2 && pack.rejects(r[0],r[1],loss)) return;
         if (left <= colors-2 &&
-            !prices.possible(r,left,need,gain[colors],gain[left+1],prior[left+1],forbidden)) {
+            !prices.possible(r,left,need,gain[colors],gain[left+1],prior[left+1],forbidden,four_from)) {
             ++cuts[left];
             return;
         }
@@ -80,7 +85,7 @@ struct Search {
             if (left < colors && t.type.size == cap && i < ordinal[colors]) continue;
             ordinal[left] = i;
             Generate<decltype(visit)> p{t, groups, available, r[0], forbidden,
-                                        t.type.size-quota, visit};
+                                        t.type.size-quota, visit, four_from};
             p.place(0,0,{});
             if (left == colors) report(i+1);
         }
@@ -99,6 +104,7 @@ struct Search {
         int target = mass(r)-loss;
         cout << N << " points, mark " << mass_flag << ", marked center " << hm
              << ", regular colors " << colors << ", need " << target << endl;
+        if (four_from < N) cout << "Four exceptions from point " << four_from << endl;
         search(colors,target,r,cells);
         assert(nodes[2] == pack.quick + pack.longer + cuts[2] + tail.graphs);
         cout << "Two-color nodes " << tail.calls << ", pool nodes " << tail.visits
@@ -107,7 +113,7 @@ struct Search {
 };
 
 int main(int argc, char **argv) {
-    assert(argc == 4);
+    assert(argc == 4 || (argc == 5 && string(argv[4]) == "direct"));
     auto flag = [](string s) {
         assert(s == "0" || s == "1");
         return int(s == "1");
@@ -117,6 +123,6 @@ int main(int argc, char **argv) {
     prepare();
     const auto catalog = read_types(argv[1],catalog_cut);
     const auto types = make_shapes(catalog);
-    Search search(types,w,j);
+    Search search(types,w,j,argc == 5);
     search.run();
 }

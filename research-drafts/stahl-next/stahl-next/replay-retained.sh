@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# From stahl-next use leancap-run bash replay-retained.sh [12|13 [00|10|11|check]].
+# From stahl-next use leancap-run bash replay-retained.sh [12|13 [00|10|11|check [direct]]].
 set -euo pipefail
-if (( $# > 2 )); then exit 2; fi
+if (( $# > 3 )); then exit 2; fi
+if (( $# == 3 )) && [[ $3 != direct ]]; then exit 2; fi
 case ${1:-all} in
     all) orders=(12 13) ;;
     12|13) orders=("$1") ;;
@@ -26,7 +27,7 @@ for n in "${orders[@]}"; do
     g++ "${flags[@]}" retained_search.cpp -o "$work/search"
     for row in 00 10 11; do
         if [[ $mode == all || $mode == "$row" ]]; then
-            "$work/search" "$work/list" "${row:0:1}" "${row:1:1}"
+            "$work/search" "$work/list" "${row:0:1}" "${row:1:1}" "${@:3}"
         fi
     done
 done

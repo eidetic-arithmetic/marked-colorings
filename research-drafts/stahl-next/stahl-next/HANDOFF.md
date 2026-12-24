@@ -74,10 +74,13 @@ this. In a placement, pay the extensions of a forced pair or
 triple as soon as its last point is placed.
 
 The [regular completion test](retained-search.md#replay) excludes
-**all twelve-point rows** and a marked Hilton–Milner center on
-thirteen points. Run `leancap-run bash replay-retained.sh 12`
-and repeat with `13 11`. At thirteen the rows `00` and `10`
-remain. In a partial placement the
+**all twelve-point rows and all marked rows**. Run
+`leancap-run bash replay-retained.sh 12` and repeat with `13 11`
+and `13 10`. At thirteen only the unmarked row `00` remains.
+With one mark six regular colors at twelve lose at least 33
+units. Hence seven regular colors at thirteen losing at most 29
+need [four exceptions off every ordinary point](retained-search.md#deleting-a-point-before-placement).
+In a partial placement the
 [overlap discount](retained-search.md#discounting-overlap-with-a-future-class)
 uses only the forced pairs, the preceding gain and its support.
 
@@ -262,10 +265,27 @@ both palette sizes at once. The marked vectors orient pairs of
 four-sets with the same $m-8$ names in their complements. Two
 disjoint triples seeing the same $m-7$ names in their complements
 cannot extend to such a pair. This rules out the last possible
-obstruction to filling all dual cells. For four marks the analogous
-test has up to $m-6$ names after a single deletion. A four-set
-and a triple can now see $m-7$ common names. Compare the two
-palettes at each pair of marks on opposite triples.
+obstruction to filling all dual cells.
+
+With four marks [some $m-2$ ordinary points see $m-6$ names](four-signs.md#theorem)
+in any saving, for every choice of ordinary colors. One marked
+column [detects changes](four-signs.md#detecting-a-change) across
+all four columns. At complementary pairs of marks compare the
+six palettes on each triple. This makes the [two-pair test](four-signs.md#a-triple-and-a-pair)
+consistent in either direction. At a pair whose complement sees
+all $m-6$ names, every disjoint four-set with one mark has to
+take at least one of those names.
+
+[Restoring real colors](four-palettes.md#theorem) requires
+**at least $m-5$ ordinary names** in a four-mark saving.
+For $m\ge12$ this is exactly $m-5$, every point is common to
+some ordinary class, and two distinct names must each have three
+common points. For two disjoint pairs seeing the same $m-6$ names
+on their complements, [a local comparison of chains](four-palettes.md#comparing-the-boundaries)
+eliminates the possible obstruction. For a pair opposite a
+singleton, [priority for a distinguished list](four-palettes.md#the-pair-opposite-a-singleton)
+works for one such list at a time. Try to make the choices
+consistent on different lists of $m-6$ shared names.
 
 The first open order is fourteen. [All supports at twelve](twelve.md#theorem)
 are settled. For total mass at least four the diversity budget forces
@@ -343,6 +363,25 @@ works even with arbitrary marks off the chosen eight.
 these cases. Run `leancap-run python3 -B three_fourteen.py`.
 The sufficient fold at this order remains 26.
 
+With **four** marked points at fourteen a saving forces a
+[rainbow Johnson triangle](four-columns.md#finding-an-odd-cut-of-swaps)
+among any choices on the ten ordinary points. This holds at
+arbitrary weights. More generally for any two names, join
+adjacent five-sets if either of the two complementary six-sets
+at the exchange misses one of the names. Some component must
+contain complementary sites. The [four weighted columns](four-columns.md#theorem)
+require at most $W+3$ names outside the prescribed list.
+[Disjoint columns in a row](four-columns.md#at-most-two-names-on-a-three-dimensional-face)
+bound the new entries in every other row of a face. This works
+even when two disjoint pairs of columns give two different
+repetitions. A [partition of the four columns](four-columns.md#no-exchange-in-a-square)
+prevents a swap for any choice of the repeated name.
+Next split the rainbow case into three sites in a six-set and
+three through a four-set as at [thirteen](three-thirteen.md#three-distinguished-colors-suffice-in-the-rainbow-case).
+If three fixed names occur on the complements of two disjoint
+four-sets and also inside their union, each opposite pair of
+marked palettes must agree column by column, which is impossible.
+
 For larger supports the twelve-point matching theorem still applies
 after deleting two points if the two deletions together release
 two names beyond the marks there. With four marks, try deleting
@@ -350,9 +389,7 @@ two ordinary points and pairing the other eight ordinary points.
 It suffices for the ordinary complements of the sixteen full
 transversals to see two fixed names. Pair the marks among
 themselves. Every retained site avoids both names since its
-ordinary trace lies in a full transversal. The swap chain on
-ten ordinary points gives disjoint traces, but does not by itself
-supply all sixteen. It also suffices for just one transversal
+ordinary trace lies in a full transversal. It also suffices for just one transversal
 to miss one of the two names, with the other name present there.
 There are then at most four losses after dropping the names, one
 per mark at that single transversal. Each triple of choices extends

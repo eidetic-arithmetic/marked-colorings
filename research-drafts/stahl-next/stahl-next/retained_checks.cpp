@@ -25,7 +25,13 @@ Family sample(Family f, int denominator) {
     return f;
 }
 
-void compare(const vector<Generated> &types) {
+bool enough_exceptions(const Family &f, int four_from) {
+    for (int x = four_from; x < N; ++x)
+        if ((f & ~star[x]).count() < 4) return false;
+    return true;
+}
+
+void compare(const vector<Generated> &types, int four_from = N) {
     Cells cells{{0}, {1,2,3,4}, {}};
     for (int i = 5; i < N; ++i) cells.back().push_back(i);
     Family all, block;
@@ -41,7 +47,8 @@ void compare(const vector<Generated> &types) {
             int slack = mode ? t.type.size/5 : 0;
             vector<Family> reference;
             auto keep = [&](const Family &f) {
-                if ((f & forbidden).none()) reference.push_back(f);
+                if ((f & forbidden).none() && enough_exceptions(f,four_from))
+                    reference.push_back(f);
             };
             Place<decltype(keep)> ref{cells,t.type,support,support,keep};
             ref.run(0,0,slack,slack,{});
@@ -53,10 +60,10 @@ void compare(const vector<Generated> &types) {
             };
             Degrees d;
             d.measure(support);
-            Generate<decltype(compare_one)> g{t,cells,d,support,forbidden,slack,compare_one};
+            Generate<decltype(compare_one)> g{t,cells,d,support,forbidden,slack,compare_one,four_from};
             g.place(0,0,{});
             assert(n == reference.size());
-            assert(mode || n > 0);
+            assert(mode || four_from < N || n > 0);
             total += n;
             ++cases;
         }
@@ -65,7 +72,7 @@ void compare(const vector<Generated> &types) {
          << total << " matching families" << endl;
 }
 
-void witnesses(const vector<Generated> &types) {
+void witnesses(const vector<Generated> &types, int four_from = N) {
     GroupPrices prices;
     Packing pack;
     Tail tail;
@@ -80,14 +87,16 @@ void witnesses(const vector<Generated> &types) {
         Row after = r;
         for (int i = 0; i < k; ++i) {
             size_t end = t%7 == 0 ? types.size() : 11;
-            const auto &a = types[engine()%end].type;
-            Family f = permute(a.family);
-            top = max(top,a.size);
+            Family f;
+            do {
+                f = permute(types[engine()%end].type.family);
+            } while (!enough_exceptions(f,four_from));
+            top = max(top,int(f.count()));
             previous = max(previous,int((prior & f).count()));
             after = pay(after,f);
         }
         int target = mass(r)-mass(after);
-        assert(prices.possible(r,k,target,top,previous,prior,{}));
+        assert(prices.possible(r,k,target,top,previous,prior,{},four_from));
         if (target > k*GroupPrices::c0) ++high;
         if (k != 2) continue;
         // The units actually covered by these two regular families
@@ -113,4 +122,9 @@ int main(int argc, char **argv) {
     const auto types = make_shapes(catalog);
     compare(types);
     witnesses(types);
+    if (N == 13) {
+        cout << "Requiring four exceptions from point 1" << endl;
+        compare(types,1);
+        witnesses(types,1);
+    }
 }

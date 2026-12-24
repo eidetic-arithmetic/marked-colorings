@@ -95,6 +95,11 @@ least $m-3$ common extensions.
 
 Dividing what remains by three gives the stated bounds.
 
+For the [stronger test](retained-search.md#deleting-a-point-before-placement)
+at twelve with $w=1,j=0$, use loss 32 instead. The target is
+628, and even after three classes the next lower bound is
+$\lceil(628-351)/3\rceil=93$. The same list suffices.
+
 ## Generating the lists
 
 Use [large_eleven.py](large_eleven.py) with cutoff 81 or 90. The

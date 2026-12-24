@@ -53,12 +53,14 @@ struct Generate {
     const Family &support, &forbidden;
     int slack;
     Visit &visit;
+    int four_from = N;  // require four exceptions at points x >= four_from
     int used[N]{}, label[N]{}, image[N+1]{};
 
     // Single and pair shortfalls from one-eleven.md.
     bool allowed(int i, int x) const {
         int a = t.single[i] - available.single[x];
         if (a > slack) return false;
+        if (x >= four_from && t.type.size - t.single[i] < 4) return false;
         for (int j = 0; j < i; ++j) {
             int y = label[j];
             int b = t.single[j] - available.single[y];

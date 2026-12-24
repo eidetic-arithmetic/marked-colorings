@@ -1,4 +1,4 @@
-# Verification record — 23–24 December 2026, ninth edition
+# Verification record — 23–24 December 2026, tenth edition
 
 The third edition contained 23 continuation source files from Math `5f55c4b58c4c184373ffebab660592a9c71a0adb`. The fourth edition updates the guide and adds nine exact proof/checker files pinned to Math `111f0fc7c6839a2a9378f3f46237720e068086a6`; all other source bytes are unchanged. The sibling dependency files remain the exact previous public blobs. See SOURCE-BLOBS.tsv and SHA256SUMS. The second edition pinned to Math `b6bdffb0f13657ca668bdb71f3e35d6654f0da00` remains available at public commit `ebf55dabcc3c9766d1f227f15d34d8f1fa500fd3`.
 
@@ -155,3 +155,10 @@ The separate [three-mark theorem](stahl-next/three-marks.md) and six updated sou
 ### Fresh public replay of all nine refutations
 
 At public commit `7df56156331e289d1d42a07b466ac4048c320754`, every compressed fixture or byte part and checker was downloaded from the public repository and SHA-256 checked against its manifest. The reconstructed case-43 file matched the stated 14,009,448 bytes, complete SHA-256 and Git blob identity. The original `verify` code ran with Python assertions enabled and the exact input-checker modules, using in-memory file streams solely to accommodate a read-only execution environment. The four two-fourteen and five three-fourteen refutations all reached the empty clause. The earlier prerequisite chain was independently checked at the pinned original source. Full output in [REPLAY-NINTH.txt](REPLAY-NINTH.txt). This is a fresh finite-computation replay, not a complete independent written-proof audit.
+
+
+## Tenth-edition update (24 December)
+
+The [latest retained-search argument](stahl-next/retained-search.md) at Math `1670c6d9926e41591403fee26ed101c16c71ab47` excludes the remaining marked thirteen-point retained row using the twelve-point one-mark bound. Twelve changed source blobs are exact Git identities, including three new four-mark mathematical notes, and all other previously distributed source/fixture bytes remain unchanged. The source reports 107,515,597 final prefixes and 271 graphs with no survivor for `12 10`; for `13 10` the five prefix counts are 8 / 1,181 / 87,764 / 1,383,505 / 939, with zero graphs and survivors. These are the source-reported counts, not a fresh completed replay. The unmarked retained row `13 00` remains open. This does not solve the universal 27-loss question.
+
+Independent current checks: the private pinned exact checker sources and their dependencies were copied into an isolated temporary directory; both `bash replay-retained.sh 12 10` and `bash replay-retained.sh 13 10` generated the catalogue and compiled and entered the search with assertions enabled. A 120-second cap was set for each. The 13-point run reached one first type (partial prefixes 2 / 80 / 12895 / 386674 / 939, no graphs or survivors) before its 120-second timeout (exit 124); the 12-point run generated its lists but has not completed at publication. No failure had been seen in the completed preparation/partial search. The new four-mark structural arguments are written proofs, not a fresh full Lean replay. All nine previous public refutations have already independently replayed in the ninth edition; they are not rerun for this change.

@@ -23,13 +23,13 @@ struct GroupPrices {
     }
 
     bool possible(const Row &r, int left, int target, int top, int previous,
-                  const Family &last, const Family &forbidden) {
+                  const Family &last, const Family &forbidden, int four_from = N) {
         int quota = (target+left-1)/left;
         if (quota <= c0-gap) return true;
         int degree[N], high = 0;
         for (int x = 0; x < N; ++x) {
             degree[x] = (star[x] & r[0]).count();
-            high = max(high, degree[x]);
+            if (x < four_from) high = max(high, degree[x]);
         }
         int best = min({previous, c0, max(c0-gap, high+3)});
         if (best >= quota) return true;
@@ -52,7 +52,8 @@ struct GroupPrices {
             const Family &h = pair_sites(x,y);
             int paid = (h & forbidden).any() ? V : int((h & ~r[0]).count());
             waste[x][y] = waste[y][x] = paid;
-            int large = min(min(top,c1)-paid, max(degree[x],degree[y])+2);
+            int center = max(x < four_from ? degree[x] : 0, y < four_from ? degree[y] : 0);
+            int large = min(min(top,c1)-paid, center+2);
             add(h, max(large, min(top,c1-2*gap)-paid));
         }
         for (int x = 0; x < N; ++x) {
@@ -65,18 +66,20 @@ struct GroupPrices {
                 Family two = pair_sites(x,a) | pair_sites(x,b);
                 int paid = (two & ~r[0]).count();
                 if (paid > room) continue;
-                int large = min(min(top,c2)-paid, degree[x]+2);
+                int large = x < four_from ? min(min(top,c2)-paid, degree[x]+2) : 0;
                 add(two, max(large, min(top,c2-gap)-paid));
 
-                if (a < x && waste[a][b] <= room) {
+                if ((four_from == N || top >= regular_size) && a < x && waste[a][b] <= room) {
                     Family triangle = two | pair_sites(a,b);
                     add(triangle, top-int((triangle & ~r[0]).count()));
                 }
-                if (degree[x]+N-4 < low) continue;
+                if (degree[x]+N-4 < low || (x >= four_from && top < regular_size)) continue;
                 for (int l = 0; l < j; ++l) {
                     int c = eligible[l];
                     if (paid+waste[x][c] > room+2*triple_size-1) continue;
                     Family three = two | pair_sites(x,c);
+                    // Four exceptions force the entire leaf triple.
+                    if (x >= four_from) three |= extensions[(1<<a)|(1<<b)|(1<<c)];
                     add(three, min(top-int((three & ~r[0]).count()), degree[x]+N-4));
                 }
             }

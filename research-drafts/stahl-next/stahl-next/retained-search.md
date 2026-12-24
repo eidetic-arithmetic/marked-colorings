@@ -108,6 +108,35 @@ counts allow testing partial groups by addition before forming
 the unions. For triangles take the largest vertex as the common
 endpoint of the first two edges.
 
+## Deleting a point before placement
+
+For one mark and no remaining Hilton–Milner color, the same
+test at twelve excludes **loss 32**. This holds for any six
+intersecting families of diversity at least two on twelve
+points. The only change is the [target of 628](retained-catalog.md#how-far-the-large-lists-have-to-reach).
+The two-color graph still has at most
+$\lfloor 2\cdot628/6\rfloor+32=241$ vertices.
+
+Consequently in the corresponding thirteen-point test at
+budget 29, **every color has at least four exceptions off
+each ordinary point**. Otherwise delete that point together
+with the color. This leaves six colors with loss at most 32
+on twelve points. Each can be [completed with diversity at
+least two](nonstar-ten.md#restriction-while-preserving-diversity).
+The contradiction applies directly to the maximal families
+being placed at thirteen.
+
+Check this exception count as each point is placed. In the
+[price bounds](#upper-bounds-on-future-gain) only the marked
+point can give the large size alternative with three exceptions
+at $t=0$ or with two at $t=1,2$. For a three-leaf star at
+an ordinary point $x$, four exceptions of the form $L+y$ with
+$L$ the leaf triple rule out every member through $x$ missing
+$L$. By maximality all extensions of $L$ are then required.
+Add these to the forced set. Both this family and the triangle
+have size $K_m$, so neither can occur when the first size is
+smaller.
+
 ## The last two labels
 
 Use one vertex for each outstanding unit. Copies of the same
@@ -154,6 +183,7 @@ instances. These are separate from the exhaustive searches.
 |---|---:|---:|---:|---:|
 | 12 | 554 | 261059 | 5521 | 120 |
 | 13 | 1440 | 1003147 | 8117 | 120 |
+| 13 with four exceptions off each ordinary point | 1440 | 981030 | 8249 | 120 |
 
 ## Replay
 
@@ -161,7 +191,10 @@ From this folder run `leancap-run bash replay-retained.sh`. The
 first optional argument selects order 12 or 13. The second selects
 `check` for regression tests, or a row given by its two bits
 $w,j$ in order. For example `leancap-run bash replay-retained.sh 12 00`
-tests the unmarked row at twelve. Assertions must be enabled.
+tests the unmarked row at twelve. For `10` at thirteen run `10`
+at twelve as well. A third argument `direct` selects the
+original budget 29 without using any smaller-ground bound.
+Assertions must be enabled.
 The progress lines count prefixes after successive selections.
 At the last depth the two packing counts, the last price cut
 and the number of graphs sum to the prefix count.
@@ -170,9 +203,11 @@ The following rows exclude a total loss of at most 29 on the
 retained ground under the conditions in the [scope](#scope).
 In each row no survivor passed the pool test.
 
-| Order | $w,j$ | Prefix counts | Graphs | Unrestricted survivors | Two-color nodes | Pool nodes |
-|---|---|---|---:|---:|---:|---:|
-| 12 | 0,0 | 27 / 140607 / 26383186 | 1803692 | 6 | 302736598 | 62630090 |
-| 12 | 1,0 | 18 / 14363 / 13308445 / 19101087 | 2 | 0 | 1280 | 0 |
-| 12 | 1,1 | 522 / 744285 / 17763331 | 141 | 0 | 35399 | 0 |
-| 13 | 1,1 | 439 / 480184 / 140901942 / 98251 | 0 | 0 | 0 | 0 |
+| Order | $w,j$ | Total loss tested | Prefix counts | Graphs | Unrestricted survivors | Two-color nodes | Pool nodes |
+|---|---|---:|---|---:|---:|---:|---:|
+| 12 | 0,0 | 29 | 27 / 140607 / 26383186 | 1803692 | 6 | 302736598 | 62630090 |
+| 12 | 1,0 direct | 29 | 18 / 14363 / 13308445 / 19101087 | 2 | 0 | 1280 | 0 |
+| 12 | 1,0 | 32 | 18 / 18965 / 23455419 / 107515597 | 271 | 0 | 174433 | 0 |
+| 12 | 1,1 | 29 | 522 / 744285 / 17763331 | 141 | 0 | 35399 | 0 |
+| 13 | 1,0 | 29 | 8 / 1181 / 87764 / 1383505 / 939 | 0 | 0 | 0 | 0 |
+| 13 | 1,1 | 29 | 439 / 480184 / 140901942 / 98251 | 0 | 0 | 0 | 0 |
