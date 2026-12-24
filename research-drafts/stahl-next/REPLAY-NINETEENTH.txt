@@ -17,4 +17,8 @@ Small labelled graphs 33867
 Sampled graphs 114
 ALL TARGETED PASS
 
-The archived source five.txt now reports 862 certified profiles with Q4 for all sixteen orders 16–31; full cumulative comparison is pending. The earlier byte-identical 793-profile replay belongs to the eighteenth edition. Written paired-column and spare-column proofs do not rely on the new numerical checks, and are not independently certified. No new full written proof or Lean audit is claimed.
+Full fresh cumulative replay completed exit 0 using exact pinned Python modules and pinned numerical input text; assertions enabled. The assertion comparing the entire captured five.verify() output against the archived five.txt passed, with no normalization or truncation. Output: FULL FIVE MATCH 13221. The final lines were:
+862 certified profiles
+residue 3 sufficient Q by order {}
+residue 4 sufficient Q by order {16: 4, 17: 4, 18: 4, 19: 4, 20: 4, 21: 4, 22: 4, 23: 4, 24: 4, 25: 4, 26: 4, 27: 4, 28: 4, 29: 4, 30: 4, 31: 4}
+The earlier byte-identical 793-profile replay belongs to the eighteenth edition. Written paired-column and spare-column proofs do not rely on the new numerical checks, and are not independently certified. No new full written proof or Lean audit is claimed.

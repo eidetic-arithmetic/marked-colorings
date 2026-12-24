@@ -15,7 +15,7 @@ At sixteen the test is now **16-fold, price 56 (open)**, down from 26-fold, pric
 - [An extra color from two columns](stahl-next/spare-column.md#theorem) proves the lower bound $s-2k+5$ under its disjoint-block size and admissibility conditions, with two names on the admissible $(k-1)$-sets augmented by either new point and no demand on sets containing both. This is an additional written obstruction, **not** a claim that the bound is sharp.
 - [Retained five-family capacity](stahl-next/retained-five.md#theorem) keeps the original transversal-pair counts under restriction to any $m\ge12$ ground and yields the minimum 11 improvement when a nonstar completion acquires a new pair.
 
-The earlier sections are archived history: all statements about the old residual range 16–35 and older sufficient fold tests are superseded. The cumulative `five.py` replay for this nineteenth edition is pending; the eighteenth-edition 793-profile replay remains documented and is not evidence of the newly archived 862-profile run. No full written-proof or Lean review is asserted.
+The earlier sections are archived history: all statements about the old residual range 16–35 and older sufficient fold tests are superseded. The full cumulative `five.py` replay for this nineteenth edition passed independently, with exact output equality against the 862-profile `five.txt` (13,221 bytes of ASCII text). The eighteenth-edition 793-profile replay remains separately documented. No full written-proof or Lean review is asserted.
 
 ## Eighteenth-edition breakthrough (24 December)
 
