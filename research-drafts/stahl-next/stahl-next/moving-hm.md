@@ -2,7 +2,7 @@
 
 ## Theorem
 
-On fifteen points take a minimum-mass saving with exactly six
+On $n\ge14$ points take a minimum-mass saving with exactly six
 positive weights, supported on $B$. Suppose a maximal
 Hilton–Milner class is centered at a unit $x$. Among the
 other unit marks, **at most one** can center a maximal class

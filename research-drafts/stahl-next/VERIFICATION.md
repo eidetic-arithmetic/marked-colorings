@@ -1,4 +1,4 @@
-# Verification record — 23–24 December 2026, eighteenth edition
+# Verification record — 23–24 December 2026, nineteenth edition
 
 The third edition contained 23 continuation source files from Math `5f55c4b58c4c184373ffebab660592a9c71a0adb`. The fourth edition updates the guide and adds nine exact proof/checker files pinned to Math `111f0fc7c6839a2a9378f3f46237720e068086a6`; all other source bytes are unchanged. The sibling dependency files remain the exact previous public blobs. See SOURCE-BLOBS.tsv and SHA256SUMS. The second edition pinned to Math `b6bdffb0f13657ca668bdb71f3e35d6654f0da00` remains available at public commit `ebf55dabcc3c9766d1f227f15d34d8f1fa500fd3`.
 
@@ -240,3 +240,15 @@ python3 -B unit_fifteen.py
 python3 -B five.py | diff -u five.txt -
 ```
 The eleven independent targeted Python checks completed successfully with assertions enabled: the final unpaid fifteen-point budgets, 11 profiles at 36, six short-tail prefix lists, degree placement and rebate checks, and the subsidiary class-distribution bounds. See [REPLAY-EIGHTEENTH.txt](REPLAY-EIGHTEENTH.txt). The full cumulative `five.py` run completed independently at Math `29a0851cb6cd191b6b1758e1d73d958f2d21cbca` (the continuation directory is unchanged at the edition pin). All 100 Python/five.txt files and five further .txt inputs were checked for exact Git identity; the output matched archived `five.txt` byte-for-byte via `cmp`, exit 0 (3m53.782s wall). All 793 certified profiles passed. The residual sufficient Q table covers 16–35. The new size-four replay-distance.sh wrapper and new five_edges.cpp computation are not independently rerun. No full Lean or specialist proof audit is claimed; previous receipts remain intact.
+
+## Nineteenth-edition independent check
+
+The 32 changed continuation source blobs are pinned to Math `fb8c61daf74757a517cf3c3bab1f6fce405e9d0c`; their exact Git identities and SHA-256 values appear in the manifests. Previous eighteenth edition and cumulative replay receipt remain at `68922c2897255a5eafa9029899e6873dc14c3a9e`.
+
+From `stahl-next/` run:
+```sh
+for script in paid_centers.py sorted_link.py retained_five.py thirtyfive.py thirtyfour.py thirtythree.py thirtytwo.py check_degree_prices.py check_nonforced.py check_triangle_prices.py; do
+  python3 -B "$script"
+done
+```
+All ten targeted Python checks completed with assertions enabled. The paid-center counts total 29,179. The four new order exclusions cover 80+38+77+289=484 price rows with positive margins, and the smaller numerical tests include 81,454 aligned configurations, 1,386 graph-and-mark samples, 33,867 labelled small graphs, and 114 sampled graphs. See [REPLAY-NINETEENTH.txt](REPLAY-NINETEENTH.txt). The latest cumulative `five.py | diff -u five.txt -` comparison is pending; the eighteenth-edition full replay is not substituted for it. The new written column arguments, like other general proofs, are not newly independently verified. No complete Lean or written-proof audit is claimed.

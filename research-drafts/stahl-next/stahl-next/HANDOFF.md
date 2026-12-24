@@ -151,19 +151,24 @@ deficit histogram. A heuristic miss in `seek27.cpp` gives no lower bound.
 
 Prove the price $qn-8$ for fold $5q-4$, or find a saving. Read
 [five.md](five.md#theorems) and the first-failure qualification below.
-A [single fold](link.md#theorem) now suffices for all of rank
-five. Prove $\chi_{26}(KG(n,5))=6n-8$ for $16\le n\le35$.
+A [single fold](paid-centers.md#result) now suffices for all of rank
+five. Prove $\chi_{16}(KG(n,5))=4n-8$ for $16\le n\le31$.
 [All folds at fifteen](unpaid-fifteen.md#theorem) now hold.
-At sixteen the price to prove is 88 for fold 26. A uniform way
-to shorten large lists after deleting several centers would
-apply across the interval. The most useful alternatives at
+At sixteen the price to prove is 56 for fold 16.
+[Counting long lists before deleting them](paid-centers.md#counting-long-lists-before-deleting-them)
+works across the interval. Keep the classes paying for a mark
+in the size count until its point goes. A class with at least
+three exceptions through a four-set costs extra at every
+intermediate restriction, limiting later losses. Run
+`leancap-run python3 -B paid_centers.py`. For weight three
+try the same comparison with two exceptions through a triple. The most useful alternatives at
 fifteen are [short lists without a common triple](short-tails.md#theorem)
 and [assigning the unpaid marks](unpaid-fifteen.md#assigning-the-unpaid-marks).
 The latter replaces a marked problem by an ordinary one with
 specified sets that a cycle must hit.
 
 The minimum-mass reduction forces the largest mark to be at most
-five. [The first step](heavy.md#theorem) reaches six. [Above triangle size](heavy.md#two-four-sets-suffice-above-triangle-size)
+three. [The first step](heavy.md#theorem) reaches six. [Above triangle size](heavy.md#two-four-sets-suffice-above-triangle-size)
 two four-sets cover all exceptions at a center from fifteen through
 thirty-six. Their common palette [repairs a heavy mark](heavy.md#repair-with-two-four-sets).
 The [two incidence counts](heavy.md#counting-on-two-different-grounds)
@@ -172,12 +177,16 @@ the other centers. [Keeping the full link](link.md#the-price-of-an-original-link
 as other centers are deleted gives the next step. Two profiles
 at seventeen and eighteen require one more deletion using the
 [shadow on eleven points](link.md#the-last-two-cases). Replay
-`python3 -B link.py`. To go lower, keep the residual marked
-demand when only some of the other centers have been removed.
+`python3 -B link.py`. [Sorting the other centers minus the marks](sorted-link.md#pricing-the-original-link-after-sorting)
+keeps the full link and enlarges the smaller ground by the mass
+off the chosen point. Combined with [cheap deletions](sorted-link.md#two-types-of-cheap-deletion)
+this removes weight five at 16 through 22. Run
+`leancap-run python3 -B sorted_link.py`.
 
 [Grouped stars](star-prices.md#result) lower the sufficient fold
-to **21 for orders 23 through 35**. [Pricing ordinary degrees](thirtysix.md#result)
-excludes 36 as a first failure. At 14 the [two surplus centers](fourteen-centers.md#result)
+to **21 for orders 23 through 31**. [Pricing ordinary degrees](thirtysix.md#result)
+excludes 36 as a first failure and [counting ordinary exceptions](thirtyfive.md#result)
+excludes 35. [Charging triangles](thirtyfour.md#result) excludes 34 and [counting additional payments](thirtythree.md#result) excludes 33. [Pricing the ordinary restrictions](thirtytwo.md#result) excludes 32. At 14 the [two surplus centers](fourteen-centers.md#result)
 give fold 16, and [two successive restrictions](retained-fourteen.md#result)
 give fold 11. The [double-mark exclusion](unit-fourteen.md#result)
 gives fold 6, with price 20. [Assigning the last units](fourteen.md#theorem) proves this price. Four large classes at once
@@ -343,8 +352,11 @@ also with unit marks alone. [Two surpluses](last-triples.md#result)
 fail by the four-set exclusion and two matching tests. To rule
 out no surplus, use the [missing-column price](thin-three.md#theorem)
 to control the Hilton–Milner classes, then the
-[two-column test](two-hm.md#two-columns-on-eight-or-nine-points)
+[two-column test](two-hm.md#two-columns-with-a-name-lost-at-each-point)
 and [moving the center](moving-hm.md#theorem) with six marks.
+These last two tests hold at every order from fourteen, using
+[paired columns](paired-columns.md#theorem) and
+[the extra color with disjoint blocks](spare-column.md#theorem).
 [Hall's condition](filled-units.md#halls-condition-at-nine-and-ten)
 and a choice of assignment with acyclic opposite pairs finish
 the larger numbers of small classes. Run
@@ -768,7 +780,7 @@ This formulation explains why marks keep returning. Stripping full stars from a 
 | [Sharp restricted distance](triangle-radius.md) | Exactly 27 from order ten onward | Unmarked. Every class either has a point missing at most three members, or lies in a triple-majority class |
 | [All ranks](robustness.md) | Finite eventual polynomial description of the distance. [Leading coefficient](radius-core.md) reduces to rank $r+1$ | The smaller-trace constraints in the marked problem are essential to the lifting argument |
 
-**Read the rank-five frontier as a first-failure statement.** If residue four fails, the least failing order is between 16 and 35. The last line of [five.txt](five.txt) gives one sufficient $Q$ per order. At that order test the uniform price $Qn-8$ at fold $5Q-4$. A saving at a smaller $q$ propagates to $Q$ by adding natural layers. For example at 16 the test is fold 26 at price 88, and at 35 it is fold 21 at price 167. These are sufficient tests jointly. Eliminating 36–42 as *first* failures does not establish unconditional prices there while smaller orders remain open.
+**Read the rank-five frontier as a first-failure statement.** If residue four fails, the least failing order is between 16 and 31. The last line of [five.txt](five.txt) gives one sufficient $Q$ per order. At that order test the uniform price $Qn-8$ at fold $5Q-4$. A saving at a smaller $q$ propagates to $Q$ by adding natural layers. For example at 16 the test is fold 16 at price 56, and at 31 it is fold 16 at price 116. These are sufficient tests jointly. Eliminating 32–42 as *first* failures does not establish unconditional prices there while smaller orders remain open.
 
 ## What actually changed the proofs
 
@@ -798,7 +810,15 @@ At rank five the corresponding incompatibility is visible at marked sets. A pair
 
 At the high end [the order-40 argument](forty.md#result) separates one double mark from unit marks. For units, count the second incidence even on a four-set with one unmarked edge. Use the common-neighbor inequality before cloning the zero group, then take the best affine bound for each resulting partition. [At 39](thirtynine.md#result) the [pair approximation lemma](pair-approximation.md#lemma) handles the largest classes with zero or one transversal pair by paying for all pairs from one point to one exceptional member. [At 38](thirtyeight.md#result) both ends of a single pair can supply further pairs. A repeated ordinary edge has its price shared between the marks. [At 37](thirtyseven.md#result) a repeated four-point trace reduces the price of a concentrated class, and one pair can pay for all losses in a deletion at a double mark. [At 36](thirtysix.md#result) the ordinary graph pays for independent sets and [low degrees](thirtysix.md#the-two-layers) in a single cloning calculation. This excludes the last eleven profiles. Run `leancap-run python3 -B thirtysix.py`.
 
-At 35 ask how many [ordinary centers with all leaves marked](thirtysix.md#individual-classes-and-count-discounts) can coexist with classes having a marked pair. At five unit marks a single such center makes the palette on the marks tight. All classes with a marked pair must then share its six slots. At six unit marks split on the presence of a marked Hilton–Milner center. For the graph calculation include the class whose **only** transversal pair joins two marks. Counting single edges only at ordinary centers fails already at seven marks on 36 points.
+[At 35](thirtyfive.md#result) choose one copy per distinct exception of the ordinary Hilton–Milner classes. For any odd subset of the marks at most four of these exceptions meet it in a majority. [A split exception](thirtyfive.md#four-leaf-classes-with-six-marks) forces two replacements at each unit mark, restricting four-leaf stars there. [At a common center](thirtyfive.md#identical-singleton-groups) retain the coinciding singleton groups in the balancing argument. Run `leancap-run python3 -B thirtyfive.py`.
+
+[At 34](thirtyfour.md#result) every ordinary edge has just one color, and every triangle uses at most two colors. An ordinary edge closing a wedge in a Hilton–Milner class can [close at most four such wedges](thirtyfour.md#which-colors-can-close-a-triangle), at most one if it belongs to a four-leaf star. To use the triangle count, [price edges and triangles on each nonneighborhood](thirtyfour.md#a-recursion-on-nonneighbors) and recurse from independent five-sets to independent triples. Run `leancap-run python3 -B thirtyfour.py`.
+
+[At 33](thirtythree.md#result) charge additional memberships outside the forced pairs. An ordinary independent four-set with only one crossing edge at a unit mark still needs a second payment there. [Pay for high degrees](thirtythree.md#an-edge-price-paid-out-of-high-degrees) when pricing the four-sets, using the same ordinary graph as for the independent five-sets. Run `leancap-run python3 -B thirtythree.py`.
+
+[Retain the ordinary points together with the marked leaves](retained-five.md#theorem) to cap the unforced ordinary part by $T_t(m+k)-L_{m+k}(t)$ when a pair star at an ordinary center has $t$ leaves, $k$ marked. The proof covers arbitrary restrictions on at least twelve points, including those that become stars.
+
+[At 32](thirtytwo.md#result) keep the ordinary restriction in three ways. Bound the unforced members as above, [hide traces from a common cycle](thirtytwo.md#hiding-classes-on-a-cycle) and [price points, pairs and exceptions together](thirtytwo.md#pricing-deletion-of-ordinary-points). Run `leancap-run python3 -B thirtytwo.py`. At 31 the same bounds leave gaps even for five unit marks. A useful next step is to count what the classes with many ordinary transversal edges can pay at a mark when the ordinary degrees are known. For the graph calculation include the class whose **only** transversal pair joins two marks. Counting single edges only at ordinary centers fails already at seven marks on 36 points.
 
 ## Verification and publication boundary
 

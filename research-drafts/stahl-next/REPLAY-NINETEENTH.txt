@@ -1,0 +1,20 @@
+Nineteenth edition, 24 December 2026. Exact Math pin fb8c61daf74757a517cf3c3bab1f6fce405e9d0c.
+Fresh assertion-enabled Python numerical checks on exact pinned source and numeric inputs, loaded in memory. All ten targeted checks completed successfully.
+
+weight at least four, paid centers [((8, '10'), 198), ((8, '11'), 5747), ((8, 'HM'), 872), ((8, 'four'), 515), ((9, '10'), 266), ((9, '11'), 13203), ((9, '12'), 36), ((9, 'HM'), 1261), ((9, 'four'), 50), ((10, '11'), 6552), ((10, '12'), 8), ((10, 'HM'), 251), ((10, 'matching'), 1), ((11, '11'), 219)]
+weight five, sorted link [((4, 'capacity'), 152), ((4, 'small ground'), 66), ((4, 'sorted link'), 13), ((5, 'six marks'), 432), ((5, 'small ground'), 28), ((5, 'sorted link'), 3), ((6, 'small ground'), 29), ((6, 'sorted link'), 10)]
+Retained five-set gaps 20 least new-pair gain 11
+35 profiles 13 rows 80 minimum margin 198826824
+34 profiles 16 rows 38 minimum margin 360811672
+33 profiles 18 rows 77 minimum margin 264539753
+Retained five-set gaps 20 least new-pair gain 11
+32 profiles 22 rows 289 minimum margin 5556070 (7, 0, 0, 0) 68 68
+Placements [(5, 0, 33), (6, 0, 39), (6, 1, 38), (6, 2, 38), (7, 0, 39), (8, 0, 39), (9, 0, 39)]
+Rebates 32
+Aligned configurations 81454
+Graph and mark samples 1386
+Small labelled graphs 33867
+Sampled graphs 114
+ALL TARGETED PASS
+
+The archived source five.txt now reports 862 certified profiles with Q4 for all sixteen orders 16–31; full cumulative comparison is pending. The earlier byte-identical 793-profile replay belongs to the eighteenth edition. Written paired-column and spare-column proofs do not rely on the new numerical checks, and are not independently certified. No new full written proof or Lean audit is claimed.

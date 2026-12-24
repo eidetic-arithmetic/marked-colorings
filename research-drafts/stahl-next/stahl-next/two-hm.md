@@ -2,18 +2,17 @@
 
 ## Theorem
 
-In a minimum-mass saving on fifteen points with **six positive
+In a minimum-mass saving on $n\ge14$ points with **six positive
 weights**, at most **one** point of weight one can center a
-Hilton–Milner class. The same proof works on fourteen. The other
-weights can be arbitrary.
+Hilton–Milner class. The other weights can be arbitrary.
 
 We first isolate a small fact about coloring two copies of the
 four-sets. Each of the two copies uses one new point. We need
 disjointness across the copies and no constraint within either.
 
-## Two columns on eight or nine points
+## Two columns with a name lost at each point
 
-Take $N=8,9$ points $V$, two further points $a,b$, and $N-3$
+Take $N\ge8$ points $V$, two further points $a,b$, and $N-3$
 names $O$. Give each five-set of $V$ at least one name, and
 each $X+a,X+b$ for $X\in\binom V4$ at least two, all in $O$.
 Require disjoint palettes on disjoint sets. Suppose deleting
@@ -27,23 +26,44 @@ whose size is at most five. Write $h$ for the number of unassigned
 names and $r$ for the number assigned at least twice. The union
 of the repeated blocks has size $s=3+h+r$, and $r\ge1$.
 
+On the $s$ points in repeated blocks, use only sites containing
+no whole block. Only the $h=s-3-r$ free names are available.
+Prescribe one edge per block and the edge $ab$ and extend to a
+cyclic order on these $s+2$ points. For $s\ge8$ Schrijver
+requires $h\ge s-6$, so $r\le3$. For $s<8$ this follows from
+the block sizes alone.
+
 For $r=1$ the block has size four or five. Take four points
 including exactly three of it if its size is four, and any four
 of it if its size is five. In either case at most one name is
 available. For $r\ge2$ choose eight points including as many
 of the $s$ as possible, and split them into two four-sets, neither
 containing a repeated block. Indeed we can keep two points of
-each block, one per side, since $r\le4$. The first four-set
+each block, one per side, since $r\le3$. The first four-set
 with $a$ and the second with $b$ need four different names, so
 $$
                        h+\max(0,8-s)\ge4 .
 $$
-If $s\le8$ the left side is $5-r\le3$. Thus $s=N=9$, $r=2$
-and $h=4$. The two blocks have sizes four and five.
+If $s\le8$ the left side is $5-r\le3$. Thus $s\ge9$.
+
+### Ten or more points in repeated blocks
+
+For $s=10,11$ we have $h\le5$, since two blocks have at most
+ten points. Take ten points keeping an edge in each block and
+complete the edges to a perfect matching. On the retained sites
+the [two columns on a cube](paired-columns.md#theorem) require
+six free names.
+
+For $s\ge12$ there are three blocks. Any two together have at
+least $s-5\ge7$ points. Thus the
+[extra color from two columns](spare-column.md#theorem) requires
+at least $s-5$ free names, whereas $h=s-6$.
 
 ### An odd cycle with only four names
 
-Order the nine points cyclically with the first four a mixture
+There remains $s=9$. The four-name inequality forces $r=2$,
+$h=4$, with block sizes four and five. Order the nine points
+cyclically with the first four a mixture
 of the blocks and without four consecutive points of the smaller
 block, for instance by alternating until the last point. Write
 $A(X),B(X)$ for the two-name choices in the columns $a,b$ on a

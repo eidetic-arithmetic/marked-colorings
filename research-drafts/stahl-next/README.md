@@ -1,8 +1,21 @@
 # Marked losses and higher uniformity — research draft
 
-Public research-draft snapshot of the continuation of Jason Gray's marked-coloring program, 23–24 December 2026 (eighteenth edition, all folds at fifteen and exclusion of thirty-six as a first failure). The source notes and computations are preserved exactly from the pinned research revision. This is an additional draft, not a replacement of the earlier [all-orders size-four manuscript](../stahl-four-all-orders/README.md) or its [independent audit](../stahl-four-all-orders/independent-audit-2026-12-23/AUDIT.md).
+Public research-draft snapshot of the continuation of Jason Gray's marked-coloring program, 23–24 December 2026 (nineteenth edition, first failure 16–31 and uniform sufficient fold 16). The source notes and computations are preserved exactly from the pinned research revision. This is an additional draft, not a replacement of the earlier [all-orders size-four manuscript](../stahl-four-all-orders/README.md) or its [independent audit](../stahl-four-all-orders/independent-audit-2026-12-23/AUDIT.md).
 
 [Original continuation guide](stahl-next/README.md) · [Research handoff](stahl-next/HANDOFF.md) · [Four-subset theorem](stahl-next/four.md) · [Five-subset theorem and frontier](stahl-next/five.md) · [Distance to a cheaper cover](stahl-next/robustness.md) · [Local palette theorem](stahl-next/neighborhoods.md) · [Verification](VERIFICATION.md) · [Source and checksum manifest](SOURCE-BLOBS.tsv) · [Large fixture reassembly](SPLIT-FIXTURES.md)
+
+## Nineteenth-edition advances (24 December)
+
+**The first-failure range is now 16–31 and the required folds have been reduced uniformly.** Orders [35](stahl-next/thirtyfive.md#result), [34](stahl-next/thirtyfour.md#result), [33](stahl-next/thirtythree.md#result), and [32](stahl-next/thirtytwo.md#result) cannot be first failures. Every residual mark of a minimum-mass first failure is [at most three](stahl-next/paid-centers.md#result). It consequently suffices to settle the joint tests
+$\chi_{16}(KG(n,5))=4n-8\qquad(16\le n\le31).$
+At sixteen the test is now **16-fold, price 56 (open)**, down from 26-fold, price 88. The last residue is not yet solved at all orders. The key technique accounts for the same exception list on two nested grounds, first as a capacity charge and then as a deletion cost.
+
+- Fresh replay: all 29,179 paid-center comparison rows and sorted-link comparisons passed; the four order exclusions passed 80, 38, 77 and 289 price rows respectively with strictly positive margins. The separate retained-five check gave 20 gaps and minimum gain 11 per new pair. Three supplemental numerical tests also completed successfully; see [REPLAY-NINETEENTH.txt](REPLAY-NINETEENTH.txt).
+- [Two columns on a cube in every rank](stahl-next/paired-columns.md#theorem): for $k\ge2$ and $k+1$ disjoint pairs, retain transversal $k$-sets with positive demands $A,B$ on the two distinct points of one distinguished pair, and demand one otherwise. The exact price is **$A+B+2$**, independently of $k$. This is a written proof, not a general arbitrary-mark theorem in every rank.
+- [An extra color from two columns](stahl-next/spare-column.md#theorem) proves the lower bound $s-2k+5$ under its disjoint-block size and admissibility conditions, with two names on the admissible $(k-1)$-sets augmented by either new point and no demand on sets containing both. This is an additional written obstruction, **not** a claim that the bound is sharp.
+- [Retained five-family capacity](stahl-next/retained-five.md#theorem) keeps the original transversal-pair counts under restriction to any $m\ge12$ ground and yields the minimum 11 improvement when a nonstar completion acquires a new pair.
+
+The earlier sections are archived history: all statements about the old residual range 16–35 and older sufficient fold tests are superseded. The cumulative `five.py` replay for this nineteenth edition is pending; the eighteenth-edition 793-profile replay remains documented and is not evidence of the newly archived 862-profile run. No full written-proof or Lean review is asserted.
 
 ## Eighteenth-edition breakthrough (24 December)
 

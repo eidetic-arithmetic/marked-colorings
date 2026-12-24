@@ -8,6 +8,10 @@ from thirtynine import verify as verify_thirtynine
 from thirtyeight import verify as verify_thirtyeight
 from thirtyseven import verify as verify_thirtyseven
 from thirtysix import verify as verify_thirtysix
+from thirtyfive import verify as verify_thirtyfive
+from thirtyfour import verify as verify_thirtyfour
+from thirtythree import verify as verify_thirtythree
+from thirtytwo import verify as verify_thirtytwo
 from large_thirteen import verify as verify_large_thirteen
 from thirteen import verify as verify_thirteen
 from heavy import verify as verify_heavy
@@ -49,6 +53,8 @@ from six_units import verify as verify_six_units
 from two_unpaid import verify as verify_two_unpaid
 from short_tails import verify as verify_short_tails
 from unpaid_fifteen import verify as verify_unpaid_fifteen
+from sorted_link import verify as verify_sorted_link
+from paid_centers import verify as verify_paid_centers
 
 def caps(n):
     A = C(n - 1, 4)
@@ -359,11 +365,18 @@ def verify():
     verify_two_unpaid(caps, forest)
     verify_short_tails()
     verify_unpaid_fifteen(forest)
+    assert all(n <= 22 and q <= 6 for n, q, z in weight_five)
+    verify_sorted_link(caps)
+    verify_paid_centers(caps)
     prices = unit_cases() | verify_forty(caps, profile, multi_crossing)
     prices |= verify_thirtynine(caps, profile, multi_crossing)
     prices |= verify_thirtyeight(caps, profile, multi_crossing)
     prices |= verify_thirtyseven(caps, profile, multi_crossing)
     prices |= verify_thirtysix(caps)
+    prices |= verify_thirtyfive(caps)
+    prices |= verify_thirtyfour(caps)
+    prices |= verify_thirtythree(caps)
+    prices |= verify_thirtytwo(caps, forest)
     for line in Path(__file__).with_name('prices.txt').read_text().splitlines():
         n,w,z,x,y,p = map(int,line.split())
         assert margin(n,w,z,x,y,p) > 0, line
@@ -403,8 +416,7 @@ def verify():
                             if z <= 4:  # four-marks.md
                                 continue
                             if (n,w,z) not in prices:
-                                h = 5 if (n,w-5,z-1) in weight_five else 4
-                                largest = max(largest,min(h, w-z+1))  # laminar.md
+                                largest = max(largest,min(3, w-z+1))  # paid-centers.md
                 w += 1
             if largest:
                 tests[n] = largest+1
@@ -412,8 +424,8 @@ def verify():
         if d == 2:
             assert not tests
         else:
-            assert (min(tests), max(tests)) == (16, 35)
-            assert tests[16] == 6
+            assert (min(tests), max(tests)) == (16, 31)
+            assert tests[16] == 4
             assert all(crossing_test(n) for n in (41,42))
 
 

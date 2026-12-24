@@ -41,12 +41,13 @@ def incident(m, c):
     return bonus, repeat
 
 
-def rebate(m, p, y, lo, levy, price):
+def rebate(m, p, y, lo, levy, price, reserve=()):
     assert all(v <= y*L(m+1, j) for j, v in enumerate(p, 1))
     best = 0
     for c, excess in unit_profiles(m):
         r = sum(i*a for i, a in enumerate(c, 1))
         limit = 4*c[0]+c[1]
+        credit = reserve[r] if r < len(reserve) else 0
         w = saturated(m, c) if lo else 0
         bonus, repeat = incident(m, c)
         # The two breakpoints of the positive parts. D is even.
@@ -54,7 +55,7 @@ def rebate(m, p, y, lo, levy, price):
             ends = max(0, D*r-2*s)
             extra = min(y*repeat, min(price, y*bonus)*ends)
             waste = y*(excess+w*max(0, lo-s))+extra
-            best = max(best, dot(p, c)-s*levy-waste)
+            best = max(best, dot(p, c)-s*levy-waste-credit)
     return best
 
 
@@ -71,13 +72,13 @@ def forced(m, z, kind, t, k):
                    -choose(z-v-k, i-v)*choose(m-1+v-u, 4-i+v))
 
 
-def patterns(n, z, case, T):
+def labelled(n, z, T, max_marked, omit_pure=False):
     m = n-z
     for kind in ('ordinary', 'marked', 'triangle'):
         if kind == 'triangle':
             sizes = (3,)
         elif kind == 'marked':
-            sizes = range(1, 4 if z == 5 else 5 if case == 1 else 6)
+            sizes = range(1, max_marked+1)
         else:
             sizes = range(6)
         for t in sizes:
@@ -86,18 +87,24 @@ def patterns(n, z, case, T):
                 if kind == 'marked' and t == 5 and u:
                     continue
                 pure = kind == 'ordinary' and k == t == 5
-                if case == 2 and pure:
+                if omit_pure and pure:
                     continue
                 f = tuple(forced(m, z, kind, t, k))
                 if kind == 'triangle':
                     assert sum(f) == triangle(n)
-                    yield f, 0, False, False, False, C(u, 2), k if u else 0, u
+                    yield kind, t, k, f, 0, False, False, False, C(u, 2), k if u else 0, u
                 else:
                     assert sum(f) == L(n, t)
                     marked = kind == 'marked'
-                    yield (f, T[t]-sum(f), marked and k > 0, t == 5, pure,
+                    yield (kind, t, k, f, T[t]-sum(f), marked and k > 0, t == 5, pure,
                            0 if marked else u, int(u > 0) if marked else k,
                            u if marked else 1)
+
+
+def patterns(n, z, case, T):
+    limit = 3 if z == 5 else 4 if case == 1 else 5
+    for row in labelled(n, z, T, limit, case == 2):
+        yield row[3:]
 
 
 def margin(n, T, z, d, case, lo, hi, row):

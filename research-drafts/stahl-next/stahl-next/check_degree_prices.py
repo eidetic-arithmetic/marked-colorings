@@ -4,6 +4,7 @@ from pathlib import Path
 
 import thirtysix as prices
 from five import caps
+from thirtyfive import aligned
 from laminar import choose, dot, saturated, unit_profiles
 
 
@@ -61,6 +62,36 @@ def scan(m, p, y, lo, levy, price):
     assert best == prices.rebate(m, p, y, lo, levy, price)
 
 
+def aligned_groups(m):
+    """Keep h doubled singletons fixed and enumerate the remaining multisets."""
+    points = range(m)
+    sites = [set(s) for s in combinations(points, 4)]
+    groups = [(i, tuple(not s.isdisjoint(g) for s in sites))
+              for i in range(1, 6) for g in combinations(points, i)]
+
+    def visit(start, left, profile, counts):
+        loss = sum(max(0, x-2) for x in counts)
+        least[profile] = min(loss, least.get(profile, loss))
+        size = 1
+        for j in range(start, len(groups)):
+            length, increments = groups[j]
+            if length > left:
+                break
+            nxt = list(profile)
+            nxt[length-1] += 1
+            size += visit(j, left-length, tuple(nxt),
+                          tuple(a+b for a, b in zip(counts, increments)))
+        return size
+
+    size = 0
+    for h in range(1, m//2+1):
+        least = {}
+        initial = tuple(2*len(s.intersection(range(h))) for s in sites)
+        size += visit(0, m-2*h, (2*h, 0, 0, 0, 0), initial)
+        assert all(aligned(m, c, h) == v for c, v in least.items())
+    return size
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Assertions required')
@@ -71,3 +102,4 @@ if __name__ == '__main__':
         z, d, case, lo, hi, *row = map(int, line.split())
         scan(36-z, row[-5:], row[1], lo, row[8], row[7])
     print('Rebates', len(lines))
+    print('Aligned configurations', sum(aligned_groups(m) for m in range(4, 9)))
