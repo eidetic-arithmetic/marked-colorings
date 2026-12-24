@@ -165,7 +165,8 @@ demand when only some of the other centers have been removed.
 to **21 for orders 23 through 36**. Excluding support four
 lowers the fold at 36 to 16. At 14 the [two surplus centers](fourteen-centers.md#result)
 give fold 16, and [two successive restrictions](retained-fourteen.md#result)
-give **fold 11**, with price 34. Four large classes at once
+give fold 11. The [double-mark exclusion](unit-fourteen.md#result)
+gives **fold 6**, with price 20. Four large classes at once
 can be [hidden on a matching](fourteen-centers.md#four-large-classes-on-one-matching)
 down to five exceptions. In fact [six lists](six-centers.md#a-matching-lemma)
 fit the same limit. A triple mark would leave four through six
@@ -175,7 +176,39 @@ on thirteen points works together with the demand on twelve.
 When prescribing four triples and four quadruples on a cycle,
 [split one triple](retained-fourteen.md#a-cycle-for-the-remaining-classes)
 into its two sites. Run `leancap-run bash replay-six-centers.sh`
-and `python3 -B retained_fourteen.py`. Double and unit marks remain.
+and `python3 -B retained_fourteen.py`. [Seven weight profiles](few-units.md#result)
+remain, with five through eight unit marks or one double and
+four through six units. A [block of six marks](few-units.md#six-point-blocks-of-unit-centers)
+at a unit center accounts for every other such center it contains
+when at most ten points are marked and there is at most one double.
+Run `python3 -B few_units.py`.
+On thirteen points [fixing a matching before choosing the cycle](paired-cycles.md#theorem)
+hides eighteen arbitrary five-sets, or fifteen and all extensions
+of a triple. Thus [some mark still needs paying](paired-cycles.md#leaving-only-ordinary-demand)
+after all classes above size 550 at fourteen are replaced by stars.
+At least six smaller classes remain, or at least five if there is
+a surplus center. Run `python3 -B paired_cycles.py`.
+For a further restriction, the [378-member bound](wide-thirteen.md#theorem)
+works directly on thirteen points even without completing a class.
+At high diversity the [three possible centers](wide-thirteen.md#freedom-to-choose-a-triangle-center)
+all have an opposite pair with at most one miss. Run
+`python3 -B wide_thirteen.py`.
+[There is no surplus](no-surplus.md#theorem) among classes of size
+above 550. The [mixed matching table](no-surplus.md#mixed-prescriptions-on-twelve-points)
+and [two smallest charges at a collision](no-surplus.md#five-or-six-small-classes)
+leave 43 rows with $j=6,7,8$ small classes, and exactly $j-5$ mark
+units left after replacing the large ones by stars. The exceptions
+still count as losses. Run `python3 -B mixed_matchings.py` and
+`leancap-run python3 -B no_surplus.py`.
+Of the remaining classes, [each of size at least 517](wide-fourteen.md#theorem)
+is a triangle or has a triple in all but two exceptions. Down
+to 503 members, the [gap in diversity](wide-fourteen.md#variance-and-shadows)
+is 47 through 116. Run `leancap-run python3 -B wide_fourteen.py`.
+[Assigning the medium classes](unit-fourteen.md#forcing-an-assignment)
+eliminates all sixteen rows with a double mark. Only five through
+eight single marks remain. Use the [two prescribed edges](unit-fourteen.md#two-medium-classes-at-full-points)
+for two disjoint triangles. Run `python3 -B unit_fourteen.py`.
+
 The [graph estimate](star-prices.md#independence-with-designated-stars)
 retains the star sizes when deleting an ordinary vertex. The
 [unit-layer bound](star-prices.md#saturated-sites-on-one-unit-layer)
@@ -322,8 +355,22 @@ meets at least one of the first two in at most one point.
 [The two possible configurations](five-palettes.md#coupling-to-the-ordinary-coloring)
 also specify every name on the ordinary complements. The first
 case has a four-set opposite a triple and a common list of two.
-Try to fill the cycle on those two names using the five marked
-columns of the four-set. The other case gives a rainbow pair of
+[Three disjoint triples](five-blocks.md#theorem), one with an
+opposite four-set, force five star classes and three labels in
+the ten marked-pair columns. [The common edge](five-bridges.md#theorem)
+then fills the two-name boundary. In the remaining case, at any
+active triple with an opposite active four-set the active triples
+avoiding it are intersecting. Try to coordinate the choices for
+these families. On a reversal path [majority on an odd cycle](five-majority.md#theorem)
+forces some marked pair to use several different lists of one
+spare name each. [The tree of these lists](triple-lifts.md#theorem)
+forces a simultaneous common value and then
+[one name used in three single-mark columns](triple-winding.md#a-change-from-equality).
+With three residual names after fixed stars,
+[winding](triple-winding.md#winding-in-a-marked-pentagon)
+already rules out the reversal. For general weights one must
+also accommodate switches where one side lacks a name.
+The other case gives a rainbow pair of
 four-sets with at least two of the remaining three names on each
 side. Both alternatives hold with five alternating points.
 
@@ -471,7 +518,7 @@ This formulation explains why marks keep returning. Stripping full stars from a 
 | [Sharp restricted distance](triangle-radius.md) | Exactly 27 from order ten onward | Unmarked. Every class either has a point missing at most three members, or lies in a triple-majority class |
 | [All ranks](robustness.md) | Finite eventual polynomial description of the distance. [Leading coefficient](radius-core.md) reduces to rank $r+1$ | The smaller-trace constraints in the marked problem are essential to the lifting argument |
 
-**Read the rank-five frontier as a first-failure statement.** If residue four fails, the least failing order is between 14 and 36. The last line of [five.txt](five.txt) gives one sufficient $Q$ per order. At that order test the uniform price $Qn-8$ at fold $5Q-4$. A saving at a smaller $q$ propagates to $Q$ by adding natural layers. For example the tests at 14 and 36 are respectively fold 11 at price 34 and fold 16 at price 136. These are sufficient tests jointly. Eliminating 37–42 as *first* failures does not establish unconditional prices there while smaller orders remain open.
+**Read the rank-five frontier as a first-failure statement.** If residue four fails, the least failing order is between 14 and 36. The last line of [five.txt](five.txt) gives one sufficient $Q$ per order. At that order test the uniform price $Qn-8$ at fold $5Q-4$. A saving at a smaller $q$ propagates to $Q$ by adding natural layers. For example the tests at 14 and 36 are respectively fold 6 at price 20 and fold 16 at price 136. These are sufficient tests jointly. Eliminating 37–42 as *first* failures does not establish unconditional prices there while smaller orders remain open.
 
 ## What actually changed the proofs
 

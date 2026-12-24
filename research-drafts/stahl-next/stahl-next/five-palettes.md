@@ -273,3 +273,8 @@ $Y(X)$, it must have been added at size seven, where the original
 positive list had size two. In either case the occurrence of
 three positive ordinary names below forces $|Y(X)|\ge2$.
 The negative argument is identical. This proves the alternative.
+
+[Filling a circle](five-bridges.md#theorem) strengthens the
+first case. Among traces using only the two names outside $L$,
+every triple with an opposite four-set must have a pairwise
+intersecting family of triples disjoint from it.

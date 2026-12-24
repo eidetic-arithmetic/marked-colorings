@@ -16,6 +16,13 @@ from block_paths import verify as verify_block_paths
 from palette_growth import verify as verify_growth
 from fourteen_centers import verify as verify_centers
 from retained_fourteen import verify as verify_retained
+from few_units import verify as verify_units
+from paired_cycles import verify as verify_paired_cycles
+from wide_thirteen import verify as verify_wide_thirteen
+from mixed_matchings import verify as verify_mixed_matchings
+from no_surplus import verify as verify_no_surplus
+from wide_fourteen import verify as verify_wide_fourteen
+from unit_fourteen import verify as verify_unit_fourteen
 
 def caps(n):
     A = C(n - 1, 4)
@@ -294,6 +301,13 @@ def verify():
     weight_five = verify_laminar(caps, profile, forest)
     verify_centers(caps)
     verify_retained(caps, forest)
+    verify_units(caps, forest)
+    verify_paired_cycles(caps, forest)
+    verify_wide_thirteen()
+    verify_mixed_matchings()
+    verify_no_surplus(caps, forest)
+    verify_wide_fourteen()
+    verify_unit_fourteen(caps, forest)
     prices = unit_cases() | verify_forty(caps, profile, multi_crossing)
     prices |= verify_thirtynine(caps, profile, multi_crossing)
     prices |= verify_thirtyeight(caps, profile, multi_crossing)
@@ -339,7 +353,9 @@ def verify():
                             if (n,w,z) not in prices:
                                 h = 5 if (n,w-5,z-1) in weight_five else 4
                                 if n == 14:
-                                    h = min(h, 2)  # retained-fourteen.md
+                                    if w > 8 or w != z:  # few-units.md, unit-fourteen.md
+                                        continue
+                                    h = 1
                                 largest = max(largest,min(h, w-z+1))  # laminar.md
                 w += 1
             if largest:
