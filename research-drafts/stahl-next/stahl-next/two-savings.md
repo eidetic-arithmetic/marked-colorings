@@ -28,11 +28,14 @@ members counted with multiplicity outside $X$.
 
 In particular **any $e_x+2$ colors have at least $44+D_x$
 exceptions at $x$ in total**. At an ordinary point at most one
-color can have 21 or fewer exceptions. Up to order 17 a triangle
-of transversal pairs has at most 14 exceptions at each of its
-three points and a three-leaf star at most 13 at its center.
-Thus two such roles cannot coincide at an ordinary point. Three
-roles at a unit mark are impossible as well.
+color can have 21 or fewer exceptions. Up to order 17 a three-leaf
+star of transversal pairs has at most 13 exceptions at its center,
+since they contain all three leaves. Thus two such centers cannot
+coincide at an ordinary point. Three at a unit mark are impossible
+as well. The same test includes four-leaf stars. A triangle has
+$\binom{n-3}2$ exceptions at each vertex, since the other two
+vertices may be extended arbitrarily away from the first. The
+center rule does not apply to triangle vertices.
 
 ## Reduction for the theorem
 

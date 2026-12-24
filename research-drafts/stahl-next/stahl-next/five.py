@@ -9,6 +9,9 @@ from thirtyeight import verify as verify_thirtyeight
 from thirtyseven import verify as verify_thirtyseven
 from large_thirteen import verify as verify_large_thirteen
 from thirteen import verify as verify_thirteen
+from heavy import verify as verify_heavy
+from link import verify as verify_link
+from laminar import verify as verify_laminar
 
 def caps(n):
     A = C(n - 1, 4)
@@ -280,6 +283,9 @@ def verify():
     local_check(5,True)
     verify_large_thirteen(forest)
     verify_thirteen()
+    verify_heavy(caps, outside)
+    verify_link(caps)
+    weight_five = verify_laminar(caps, profile, forest)
     prices = unit_cases() | verify_forty(caps, profile, multi_crossing)
     prices |= verify_thirtynine(caps, profile, multi_crossing)
     prices |= verify_thirtyeight(caps, profile, multi_crossing)
@@ -320,10 +326,11 @@ def verify():
                         for z in range(1,min(n,w)+1):
                             if n in (12, 13):  # twelve.md and thirteen.md
                                 continue
-                            if n == 14 and z == 1:  # one-fourteen.md
+                            if n == 14 and z <= 2:  # two-fourteen.md
                                 continue
                             if (n,w,z) not in prices:
-                                largest = max(largest,w-z+1)
+                                h = 5 if (n,w-5,z-1) in weight_five else 4
+                                largest = max(largest,min(h, w-z+1))  # laminar.md
                 w += 1
             if largest:
                 tests[n] = largest+1

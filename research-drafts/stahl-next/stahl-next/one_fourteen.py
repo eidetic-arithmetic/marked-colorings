@@ -16,7 +16,7 @@ def representatives(blocks):
         return tuple(c for block in blocks for c in sorted(word[i] for i in block))
 
     candidates = set()
-    for word in product(range(4), repeat=8):
+    for word in product(range(4), repeat=sum(map(len, blocks))):
         if max(word.count(c) for c in range(4)) <= 5:
             candidates.add(ordered(word))
     return sorted(w for w in candidates if all(

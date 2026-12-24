@@ -47,3 +47,29 @@ bool one_color(Family r, int k) {
     r.reset(v);
     return one_color(r & ~disjoint[v], k - high) || one_color(r, k - 1);
 }
+
+struct Degrees {
+    int single[N]{}, pair[N][N]{};
+    void measure(const Family &f) {
+        for (int i = 0; i < N; ++i) {
+            Family h = star[i] & f;
+            single[i] = h.count();
+            for (int j = 0; j < i; ++j)
+                pair[i][j] = pair[j][i] = (h & star[j]).count();
+        }
+    }
+};
+
+struct Shape : Degrees {
+    const Type &type;
+    int block[N]{};
+    explicit Shape(const Type &t) : type(t) {
+        Family ordered;
+        for (int i = 0; i < N; ++i) for (auto [a,b,c] : t.completed[i])
+            ordered.set(index_of[(1 << i) | (1 << a) | (1 << b) | (1 << c)]);
+        assert(int(ordered.count()) == t.size);
+        measure(ordered);
+        for (int i = N-1; i >= 0; --i)
+            block[i] = 1 + (i+1 < N && t.same[i+1] ? block[i+1] : 0);
+    }
+};

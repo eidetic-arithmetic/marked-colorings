@@ -1,0 +1,13 @@
+Eighth edition independent replay (source bc768749efa834cb8cc56cf73454da0acbcd8457)
+Exact source and fixture hashes checked: 65 blobs.
+chain-eleven 22585 inputs, 2354 additions, empty clause
+two-fourteen-1 23860 inputs, 1094 additions, empty clause
+two-fourteen-2 64871 inputs, 8385 additions, empty clause
+two-fourteen-3 101956 inputs, 8527 additions, empty clause
+case 4 absent; source reports 226536 inputs, 38859 additions; not independently replayed.
+cross four, ordered witnesses [21, 54]
+hexagon prefixes [16, 96, 576, 3246, 13704, 39165, 69632, 42047, 3527, 357, 0]
+cube losses 10 whole-ground lower bound 42
+Independent-gain triple cross-sum checks: 10/11/12/13 points: 48/55/62/69.
+The full five.py, crossing/layers and independent-gain C++ were still running at the snapshot cutoff; no completed replay claim for them.
+The return and two-unit loss C++ chains were not rerun for this snapshot.

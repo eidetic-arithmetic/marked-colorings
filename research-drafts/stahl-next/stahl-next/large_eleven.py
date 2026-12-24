@@ -1,4 +1,4 @@
-"""All maximal nonstar intersecting four-families of size >= 68 on eleven points.
+"""Large maximal nonstar intersecting four-families on eleven through thirteen points.
 
 See eleven.md. Point subsets are bit masks. Within Links we also use a
 second kind of mask, indexing the triples in the list T.
@@ -64,7 +64,15 @@ class Links:
             out &= ~self.disjoint[i]
         return out
 
-    def closed(self, low, half):
+    def empty_intersection(self, family):
+        common = (1 << self.n)-1
+        for i in bits(family):
+            common &= self.T[i]
+            if not common:
+                return True
+        return False
+
+    def closed(self, low, half, require_empty=False):
         """Grow closed A, retaining |I(A)| >= low and optionally |A| <= |I(A)|."""
         seen, queue = {0}, [0]
         for a in queue:
@@ -76,6 +84,9 @@ class Links:
             for d in {b & ~self.disjoint[i] for i in bits(self.full ^ a)}:
                 if d.bit_count() < low:
                     continue
+                # The opposite link can only shrink as we grow A.
+                if require_empty and not self.empty_intersection(d):
+                    continue
                 c = self.meet(d)
                 if half and c.bit_count() > d.bit_count():
                     continue
@@ -86,12 +97,13 @@ class Links:
         print(self.n, "points outside transversal,", len(seen), "closed states")
 
 
-def two():
-    links = Links(9)
-    a, b = 1 << 9, 1 << 10
-    both = [s | a | b for s in subsets(9, 2)]
-    for p, q in links.closed(16, True):
-        if p.bit_count() + q.bit_count() >= 32:
+def two(cut=68, n=11):
+    links = Links(n-2)
+    a, b = 1 << (n-2), 1 << (n-1)
+    both = [s | a | b for s in subsets(n-2, 2)]
+    need = cut-len(both)
+    for p, q in links.closed((need+1)//2, True):
+        if p.bit_count() + q.bit_count() >= need:
             yield both + [t | a for t in links.values(p)] + [t | b for t in links.values(q)]
 
 
@@ -118,19 +130,31 @@ def cross(neighbors, threshold):
     yield from go(forced, full, 0)
 
 
-def three():
-    links = Links(8)
-    pairs = subsets(8, 2)
-    single = [1 << i for i in (8, 9, 10)]
+def primary_size(r, height):
+    """Kruskal--Katona using the first complementary sets in colex order."""
+    pairs = set(subsets(r, 2))
+    for i, x in enumerate(subsets(r, r-3), 1):
+        pairs = {e for e in pairs if e & x != e}
+        if i+len(pairs) >= height:
+            return i
+    raise ValueError("height exceeds the full triple count")
+
+
+def three(cut=68, n=11):
+    r = n-3
+    height = (cut-r+2)//3
+    links = Links(r)
+    pairs = subsets(r, 2)
+    single = [1 << i for i in range(r, n)]
     cover = sum(single)
     count = 0
-    for j, p in links.closed(13, False):
+    for j, p in links.closed(primary_size(r, height), False):
         P, J = links.values(p), links.values(j)
-        if any(all(t >> i & 1 for t in J) for i in range(8)):
+        if any(all(t >> i & 1 for t in J) for i in range(r)):
             continue
         E = [e for e in pairs if all(t & e for t in P)]
         h = len(P) + len(E)
-        if h < 20:
+        if h < height:
             continue
         count += 1
         # The two sides are Q plus the pairs hitting R, and vice versa.
@@ -138,7 +162,7 @@ def three():
         neighbors = [sum(1 << i for i, y in enumerate(choices)
                          if not x & y and (x.bit_count() == 3 or y.bit_count() == 3))
                      for x in choices]
-        for a, b in cross(neighbors, 60 - h):
+        for a, b in cross(neighbors, cut - r - h):
             Q, R = [[x for i, x in enumerate(J) if m >> i & 1] for m in (a, b)]
             U, V = [[pairs[i] for i in bits(m >> len(J))] for m in (b, a)]
             if not Q or not R or len(Q) + len(U) > h or len(R) + len(V) > h:
@@ -146,29 +170,30 @@ def three():
             # P itself must already contain every admissible triple.
             if any(all(x & t for t in Q + R + E) for x in links.values(links.full ^ p)):
                 continue
-            f = [cover | (1 << i) for i in range(8)]
+            f = [cover | (1 << i) for i in range(r)]
             for v, family, edges in zip(single, (P, Q, R), (E, U, V)):
                 f.extend(t | v for t in family)
                 f.extend(e | (cover ^ v) for e in edges)
-            if all(any(not x & y for y in f) for x in subsets(11, 2)):
+            if all(any(not x & y for y in f) for x in subsets(n, 2)):
                 yield f
     print(count, "primary links")
 
 
-def generate():
-    ground = subsets(11, 4)
+def generate(cut=68, n=11):
+    assert (n, cut) in ((11, 67), (11, 68), (12, 81), (13, 90))
+    ground = subsets(n, 4)
     for tau, pool in [(2, two), (3, three)]:
         seen = set()
-        for f in pool():
-            assert len(f) >= 68
-            z = relabel(11, f)
+        for f in pool(cut, n):
+            assert len(f) >= cut
+            z = relabel(n, f)
             if z in seen:
                 continue
             seen.add(z)
             assert len(set(z)) == len(f)
             assert all((x in z) == all(x & y for y in z) for x in ground)
             for k in [tau - 1, tau]:
-                assert any(all(x & y for y in z) for x in subsets(11, k)) == (k == tau)
+                assert any(all(x & y for y in z) for x in subsets(n, k)) == (k == tau)
             yield tau, z
         print("Covering number", tau, sorted(Counter(map(len, seen)).items()))
 
@@ -176,8 +201,11 @@ def generate():
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Assertions required")
-    types = sorted(generate(), key=lambda item: (-len(item[1]), item[1]))
-    assert len(types) == 293
+    assert len(sys.argv) in (2, 3)
+    cut = int(sys.argv[2]) if len(sys.argv) == 3 else 68
+    n = {67: 11, 68: 11, 81: 12, 90: 13}[cut]
+    types = sorted(generate(cut, n), key=lambda item: (-len(item[1]), item[1]))
+    assert len(types) == {67: 296, 68: 293, 81: 278, 90: 721}[cut]
     with open(sys.argv[1], "w", encoding="ascii") as out:
         for tau, f in types:
             print(tau, len(f), *f, file=out)

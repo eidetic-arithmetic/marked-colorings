@@ -3,6 +3,7 @@ from itertools import combinations
 from math import comb
 from pathlib import Path
 import gzip
+import lzma
 
 NAMES = 14
 GROUND = frozenset(range(11))
@@ -80,10 +81,14 @@ def inputs(mode):
 
 
 def verify(mode, legal):
-    path = Path(__file__).with_name('local-certificates') / (mode + '.txt.gz')
+    path = Path(__file__).with_name('local-certificates') / (mode + '.txt.xz')
+    opener = lzma.open
+    if not path.exists():
+        path = path.with_suffix('.gz')
+        opener = gzip.open
     clauses = [None]  # one-based references
     base = 0
-    with gzip.open(path, 'rt') as proof:
+    with opener(path, 'rt') as proof:
         for line in proof:
             fields = list(map(int, line.split()))
             split = fields.index(0)

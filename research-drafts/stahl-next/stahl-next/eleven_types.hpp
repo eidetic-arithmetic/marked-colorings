@@ -1,4 +1,4 @@
-// Shared eleven-point universe and lists from large_eleven.py.
+// Shared four-set universe. Default to the lists from large_eleven.py.
 #pragma once
 #ifdef NDEBUG
 #error "The checks require assertions."
@@ -11,9 +11,16 @@
 #include <fstream>
 #include <iostream>
 #include <vector>
+#include <type_traits>
 
 using namespace std;
-constexpr int N = 11, V = 330;
+#ifdef SMALL_MARKED_ORDER
+constexpr int N = SMALL_MARKED_ORDER;
+static_assert(N == 9 || N == 10);
+#else
+constexpr int N = 11;
+#endif
+constexpr int V = N*(N-1)*(N-2)*(N-3)/24;
 using Family = bitset<V>;
 int index_of[1 << N], points[V];
 Family star[N];
@@ -40,7 +47,8 @@ struct Type {
     vector<array<int, 3>> completed[N];
 
     Type(int t, int n, istream &in) : tau(t), size(n) {
-        assert((t == 2 || t == 3) && 68 <= n && n <= 101);
+        if constexpr (N == 11) assert((t == 2 || t == 3) && 67 <= n && n <= 101);
+        else assert(t == 2 && 49 <= n && n <= 70);
         vector<int> sets(n);
         for (int &x : sets) {
             in >> x;
@@ -75,12 +83,14 @@ struct Type {
     }
 };
 
-inline vector<Type> read_types(const char *path) {
+inline vector<Type> read_types(const char *path, int cut = 68) {
     ifstream in(path);
     int tau, size;
     vector<Type> types;
     while (in >> tau >> size) types.emplace_back(tau, size, in);
-    assert(in.eof() && types.size() == 293);
+    assert(cut == 67 || cut == 68);
+    assert(in.eof() && types.size() == (cut == 67 ? 296 : 293));
+    assert(types.back().size == cut);
     assert(types[0].size == 101);
     for (size_t i = 1; i < types.size(); ++i)
         assert(types[i].size <= 92 && types[i].size <= types[i-1].size);
@@ -89,13 +99,15 @@ inline vector<Type> read_types(const char *path) {
 
 // Place one family, in cell order. The two quotas are on two
 // supports, which need not exhaust the vertex set.
-template<class Accept>
+template<class Accept, class Allowed = nullptr_t>
 struct Place {
     const vector<vector<int>> &cells;
     const Type &type;
     const Family &small, &full;
     Accept accept;
     int image[N]{}, used[N]{};
+    Allowed allowed{};
+    const int *block = nullptr;
 
     void run(int i, int from, int a, int b, Family f) {
         if (a < 0 || b < 0) return;
@@ -103,9 +115,20 @@ struct Place {
             accept(f);
             return;
         }
-        for (int j = type.same[i] ? from : 0; j < int(cells.size()); ++j) {
+        int last = int(cells.size())-1;
+        if (block) {
+            // Within one source cell all further indices are nondecreasing.
+            int room = 0;
+            while (last >= 0 && room + int(cells[last].size()) - used[last] < block[i]) {
+                room += int(cells[last].size()) - used[last];
+                --last;
+            }
+        }
+        for (int j = type.same[i] ? from : 0; j <= last; ++j) {
             if (used[j] == int(cells[j].size())) continue;
             int bit = image[i] = 1 << cells[j][used[j]];
+            if constexpr (!is_same_v<Allowed, nullptr_t>)
+                if (!allowed(i, image)) continue;
             int l = a, r = b;
             Family add;
             for (auto [x, y, z] : type.completed[i]) {

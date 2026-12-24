@@ -4,37 +4,11 @@
 #include "two_colors.hpp"
 #include <string>
 
-struct Degrees {
-    int single[N]{}, pair[N][N]{};
-    void measure(const Family &f) {
-        for (int i = 0; i < N; ++i) {
-            Family h = star[i] & f;
-            single[i] = h.count();
-            for (int j = 0; j < i; ++j)
-                pair[i][j] = pair[j][i] = (h & star[j]).count();
-        }
-    }
-};
-
-struct Shape : Degrees {
-    const Type &type;
-    int block[N]{};
-    explicit Shape(const Type &t) : type(t) {
-        Family ordered;
-        for (int i = 0; i < N; ++i) for (auto [a,b,c] : t.completed[i])
-            ordered.set(index_of[(1 << i) | (1 << a) | (1 << b) | (1 << c)]);
-        assert(int(ordered.count()) == t.size);
-        measure(ordered);
-        for (int i = N-1; i >= 0; --i)
-            block[i] = 1 + (i+1 < N && t.same[i+1] ? block[i+1] : 0);
-    }
-};
-
 vector<Shape> shapes;
 uint64_t nodes[6]{}, tail_tests, two_tests, nine_tests;
 Family choice[6], prior[6], unmarked;
 int gain[6], ordinary[6];
-int colors, loss, top, minimum_sum, marked_points;
+int colors, loss, top, minimum_sum, marked_points, lookup_cut = 74;
 
 void check_two(const Row &d) {
     assert(loss == 26 && top == 101);
@@ -206,11 +180,11 @@ struct Search {
 
     void run() {
         ++nodes[depth];
-        if (k == 2 && need < 74) {
+        if (k == 2 && need < lookup_cut) {
             check_two(demand);
             return;
         }
-        assert(need >= 74);
+        assert(need >= lookup_cut);
         prior[depth] = demand[0];
         make_cells();
         available.measure(demand[0]);
@@ -245,13 +219,19 @@ void search(const Row &d, int marked, int number, int budget, int maximum, int t
 }
 
 int main(int argc, char **argv) {
-    assert(argc == 2 || (argc == 3 && string(argv[2]) == "two"));
+    bool retained = argc == 3 && string(argv[2]) == "retained";
+    assert(argc == 2 || retained || (argc == 3 && string(argv[2]) == "two"));
     prepare();
     const auto types = read_types(argv[1]);
-    for (const auto &t : types) if (t.size >= 74) shapes.emplace_back(t);
+    if (retained) lookup_cut = 73;
+    for (const auto &t : types) if (t.size >= lookup_cut) shapes.emplace_back(t);
     Family all;
     all.set();
-    if (argc == 2) {
+    if (retained) {
+        search({all,star[0],{}}, 1, 5, 29, 92, 0);
+        assert(nodes[1] == 18 && nodes[2] == 19406 && nodes[3] == 5522487);
+        assert(nine_tests == 62 && two_tests == 0 && tail_tests == 6042);
+    } else if (argc == 2) {
         search({all,star[0],{}}, 1, 5, 26, 101, 0);
         assert(nodes[1] == 21 && nodes[2] == 14200 && nodes[3] == 2888856);
         assert(nine_tests == 109098 && two_tests == 10808 && tail_tests == 4173);

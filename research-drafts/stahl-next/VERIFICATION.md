@@ -109,3 +109,17 @@ bash replay11.sh
 ### Larger C++ checks and limits
 
 The new `restore_eleven.cpp` compiled and completed independently on a freshly generated eleven-point catalogue: 1,913/3,683 closed states, 284 primary links; 10,345 final pair placements, 6 feasible two-color states, 42,014,811 calls, 17,578 third candidates, 14 relaxed cases, 9 single restorations and 24 double tests. The complete double-restoration branch passed. The updated `one_eleven.cpp` and `signed_eleven.cpp` compiled but their full placement replays (including the new zero/one-removal search) were not freshly run in this edition. The `marked_small.cpp boundary` strengthened nonstar calculation compiled and reproduced its first branch (9,417 terminal rows, 542 subground exclusions, 432,003 last-color tests), then reached the 90-second execution limit before its second branch completed. That is an unfinished replay, not a failed mathematical check. The earlier ordinary marked nine/ten program replay was recorded in the sixth edition; the revised full program was not rerun here. The source-reported exact counts in [two-eleven.md](stahl-next/two-eleven.md) and [nonstar-ten.md](stahl-next/nonstar-ten.md) supply the remaining draft claims and must not be mistaken for completed independent replays. No actual assertion failure occurred in these fresh checks.
+
+## Eighth-edition verification (Math `bc768749efa834cb8cc56cf73454da0acbcd8457`)
+
+The eighth edition includes 65 new or updated exact source and fixture blobs. Each included file was independently checked for byte count, Git blob SHA-1 and SHA-256 against the pinned source. The earlier handoff and earlier edition remain available. No complete new Lean or independent written-proof verification is asserted.
+
+The exact chain-eleven certificate (22585 inputs / 2354 additions) and the first three two-fourteen certificates (23860/1094, 64871/8385, 101956/8527) were independently replayed to empty clause with assertions enabled. The fourth two-fourteen fixture is **not included**: the connector failed to transfer the 11,889,336-byte xz blob (Git SHA-1 `38020efc0f1142222ed9310430c4267a29c0fada`); the normal private repository Git credential check also failed. Thus case four's reported 226536 inputs / 38859 additions remain source-reported only. This draft is not a self-contained proof package for that theorem. Replay only the available branches as follows:
+
+```sh
+cd stahl-next
+python3 -B chain_eleven.py
+python3 -B -c 'from local_thirteen import verify; from two_fourteen import inputs; [verify("two-fourteen-"+str(i), inputs(i)) for i in range(1,4)]'
+```
+
+The cross-four finite witness enumeration and hexagon calculation completed; the latter finds ten missing cube edges and whole-ground lower bound 42 in the unmarked setting. The independent-gain triple calculations reproduced maximum cross sums 48,55,62,69 on orders 10–13. The full five.py, crossing/layers and independent-gain C++ chains had not completed at this snapshot's verification cutoff. The larger restored-center and two-unit-loss chains were not freshly rerun. Their exact sources and original reported results are included, not freshly confirmed. See [REPLAY-EIGHTH.txt](REPLAY-EIGHTH.txt). No assertion failure was seen in the completed checks. The unproved global distance 27 and rank-five last residue remain explicitly open.
