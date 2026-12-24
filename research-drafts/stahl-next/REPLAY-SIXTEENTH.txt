@@ -1,0 +1,24 @@
+Sixteenth edition, 24 December 2026.
+Pinned Math: 80ad5b462cd825498230e73cc383726c03b23fb1
+Assertions enabled; exact pinned Python text, loaded in memory with source imports in the local Python 3.12 interpreter; exit 0. All imported dependency blobs already present in the public snapshot or included in this edition.
+eleven, triangle outliers by size 189 through 196 [9, 8, 7, 4, 1, 0, 0, 0]
+fifteen, largest weight 1 tests [('input', 2859), ('order 13', 333), ('order 14', 1176)]
+fifteen, remaining by doubles and surpluses [((0, 0), 67), ((0, 1), 356), ((0, 2), 927)]
+fifteen, largest weight 2 tests [('eleven', 15), ('input', 5583), ('matching', 63), ('order 12', 187), ('order 13', 1137), ('order 14', 3382), ('ordinary', 1), ('short', 5), ('six', 49), ('squares', 11)]
+fifteen, remaining by doubles and surpluses [((1, 0), 37), ((1, 1), 204), ((1, 2), 459), ((2, 1), 4), ((2, 2), 16), ((3, 1), 2), ((3, 2), 11)]
+fifteen, several doubles, rows [((1, 5), 6), ((2, 4), 16), ((2, 5), 9), ((2, 6), 2)]
+fifteen, cycle tests [('forest', 536), ('nine', 2)] maxima [('11', 349), ('12', 535), ('triple', 232)]
+fifteen, four small, maximum weight 1 rows 459 [('charge', 11043), ('charge 340', 103), ('cycle', 438565), ('five lists', 357), ('one on fifteen', 3236), ('one on fourteen', 101), ('three on fifteen', 13141)]
+fifteen, four small, maximum weight 2 rows 227 [('charge', 11808), ('cycle', 196274), ('five lists', 66), ('one on fifteen', 784), ('only double', 2), ('three after lower charges', 44), ('three on fifteen', 9487), ('two on fourteen', 10)]
+small, at double, at units (5, None, (2, 2, 1, 1, 0)) remaining 558
+small, at double, at units (6, None, (2, 2, 1, 0, 0)) remaining 174
+small, at double, at units (7, None, (2, 2, 0, 0, 0)) remaining 10
+small, at double, at units (5, None, (2, 2, 1, 1, 1, 0)) remaining 2
+maximum mark 1 [('all marks 13', 2), ('all marks 15', 170), ('charge', 49125), ('left', 744), ('order 13', 56086), ('order 14', 4), ('order 15', 663), ('rows', 468)]
+small, at double, at units (5, 1, (2, 2, 1, 1)) remaining 3
+small, at double, at units (6, 0, (2, 2, 1, 1)) remaining 1
+small, at double, at units (5, 3, (2, 1, 1, 0)) remaining 21
+small, at double, at units (6, 3, (2, 1, 0, 0)) remaining 1
+maximum mark 2 [('all marks 15', 7), ('charge', 36519), ('left', 26), ('order 13', 18934), ('order 15', 1318), ('rows', 232)]
+ALL PASS
+New C++ searches, mixed-two RUP refutations, and pair-path computation remain source-reported, not independently replayed.

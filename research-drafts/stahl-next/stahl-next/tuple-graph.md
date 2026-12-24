@@ -124,6 +124,31 @@ two disjoint three-edge segments with such interiors. In either
 case there is a closed walk of length five in the compatibility
 relation, which is impossible. This proves the theorem.
 
+## Opposite parts differ in every entry
+
+In one connected component, if two vertices are in opposite
+parts then **their entries differ at every marked pair**.
+
+First suppose a walk of compatible tuples between them has
+length one, three or five. Pad by backtracking to length five.
+For any marked pair $I$ take a marked pentagon of disjointness
+starting and ending at $I$. Read its six entries in order at
+the successive tuples. If the two end entries are the same,
+identifying them gives exactly the impossible five entries
+from the [pentagon count](#compatibility).
+
+Now take a shortest path in the graph. If its odd length
+is at least seven, all representatives of its vertices lie
+in the same five points. Indeed the argument using two edges
+with disjoint ends in [counting representatives](#counting-representatives)
+works unchanged on the path. At length seven at most two of the
+eight vertices have multiple representatives. Thus among the six
+interior vertices two consecutive ones have unique representatives.
+At length nine every vertex has a unique representative, and a
+longer path is impossible. [Shortening three edges](#shortening-three-edges-to-one)
+once at length seven and twice on disjoint segments at length
+nine gives the required walk of five compatible steps.
+
 ## Two fixed kinds of preference
 
 On a [special tuple](five-bridges.md#a-decision-on-each-triple)

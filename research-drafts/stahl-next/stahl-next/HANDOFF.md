@@ -248,8 +248,35 @@ before deleting three points. With two surpluses, [force all
 medium centers into the unpaid set](triple-fifteen.md#two-surplus-points).
 Run `leancap-run python3 -B triple_fifteen.py` and
 `leancap-run bash replay-ten-losses.sh`. The remaining weights
-are units and doubles. The next question is how many large
-assignments can exceed the marks when several doubles occur.
+are units and doubles. [Eighty-five losses on eleven points](losses-eleven.md#theorem)
+rule out a fourth surplus point. [Seven lists on twelve](low-fifteen.md#four-deletions-and-seven-lists)
+rule out a third. Run `python3 -B losses_eleven.py` and
+`leancap-run python3 -B low_fifteen.py`. [At most three doubles](low-fifteen.md#result)
+remain. [One cycle for nine four-sets](doubles-fifteen.md#nine-four-sets-in-a-cycle)
+and [removing a medium class](doubles-fifteen.md#removing-a-medium-class)
+exclude all 33 distributions with at least two doubles. Run
+`leancap-run python3 -B doubles_fifteen.py`. [Hiding 24 sites](cycle-cover.md#theorem)
+on thirteen also works with four-sets at a cost of three each,
+and then the allowance is 25. Run `leancap-run bash replay-cycle-cover.sh`.
+[A triple and five lists](triple-lists.md#theorem) with two extra
+sites cost at most nine on a matching. This handles a deletion of
+three points of combined weight at most three, with two surplus
+assignments and one medium class. Run `leancap-run bash replay-triple-lists.sh`.
+[The last four-small-class cases](four-small.md#theorem) are now
+excluded. Run `leancap-run python3 -B four_small.py`. With two
+surplus points at least one mark unit is unpaid. The
+[mixed matching bounds](mixed-lists.md#theorem) handle two
+triples even with four lists through four-sets. [Charging all
+the small classes](two-surpluses.md#result) leaves eight
+distributions with two surplus points, both marked. All large
+classes have marked centers and at least two exceptions. Run
+`leancap-run bash replay-mixed-lists.sh` and
+`leancap-run python3 -B two_surpluses.py`. The function
+`survivors` returns all eight distributions with their possible
+charge and loss totals. Test how two large classes at a unit
+mark can share their exceptions. In the other branch there is
+at most one surplus point and a deletion of three points can
+use at least two small classes.
 
 The [graph estimate](star-prices.md#independence-with-designated-stars)
 retains the star sizes when deleting an ordinary vertex. The
@@ -435,15 +462,52 @@ share one point. [The two pairs cannot exchange](symmetric-pairs.md#theorem)
 through such states, ruling out an odd sum whenever the directed
 coefficient is symmetric. The [four-set witness theorem](crossing-pairs.md#theorem)
 settles asymmetric coefficients too unless there is an
-[odd degree](pair-parity.md#when-a-degree-can-be-odd). Thus
-there must be an ordinary pair with no outside name, but no
-such triple anywhere. At a specific opposite pair every
-site with three marks uses the same outside name. The
-remaining task at two names is to coordinate the choices
-when a triple uses a name only on smaller traces.
-The other case gives a rainbow pair of
-four-sets with at least two of the remaining three names on each
-side. Both alternatives hold with five alternating points.
+[odd degree](pair-parity.md#when-a-degree-can-be-odd).
+[Preferences chosen at pairs](pair-preferences.md#theorem)
+remove this last difficulty. Count outside names only on sites
+with at least two ordinary points. This prevents a triple
+opposite a four-set with the same list from using an outside
+name at every one of its ten marked pairs. On an intersecting
+family the preference may depend on the opposite pair. To
+coordinate these preferences, [shorten paths on tuples](tuple-graph.md#opposite-parts-differ-in-every-entry)
+and check [paths through nine steps](pair-preferences.md#short-path-check)
+by `python3 -B pair_paths.py`. The [case of disjoint triples](five-squares.md#checking-even-degrees)
+uses the two original tuples.
+
+Thus [all the squares fill](five-squares.md#theorem).
+For arbitrary weights on five points a saving would force
+a rainbow pair of ordinary four-sets with **all three remaining
+names on both sides**, even with the restricted lists. The
+five alternating points are no longer required. The open
+problem here is the two-sphere at size eight. In fact
+[an odd number of rainbow pairs](sphere-parity.md#why-the-links-have-odd-total-degree)
+have nonzero degree. Use each ordinary complement of size $p$
+separately. Orient the corresponding rainbow pairs in any
+way and [count extensions of ordered triples](sphere-parity.md#the-directed-coefficient).
+If the resulting coefficient is symmetric, only interlacing
+triples matter. [Four colors on the triples](sphere-colors.md#a-sufficient-condition-for-zero-parity)
+would suffice if opposite sides have disjoint colors and at
+most three occur opposite each pair. A single marked-pair
+column gives the latter bound on taking first names. There
+is [a separating column](sphere-colors.md#a-source-of-distinct-colors)
+at each pair of four-sets, but it may vary. In the asymmetric
+case [the additional terms](sphere-parity.md#a-cochain-on-the-octahedron)
+involve triples each losing a name, possibly different names.
+
+In the symmetric case, suppose a nonempty collection of
+rainbow pairs for one list uses just eight ordinary points.
+Any two disjoint triples have only two possible completions
+on those points. Thus whenever a pair occurs so does the
+pair after exchanging any two points across the split. This
+forces all 35 complementary pairs. All sites meeting both
+the five marks and these eight points then use only $W+4$
+names, since their ordinary trace lies in a four-set of the
+collection. The [mixed-site theorem](mixed-two.md#theorem)
+excludes this with weight on two points even after dropping
+the site of the marks. The issue is to reach five weights.
+The [local alternative](mixed-two.md#a-restricted-local-alternative)
+uses only sites with one or two points in a specified triple.
+It is checked by `leancap-run python3 -B mixed_two.py`.
 
 The first open order is fifteen. [All supports at twelve](twelve.md#theorem)
 are settled. For total mass at least four the diversity budget forces
