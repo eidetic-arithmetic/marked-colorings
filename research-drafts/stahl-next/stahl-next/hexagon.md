@@ -11,7 +11,7 @@ at least $\lceil10\binom{12}5/192\rceil=42$ five-sets. Average over
 a random perfect matching. The lower bound of ten also applies if
 arbitrarily many other losses are confined to sets containing a
 pair of a single matching. These statements concern unmarked demand.
-For arbitrary marks see [four losses on every matching](cube-loss.md#theorem).
+For arbitrary marks see [five losses on every matching](five-losses.md#theorem).
 
 ## Complementary palettes
 

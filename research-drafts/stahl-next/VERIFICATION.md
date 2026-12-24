@@ -1,4 +1,4 @@
-# Verification record — 23–24 December 2026, seventh edition
+# Verification record — 23–24 December 2026, ninth edition
 
 The third edition contained 23 continuation source files from Math `5f55c4b58c4c184373ffebab660592a9c71a0adb`. The fourth edition updates the guide and adds nine exact proof/checker files pinned to Math `111f0fc7c6839a2a9378f3f46237720e068086a6`; all other source bytes are unchanged. The sibling dependency files remain the exact previous public blobs. See SOURCE-BLOBS.tsv and SHA256SUMS. The second edition pinned to Math `b6bdffb0f13657ca668bdb71f3e35d6654f0da00` remains available at public commit `ebf55dabcc3c9766d1f227f15d34d8f1fa500fd3`.
 
@@ -114,7 +114,7 @@ The new `restore_eleven.cpp` compiled and completed independently on a freshly g
 
 The eighth edition includes 65 new or updated exact source and fixture blobs. Each included file was independently checked for byte count, Git blob SHA-1 and SHA-256 against the pinned source. The earlier handoff and earlier edition remain available. No complete new Lean or independent written-proof verification is asserted.
 
-The exact chain-eleven certificate (22585 inputs / 2354 additions) and the first three two-fourteen certificates (23860/1094, 64871/8385, 101956/8527) were independently replayed to empty clause with assertions enabled. The fourth two-fourteen fixture is **not included**: the connector failed to transfer the 11,889,336-byte xz blob (Git SHA-1 `38020efc0f1142222ed9310430c4267a29c0fada`); the normal private repository Git credential check also failed. Thus case four's reported 226536 inputs / 38859 additions remain source-reported only. This draft is not a self-contained proof package for that theorem. Replay only the available branches as follows:
+The exact chain-eleven certificate (22585 inputs / 2354 additions) and the first three two-fourteen certificates (23860/1094, 64871/8385, 101956/8527) were independently replayed to empty clause with assertions enabled. In the historical eighth edition the fourth two-fourteen fixture was **not included**: the connector failed to transfer the 11,889,336-byte xz blob (Git SHA-1 `38020efc0f1142222ed9310430c4267a29c0fada`); the normal private repository Git credential check also failed. Thus case four's reported 226536 inputs / 38859 additions remain source-reported only. That historical draft was not a self-contained proof package for that theorem. Its old replay covered only the available branches. The ninth edition below resolves this missing fixture. Historical commands:
 
 ```sh
 cd stahl-next
@@ -123,3 +123,25 @@ python3 -B -c 'from local_thirteen import verify; from two_fourteen import input
 ```
 
 The cross-four finite witness enumeration and hexagon calculation completed; the latter finds ten missing cube edges and whole-ground lower bound 42 in the unmarked setting. The independent-gain triple calculations reproduced maximum cross sums 48,55,62,69 on orders 10–13. The full five.py, crossing/layers and independent-gain C++ chains had not completed at this snapshot's verification cutoff. The larger restored-center and two-unit-loss chains were not freshly rerun. Their exact sources and original reported results are included, not freshly confirmed. See [REPLAY-EIGHTH.txt](REPLAY-EIGHTH.txt). No assertion failure was seen in the completed checks. The unproved global distance 27 and rank-five last residue remain explicitly open.
+
+
+## Ninth-edition verification (Math `731d6799238ce9200c9ef36699f79dbd593d4e6e`)
+
+49 source files changed or newly became available. 48 are included as Git-identical source blobs (including the exact two-fourteen case-4 fixture); the remaining original, three-fourteen case 43, is included as two exact byte parts. Those are derived artifacts identified in [SPLIT-FIXTURES.md](SPLIT-FIXTURES.md), with original full byte length, blob identity and SHA-256 stated separately. All public source blobs have matching SHA-1 and SHA-256; `SHA256SUMS` lists the parts and the public reader guides as well. The older public edition is pinned above.
+
+A fresh independent replay checked two-fourteen case 4: 226,536 inputs, 38,859 additions, empty clause; three-fourteen case 43: 135,288 inputs, 48,975 additions, empty clause. The latter used the exact complete original before splitting. The independent prerequisite run completed both local-thirteen branches (23,803/1,443 and 38,901/2,998), chain-eleven (22,585/2,354), the seven-traces 21-system C++ test, and six-triples (148,873 rows). Earlier two-fourteen cases 1–3 were checked in the eighth edition against the same fixture/checker bytes. See [REPLAY-NINTH.txt](REPLAY-NINTH.txt). The remaining four new three-mark proof fixtures are included intact; their full source-reported refutation counts and large retained-search replays are not asserted here as freshly independently rerun.
+
+To reproduce all refutations, first verify `sha256sum -c SHA256SUMS` in the draft directory and follow the [reassembly instruction](SPLIT-FIXTURES.md); then from `stahl-next/` (Python assertions enabled):
+
+```sh
+python3 -B local_thirteen.py
+python3 -B chain_eleven.py
+bash replay-seven-traces.sh
+python3 -B six_triples.py
+python3 -B two_fourteen.py
+python3 -B three_fourteen.py
+python3 -B palette_growth.py
+bash replay-five-losses.sh
+```
+
+These are finite ingredients of written research-draft arguments; they do not replace an audit of the structural reductions, cited extremal results or the new signed-face parity argument. No complete Lean verification is claimed. The remaining last residue and sharp single-saving distance are open.

@@ -1,8 +1,360 @@
 # How much does one fewer color cost?
 
-Research handoff after `45e16736ed` · [Proof index](README.md) · [Earlier size-four manuscript and audit](../stahl-four/README.md) · [Wider marked-coloring program](../README.md)
+[Proof index](README.md) · [Wider program](../README.md) · [Separate size-four Lean audit](../stahl-four/README.md)
 
-**My recommendation is to work from both ends.** At rank five, try to settle the first genuinely unresolved local palette problem on twelve points. At rank four, try to beat the 27-loss construction before investing in a proof of its optimality. The last several advances made the search smaller and the lower bound stronger. They give much less evidence for the number 27 than for the usefulness of the reductions.
+## Session 1 — Is the universal loss 27?
+
+Prove that $n-7+W$ intersecting families of four-sets leave total
+deficit at least 27 against $1+e(S)$ for every $n\ge8$, or exhibit
+a palette costing at most 26. Three disjoint triple majorities at ten
+points attain 27. This determines the universal distance to saving a
+name and would evaluate the [residue-three leading coefficient](radius-core.md#residue-three)
+in higher ranks.
+
+For every weight vector the minimum is [30 at nine](marked-nine.md#theorem)
+and 27 at both [ten](marked-ten.md#theorem) and [eleven](two-eleven.md#theorem). A reduction
+to nine may spend three extra losses even if it leaves marked points.
+A first improvement now needs
+[at most one mark unit](two-loss.md#theorem), at an original order
+from 12 to 17. This works for the constrained minimum too.
+
+Break remaining ties without marks by maximizing the number of
+Hilton–Milner classes. After dropping the ordinary Hilton–Milner
+centers and their classes, **only twelve or thirteen points remain**.
+The [lower bound](return-eleven.md#theorem) works for both weights.
+The upper bounds use [independent members](independent-gain.md#theorem)
+without marks and [crossing charges](crossing-degree.md#theorem)
+with one mark.
+Each removed class with an internal exception
+adds exactly one loss to the restriction. These exceptions are
+distinct even with a mark. The [graph](center-graph.md#the-graph-of-ordinary-hiltonmilner-centers)
+pointing from each center to
+the others in its exception is acyclic, with independence number at
+most three. Thus **any such deletion leaves loss at most 29**.
+Replay with `leancap-run bash replay-layers.sh`, `leancap-run bash replay-crossing.sh`,
+`leancap-run bash replay-independent.sh`, `leancap-run bash replay-two.sh`,
+`leancap-run bash replay-return-ten.sh`
+and `leancap-run bash replay-return-eleven.sh`.
+
+For a stronger deletion test, [saving two colors costs exactly 70](two-savings.md#theorem)
+at every order and all weights. At one saving with loss $D\le26$,
+any $e_x+2$ colors need at least $70-D+D_x$ exceptions at $x$ in
+total. Thus three-leaf stars have different ordinary centers.
+Triangle vertices have $\binom{n-3}2$ exceptions each and may
+coincide. On a [four-set missed by four colors](center-graph.md#charging-a-site-to-four-classes)
+with too few members disjoint from it, a loss is unavoidable.
+The [edge overlap table](two-savings.md#the-overlap-of-a-new-group-of-pairs-with-earlier-edges)
+uses every previous edge, even if the previous classes are unknown.
+Replay `leancap-run python3 -B two_savings.py`.
+
+[Independent triples in nonneighborhoods](neighborhood-price.md#an-edge-price-with-common-neighbor-bounds)
+exclude order eighteen. At seventeen try pricing the missing common
+neighbors on each oriented pair and the restrictions on its remaining
+independent extensions together. A [degree version](crossing-degree.md#a-degree-bound-for-independent-four-sets)
+allows a partial degree sum as input. At one mark it works together
+with a [count of ordinary edges meeting the neighbors of the mark](crossing-degree.md#extra-forced-memberships).
+
+Without marks, [Zhang's second-largest size](independent-gain.md#no-retained-pair)
+applies to a maximal completion with no pair. If the completion
+acquires a pair, use the separate missing-extension bound. For
+[one](independent-gain.md#one-retained-pair) or [two](independent-gain.md#two-retained-pairs)
+retained pairs the first size gap forces two private exceptions.
+This prices independent members by the degrees of their points.
+The [last graph at fourteen](independent-gain.md#four-disjoint-triangles-and-the-remaining-pair)
+uses stability on four triples.
+
+For the remaining orders the [large-family lists](retained-catalog.md#generating-the-lists)
+reach the last two colors by largest residual gain. Use cutoffs
+81 at twelve and 90 at thirteen. The [overlap of two classes with
+three pairs each](retained-catalog.md#how-far-the-large-lists-have-to-reach)
+is needed to justify both cutoffs without marks. At a marked
+Hilton–Milner center [preserve a member outside its five points](retained-catalog.md#a-witness-survives-restriction)
+in every other completion. The size bounds alone do not impose
+this. In a placement, pay the extensions of a forced pair or
+triple as soon as its last point is placed.
+
+The [regular completion test](retained-search.md#replay) excludes
+**all twelve-point rows** and a marked Hilton–Milner center on
+thirteen points. Run `leancap-run bash replay-retained.sh 12`
+and repeat with `13 11`. At thirteen the rows `00` and `10`
+remain. In a partial placement the
+[overlap discount](retained-search.md#discounting-overlap-with-a-future-class)
+uses only the forced pairs, the preceding gain and its support.
+
+[Losses through a center](center-loss.md#theorem) exclude masses
+four and five. [Forced overlaps](three-loss.md#theorem) also
+exclude three units. Each ordinary point centers at most one Hilton–Milner
+class and each marked point at most its weight. Drop all ordinary
+centers together, paying at most one loss apiece. The
+[restriction lemma](nonstar-ten.md#restriction-while-preserving-diversity)
+preserves both size bounds on the smaller ground. A pair transversal
+of the completion is [already present before deletion](three-loss.md#recognizing-a-transversal-before-restriction)
+when the size gap is small. At any size use the [original pairs in
+the restriction](retained-pairs.md#theorem) for both the size cap
+and the count of forced members. If a pair lies in a block made of a center
+and its exception, its class must pay the exception too. At two units
+the [joint conflict graph](two-loss.md#competing-for-the-remaining-sites)
+reserves the compulsory members of every class, then prices all
+its remaining choices together. On the smallest remaining ground
+the [triple test](two-loss.md#returning-the-ordinary-centers)
+returns the deleted points. Each core exception needs all disjoint
+triples to be supported by the remaining classes unless another
+exception is spent outside. [Following a missing payment](returning-centers.md#what-an-exception-requires)
+leads to a larger complement with all triples supplied. At nine the
+[triples can be preserved simultaneously](returning-centers.md#nine-points-with-three-regular-colors)
+when completing the remaining families. At ten, the first failure
+of this argument is a complementary pair of triples in the six-set
+outside one exception. Both may be served by the same color at the
+same exterior point. [Restore that point](return-ten.md#what-one-center-pays)
+and keep both payments. Without marks the [disjoint witnesses](return-ten.md#no-mark)
+for the other colors are decisive. With a mark, keep all demands
+at the returned point mandatory once the external case is excluded.
+
+On eleven retained points, [pools for two actual colors](return-eleven.md#charging-unserved-triples-to-the-removed-colors)
+preserve the obstruction after completing the first two. A triple
+that no remaining color can serve at a removed center costs a
+separate external exception whenever it misses the internal one.
+This rules out all six unmarked pairs surviving two-color deletion.
+With one mark even loss 29 fails on the retained ground alone.
+
+At eleven, [two separate bounds](two-eleven.md#keeping-two-different-bounds-after-removal)
+force a large prefix even when the relief from replacing colors by
+stars would make the last step too small for the [list of 293
+types](eleven.md#all-large-nonstars). When both marks cancel,
+[restore the exceptions](two-eleven.md#restoring-two-exceptions)
+individually before testing pairs. This works even when one of the
+two exceptions lies at a site omitted by the other class.
+
+The [unmarked two-color test](eleven.md#finishing-with-two-unrestricted-colors)
+permits repeated demands. The [price certificate](signed-eleven.md#a-price-certificate-for-any-number-of-exceptions)
+can rule out all restorations at once. The [reversed-layer
+rule](layers.md#an-exact-sum-of-matchings) and the [ordered
+repair rule](repair.md#ordered-repair) preserve individual losses.
+
+For a first improvement minimize on smaller inputs. To lift to
+specified larger orders remember the [smaller-trace conditions](outside-points.md#finite-order-and-the-leading-coefficient).
+Taking the original palette on all points in the reverse bound does
+not check them. The [mark-unit injection](outside-points.md#completing-traces-with-the-mark-units)
+proves equality with the constrained table from order 39 and
+explains how to use the number of losses away from the retained
+points. An unrestricted lower bound of 27 bypasses this issue.
+
+Replay with `leancap-run bash replay27.sh`, `leancap-run bash replay11.sh`,
+`leancap-run bash replay-three.sh` and `python3 -B layers.py`. For a witness
+save all families, check intersection within each and report the full
+deficit histogram. A heuristic miss in `seek27.cpp` gives no lower bound.
+
+## Session 2 — The last Stahl residue at rank five
+
+Prove the price $qn-8$ for fold $5q-4$, or find a saving. Read
+[five.md](five.md#theorems) and the first-failure qualification below.
+A [single fold](link.md#theorem) now suffices for all of rank
+five. Prove $\chi_{26}(KG(n,5))=6n-8$ for $14\le n\le36$.
+The minimum-mass reduction forces the largest mark to be at most
+five. [The first step](heavy.md#theorem) reaches six. [Above triangle size](heavy.md#two-four-sets-suffice-above-triangle-size)
+two four-sets cover all exceptions at a center from fifteen through
+thirty-six. Their common palette [repairs a heavy mark](heavy.md#repair-with-two-four-sets).
+The [two incidence counts](heavy.md#counting-on-two-different-grounds)
+use both the full link at the heaviest mark and all five-sets off
+the other centers. [Keeping the full link](link.md#the-price-of-an-original-link)
+as other centers are deleted gives the next step. Two profiles
+at seventeen and eighteen require one more deletion using the
+[shadow on eleven points](link.md#the-last-two-cases). Replay
+`python3 -B link.py`. To go lower, keep the residual marked
+demand when only some of the other centers have been removed.
+
+[Grouped stars](star-prices.md#result) lower the sufficient fold
+to **21 for orders 23 through 36**, keeping 26 at 14 through 22.
+The [graph estimate](star-prices.md#independence-with-designated-stars)
+retains the star sizes when deleting an ordinary vertex. The
+[unit-layer bound](star-prices.md#saturated-sites-on-one-unit-layer)
+counts the extensions of other ordinary pairs at saturated sites.
+The [nesting lemma](laminar.md#a-nesting-lemma-at-any-one-point)
+holds at a single point of choice by sorting exception counts before
+enlargement. The [two further unit marks](laminar.md#two-further-unit-marks)
+calculation keeps the groups of repeated neighbors together. Replay
+`leancap-run python3 -B laminar.py`. At 22 try requiring a
+simultaneous deletion whenever five pair stars at the heaviest
+point can be joined by classes at all the remaining marks. The
+pair prescriptions at the heaviest point reduce to a matching.
+
+For a single transversal pair, [the sharp cross-intersection sum](cross-four.md#theorem)
+lowers $T_1$ by $\binom{n-7}3-\binom{n-10}3-1$ when both
+endpoints have at least three exceptions. The remaining case of
+two exceptions at an endpoint allows a cheap deletion. These
+statements concern maximal classes on the original ground.
+Run `python3 -B cross_four.py`.
+
+[One marked point of any weight](one-mark.md#theorem) costs
+**$n-8+w$** at base one for every $n\ge10$.
+The [six-point complement](six-outside.md#theorem) is excluded
+by hand for every order. In a hypothetical first failure on $m$
+ordinary points, some $m-5$ points see $m-9$ names and every one
+of the $m-5$ points is essential. The [neighboring-window argument](six-outside.md#comparing-two-assignments)
+uses two edges on the four outside points to keep each stable set
+in one of the two windows. On the five-point complement
+[some pair](five-outside.md#result) allows a missing name at every
+inside point. The [two repeated blocks](five-outside.md#two-repeated-names-at-a-pair)
+now [both have size five](nine-blocks.md#theorem). This gives
+the [one-mark price at fifteen](nine-blocks.md#one-mark-at-fifteen).
+[Comparing two assignments on a square](adjacent-pairs.md#a-square-with-four-outside-points)
+forces the repeated names to agree for the nine-point case.
+[Bad edges in two blocks](nine-blocks.md#which-pairs-of-a-block-can-lose-a-free-name)
+then leave enough room for a final path prescription. [A cube of signs](active-cube.md#result)
+excludes total sizes seven and eight by hand. The other assigned
+names require their own point on the ground with this pair added,
+and have no further common point even with just one outside point.
+Take $L$ to consist of all names of $C$ except the two repeated
+ones. For any five pairs on the inside points and the two added
+points, [inactive edges](active-cube.md#paths-of-inactive-edges)
+must connect opposite cube vertices when either orientation is
+allowed. The case of two five-point blocks has four free names.
+[Exchanging active four-sets](active-paths.md#two-points-make-the-disjointness-graph-bipartite)
+gives a second test. Ordered pairs of disjoint active sets cannot
+reach their reversal by exchanges witnessed locally by two points.
+At nine block points [every three block points contain a witnessing
+pair](active-paths.md#deleting-a-free-name-at-nine-block-points).
+At ten, [two complete edges](paired-edges.md#cube-lemma) force
+the same two repeats at every neighbor with at most one common
+point. [Suitable paths](one-mark.md#edges-and-paths-on-one-block)
+on the two blocks lose at most one endpoint in total. This gives
+the same final contradiction as at nine. Run `python3 -B square_cube.py`
+and `python3 -B block_paths.py`. For two marks and $m$ ordinary
+points, use the theorem to find $m-4$ ordinary points seeing $m-8$
+names. The double-marked complement caps the number of names on
+every $m-3$ ordinary points at this same value in a saving.
+[One weighted column](weighted-cube.md#theorem) preserves the
+cube argument when ignoring one mark and keeping the full palettes
+at the other. For each ordinary outside pair with exceptional
+triples of empty intersection, the [two blocks](weighted-cube.md#consequence-for-two-marked-points)
+again have total size at least nine.
+
+[Two marked points are settled at every order](two-marks.md#theorem).
+A first failure needs **at least three distinct residual marks**
+and [at least four at order fourteen](three-fourteen.md#theorem).
+The [ordinary-pair theorem](ordinary-pairs.md#theorem) forces a
+common point on every pair with exceptions. At nine block points
+an [odd cycle](ordinary-pairs.md#the-odd-cycle-at-nine) replaces
+the four-column comparison. In either block size a
+[single additional edge](ordinary-pairs.md#using-all-four-outside-points)
+suffices to finish. Four pairs with a unique common point form
+a cycle. With two repeated names at each pair,
+[pooling](optimal-traces.md#theorem) rules out even one more
+outside point. With one repeat [all four edges agree](two-marks.md#one-repeat-on-every-edge)
+on the five-point block and ultimately on the exceptional name.
+Use the one-mark checks above and `python3 -B three_thirteen.py`.
+For three marks, the [two-group lemma](optimal-traces.md#a-version-with-two-groups)
+can force two disjoint traces simultaneously missing an entire
+inside palette of minimum size.
+
+With three designated marks and $m\ge11$ ordinary points, every
+choice of ordinary names in a saving has **$m-3$ ordinary points
+seeing $m-7$ names**. Use the [eleven-point theorem](chain-eleven.md#consequence-for-three-marks-at-fourteen)
+at eleven. For $m\ge12$ use [alternating pairs](rainbow-pairs.md#consequence-for-three-marks).
+Chen's ordinary alternative coloring lemma assumes global optimality.
+[Local growth](palette-growth.md#theorem) and the
+[signed-face calculation](rainbow-pairs.md#counting-interlacing-pairs)
+only need a local palette bound and give a path keeping the same
+colors all the way to the reversed pair. This also shortens the
+one-mark proof since either side of a rainbow pair sees all $m-8$
+names on its complement. Run `python3 -B palette_growth.py`.
+The remaining three-mark case has a palette of $m-7$ names on
+$m-3$ points, unchanged on adding any one ordinary point.
+
+The first open order is fourteen. [All supports at twelve](twelve.md#theorem)
+are settled. For total mass at least four the diversity budget forces
+enough near-stars to apply one of two deletion bounds. For smaller
+mass use [three marked points](trace-bound.md#exact-price-for-three-marked-points).
+A separate [cube proof](matching-cube.md#theorem) handles all weights
+at once even after forbidding a matching. Try keeping disjoint pairs
+of leaves from several deletions. Each pair accounts for an entire
+block of exceptions, regardless of its cardinality. With arbitrary weights [every matching retains five losses](five-losses.md#theorem)
+in a saving, giving **at least 21** overall. The [exceptional sign
+profiles](five-losses.md#two-finite-sign-inequalities) can be
+tested by normalizing just one parity half. Run
+`leancap-run bash replay-five-losses.sh`. With three
+ordinary colors at twelve the [hexagon calculation](hexagon.md#theorem)
+allows nine more losses on the matching or 41 arbitrary losses.
+Run `python3 -B hexagon.py`.
+
+At thirteen the shortfall budget from stars is 693. The
+[large-class reduction](large-thirteen.md#result) and
+[three-mark theorem](three-thirteen.md#theorem) leave only
+$(W,z)=(4,4),(5,4),(5,5),(6,6),(7,6),(7,7)$. Between five and
+seven classes have size at most 405. Every other class has a
+marked center and all their centers together fit under the weights.
+[Ordered repair](repair.md#ordered-repair) forces a one-exception
+class to have six marked points, and a group with a common
+quadruple can leave losses only at sufficiently heavy extensions.
+The [collision theorem](thirteen.md#theorem) closes all six cases.
+Its [degree bounds](thirteen.md#excluding-high-diversity) and
+[split shadows](thirteen.md#forcing-two-or-three-frequent-points)
+identify enough additional centers that some point $v$ receives
+$e_v+1$ classes. A matching hides all but three of their exceptions.
+
+At fourteen [one marked point](one-fourteen.md#theorem) is settled
+at every weight. Every disjointness coloring of the five-sets of
+thirteen points has nine points seeing at least five names. The
+[incident-square theorem](square-cube.md#theorem) supplies an
+eight-set seeing four. [Merging names](seven-fourteen.md#a-test-by-merging-names)
+on stable sets forces disjoint exceptions in every cyclic order.
+[Missing names](one-fourteen.md#missing-names-on-eight-windows)
+then reduce the cases by symmetry.
+Run `python3 -B square_cube.py`, `python3 -B seven_fourteen.py` and
+`python3 -B one_fourteen.py` in that order.
+
+[Two marked points at fourteen](two-fourteen.md#theorem) are settled
+at all weights. Keep four names seen on at most eight ordinary
+points and a fifth outside them. On every eight ordinary points
+the union of the marked palettes for one mark and the ordinary
+names exceeds any one marked palette by at most three names.
+The [four cases](two-fourteen.md#four-cases) use the positions of
+the marked points on a cycle to produce windows missing one of
+the four names. Run `python3 -B two_fourteen.py`.
+
+[Three marked points at fourteen](three-fourteen.md#theorem)
+also cost exactly $6+W$ at all weights. In a saving the
+[component theorem](chain-eleven.md#theorem) and
+[seven-point bound](seven-traces.md#theorem) force the first
+appearance of four names at **exactly eight** ordinary points in
+every choice of ordinary names. Run `python3 -B chain_eleven.py` and
+`leancap-run bash replay-seven-traces.sh`. Two disjoint sites
+missing the four names must leave out a marked point. Both can
+use a single mark. On seven points [put all four outside ordinary
+points consecutively](seven-traces.md#the-six-pairs-of-outside-ordinary-points)
+to prescribe any split and any one avoided point on one side.
+On eight, [ordinary exchanges](seven-traces.md#exchanges-from-eight-points)
+give a degree bound on the complementary triples. A pair of degree
+at least three forces every other pair in each of its triples to
+have degree one. The [outside-pair words](eight-traces.md#a-word-on-seven-positions)
+give five cases. Either all ordinary outside pairs have full
+words, of types 53 and 44, or some pair of an outside ordinary
+point and a mark has seven named positions of type 511, 52 or 43.
+Run `leancap-run python3 -B six_triples.py`. The exclusion of a
+[third name with two repeats](eight-traces.md#a-forbidden-pattern-for-any-support)
+works even with arbitrary marks off the chosen eight.
+[Five propagation proofs](three-fourteen.md#replay) exclude all
+these cases. Run `leancap-run python3 -B three_fourteen.py`.
+The sufficient fold at this order remains 26.
+
+For larger supports the twelve-point matching theorem still applies
+after deleting two points if the two deletions together release
+two names beyond the marks there. With four marks, try deleting
+two ordinary points and pairing the other eight ordinary points.
+It suffices for the ordinary complements of the sixteen full
+transversals to see two fixed names. Pair the marks among
+themselves. Every retained site avoids both names since its
+ordinary trace lies in a full transversal. The swap chain on
+ten ordinary points gives disjoint traces, but does not by itself
+supply all sixteen. It also suffices for just one transversal
+to miss one of the two names, with the other name present there.
+There are then at most four losses after dropping the names, one
+per mark at that single transversal. Each triple of choices extends
+to two different transversals.
+
+Replay `python3 -B trace_bound.py`, `python3 -B local_thirteen.py` and `python3 -B three_thirteen.py`, then compare `five.py` with
+[five.txt](five.txt). Keep the support and mass of each exclusion
+alongside any change in the maximum sufficient fold.
 
 ## What is the mathematical object?
 
@@ -14,7 +366,7 @@ Write $e(S)=\sum_{i\in S}e_i$ and $W=\sum_i e_i$. At the normalized fold $d=k-r$
 $$b=n-2r-1+W,\qquad D(S)=d+e(S).$$
 The higher folds are included by adding $q-1$ to every point weight. If $c(S)$ counts the palette's memberships, its exact repair cost is
 $$\sum_S (D(S)-c(S))_+.$$
-Minimizing this over palettes gives the distance to saving one name. Zero is a counterexample to the predicted price. Distance six means any five losses are harmless and some six suffice. We have proved the first of those statements universally at rank four. The second is open.
+Minimizing this over palettes gives the distance to saving one name. Zero is a counterexample to the predicted price. At rank four any five losses are harmless. The sharp universal tolerance at base one is open.
 
 This formulation explains why marks keep returning. Stripping full stars from a hypothetical uniform counterexample creates a nonuniform demand. Deleting a nearly full star can simplify that demand at the price of a few exceptional sets. **A theorem about robustness supplies the induction hypothesis that an exact-price theorem needs.**
 
@@ -25,11 +377,11 @@ This formulation explains why marks keep returning. Stripping full stars from a 
 | [Rank four](four.md#theorem) | Price $qn-2r+W$ survives $\max(5,12-b)$ arbitrary losses, here $b=qn+W-7$ | All $n\ge8$, folds and nonnegative integer marks. SAT-free, computer-assisted |
 | [Rank five](five.md#theorems) | Price $qn-6+W$ at fold $5q-3$, and the corresponding formulas for residues 0, 1, 2 | All $n\ge10$ and all marks. Residue 4 remains open |
 | [Local palettes](winding.md) | At $2k+2$ points, demand $1+e(S)$ costs $4+W$ for marks on at most two points | Every $k\ge2$, arbitrary mass on that support |
-| [Unrestricted rank-four distance](radius-core.md#residue-three) | Universal minimum between **6 and 27**. A strict improvement over 27 reduces to 9–18 points, at most five mark units and twelve names | Base demand one. The bounds on order, mass and names are simultaneous upper bounds, not a Cartesian search prescription |
+| [Unrestricted rank-four distance](radius-core.md#residue-three) | Universal minimum between **6 and 27**. A strict improvement over 27 reduces to 12–17 points, at most three mark units and eleven names | Base demand one. The bounds on order, mass and names are simultaneous upper bounds, not a Cartesian search prescription |
 | [Sharp restricted distance](triangle-radius.md) | Exactly 27 from order ten onward | Unmarked. Every class either has a point missing at most three members, or lies in a triple-majority class |
 | [All ranks](robustness.md) | Finite eventual polynomial description of the distance. [Leading coefficient](radius-core.md) reduces to rank $r+1$ | The smaller-trace constraints in the marked problem are essential to the lifting argument |
 
-**Read the rank-five frontier as a first-failure statement.** If residue four fails, the least failing order is between 12 and 40. The last line of [five.txt](five.txt) gives one sufficient $Q$ per order. At that order test the uniform price $Qn-8$ at fold $5Q-4$. A saving at a smaller $q$ propagates to $Q$ by adding natural layers. For example the tests at 12 and 40 are respectively fold 31 at price 76 and fold 11 at price 112. These are sufficient tests jointly. Eliminating 41 and 42 as *first* failures does not establish unconditional prices there while smaller orders remain open.
+**Read the rank-five frontier as a first-failure statement.** If residue four fails, the least failing order is between 14 and 36. The last line of [five.txt](five.txt) gives one sufficient $Q$ per order. At that order test the uniform price $Qn-8$ at fold $5Q-4$. A saving at a smaller $q$ propagates to $Q$ by adding natural layers. For example the tests at 14 and 36 are respectively fold 26 at price 76 and fold 21 at price 172. These are sufficient tests jointly. Eliminating 37–42 as *first* failures does not establish unconditional prices there while smaller orders remain open.
 
 ## What actually changed the proofs
 
@@ -55,32 +407,13 @@ The transversal pairs form a graph. Independent sets in that graph have to be co
 
 At rank five the corresponding incompatibility is visible at marked sets. A pair joining a mark to an unmarked neighbor forces many incidences, some beyond demand. [Simultaneous crossing prices](five.md#several-simultaneous-unit-marks) charge excess on sets containing exactly one mark, correct for multiple pairs belonging to one class, and allow for losses from stripping marked centers. The one-mark result alone still left both orders open. Several distinct unit marks have the same maximum weight as a single unit mark and therefore the same fold parameter.
 
-## Critique and next experiments
+## An alternative at high orders
 
-### Rank five — get a theorem at the low end
-
-Double demand gave us enough leverage to force many nearly centered classes. At single demand the same size estimates leave far more freedom. At high orders a marked pair still forces enough extensions to price their overlap. At small orders the exact colors forbidden by a complement can be more informative than their total number.
-
-**Start with three marked points at order 12.** With two marks the unmarked ground still contains complementary five-sets. With three it has only nine points, so all its five-sets intersect. A coloring on that slice alone can be constant. This is a concrete reason the winding proof stops where it does. Trying to prove another rainbow statement using only that slice discards the very disjointness one needs.
-
-Instead index the slices by which of the three marks a set uses. Fix disjoint mark patterns and record which palettes must avoid each other across complementary unmarked traces. First try to construct an assignment satisfying these local restrictions at one name below price. If it exists, identify which cross-slice consistency condition it violates. A useful output would be a small incompatible collection of palette unions that works for arbitrary positive masses on the three marks. Even success on this support leaves larger supports to handle.
-
-At the high end, inspect all residual tuples at 39 and 40 before changing the price search. The current output retains only their largest sufficient fold. In particular $Q=3$ permits a double mark. On a set meeting only that mark the demand is three. Reusing the unit-mark excess threshold of two would be invalid. Try a separate charge by mark multiplicity and a second charge on sets meeting two marks. Require an explicit accounting of shared incidences before adding inequalities.
-
-### Robustness — try to break 27
-
-On ten points take three disjoint triples and a spare point. Each class takes sets containing two or more points of its triple. Exactly $3^3=27$ four-sets are missed, one choice from each triple plus the spare. Full stars extend this example. It is easy to remember and easy to overinterpret. The restricted proof depends on distinct centers and a matching that pays for at most three exceptions per centered class. Nothing so far implies that unrestricted optimizers have that form.
-
-I would run two complementary tests.
-
-1. Seek a palette costing at most 26 on the smallest surviving orders. Use the [weight table](radius-core.md#residue-three) with its last column removed by [endpoints.md](endpoints.md). Include marks and classes of diversity at least four. A candidate should report the actual families and the full deficit histogram. Recheck pairwise intersection and the positive-part sum independently. A witness immediately changes the target, even before proving optimality.
-2. On the proof side, study the first failure of the [matching argument](triangle-radius.md#the-matching-argument). For each exceptional set, list the center-containing sets it forbids by disjointness. Look for small groups with fewer distinct replacements than exceptions. Decide whether such a group can coexist with the other classes and their required cover. A failed matching alone is only a failure of this lower bound.
-
-The universal bound of six and the example at 27 are still far apart. Cutting one more order from the top is useful only insofar as it simplifies the remaining structures. A classification of how exceptions can share the same forbidden sets would have wider value.
+At the high end [the order-40 argument](forty.md#result) separates one double mark from unit marks. For units, count the second incidence even on a four-set with one unmarked edge. Use the common-neighbor inequality before cloning the zero group, then take the best affine bound for each resulting partition. [At 39](thirtynine.md#result) the [pair approximation lemma](pair-approximation.md#lemma) handles the largest classes with zero or one transversal pair by paying for all pairs from one point to one exceptional member. [At 38](thirtyeight.md#result) both ends of a single pair can supply further pairs. A repeated ordinary edge has its price shared between the marks. [At 37](thirtyseven.md#result) a repeated four-point trace reduces the price of a concentrated class, and one pair can pay for all losses in a deletion at a double mark. At 36 the remaining profiles have $W-z=0,1,2,3$ with support up to 9, 8, 6, 4 respectively. One question is how to charge edges at the same center more accurately when their extensions overlap.
 
 ## Verification and publication boundary
 
-The arguments here combine written combinatorics, external extremal theorems and exact Python checks. [Batch.lean](Batch.lean) verifies the surplus and trimming implication from two numerical hypotheses for every rank. It does not prove the complementary-pair premise, the extremal estimates, the finite recursions or the coloring theorems end to end. SAT-free means that these proofs do not depend on the older Boolean refutations. It does not imply that the calculations are formalized. The [earlier audit](../stahl-four/README.md) has a separate scope.
+The arguments here combine written combinatorics, external extremal theorems and exact Python and C++ checks. [Batch.lean](Batch.lean) verifies the surplus and trimming implication from two numerical hypotheses for every rank. It does not prove the complementary-pair premise, the extremal estimates, the finite recursions or the coloring theorems end to end. SAT-free means that these proofs do not depend on the older Boolean refutations. It does not imply that the calculations are formalized. The [earlier audit](../stahl-four/README.md) has a separate scope.
 
 From this directory with the repository toolchain on PATH, replay the following. Keep Python assertions enabled. The two comparisons should be silent on success.
 
@@ -88,7 +421,7 @@ From this directory with the repository toolchain on PATH, replay the following.
 set -eo pipefail
 leancap-run python3 four.py | diff - four.txt
 leancap-run python3 five.py | diff - five.txt
-for script in neighborhoods.py check_radius.py radius_core.py pinned.py endpoints.py triangle_radius.py
+for script in neighborhoods.py check_radius.py radius_core.py pinned.py endpoints.py neighborhood_price.py triangle_radius.py
 do
   leancap-run python3 "$script"
 done

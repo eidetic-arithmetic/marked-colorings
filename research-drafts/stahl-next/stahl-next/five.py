@@ -12,6 +12,7 @@ from thirteen import verify as verify_thirteen
 from heavy import verify as verify_heavy
 from link import verify as verify_link
 from laminar import verify as verify_laminar
+from block_paths import verify as verify_block_paths
 
 def caps(n):
     A = C(n - 1, 4)
@@ -283,6 +284,7 @@ def verify():
     local_check(5,True)
     verify_large_thirteen(forest)
     verify_thirteen()
+    verify_block_paths()
     verify_heavy(caps, outside)
     verify_link(caps)
     weight_five = verify_laminar(caps, profile, forest)
@@ -326,7 +328,9 @@ def verify():
                         for z in range(1,min(n,w)+1):
                             if n in (12, 13):  # twelve.md and thirteen.md
                                 continue
-                            if n == 14 and z <= 2:  # two-fourteen.md
+                            if z <= 2:  # two-marks.md
+                                continue
+                            if n == 14 and z == 3:  # three-fourteen.md
                                 continue
                             if (n,w,z) not in prices:
                                 h = 5 if (n,w-5,z-1) in weight_five else 4

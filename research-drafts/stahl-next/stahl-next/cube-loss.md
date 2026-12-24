@@ -15,6 +15,10 @@ concentrated at an unmarked point at order thirteen if, after deleting
 the center, all but three of its exceptions contain a pair from one
 matching. Such a family is impossible in a saving.
 
+[A sharper bound](five-losses.md#theorem) gives five retained
+losses by a finite analysis of equality. The four-loss proof
+here needs no enumeration of signs.
+
 ## Reduction to an inequality on six bits
 
 Use the [cube orientations](matching-cube.md#from-a-coloring-to-signs)

@@ -189,3 +189,7 @@ than one. A matching avoiding them proves the full price even then.
 rank-five tolerance to sixteen arbitrary losses by tilting the spectral
 inequality. It also allows three losses among the partial transversals
 in addition to arbitrary losses on the forbidden sets.
+
+[Five losses on every matching](five-losses.md#theorem) improves
+this to twenty arbitrary losses, or four on the partial
+transversals in addition to arbitrary losses on the forbidden sets.

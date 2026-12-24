@@ -1,0 +1,8 @@
+Independent replay of pinned Math proof fixtures, Dec 24, 2026.
+local_thirteen: top 23803 inputs, 1443 additions, empty clause; star 38901 inputs, 2998 additions, empty clause.
+chain-eleven: 22585 inputs, 2354 additions, empty clause.
+seven-traces: 21 systems passed; final profile 192 words, 1878 splits, 1211980 triples, 2400440 chains (40.6s).
+six_triples: 148873 rows, all hit by paths (2.99s).
+two-fourteen-4: 226536 inputs, 38859 additions, empty clause (11.6s).
+three-fourteen-43: 135288 inputs, 48975 additions, empty clause (12.3s).
+The exact compressed original for case 43 was independently replayed before splitting. The case 4 old fixture is now included intact. No assertion failure was seen. Other new branches remain source-reported pending independent replay; earlier cases 1–3 ran in the eighth edition.

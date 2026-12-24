@@ -14,7 +14,10 @@
 #include <type_traits>
 
 using namespace std;
-#ifdef SMALL_MARKED_ORDER
+#ifdef RETAINED_ORDER
+constexpr int N = RETAINED_ORDER;
+static_assert(N == 12 || N == 13);
+#elif defined(SMALL_MARKED_ORDER)
 constexpr int N = SMALL_MARKED_ORDER;
 static_assert(N == 9 || N == 10);
 #else
@@ -47,7 +50,9 @@ struct Type {
     vector<array<int, 3>> completed[N];
 
     Type(int t, int n, istream &in) : tau(t), size(n) {
-        if constexpr (N == 11) assert((t == 2 || t == 3) && 67 <= n && n <= 101);
+        if constexpr (N >= 12) assert((t == 2 || t == 3) && n >= (N == 12 ? 81 : 90)
+                                      && n <= (N == 12 ? 131 : 165));
+        else if constexpr (N == 11) assert((t == 2 || t == 3) && 67 <= n && n <= 101);
         else assert(t == 2 && 49 <= n && n <= 70);
         vector<int> sets(n);
         for (int &x : sets) {
@@ -88,12 +93,19 @@ inline vector<Type> read_types(const char *path, int cut = 68) {
     int tau, size;
     vector<Type> types;
     while (in >> tau >> size) types.emplace_back(tau, size, in);
-    assert(cut == 67 || cut == 68);
-    assert(in.eof() && types.size() == (cut == 67 ? 296 : 293));
+    if constexpr (N >= 12) {
+        assert(cut == (N == 12 ? 81 : 90));
+        assert(in.eof() && types.size() == (N == 12 ? 278 : 721));
+        assert(types[0].size == (N == 12 ? 131 : 165));
+    } else {
+        assert(cut == 67 || cut == 68);
+        assert(in.eof() && types.size() == (cut == 67 ? 296 : 293));
+        assert(types[0].size == 101);
+    }
     assert(types.back().size == cut);
-    assert(types[0].size == 101);
+    constexpr int regular_cap = 3*(N-3)*(N-4)/2 + N-3;
     for (size_t i = 1; i < types.size(); ++i)
-        assert(types[i].size <= 92 && types[i].size <= types[i-1].size);
+        assert(types[i].size <= regular_cap && types[i].size <= types[i-1].size);
     return types;
 }
 
