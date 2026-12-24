@@ -1,12 +1,19 @@
 rank 5 vertices 462 search nodes 392
 rank 5 vertices 252 search nodes 307
-41 2 net crossing margin 6741540
+41 2 net crossing margin 6779042
 41 3 net crossing margin 76639512
 41 4 net crossing margin 108125406
 41 5 net crossing margin 148775261
-42 2 net crossing margin 105563706
+42 2 net crossing margin 105699926
 42 3 net crossing margin 179436650
-42 4 net crossing margin 211321950
-722 certified profiles
+42 4 net crossing margin 211357470
+40 1 unit margin 165
+40 2 unit margin 1437
+40 3 unit margin 2123
+40 4 unit margin 1685
+39 1 unit margin 850
+39 2 unit margin 2223
+39 3 unit margin 5562
+744 certified profiles
 residue 3 sufficient Q by order {}
-residue 4 sufficient Q by order {12: 7, 13: 15, 14: 16, 15: 17, 16: 17, 17: 16, 18: 16, 19: 16, 20: 15, 21: 14, 22: 14, 23: 13, 24: 12, 25: 12, 26: 11, 27: 10, 28: 10, 29: 9, 30: 9, 31: 8, 32: 7, 33: 7, 34: 6, 35: 6, 36: 5, 37: 4, 38: 4, 39: 3, 40: 3}
+residue 4 sufficient Q by order {13: 12, 14: 16, 15: 17, 16: 17, 17: 16, 18: 16, 19: 16, 20: 15, 21: 14, 22: 14, 23: 13, 24: 12, 25: 12, 26: 11, 27: 10, 28: 10, 29: 9, 30: 9, 31: 8, 32: 7, 33: 7, 34: 6, 35: 6, 36: 5, 37: 4, 38: 4}

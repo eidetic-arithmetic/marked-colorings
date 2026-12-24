@@ -1,4 +1,4 @@
-# Verification record — 23–24 December 2026, fifth edition
+# Verification record — 23–24 December 2026, sixth edition
 
 The third edition contained 23 continuation source files from Math `5f55c4b58c4c184373ffebab660592a9c71a0adb`. The fourth edition updates the guide and adds nine exact proof/checker files pinned to Math `111f0fc7c6839a2a9378f3f46237720e068086a6`; all other source bytes are unchanged. The sibling dependency files remain the exact previous public blobs. See SOURCE-BLOBS.tsv and SHA256SUMS. The second edition pinned to Math `b6bdffb0f13657ca668bdb71f3e35d6654f0da00` remains available at public commit `ebf55dabcc3c9766d1f227f15d34d8f1fa500fd3`.
 
@@ -51,3 +51,33 @@ python3 -B trace_bound.py
 
 These computations reproduce the finite ingredients of the new computer-assisted written proofs at orders nine and ten; they are not a full independent review of the reductions or imported extremal results. The marked nine-point theorem uses the asserted unmarked nine-point result, the Hilton–Milner equality classification and Kruskal–Katona shadow bound. The ten-point proof uses the Frankl–Wang capacity theorem with its hypotheses as stated in the source. No fresh Lean replay, no new heuristic search, and no claim of general marked ten-point or higher-order optimality are made.
 
+
+## Sixth-edition verification (Math `46c4f042cd00262b4f3dc8b54374d1dc7070201f`)
+
+This edition adds 33 new files (including four exact gzip certificates) and updates eight exact source files. The previous `HANDOFF.md` stays as a historical snapshot. All 41 changed/new source and certificate blobs have exact Git identities and independently computed byte lengths and SHA-256 values. The maps in SOURCE-BLOBS.tsv and SHA256SUMS preserve older source identities and use the new pin only where files changed. The fifth public edition at `48339cdc7afed465192872dba191c8cf52b32dc2` is preserved.
+
+Fresh independent replays on these exact bytes, with assertions enabled:
+
+- `five.py` matched `five.txt` byte-for-byte: 744 certified profiles, residue three empty, residue four first failures 13–38. `forty.py`, `pair_approximation.py`, `thirtynine.py` and `trace_bound.py` passed separately.
+- `marked_small.cpp` compiled with GNU C++17, `-O3 -march=native -Wall -Wextra`. It recreated all reported nine/ten large-family counts and completed the 24 + 28,168 nine-point and 480,497 + 1,024,300 ten-point last-color tests. The projection bound 93 was reproduced.
+- `local_thirteen.py` and `three_thirteen.py` checked all four compressed certificates without a solver. Both two-mark branches and both three-mark branches derive the empty clause. The exact input/addition counts are 23,803/1,443; 38,901/2,998; 9,907/1,612; 15,229/2,308.
+
+The [matching-cube](stahl-next/matching-cube.md) and [four-loss](stahl-next/cube-loss.md) arguments are written Fourier/combinatorial proofs rather than computation. They have not undergone an independent full mathematical review on this turn. Similarly the eleven-point checks below test finite ingredients, not all imported extremal results and proof reductions. Historical source-reported computations remain separate from fresh replays. The new size-four and size-five theorems do not have whole-proof Lean certification.
+
+Replay commands (after checking the checksum file):
+
+```sh
+cd stahl-next
+python3 -B five.py | diff - five.txt
+for script in forty.py pair_approximation.py thirtynine.py trace_bound.py local_thirteen.py three_thirteen.py; do
+  python3 -B "$script"
+done
+bash replay27.sh
+bash replay11.sh
+```
+
+The previous fifth-edition replay already independently checked the unmarked nine/ten C++ chain. It is not repeated in the sixth run; the new marked-small program and new local certificates were separately run as above. All earlier recorded scopes remain valid. Fresh logs are in [REPLAY-SIXTH.txt](REPLAY-SIXTH.txt).
+
+### Eleven-point fresh replay boundary
+
+All four new C++ programs compiled with assertions enabled. The independent `check_two.cpp` exhaustive comparison passed 248,832 labeled graph/list instances with six deletion budgets each; `large_eleven.py` reproduced 1,913 and 3,683 closed states and 284 primary links. The `eleven.cpp` run completed: 50,261 placements, 818 exclusions on nine points, 49,443 residual graphs, 54,687,185 search nodes, none feasible; all 17 pair cases and the 2,334-pair projection test also reproduced. The larger `signed_eleven.cpp` run was still incomplete at this edition checkpoint (first row returned 1, 5, 706, 4 nodes and zero final price tests). `one_eleven.cpp` compiled but had not yet been independently executed at this checkpoint. Their full source-reported replays and counts are in [signed-eleven.md](stahl-next/signed-eleven.md) and [one-eleven.md](stahl-next/one-eleven.md); these are copied as research-draft claims, not freshly verified outputs. No failure was reported among the completed fresh checks.

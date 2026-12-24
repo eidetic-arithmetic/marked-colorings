@@ -13,3 +13,7 @@ for n in nine_flow ten ternary two_pairs one_pair; do
 done
 python3 pair_profiles.py > "$work/profiles"
 "$work/one_pair" "$work/profiles" < "$work/reps" | python3 pair_requirements.py
+
+# All point weights at nine and ten, using the preceding unmarked ten bound.
+g++ -O3 -march=native -std=c++17 -Wall -Wextra marked_small.cpp -o "$work/marked_small"
+"$work/marked_small"

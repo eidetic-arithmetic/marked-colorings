@@ -3,6 +3,8 @@ from pathlib import Path
 from neighborhoods import check as local_check
 from math import comb as C
 from functools import cache
+from forty import verify as verify_forty
+from thirtynine import verify as verify_thirtynine
 
 def caps(n):
     A = C(n - 1, 4)
@@ -182,10 +184,11 @@ def crossing_test(n,holes=0):
     return True
 
 
-def multi_crossing(n,z,y,p,u):
-    """Remaining unit marks after stripping marked centers of types 4 and 5."""
+def multi_crossing(n,z,y,p,u,extra=0,leaves=3,approx=None):
+    """Unit marks, allowing one of them to have weight two."""
+    assert extra in (0, 1) and leaves in (3, 4)
     scale = 10000
-    m, b = n-z, n+z-9
+    m, b = n-z, n+z+extra-9
     def L(v,t):
         return C(v-1,4)-C(v-1-t,4)
 
@@ -195,12 +198,22 @@ def multi_crossing(n,z,y,p,u):
         bills.append(scale*(cap-forced) + y*(forced-unmarked+duplicates)
                      +p*edges-u*crossings)
 
-    for t,c in enumerate(caps(n)):
+    T = caps(n)
+    if approx:
+        zero, one, tail = approx
+        # A concentrated class is either centered at a mark, or can be
+        # covered by five pairs at an ordinary point and up to tail exceptions.
+        add(T[1], T[1]-tail, 0, 0, 0, 0)
+        for j in range(min(z, 5)+1):
+            add(L(n,5)+tail, L(n,5), L(m,5-j), 5-j, j, 0)
+        T[:2] = [zero, L(n,1)+one]
+    for t,c in enumerate(T):
         for j in range(min(t,z)+1):
             a = t-j
             add(c,L(n,t),L(m,a),a,j,0)
-            if j<z and t<=3:
-                add(c,L(n,t),0,0,a,a*C(m-1,3)-C(m,4)+C(m-a,4))
+            if j<z and t<=leaves:
+                # A transversal pair of marks puts the whole class on the marked side.
+                add(c,c if j else L(n,t),0,0,a,a*C(m-1,3)-C(m,4)+C(m-a,4))
     tri = 3*C(n-3,3)+C(n-3,2)
     for j in range(min(z,3)+1):
         a = C(3-j,2)
@@ -208,9 +221,10 @@ def multi_crossing(n,z,y,p,u):
             a,j*(3-j),C(m-2,2) if j==1 else 0)
 
     rebate = max(u*r-y*(C(r,3)*(m-r)+2*C(r,4)) for r in range(m+1))
+    double = max(u*r-y*C(r,4) for r in range(m+1)) if extra else 0
     floor = min(scale*i+p*k for k,i in profile(m))
-    demand = C(n,5)+z*C(n-1,4)-C(m,5)
-    return floor+y*demand-b*max(bills)-z*rebate
+    demand = C(n,5)+(z+extra)*C(n-1,4)-C(m,5)
+    return floor+y*demand-b*max(bills)-(z-extra)*rebate-double
 
 
 def unit_cases():
@@ -239,7 +253,8 @@ def verify():
         raise RuntimeError('Assertions required')
     local_check(5,False)
     local_check(5,True)
-    prices = unit_cases()
+    prices = unit_cases() | verify_forty(caps, profile, multi_crossing)
+    prices |= verify_thirtynine(caps, profile, multi_crossing)
     for line in Path(__file__).with_name('prices.txt').read_text().splitlines():
         n,w,z,x,y,p = map(int,line.split())
         assert margin(n,w,z,x,y,p) > 0, line
@@ -274,7 +289,9 @@ def verify():
                             largest = w
                     elif (n,w,0) not in prices:
                         for z in range(1,min(n,w)+1):
-                            if n == 12 and z <= 2:
+                            if n == 12:  # All marks by twelve.md
+                                continue
+                            if n == 13 and z <= 3:  # three-thirteen.md
                                 continue
                             if (n,w,z) not in prices:
                                 largest = max(largest,w-z+1)
@@ -285,7 +302,7 @@ def verify():
         if d == 2:
             assert not tests
         else:
-            assert max(tests) == 40
+            assert max(tests) == 38
             assert all(crossing_test(n) for n in (41,42))
 
 

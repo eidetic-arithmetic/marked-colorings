@@ -6,7 +6,7 @@ For $n\ge10$ and every positive integer $q$,
 $$\chi_{5q-3}(KG(n,5))=qn-6.$$
 For all these orders the same uniform demand plus arbitrary nonnegative integer point weights costs exactly $qn-6$ plus their sum. Indeed complete all the point weights to their maximum by adding full stars, then apply the uniform result at the increased fold. This also gives every smaller residue $0,1,2$ by two-name descent.
 
-There are no remaining tests for $r=3$. For $r=4$ the corresponding interval of possible first failures shrinks from 12–79 to **12–40**, with the individual sufficient $Q$ in [five.txt](five.txt). This is a joint reduction. No unconditional price above an unresolved smaller order follows from the absence of a first failure there.
+There are no remaining tests for $r=3$. For $r=4$ the corresponding interval of possible first failures shrinks from 12–79 to **13–38**, with the individual sufficient $Q$ in [five.txt](five.txt). This is a joint reduction. No unconditional price above an unresolved smaller order follows from the absence of a first failure there.
 
 ## Normalization and capacities
 
@@ -80,7 +80,7 @@ Indeed the members outside all pairs of their class each cost at most $S$. Repea
 $$xD+yQ+\min_G\big((S-x)I_5(G)+p|E(G)|\big).$$
 Here $G$ ranges over graphs on $m$ points. The [cloning argument](../stahl-four/pair-prices.tex) works at any uniformity. Moreover only **balanced** unions of cliques are needed. For two parts of fixed sum the objective is affine in their product. Among minimizers use the fewest parts. A nonnegative coefficient allows merging, so it must be negative and the two sizes differ by at most one. This proves the formula in **profile**. The checker requires a strictly positive deficit against the maximum bills respecting the HM count. All arithmetic is integral.
 
-At twelve points also remove supports of size at most two by the [local palette theorem](neighborhoods.md), checked before the arithmetic. Finally $q\le W-z+2$ on the surviving supports. The routine **verify** prints the corresponding sufficient thresholds, using $W+1$ for the double-demand recursion. The computation uses no solver or floating-point decisions. An unresolved branch is not a construction.
+At twelve points remove all supports by the [diversity argument](twelve.md#theorem). At thirteen points remove supports of size at most three by [swap chains and common palettes](three-thirteen.md#theorem), replayed separately by `python3 -B three_thirteen.py`. The [earlier local tests](neighborhoods.md) still run as regressions. Finally $q\le W-z+2$ on the surviving supports. The routine **verify** prints the corresponding sufficient thresholds, using $W+1$ for the double-demand recursion. The price calculation uses no solver or floating-point decisions. The separate thirteen-point local proof replays solver-generated certificates with an independent checker. An unresolved branch is not a construction.
 
 ## Formalized part
 
@@ -116,4 +116,4 @@ Several of those edges can belong to the same class. Deduct from the waste bound
 $$a\binom{m-1}3-\binom m4+\binom{m-a}4.$$
 For a triangle with one mark it is $\binom{m-2}2$. Otherwise it is zero, since a set with just one mark uses at most one crossing edge of the class. This correction suffices because clipping excess is 1-Lipschitz. Sets used at different marks are disjoint as collections, so the discounts add.
 
-Thus **multi_crossing** takes the earlier bill with baseline zero, adds $y$ times the duplicate correction and subtracts $u$ times the crossing count. For each possible number of marked leaves it checks both center locations, excluding only the stripped cases. It uses the largest bill for every remaining class. **unit_cases** checks the resulting margins including the accumulated losses. The smallest net margin is 6741540 in scale 10000. The final loop independently tests that the list of sufficient orders ends at 40.
+Thus **multi_crossing** takes the earlier bill with baseline zero, adds $y$ times the duplicate correction and subtracts $u$ times the crossing count. For each possible number of marked leaves it checks both center locations, excluding only the stripped cases. It uses the largest bill for every remaining class. **unit_cases** checks the resulting margins including the accumulated losses. The smallest net margin is 6779042 in scale 10000. For order 40 use [two stages of cloning](forty.md#two-stages-of-cloning) and the [common-neighborhood inequality](forty.md#the-second-incidence). At 39 [buying pairs](thirtynine.md#result) also covers classes without a transversal pair and charges the full class at the marked rate when two marks form a transversal pair. The final loop checks that the list of sufficient orders ends at 38.

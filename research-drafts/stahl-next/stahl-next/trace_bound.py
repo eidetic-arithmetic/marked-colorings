@@ -1,4 +1,4 @@
-"""Maximum size of a 2-intersecting family of four-subsets of eight."""
+"""Check the orientation bound and the three-mark palette obstructions."""
 from itertools import combinations
 
 def maximum():
@@ -57,6 +57,41 @@ def six_trace_regression():
     assert all(not closure_conflict(a) for a in combinations(traces, 5))
 
 
+def check_path(family, row):
+    path = [set(map(int, word)) for word in row.split()]
+    assert all(a in family for a in path)
+    assert not path[0] & path[-1]
+    for a, b in zip(path, path[1:]):
+        assert len(a & b) == 3
+        assert any(not a & t or not b & t for t in family)
+    assert closure_conflict(family)
+
+
+def common_name_regression():
+    for shift in (3, 4):
+        blocks = [set(range(start, start + 4)) for start in (0, shift)]
+        family = [set(a) for a in combinations(range(9), 4)
+                  if all(len(block.intersection(a)) >= 2 for block in blocks)]
+        row = ("0145 0134 0347 0367 2367" if shift == 3 else
+               "0145 0146 0167 0267 2367")
+        check_path(family, row)
+
+
+def two_color_regression():
+    ground = set(range(9))
+    for shift in range(1, 5):
+        blocks = [set(range(start, start + 5)) for start in (0, shift)]
+        family = [set(a) for a in combinations(ground, 4)
+                  if any(len(block.intersection(a)) >= 3 for block in blocks)]
+        row = ("0126 0123 0137 0347 3457" if shift == 1 else
+               "0123 0124 0145 0456 4567")
+        check_path(family, row)
+    cycle = [{(4*i + j) % 9 for j in range(4)} for i in range(9)]
+    assert all(not a & b for a, b in zip(cycle, cycle[1:] + cycle[:1]))
+
+
 if __name__ == '__main__':
+    common_name_regression()
+    two_color_regression()
     six_trace_regression()
     print(maximum())

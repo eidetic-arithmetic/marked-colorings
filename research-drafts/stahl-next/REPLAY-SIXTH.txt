@@ -1,0 +1,93 @@
+Independent sixth-edition replay of exact pinned sources (assertions enabled)
+Math pin: 46c4f042cd00262b4f3dc8b54374d1dc7070201f
+
+RUN five.py; diff -u five.txt five.actual (exit 0)
+rank 5 vertices 462 search nodes 392
+rank 5 vertices 252 search nodes 307
+41 2 net crossing margin 6779042
+41 3 net crossing margin 76639512
+41 4 net crossing margin 108125406
+41 5 net crossing margin 148775261
+42 2 net crossing margin 105699926
+42 3 net crossing margin 179436650
+42 4 net crossing margin 211357470
+40 1 unit margin 165
+40 2 unit margin 1437
+40 3 unit margin 2123
+40 4 unit margin 1685
+39 1 unit margin 850
+39 2 unit margin 2223
+39 3 unit margin 5562
+744 certified profiles
+residue 3 sufficient Q by order {}
+residue 4 sufficient Q by order {13: 12, 14: 16, 15: 17, 16: 17, 17: 16, 18: 16, 19: 16, 20: 15, 21: 14, 22: 14, 23: 13, 24: 12, 25: 12, 26: 11, 27: 10, 28: 10, 29: 9, 30: 9, 31: 8, 32: 7, 33: 7, 34: 6, 35: 6, 36: 5, 37: 4, 38: 4}
+
+RUN trace_bound.py
+17
+PASS:trace_bound.py
+RUN forty.py
+40 1 unit margin 165
+40 2 unit margin 1437
+40 3 unit margin 2123
+40 4 unit margin 1685
+PASS:forty.py
+RUN:pair_approximation.py
+PASS:pair_approximation.py
+RUN:thirtynine.py
+39 1 unit margin 850
+39 2 unit margin 2223
+39 3 unit margin 5562
+PASS:thirtynine.py
+
+RUN marked_small.cpp compiled -O3 -march=native -std=c++17 -Wall -Wextra (exit 0)
+9 points
+2933 link pairs
+53 members: 630
+51 members: 5628
+50 members: 21420
+49 members: 74340
+Weight 0, rows 24, last-color tests 24
+Weight 1, rows 12, last-color tests 28168
+10 points
+38760 link pairs
+75 members: 1260
+70 members: 13560
+68 members: 16800
+67 members: 37800
+66 members: 25200
+65 members: 221760
+63 members: 1096200
+62 members: 655200
+17 first families, largest union on nine: 93
+Weight 1, rows 1 -> 28 -> 10239, subgrounds 4080, last-color tests 480497
+Weight 2, rows 2 -> 8 -> 775 -> 228181, subgrounds 92679, last-color tests 1024300
+
+RUN local_thirteen.py and three_thirteen.py (exit 0)
+HASH star.txt.gz b2b6a4bba70a37774dfdb173f1ac8a9cd706d1a3ba515ea8c61e811661a89c83 6ff2cd008a9fcd8e4404c8338d7c83e3a790577b 784128
+HASH three-star.txt.gz 0268b24a2a485a1159221de94055265eb0bf1574b43b7e95fc6402967fc700f4 1bd2b37cefdccd685bd8c9e4935295c4d152ea51 349849
+HASH three-top.txt.gz e06e60bfc3e6d6ed5478dc0feedfeaf6a8d6601c7a007a3e55cb0ae364b8c11d a519d0a430db127476bdcc469fa69213f8a88bf8 213713
+HASH top.txt.gz 461ba25f562b1671c6554c9b8f862601d1626bc836a89d11ad9de466daea8f35 8a99004559856e1b9a03eae0d691433a844d78eb 388086
+top 23803 inputs, 1443 additions, empty clause
+star 38901 inputs, 2998 additions, empty clause
+three-top 9907 inputs, 1612 additions, empty clause
+three-star 15229 inputs, 2308 additions, empty clause
+
+RUN new eleven-point chain (partial checkpoint)
+COMPILED
+248832 list and graph instances, six budgets each
+CHECK_TWO_EXIT:0
+9 points outside transversal, 1913 closed states
+Covering number 2 [(68, 152), (69, 4), (71, 47), (72, 1), (73, 1), (74, 33), (75, 3), (77, 13), (80, 6), (83, 6), (86, 1), (89, 1), (92, 3), (101, 1)]
+8 points outside transversal, 3683 closed states
+284 primary links
+Covering number 3 [(68, 14), (69, 1), (71, 5), (74, 1)]
+RUN:eleven
+50261 placements, 44 with second covering number 3, 818 excluded on nine points
+49443 residual graphs, 54687185 search nodes, none feasible
+17 pairs of one-exception classes, 4 excluded on nine points, 7643006 nodes, none feasible at 29
+2334 pairs for projection, maximum union 93 on nine points
+EXIT:0
+RUN:signed_eleven
+3 replaced, nonzero surpluses | nodes 1 5 706 4 | final price tests 0
+
+All four binaries compiled with assertions enabled; check_two, type generation, and eleven.cpp passed. signed_eleven.cpp incomplete at checkpoint; one_eleven.cpp not yet independently executed. No fresh Lean replay and no full independent specialist audit.

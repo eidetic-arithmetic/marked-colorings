@@ -1,6 +1,6 @@
 # The cost of sharing a triple
 
-**Three arbitrary intersecting families on ten points miss at least 27 four-sets.** This is sharp. At nine points two families miss at least 30, also sharply, and arbitrary nonnegative marks at nine preserve the lower bound 27. The unrestricted minimum over orders and marks remains open.
+**Three arbitrary intersecting families on ten points miss at least 27 four-sets.** This is sharp. At nine points two families miss at least 30, also sharply. The later proofs give [30 at nine](marked-nine.md#theorem) and [27 at ten](marked-ten.md#theorem) for arbitrary marks. The unrestricted minimum over orders and marks remains open.
 
 Run `bash replay27.sh` in this directory for the computer-assisted nine- and ten-point proofs. This uses Python 3.10 or later and GNU C++17 with assertions. The script checks the finite statements. The reductions and external extremal results are mathematical inputs.
 
@@ -427,4 +427,4 @@ The ignored both-endpoint losses can be added independently. At a first failure,
 $$|X|-|N_Z(X)|\ge1+\sum_{T\in Z}(z_T-1).$$
 One can take $X$ intersecting: replace it by $X\setminus N_Z(X)$, whose neighbors all lie in $N_Z(X)\setminus X$. This is a quantitative version of the double-occupancy obstruction. It also records the limitation of the contraction: a large Hall deficiency need not admit simultaneous compatible choices for the other colors. For marked endpoints the exact extension rule still applies, but the identical-deficit calculation does not.
 
-The remaining first-failure possibilities are positive mass at ten points and the remaining [order and mass bounds](radius-core.md#residue-three) at 11–18. The ternary argument proves the sharp result at the order of the construction. It does not yet establish the uniform lower bound.
+The [marked ten-point theorem](marked-ten.md#theorem) closes positive mass at ten by selecting colors according to residual demand. The [order and mass bounds](radius-core.md#residue-three) at 11–18 remain for the uniform lower bound.
