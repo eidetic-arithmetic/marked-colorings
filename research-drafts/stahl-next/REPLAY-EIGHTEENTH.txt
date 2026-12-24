@@ -26,4 +26,9 @@ fifteen, double with support 5 rows, comparisons, counts, price [4, 4, 6, 4, 10]
 fifteen, double with support 6 rows, comparisons, counts, price [5, 15, 6, 4, 16]
 ALL TARGETED PASS
 
-The exact five.txt archived output from the source records 793 certified profiles and the sufficient Q table from order 16 to 35. Full independent replay is pending at this checkpoint; all eleven targeted checks completed. The newly supplied replay-distance.sh and five_edges.cpp have not been freshly replayed. This receipt is evidence of the finite check execution, not a complete written-proof audit or Lean proof.
+Full fresh independent cumulative replay completed at Math 29a0851cb6cd191b6b1758e1d73d958f2d21cbca. No stahl-next source changed between that pin and the edition's 6bc08e0ca611f21a192b65c35b4c29328e2b9994 pin. All 100 Python/five.txt files and five additional .txt inputs were independently downloaded and checked against their exact Git blob identities. Command: python3 -B five.py; exit 0. Output compared with archived five.txt using cmp, exact byte-for-byte match. Wall time 3m53.782s, user CPU 3m52.774s.
+36 profiles 11 rows 32 minimum margin 232440626
+793 certified profiles
+residue 3 sufficient Q by order {}
+residue 4 sufficient Q by order {16: 6, 17: 6, 18: 6, 19: 6, 20: 6, 21: 6, 22: 6, 23: 5, 24: 5, 25: 5, 26: 5, 27: 5, 28: 5, 29: 5, 30: 5, 31: 5, 32: 5, 33: 5, 34: 5, 35: 5}
+Full cumulative replay PASS. All eleven targeted checks also completed. The newly supplied replay-distance.sh and five_edges.cpp have not been freshly replayed. This receipt is evidence of the finite check execution, not a complete written-proof audit or Lean proof.
