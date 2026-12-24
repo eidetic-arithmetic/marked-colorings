@@ -6,7 +6,7 @@ For $n\ge10$ and every positive integer $q$,
 $$\chi_{5q-3}(KG(n,5))=qn-6.$$
 For all these orders the same uniform demand plus arbitrary nonnegative integer point weights costs exactly $qn-6$ plus their sum. Indeed complete all the point weights to their maximum by adding full stars, then apply the uniform result at the increased fold. This also gives every smaller residue $0,1,2$ by two-name descent.
 
-There are no remaining tests for $r=3$. For $r=4$ the corresponding interval of possible first failures shrinks from 12–79 to **12–42**, with the individual sufficient $Q$ in [five.txt](five.txt). This is a joint reduction. No unconditional price above an unresolved smaller order follows from the absence of a first failure there.
+There are no remaining tests for $r=3$. For $r=4$ the corresponding interval of possible first failures shrinks from 12–79 to **12–40**, with the individual sufficient $Q$ in [five.txt](five.txt). This is a joint reduction. No unconditional price above an unresolved smaller order follows from the absence of a first failure there.
 
 ## Normalization and capacities
 
@@ -85,3 +85,35 @@ At twelve points also remove supports of size at most two by the [local palette 
 ## Formalized part
 
 [StahlBatch.batch](Batch.lean) proves the arithmetic of the batch step with arbitrary residue $r$ and base demand $d$, at rank $r+d$. Give the nonpositive surpluses first and the positive ones last. The proof only needs the complementary bound on the first $2(r+d)$ points. It constructs the trimmed marks with their pointwise bounds and exact sum. Specialize to $r=3,d=2$ here. This verification covers the reduction from the two numerical hypotheses, not the derivation of those hypotheses or the finite checker.
+
+## Crossing pairs at one mark
+
+At orders 41 and 42 a first residue-four failure cannot have just one unit of residual weight. The next section handles multiple marks. The routine **crossing_test** proves this refinement without using the HM count.
+
+Write $m=n-1$, $b=n-8$. A pair star centered at the mark with at least two leaves is impossible. Removing its class leaves ordinary demand with exceptions containing a fixed pair of leaves. Make that pair consecutive and apply Schrijver on the stable sets. Thus among classes with a transversal pair through the mark, each has just one such pair or is a triangle. Choose one such pair per crossing class. Let $r$ count these classes.
+
+For a marked set whose four other points contain $i$ chosen neighbors with multiplicity, at least $(i-2)_+$ forced incidences are wasted. The sum is minimized by distinct neighbors, giving
+$$V=\sum_{i=3}^4(i-2)\binom ri\binom{m-r}{4-i}.$$
+Indeed balancing two multiplicities decreases the sum by convexity after pairing four-sets exchanged by their transposition. If some neighbor repeats, the final balancing move takes $(2,0)$ to $(1,1)$ with all other positive counts one. It saves at least $(r-2)\binom{m-r}2$ by triples containing exactly one other chosen neighbor.
+
+For distinct neighbors each noncrossing class with $a$ pairs wastes at least another $a\binom{\max(0,r-6)}2$ forced incidences. Choose a pair and two chosen neighbors outside all its pair vertices, of which there are at most six. The resulting sets are distinct within the class and already receive two crossing incidences.
+
+Use the earlier price argument with scale 100, baseline zero and marked price $y$. The forced marked part of each bill loses $y$ times the extra noncrossing waste just proved. Add $yV$ and the repeated-neighbor correction when applicable to the required side. Maximize bills separately for the two groups, checking all $r$ and both multiplicity cases.
+
+## Several simultaneous unit marks
+
+The following extension eliminates **all** remaining first-failure profiles at 41 and 42. The price table and preliminary bounds leave only $W=z\le B$, with $B=5,4$ respectively. Keep each remaining class maximal on the original ground throughout.
+
+Whenever a pair star with four or five leaves has a currently marked center, remove the class and consume that mark. The exceptions are supported through a quadruple and cost at most $n-5$ losses, since they avoid the center. With $z$ marks remaining we have at most $(B-z)(n-5)$ losses. At zero marks the forest test hides all $B$ quadruples from a stable copy. At one mark we can still forbid any pair star centered there with two or more leaves. After its removal the forest test hides one pair and $B-1$ quadruples. Thus the previous one-mark test applies with the stated loss allowance. Each loss discharges at most the full scale, even if some forced memberships now exceed the reduced demands.
+
+For $z\ge2$ let $m=n-z$. Charge 10000 per independent unmarked five-set and $y$ per demanded incidence meeting the marks. Use price $p$ per unmarked transversal edge as before. The new discount is $u$ per transversal edge joining a mark to an unmarked point.
+
+Fix one mark. On sets containing just that mark and four unmarked points, count all its crossing edges present, with multiplicity across classes. If there are $r$ crossing edges at this mark then the summed excess over two, clipped below at zero, is at least
+$$V(r)=\binom r3(m-r)+2\binom r4\quad(0\le r\le m)$$
+by the balancing argument above. For $r>m$ every four-set in a balanced distribution contains at least four occurrences. The bound continues linearly with slope $\binom{m-1}3$ by summing all occurrences. Since $u\le y\binom{m-1}3$, the maximum of $ur-yV(r)$ is achieved in the tested range. Charge this maximum back once per mark.
+
+Several of those edges can belong to the same class. Deduct from the waste bound the number of duplicate occurrences within classes. For a star at a mark with $a$ unmarked leaves the correction is
+$$a\binom{m-1}3-\binom m4+\binom{m-a}4.$$
+For a triangle with one mark it is $\binom{m-2}2$. Otherwise it is zero, since a set with just one mark uses at most one crossing edge of the class. This correction suffices because clipping excess is 1-Lipschitz. Sets used at different marks are disjoint as collections, so the discounts add.
+
+Thus **multi_crossing** takes the earlier bill with baseline zero, adds $y$ times the duplicate correction and subtracts $u$ times the crossing count. For each possible number of marked leaves it checks both center locations, excluding only the stripped cases. It uses the largest bill for every remaining class. **unit_cases** checks the resulting margins including the accumulated losses. The smallest net margin is 6741540 in scale 10000. The final loop independently tests that the list of sufficient orders ends at 40.

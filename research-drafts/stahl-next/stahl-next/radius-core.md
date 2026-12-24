@@ -24,7 +24,7 @@ This follows by Hilton–Milner. Here $A>M$ and $M$ has degree at most $s-2$, so
 
 ## Residue three
 
-The [ten-point construction](triangle-radius.md) replaces $B$ by 27 whenever ten points are available. Any strict improvement reduces to **9–19 points, at most five units of marks, and at most twelve names**. At rank four, for every $n\ge19$ this is an exact finite formula for the full distance. In particular on extending any such input by zeros its distance never changes again. The universal minimum over all orders and marks is attained by order 19 at the latest. At higher ranks the same finite tables give the leading coefficient. Evaluating the remaining minimum is open.
+The [ten-point construction](triangle-radius.md) replaces $B$ by 27 whenever ten points are available. Any strict improvement reduces to **9–18 points, at most five units of marks, and at most twelve names**. At rank four, for every $n\ge18$ this is an exact finite formula for the full distance. In particular on extending any such input by zeros its distance never changes again. The universal minimum over all orders and marks is attained by order 18 at the latest. At higher ranks the same finite tables give the leading coefficient. Evaluating the remaining minimum is open.
 
 Here are the maximum possible weights for a strict improvement by order, from [radius_core.py](radius_core.py).
 
@@ -32,10 +32,40 @@ Here are the maximum possible weights for a strict improvement by order, from [r
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Weight | 2 | 4 | 5 | 5 | 4 | 3 | 3 | 2 | 1 | 1 | 0 |
 
-The [forward differences](triangle_radius.py) exclude orders from 37 onwards. Through 36 first test Hilton–Milner with loss at most 26. From 13 onwards apply the [pair profile bounds](../stahl-four/pair-prices.tex) with the extra allowances in [four.py](four.py). These local bounds on a single family do not depend on mark mass or class count. Enlarge each family to maximal size under inclusion.
+The [endpoint argument](endpoints.md) eliminates the last column. The [forward differences](triangle_radius.py) exclude orders from 37 onwards. Through 36 first test Hilton–Milner with loss at most 26. From 13 onwards apply the [pair profile bounds](../stahl-four/pair-prices.tex) with the extra allowances in [four.py](four.py). These local bounds on a single family do not depend on mark mass or class count. Enlarge each family to maximal size under inclusion.
 
 Use either all points or just the unmarked points, say $u$ points. On them draw all pair transversals of the classes. Write $D=\binom m4+WA-\binom u4$. Charge $x$ for each unit of demand beyond the first on chosen four-sets and for every unit elsewhere. Also charge 100 for the first on each independent chosen four-set. With $0\le x\le100$ the total required, allowing losses, is at least $xD+100 I_4-2600$. For the all-point test the first incidence can be assigned arbitrarily before charging the extras.
 
 A class with $a$ transversal pairs on the chosen points and $t$ overall costs at most
 $$100 R_t+x(L_m(t)-L_u(a)),$$
 where $L$ counts forced star members and $R_t$ is the extra allowance in **costs**. Indeed at least $L_u(a)$ members are forced on chosen points and cannot receive the independent-set premium. At most $R_t$ members avoid all pairs, and the total size is at most $L_m(t)+R_t$. These two bounds also handle triangles. Add $pa$ to each bill for $p\ge0$ and $p$ times the number of distinct edges to the requirement. The latter can only rise less than or equally to the combined bills. Minimize the required side on balanced clique unions by [cloning](five.md#single-demand-certificates). For each tested $x$, **separated** intersects strict rational half-lines in $p$ to check whether every row exceeds $b$ times every individual bill. Either successful test excludes the profile. Failure of separation makes no assertion about existence.
+
+## Retaining an independent set in the price calculation
+
+At the largest remaining order 19, a star-free strict improvement has no marks. After maximal enlargement its twelve classes must have one of these nine profiles, where a digit counts transversal pairs in a star and 5 denotes a triangle.
+
+```
+000444444445
+001144444444
+001344444444
+001444444444
+001444444445
+011144444444
+011244444444
+011444444444
+111144444444
+```
+
+In particular at least eight classes are Hilton–Milner. Here is the strengthened graph bound used by [pinned.py](pinned.py).
+
+For any graph with a prescribed independent set $F$ of size $f$, minimize $I_4+p|E|$ for fixed nonnegative $p$. Among minimizers maximize the sum of squared true-twin class sizes outside $F$. The induced graph outside $F$ is a union of cliques, each with identical links to $F$ within the clique. Indeed if adjacent outside vertices have different closed neighborhoods, replace the entire smaller twin class by copies of the other, or conversely. The objective is affine in the split of their combined size since an independent set uses at most one vertex of their union and the internal edge count is fixed. Both endpoints must minimize, and merging increases the tie breaker. No vertex of $F$ has been cloned.
+
+For a partition of the outside vertices let $a_t$ count independent outside $t$-sets, given by the elementary symmetric polynomial of the part sizes. If there are $x$ edges between the two sides, the sum over vertices in $F$ of their outside nonneighbor counts is $z=f(n-f)-x$. Each such neighborhood of nonneighbors consists of whole parts. For each $t=1,2,3$ take the lower convex hull of the points
+$$\left(\sum_{i\in J}p_i,\ e_t((p_i)_{i\in J})\right)$$
+over subsets of the parts of sizes $p_i$. By convexity the hull evaluated at $z/f$, multiplied by $f$ and rounded down, bounds below the number $S$ of compatible pairs of one vertex in $F$ and one outside independent $t$-set.
+
+Count these pairs in the other direction. For $a_t>0$ write the lower bound as $qa_t+r$ with $0\le r<a_t$. By discrete convexity there are at least
+$$a_t\binom q{4-t}+r\binom q{3-t}$$
+independent four-sets with exactly $t$ outside vertices. Add the two unmixed counts and the edge price, minimizing over partitions and $x$. Each price thus supplies a valid affine bound for arbitrary graphs with that independent set.
+
+Apply this to the union of transversal pairs. Omitting each star center and two vertices per triangle leaves an independent set of at least the size used in the script. The total pair count with repetitions bounds the edge count above. Independent four-sets need exceptional incidences or losses, with zero exceptional allowance for triangles. The checker combines this with the [earlier elementary and price bounds](four.md) and tests all multisets of twelve class types. Surviving profiles need not be realizable.

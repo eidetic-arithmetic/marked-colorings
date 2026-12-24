@@ -1,13 +1,15 @@
 # Marked losses and higher uniformity
 
+[Research handoff](HANDOFF.md) covers the common formulation, proof strategy, limitations and next experiments.
+
 This continuation keeps the new proofs separate from the audit of the earlier [size-four manuscript](../stahl-four/README.md).
 
-* [Three arbitrary missing incidences](four.md#theorem) gives the full affine price for all four-subset orders and folds without SAT. It also allows additional losses at small palette sizes. The main step is [induction with a variable tolerance](four.md#reduction). Run `python3 four.py` and compare [four.txt](four.txt). This uses Python's standard library and the sibling directory. The proof is computer-assisted and has not been formalized in Lean.
+* [Five arbitrary missing incidences](four.md#theorem) gives the full affine price for all four-subset orders and folds without SAT. It also allows additional losses at small palette sizes. The main step is [induction with a variable tolerance](four.md#reduction). Run `python3 four.py` and compare [four.txt](four.txt). This uses Python's standard library and the sibling directory. The proof is computer-assisted and has not been formalized in Lean.
 * Open questions include the sharp distance to a cheaper cover and the last remaining residue at uniformity five. A sharp distance would give the actual cost of changing the local requirements rather than only the price at one demand vector.
 
 ## Five-subsets
 
-[The double-demand theorem](five.md#theorems) proves the residue-three formula at every order by [batch deletion](five.md#batch-deletion). The [general cycle lemma](five.md#a-general-cycle-lemma) reserves earlier steps of a linear forest to protect later cuts. The [single-demand certificates](five.md#single-demand-certificates) reduce the upper end of the other frontier to 42. Run `python3 five.py` and compare [five.txt](five.txt). The [713 price rows](prices.txt) are inputs checked by exact arithmetic. The principal open question is to eliminate the remaining marked residuals, starting with order 12 for single demand.
+[The double-demand theorem](five.md#theorems) proves the residue-three formula at every order by [batch deletion](five.md#batch-deletion). The [general cycle lemma](five.md#a-general-cycle-lemma) reserves earlier steps of a linear forest to protect later cuts. The [single-demand certificates](five.md#single-demand-certificates) reduce the upper end of the other frontier to 40. Run `python3 five.py` and compare [five.txt](five.txt). The [713 price rows](prices.txt) are inputs checked by exact arithmetic. The principal open question is to eliminate the remaining marked residuals, starting with order 12 for single demand.
 
 ## Distance to saving a name
 
@@ -19,6 +21,12 @@ The [finite template theorem](robustness.md#a-finite-theorem-for-all-ranks) hand
 
 [Sharp distance for classes of diversity at most three and triangle classes](triangle-radius.md) gives 27 for the unmarked restricted problem from ten points onwards. This also improves the unrestricted upper bound to 27 at residue three in every rank, in leading coefficient units. Run `python3 triangle_radius.py`.
 
-[Rank-independent leading coefficient](radius-core.md) reduces residue r in every ambient rank to a finite optimization on (r+1)-sets with constraints on smaller traces. At rank four the full distance stabilizes by order 19 under zero extension. Run `python3 radius_core.py` for the weight and order bounds.
+[Rank-independent leading coefficient](radius-core.md) reduces residue r in every ambient rank to a finite optimization on (r+1)-sets with constraints on smaller traces. At rank four the full distance stabilizes by order 18 under zero extension. Run `python3 radius_core.py` for the weight and order bounds.
 
 [Batch.lean](Batch.lean) proves the integer reduction behind simultaneous center deletion for all ranks. Run `lean Batch.lean`. The input hypotheses are the total surplus identity and the complementary-pair inequality. The output is a feasible smaller order and a pointwise admissible list of trimmed marks of exactly the required sum. The incidence counting, external extremal bounds and finite recursion in [five.md](five.md) remain outside this Lean theorem.
+
+[Crossing-pair waste](five.md#crossing-pairs-at-one-mark) excludes isolated unit marks at 41 and 42. [Simultaneous crossing prices](five.md#several-simultaneous-unit-marks) eliminate all other residuals at both orders.
+
+[Independent sets retained during cloning](radius-core.md#retaining-an-independent-set-in-the-price-calculation) leaves nine possible class profiles at order 19. Run `python3 pinned.py`.
+
+[Endpoint deletion](endpoints.md) excludes all nine profiles. Run `python3 endpoints.py`. The unrestricted minimum is attained by order 18 at the latest.

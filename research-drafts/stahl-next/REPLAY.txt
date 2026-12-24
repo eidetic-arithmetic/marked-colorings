@@ -1,76 +1,59 @@
-=== python3 -B five.py (exit 0) ===
-rank 5 vertices 462 search nodes 392
-rank 5 vertices 252 search nodes 307
-713 positive margins
-residue 3 sufficient Q by order {}
-residue 4 sufficient Q by order {12: 7, 13: 15, 14: 16, 15: 17, 16: 17, 17: 16, 18: 16, 19: 16, 20: 15, 21: 14, 22: 14, 23: 13, 24: 12, 25: 12, 26: 11, 27: 10, 28: 10, 29: 9, 30: 9, 31: 8, 32: 7, 33: 7, 34: 6, 35: 6, 36: 5, 37: 4, 38: 4, 39: 3, 40: 3, 41: 2, 42: 2}
+Fresh replay — exact pinned source; Python 3.12.16; assertions enabled.
 
-=== python3 -B four.py (exit 0) ===
-10 80 384 5 survivors checked
-11 160 1920 4 survivors checked
-11 1 counted, restorations 0
-12 1 counted, restorations 0
-13 1 counted, restorations 0
-13 2 counted, restorations 0
-14 1 counted, restorations 0
-14 2 counted, restorations 0
-14 3 counted, restorations 0
-15 1 counted, restorations 0
-15 2 counted, restorations 11
-15 3 counted, restorations 0
-16 1 counted, restorations 0
-16 2 counted, restorations 1
-16 3 counted, restorations 0
-17 1 counted, restorations 0
-17 2 counted, restorations 0
-17 3 counted, restorations 0
-18 1 counted, restorations 0
-18 2 counted, restorations 0
-18 3 priced
-19 1 counted, restorations 0
-19 2 priced
-19 3 priced
-20 1 priced
-20 2 priced
-20 3 priced
-21 1 priced
-21 2 priced
-21 3 priced
-22 1 priced
-22 2 priced
-22 3 priced
-23 1 priced
-23 2 priced
-24 1 priced
-24 2 priced
-25 1 priced
-25 2 priced
-26 1 priced
-26 2 priced
-27 1 priced
-28 1 priced
-29 1 priced
-30 1 priced
-31 1 priced
-All orders excluded.
+===five.py===
+Exit 0; archived five.txt matched byte-for-byte (722 certified profiles; residue 3 empty; residue 4 first-failure orders 12–40).
 
-=== python3 -B neighborhoods.py (exit 0) ===
+===four.py===
+Exit 0; archived four.txt matched byte-for-byte.
+
+===neighborhoods.py===
 rank 2 vertices 10 search nodes 1
 rank 3 vertices 35 search nodes 2
 rank 4 vertices 126 search nodes 6
 rank 5 vertices 462 search nodes 392
 rank 5 vertices 252 search nodes 307
-
-=== python3 -B check_radius.py (exit 0) ===
+EXIT:0
+===check_radius.py===
 Trace intersections and loss counts checked through rank eight.
-
-=== python3 -B radius_core.py (exit 0) ===
-{9: 2, 10: 4, 11: 5, 12: 5, 13: 4, 14: 3, 15: 3, 16: 2, 17: 1, 18: 1, 19: 0}
-
-=== python3 -B triangle_radius.py (exit 0) ===
+EXIT:0
+===triangle_radius.py===
 0 triangles, patterns checked 1
 1 triangles, patterns checked 1
 2 triangles, patterns checked 4
 3 triangles, patterns checked 16
 4 triangles, patterns checked 92
 5 triangles, patterns checked 646
+EXIT:0
+===cycle_five.py===
+[(0, 1), (2, 3), (4, 5)] 4 3158
+[(0, 1), (2, 3), (4, 5)] 5 21680
+[(0, 1), (1, 2), (3, 4)] 4 2696
+[(0, 1), (1, 2), (3, 4)] 5 42176
+[(0, 1), (1, 2), (2, 3)] 4 1121
+[(0, 1), (1, 2), (2, 3)] 5 19102
+EXIT:0
+===radius_core.py===
+{9: 2, 10: 4, 11: 5, 12: 5, 13: 4, 14: 3, 15: 3, 16: 2, 17: 1, 18: 1, 19: 0}
+EXIT:0
+===pinned===
+000444444445
+001144444444
+001344444444
+001444444444
+001444444445
+011144444444
+011244444444
+011444444444
+111144444444
+EXIT:0
+===endpoints===
+000444444445 3
+001144444444 25
+001344444444 17
+001444444444 7
+001444444445 9
+011144444444 25
+011244444444 31
+011444444444 19
+111144444444 35
+EXIT:0

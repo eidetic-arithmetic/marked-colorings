@@ -152,17 +152,99 @@ def margin(n,w,z,x,y,p):
             -f*max(bills[:5]+bills[6:]))
 
 
+def crossing_test(n,holes=0):
+    """One mark. A crossing class contributes one chosen neighbor."""
+    m, b = n-1, n-8
+    def L(v,t):
+        return C(v-1,4)-C(v-1-t,4)
+
+    types = [(c-L(n,t), L(n,t)-L(m,a), a, t-a)
+             for t,c in enumerate(caps(n)) for a in range(max(0,t-1),t+1)]
+    tri = 3*C(n-3,3)+C(n-3,2)
+    types.extend([(0,tri-3*C(m-3,3)-C(m-3,2),3,0),
+                  (0,tri-L(m,1),1,1)])
+    for r in range(b+1):
+        waste = sum((i-2)*C(r,i)*C(m-r,4-i) for i in (3,4))
+        for distinct in (True,False):
+            if not distinct and r<2:
+                continue
+            bump = 0 if distinct else (r-2)*C(m-r,2)
+            saving = C(max(0,r-6),2) if distinct else 0
+            def gap(y,p):
+                bill = [max(100*e+y*(d-(0 if g else a*saving))+p*a
+                            for e,d,a,g in types if g==i) for i in (0,1)]
+                floor = min(100*I+p*E for E,I in profile(m))
+                return (floor+y*(2*C(m,4)+waste+bump)
+                        -r*bill[1]-(b-r)*bill[0])
+            if not any(gap(y,p)>100*holes for y in range(65,101,2)
+                       for p in (224925,238525,211725)):
+                return False
+    return True
+
+
+def multi_crossing(n,z,y,p,u):
+    """Remaining unit marks after stripping marked centers of types 4 and 5."""
+    scale = 10000
+    m, b = n-z, n+z-9
+    def L(v,t):
+        return C(v-1,4)-C(v-1-t,4)
+
+    assert 0 <= y <= scale and p >= 0 and 0 <= u <= y*C(m-1,3)
+    bills = []
+    def add(cap, forced, unmarked, edges, crossings, duplicates):
+        bills.append(scale*(cap-forced) + y*(forced-unmarked+duplicates)
+                     +p*edges-u*crossings)
+
+    for t,c in enumerate(caps(n)):
+        for j in range(min(t,z)+1):
+            a = t-j
+            add(c,L(n,t),L(m,a),a,j,0)
+            if j<z and t<=3:
+                add(c,L(n,t),0,0,a,a*C(m-1,3)-C(m,4)+C(m-a,4))
+    tri = 3*C(n-3,3)+C(n-3,2)
+    for j in range(min(z,3)+1):
+        a = C(3-j,2)
+        add(tri,tri,L(m,a) if j else 3*C(m-3,3)+C(m-3,2),
+            a,j*(3-j),C(m-2,2) if j==1 else 0)
+
+    rebate = max(u*r-y*(C(r,3)*(m-r)+2*C(r,4)) for r in range(m+1))
+    floor = min(scale*i+p*k for k,i in profile(m))
+    demand = C(n,5)+z*C(n-1,4)-C(m,5)
+    return floor+y*demand-b*max(bills)-z*rebate
+
+
+def unit_cases():
+    rows = {
+        41: [(4752,20848923,6331769),(4594,18172252,6942252),
+             (4166,15951954,5808836),(4166,13881580,6909633)],
+        42: [(4705,22271701,7200104),(4502,19451204,7541204),
+             (4073,17126768,6239271)]
+    }
+    proved = set()
+    for n, prices in rows.items():
+        limit = len(prices)+1
+        assert forest(0,limit,0,0) and forest(0,limit-1,0,1)
+        assert crossing_test(n,(limit-1)*(n-5))
+        proved.add((n,1,1))
+        for z, row in enumerate(prices,2):
+            margin = multi_crossing(n,z,*row)-10000*(limit-z)*(n-5)
+            assert margin>0
+            print(n,z,'net crossing margin',margin)
+            proved.add((n,z,z))
+    return proved
+
+
 def verify():
     if not __debug__:
         raise RuntimeError('Assertions required')
     local_check(5,False)
     local_check(5,True)
-    prices = set()
+    prices = unit_cases()
     for line in Path(__file__).with_name('prices.txt').read_text().splitlines():
         n,w,z,x,y,p = map(int,line.split())
         assert margin(n,w,z,x,y,p) > 0, line
         prices.add((n,w,z))
-    print(len(prices),'positive margins')
+    print(len(prices),'certified profiles')
     for d,stop in [(2,32),(1,80)]:
         def gap(n):
             return d*C(n,5)+C(n-1,4)-(n+2*d-10)*caps(n)[5]
@@ -203,7 +285,8 @@ def verify():
         if d == 2:
             assert not tests
         else:
-            assert max(tests) == 42
+            assert max(tests) == 40
+            assert all(crossing_test(n) for n in (41,42))
 
 
 if __name__ == '__main__':

@@ -1,4 +1,4 @@
-"""Three arbitrary incidence losses at all orders for four-subsets.
+"""Five arbitrary incidence losses at all orders for four-subsets.
 Uses the local type enumeration from stahl-four/verify_core.py with
 a variable loss budget, small-order allowances and stronger rebates.
 """
@@ -17,11 +17,11 @@ def costs(n):
 
 
 def budget(b):
-    return max(3, 12-b)
+    return max(5, 12-b)
 
 
 def outside(b):
-    return b if b <= 9 else 5 if b <= 11 else 4 if b <= 13 else 3 if b <= 23 else 2
+    return b if b <= 7 else 5 if b <= 9 else 4 if b <= 13 else 3 if b <= 21 else 2
 
 
 
@@ -213,12 +213,14 @@ def margin(n, E, z, weight, price):
 def verify():
     if not __debug__:
         raise RuntimeError("enable assertions")
+    from cycle_five import verify as forests
+    forests()
     matching(10, 5, 15)
     matching(11, 4, 10)
     # Newton expansion of the deficit at E=1 for n >= 33.
     def deficit(n):
         A = comb(n-1,3)
-        return comb(n,4)+A-(n-6)*(A-comb(n-5,3)+1)-3
+        return comb(n,4)+A-(n-6)*(A-comb(n-5,3)+1)-5
     d = [deficit(n) for n in range(33,38)]
     while d:
         assert d[0] > 0
@@ -242,12 +244,24 @@ def verify():
                        for z in range(1,W+1)):
                     print(n,W,'priced')
                 else:
-                    assert W+h <= 6 or (W == 1 and n in (11,12))
+                    assert W+h <= 8 or (W == 1 and n in (11,12))
                     views = 0
                     for r in range(W):
                         for lost in combinations_with_replacement((3,4),r):
                             for z in range(1,W-r+1):
                                 for row in candidates(n,W,lost,z):
+                                    if (W,lost,z) != (2,(3,),1):
+                                        from pinned import price
+                                        m = n-z
+                                        f = m-sum(len(pieces(t,a)) for t,a in row)
+                                        assert z == W-len(lost) == 1 and 0 < f < m
+                                        edges = sum(a for t,a in row)
+                                        bill = sum(capacity(n,t)-forced(m,t,a) for t,a in row)
+                                        bill += h+sum(1 if t==4 else n-4 for t in lost)
+                                        bill -= 2*comb(m,3)+comb(sum(t-a for t,a in row if t!=5),3)
+                                        assert max(i-p*edges for p,i in price(m,f))>bill
+                                        print(n,W,'pinned',row)
+                                        continue
                                     assert (W,lost,z) == (2,(3,),1), (n,W,lost,z,row)
                                     views += 1
                                     assert next(second_view(n,row), None) is None
