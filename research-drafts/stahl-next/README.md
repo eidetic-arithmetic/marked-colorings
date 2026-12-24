@@ -17,7 +17,7 @@ Both remain **open**. At orders 18–30 the sufficient test remains $\chi_{16}(K
 - [Rainbow slots](stahl-next/rainbow-slots.md#result) proves that in a least-order saving at 26 supported on five marks, some outside exception meets one side of a rainbow pair in at least two points. This is not a closure of order 26, nor a claim about the unrestricted 16–30 range. Its finite RUP proof freshly replayed: 9,355 inputs, 33,668 additions, empty clause. Exact compressed proof fixture included.
 - Updated numerical checks passed: 49,555 triple-unit comparisons and the last 216-prefix test, the 212 order-31 rows, retained-five 20 gaps/minimum gain 11, and paired-mark samples of 129,024 labelled graphs and 864 grouped samples. See [REPLAY-TWENTY-FIRST.txt](REPLAY-TWENTY-FIRST.txt).
 
-Full current cumulative replay is pending; the prior twentieth-edition exact 862-profile comparison belongs to its earlier source pin. The new written results are research-draft claims, not a complete independent written-proof audit or a Lean certification. All historical statements below about the earlier 16–31 frontier and older sufficient fold at 17 are superseded.
+Full current cumulative replay passed independently, exactly matching the entire 881-profile archive (13,644 ASCII bytes), with no normalization or truncation. The prior twentieth-edition exact 862-profile run remains separately documented. The new written results are research-draft claims, not a complete independent written-proof audit or a Lean certification. All historical statements below about the earlier 16–31 frontier and older sufficient fold at 17 are superseded.
 
 ## Twentieth-edition advances (24 December)
 

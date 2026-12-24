@@ -13,4 +13,8 @@ local-certificates/rainbow-slots.txt.xz 850492ecaca070be9205c8ff9759d24f2709e513
 xz integrity pass. python3 -B rainbow_slots.py with assertions: rainbow-slots 9355 inputs, 33668 additions, empty clause. Exit 0, real 0.868s.
 This proves the supplied finite clause refutation, not the complete written rainbow-slots implications or unrestricted order-26 result.
 
-The archived five.txt at this pin records 881 certified profiles, Q3 at 16 and 17 and Q4 at 18–30. Full cumulative fresh replay is pending at this checkpoint. The preceding twentieth-edition 862-profile replay remains separately documented; no full independent written proof or Lean audit is claimed.
+Full fresh cumulative replay completed exit 0 on exact pinned source imports and pinned numerical inputs, assertions enabled. The entire captured five.verify() output matched archived five.txt exactly, with no normalization or truncation. Output: FULL FIVE MATCH 13644. Final lines:
+881 certified profiles
+residue 3 sufficient Q by order {}
+residue 4 sufficient Q by order {16: 3, 17: 3, 18: 4, 19: 4, 20: 4, 21: 4, 22: 4, 23: 4, 24: 4, 25: 4, 26: 4, 27: 4, 28: 4, 29: 4, 30: 4}
+ The preceding twentieth-edition 862-profile replay remains separately documented; no full independent written proof or Lean audit is claimed.
