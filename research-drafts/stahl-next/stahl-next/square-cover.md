@@ -23,8 +23,9 @@ survives with probability $8/33$ and each four-set with probability
 $16/33$. A killed four-set has no surviving extensions. Average
 the first inequality and round up.
 
-This concerns ordinary demand. For [arbitrary marks](six-losses.md#theorem)
-the six-loss theorem counts individual incidences.
+This concerns ordinary demand. With [arbitrary marks](ten-losses.md#theorem)
+ten is also sharp for individual incidences. A whole square can
+then be charged at four in the [mixed bounds](ten-losses.md#ignoring-a-pair-or-triple).
 
 ## The two ends of a square
 

@@ -95,7 +95,7 @@ def small(g, limit, k, miss, points=12):
                  for v in range(points)]
         seen = set()
         for s in pool:
-            key = tuple(sorted(cells[v] for v in range(12) if s >> v & 1))
+            key = tuple(sorted(cells[v] for v in range(points) if s >> v & 1))
             if key in seen:
                 continue
             seen.add(key)

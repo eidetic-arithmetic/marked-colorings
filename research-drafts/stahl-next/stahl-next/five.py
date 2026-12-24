@@ -26,6 +26,10 @@ from unit_fourteen import verify as verify_unit_fourteen
 from fourteen import verify as verify_fourteen
 from projection import verify as verify_projection
 from fifteen_weights import verify as verify_fifteen_weights
+from surplus_fifteen import verify as verify_surplus_fifteen
+from middle_fifteen import verify as verify_middle_fifteen
+from wide_fifteen import verify as verify_wide_fifteen
+from triple_fifteen import verify as verify_triple_fifteen
 
 def caps(n):
     A = C(n - 1, 4)
@@ -314,6 +318,10 @@ def verify():
     verify_fourteen(caps, forest)
     verify_projection()
     verify_fifteen_weights(caps, forest)
+    verify_surplus_fifteen(caps)
+    verify_middle_fifteen(caps)
+    verify_wide_fifteen()
+    verify_triple_fifteen(caps, forest)
     prices = unit_cases() | verify_forty(caps, profile, multi_crossing)
     prices |= verify_thirtynine(caps, profile, multi_crossing)
     prices |= verify_thirtyeight(caps, profile, multi_crossing)
@@ -359,7 +367,7 @@ def verify():
                             if (n,w,z) not in prices:
                                 h = 5 if (n,w-5,z-1) in weight_five else 4
                                 if n == 15:
-                                    h = 3  # fifteen-weights.md
+                                    h = 2  # triple-fifteen.md
                                 largest = max(largest,min(h, w-z+1))  # laminar.md
                 w += 1
             if largest:
@@ -369,6 +377,7 @@ def verify():
             assert not tests
         else:
             assert (min(tests), max(tests)) == (15, 36)
+            assert tests[15] == 3
             assert all(crossing_test(n) for n in (41,42))
 
 

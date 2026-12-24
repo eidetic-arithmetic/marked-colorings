@@ -225,11 +225,31 @@ of size at most 726 at fifteen. Use the original maximal completion.
 An exception using a deleted point would [force a quadruple](projection.md#an-exception-using-a-deleted-point)
 up to one outlier. Run `python3 -B projection.py`.
 [Weights four and five at fifteen](fifteen-weights.md#result) are
-excluded, giving the test at **fold 16**. With a weight three
-try splitting the classes off it by surplus first, then applying
-the [two restriction prices](fifteen-weights.md#charges-after-deletion).
-The marked Hilton–Milner exceptions must use the triple mark if
-there are just six marked points. Run `python3 -B fifteen_weights.py`.
+excluded, giving the test at **fold 16**. Run `python3 -B fifteen_weights.py`.
+[With a triple mark](surplus-fifteen.md#result) only four through
+seven further unit marks are possible. The [cost of deleting a
+mark](surplus-fifteen.md#charging-a-deleted-set) includes its effect
+on the exceptions at the surviving marked centers. [Three deletions](surplus-fifteen.md#three-deletions)
+give matching contradictions. Run `leancap-run python3 -B surplus_fifteen.py`.
+[Choosing the class on fourteen](middle-fifteen.md#the-two-deletions-at-fifteen)
+excludes 41 of the 68 distributions. In particular a triple mark
+requires at least five small classes. If a class lies in a triangle
+apart from a few outliers, [randomize the choice of center](middle-fifteen.md#three-ways-of-making-a-matching)
+before prescribing its opposite side. Run `leancap-run python3 -B middle_fifteen.py`.
+For the other 27 distributions, [at size at least 672](wide-fifteen.md#theorem)
+one can already use a triple and two outliers or a triangle at
+fifteen. Such a class outside the triangle case has at most
+55 exceptions, which helps count on the complement of all points
+short of their assignments. Run `leancap-run python3 -B wide_fifteen.py`.
+[No triple mark](triple-fifteen.md#result) now gives the sufficient
+test at **fold 11, price 37**. If a single mark unit is unpaid,
+try [assigning a medium class](triple-fifteen.md#schedules-with-at-most-one-surplus-point)
+before deleting three points. With two surpluses, [force all
+medium centers into the unpaid set](triple-fifteen.md#two-surplus-points).
+Run `leancap-run python3 -B triple_fifteen.py` and
+`leancap-run bash replay-ten-losses.sh`. The remaining weights
+are units and doubles. The next question is how many large
+assignments can exceed the marks when several doubles occur.
 
 The [graph estimate](star-prices.md#independence-with-designated-stars)
 retains the star sizes when deleting an ordinary vertex. The
@@ -400,8 +420,27 @@ triangles, which give the three disjoint triples already excluded.
 allows arbitrary paths, with decisions fixed only through size five.
 An odd subcollection must contain both [a deficient triple in
 a four-set and a deficient pair in a triple](two-name-parity.md#a-pair-and-a-triple-must-both-be-deficient).
-Try to eliminate the odd sum in (4) using the fixed tuple at a
-triple and a pair missing the same name.
+[The graph of one-name tuples](tuple-graph.md#theorem) is
+bipartite even when triples meeting at one point are joined
+if the two remaining pairs extend disjointly off that point
+using one further name. [Descending to pairs](pair-parity.md#result)
+uses these preferences to turn (4) into a symmetric weight on
+interlacing deficient pairs. For this step give up the five
+alternating points. The weight is the sum of a directed coefficient
+with even degrees in both arguments and a correction determined
+by the deficient lists. [Four-sets with disjoint partners](paired-foursets.md#theorem)
+rule out four unions of disjoint pairs. When both orders have
+directed coefficient one, the two pairs of extra points must
+share one point. [The two pairs cannot exchange](symmetric-pairs.md#theorem)
+through such states, ruling out an odd sum whenever the directed
+coefficient is symmetric. The [four-set witness theorem](crossing-pairs.md#theorem)
+settles asymmetric coefficients too unless there is an
+[odd degree](pair-parity.md#when-a-degree-can-be-odd). Thus
+there must be an ordinary pair with no outside name, but no
+such triple anywhere. At a specific opposite pair every
+site with three marks uses the same outside name. The
+remaining task at two names is to coordinate the choices
+when a triple uses a name only on smaller traces.
 The other case gives a rainbow pair of
 four-sets with at least two of the remaining three names on each
 side. Both alternatives hold with five alternating points.
@@ -413,8 +452,16 @@ mass use [three marked points](trace-bound.md#exact-price-for-three-marked-point
 A separate [cube proof](matching-cube.md#theorem) handles all weights
 at once even after forbidding a matching. Try keeping disjoint pairs
 of leaves from several deletions. Each pair accounts for an entire
-block of exceptions, regardless of its cardinality. With arbitrary weights [every matching retains six losses](six-losses.md#theorem)
-in a saving, giving **at least 25** overall. The [exceptional sign
+block of exceptions, regardless of its cardinality. With arbitrary
+weights [every matching retains at least ten losses](ten-losses.md#theorem)
+in a saving. This is sharp on the matching and gives **at least
+42** overall. When deleting classes with a common pair or triple,
+[prescribe an internal edge](ten-losses.md#ignoring-a-pair-or-triple)
+to retain the bounds 27 or 34 off its extensions. The proof uses
+[exact nonlinear coefficients](ten-losses.md#matching-the-nonlinear-part)
+and [optimal net weights in each direction](ten-losses.md#paying-the-directions).
+Run `leancap-run bash replay-ten-losses.sh`. For a shorter proof
+of the earlier [six-loss bound](six-losses.md#theorem), the [exceptional sign
 profiles](five-losses.md#two-finite-sign-inequalities) can be
 tested by normalizing just one parity half. Run
 `leancap-run bash replay-five-losses.sh`. For the sixth loss,
@@ -550,12 +597,13 @@ This formulation explains why marks keep returning. Stripping full stars from a 
 | [Rank four](distance.md#theorem) | Price $qn-2r+W$ survives 26 arbitrary losses | All $n\ge8$, folds and nonnegative integer marks. Computer-assisted |
 | [Rank five](five.md#theorems) | Price $qn-6+W$ at fold $5q-3$, and the corresponding formulas for residues 0, 1, 2 | All $n\ge10$ and all marks. Residue 4 remains open |
 | [Four marks](four-marks.md#theorem) | Price $n-8+W$ for demand $1+e(S)$ | All $n\ge10$ at rank five, arbitrary mass on up to four points |
+| [Rank-five loss at twelve](ten-losses.md#theorem) | **Ten** on each perfect matching, at least 42 overall | Any $W+3$ intersecting families, demand $1+e(S)$ with arbitrary marks |
 | [Local palettes](winding.md) | At $2k+2$ points, demand $1+e(S)$ costs $4+W$ for marks on at most two points | Every $k\ge2$, arbitrary mass on that support |
 | [Unrestricted rank-four distance](distance.md#theorem) | **35 at eight, 30 at nine, 27 thereafter** | Fold $4q-3$, arbitrary weights. Gives leading coefficient 27 at residue three in every higher rank |
 | [Sharp restricted distance](triangle-radius.md) | Exactly 27 from order ten onward | Unmarked. Every class either has a point missing at most three members, or lies in a triple-majority class |
 | [All ranks](robustness.md) | Finite eventual polynomial description of the distance. [Leading coefficient](radius-core.md) reduces to rank $r+1$ | The smaller-trace constraints in the marked problem are essential to the lifting argument |
 
-**Read the rank-five frontier as a first-failure statement.** If residue four fails, the least failing order is between 15 and 36. The last line of [five.txt](five.txt) gives one sufficient $Q$ per order. At that order test the uniform price $Qn-8$ at fold $5Q-4$. A saving at a smaller $q$ propagates to $Q$ by adding natural layers. For example the tests at 15 and 36 are both at fold 16, at prices 52 and 136 respectively. These are sufficient tests jointly. Eliminating 37–42 as *first* failures does not establish unconditional prices there while smaller orders remain open.
+**Read the rank-five frontier as a first-failure statement.** If residue four fails, the least failing order is between 15 and 36. The last line of [five.txt](five.txt) gives one sufficient $Q$ per order. At that order test the uniform price $Qn-8$ at fold $5Q-4$. A saving at a smaller $q$ propagates to $Q$ by adding natural layers. For example at 15 the test is fold 11 at price 37, and at 36 it is fold 16 at price 136. These are sufficient tests jointly. Eliminating 37–42 as *first* failures does not establish unconditional prices there while smaller orders remain open.
 
 ## What actually changed the proofs
 

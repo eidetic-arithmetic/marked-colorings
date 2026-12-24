@@ -55,7 +55,7 @@ to get $T_2$ and at most 46 exceptions. For **charge at most 180**
 one can always use $T_1$. Indeed for at least five exceptions this
 follows from the bound at 184, for at most two it is automatic,
 and for three and four the [greedy prefix test](thirteen.md#small-exception-lists)
-visits 103 and 201 prefixes respectively.
+visits 36 and 65 prefixes respectively.
 
 At charge at most 212 allow the following alternatives, again by
 the common triple theorem.
