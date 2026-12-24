@@ -23,6 +23,9 @@ from mixed_matchings import verify as verify_mixed_matchings
 from no_surplus import verify as verify_no_surplus
 from wide_fourteen import verify as verify_wide_fourteen
 from unit_fourteen import verify as verify_unit_fourteen
+from fourteen import verify as verify_fourteen
+from projection import verify as verify_projection
+from fifteen_weights import verify as verify_fifteen_weights
 
 def caps(n):
     A = C(n - 1, 4)
@@ -308,6 +311,9 @@ def verify():
     verify_no_surplus(caps, forest)
     verify_wide_fourteen()
     verify_unit_fourteen(caps, forest)
+    verify_fourteen(caps, forest)
+    verify_projection()
+    verify_fifteen_weights(caps, forest)
     prices = unit_cases() | verify_forty(caps, profile, multi_crossing)
     prices |= verify_thirtynine(caps, profile, multi_crossing)
     prices |= verify_thirtyeight(caps, profile, multi_crossing)
@@ -346,16 +352,14 @@ def verify():
                             largest = w
                     elif (n,w,0) not in prices:
                         for z in range(1,min(n,w)+1):
-                            if n in (12, 13):  # twelve.md and thirteen.md
+                            if n in (12, 13, 14):  # twelve.md, thirteen.md, fourteen.md
                                 continue
                             if z <= 4:  # four-marks.md
                                 continue
                             if (n,w,z) not in prices:
                                 h = 5 if (n,w-5,z-1) in weight_five else 4
-                                if n == 14:
-                                    if w > 8 or w != z:  # few-units.md, unit-fourteen.md
-                                        continue
-                                    h = 1
+                                if n == 15:
+                                    h = 3  # fifteen-weights.md
                                 largest = max(largest,min(h, w-z+1))  # laminar.md
                 w += 1
             if largest:
@@ -364,7 +368,7 @@ def verify():
         if d == 2:
             assert not tests
         else:
-            assert (min(tests), max(tests)) == (14, 36)
+            assert (min(tests), max(tests)) == (15, 36)
             assert all(crossing_test(n) for n in (41,42))
 
 

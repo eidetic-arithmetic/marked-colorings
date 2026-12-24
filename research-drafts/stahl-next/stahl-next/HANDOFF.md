@@ -147,7 +147,7 @@ deficit histogram. A heuristic miss in `seek27.cpp` gives no lower bound.
 Prove the price $qn-8$ for fold $5q-4$, or find a saving. Read
 [five.md](five.md#theorems) and the first-failure qualification below.
 A [single fold](link.md#theorem) now suffices for all of rank
-five. Prove $\chi_{26}(KG(n,5))=6n-8$ for $14\le n\le36$.
+five. Prove $\chi_{26}(KG(n,5))=6n-8$ for $15\le n\le36$.
 The minimum-mass reduction forces the largest mark to be at most
 five. [The first step](heavy.md#theorem) reaches six. [Above triangle size](heavy.md#two-four-sets-suffice-above-triangle-size)
 two four-sets cover all exceptions at a center from fifteen through
@@ -166,7 +166,7 @@ to **21 for orders 23 through 36**. Excluding support four
 lowers the fold at 36 to 16. At 14 the [two surplus centers](fourteen-centers.md#result)
 give fold 16, and [two successive restrictions](retained-fourteen.md#result)
 give fold 11. The [double-mark exclusion](unit-fourteen.md#result)
-gives **fold 6**, with price 20. Four large classes at once
+gives fold 6, with price 20. [Assigning the last units](fourteen.md#theorem) proves this price. Four large classes at once
 can be [hidden on a matching](fourteen-centers.md#four-large-classes-on-one-matching)
 down to five exceptions. In fact [six lists](six-centers.md#a-matching-lemma)
 fit the same limit. A triple mark would leave four through six
@@ -208,6 +208,25 @@ is 47 through 116. Run `leancap-run python3 -B wide_fourteen.py`.
 eliminates all sixteen rows with a double mark. Only five through
 eight single marks remain. Use the [two prescribed edges](unit-fourteen.md#two-medium-classes-at-full-points)
 for two disjoint triangles. Run `python3 -B unit_fourteen.py`.
+[The last 27 rows](fourteen.md#assignments-and-deletions) give
+**all folds at fourteen**. With one unassigned mark keep the
+two cheapest classes and use a [third frequent point](fourteen.md#two-more-trace-bounds)
+in addition to a common pair. With three, first count on twelve
+points to force Hall's condition, then on eleven points to
+[avoid using three triangles](fourteen.md#three-unassigned-marks).
+Run `python3 -B fourteen.py`. For the next order try retaining
+the mark demand on fourteen points together with losses from the
+classes removed at a surplus center. [The restriction theorem](projection.md#theorem)
+gives caps of 552 at fourteen and 410 at thirteen for classes
+of size at most 726 at fifteen. Use the original maximal completion.
+An exception using a deleted point would [force a quadruple](projection.md#an-exception-using-a-deleted-point)
+up to one outlier. Run `python3 -B projection.py`.
+[Weights four and five at fifteen](fifteen-weights.md#result) are
+excluded, giving the test at **fold 16**. With a weight three
+try splitting the classes off it by surplus first, then applying
+the [two restriction prices](fifteen-weights.md#charges-after-deletion).
+The marked Hilton–Milner exceptions must use the triple mark if
+there are just six marked points. Run `python3 -B fifteen_weights.py`.
 
 The [graph estimate](star-prices.md#independence-with-designated-stars)
 retains the star sizes when deleting an ordinary vertex. The
@@ -360,21 +379,31 @@ opposite four-set, force five star classes and three labels in
 the ten marked-pair columns. [The common edge](five-bridges.md#theorem)
 then fills the two-name boundary. In the remaining case, at any
 active triple with an opposite active four-set the active triples
-avoiding it are intersecting. Try to coordinate the choices for
-these families. On a reversal path [majority on an odd cycle](five-majority.md#theorem)
-forces some marked pair to use several different lists of one
-spare name each. [The tree of these lists](triple-lifts.md#theorem)
-forces a simultaneous common value and then
-[one name used in three single-mark columns](triple-winding.md#a-change-from-equality).
-With three residual names after fixed stars,
-[winding](triple-winding.md#winding-in-a-marked-pentagon)
-already rules out the reversal. For general weights one must
-also accommodate switches where one side lacks a name.
+avoiding it are intersecting.
+[No exchange can reverse two triples](turn-palettes.md#theorem)
+for arbitrary weights. The [tree of lists](triple-lifts.md#theorem)
+provides a choice in each column with several lists. Excluding
+[two constant four-sets](turn-palettes.md#two-constant-four-sets-are-impossible)
+lets these choices propagate through all incompatible columns.
+The [count for a single tuple](five-majority.md#taking-a-majority)
+then forces nine constant columns at turns, contradicting one
+single-mark site. Thus the four-set in the two-name case must
+[contain a triple missing a name](turn-palettes.md#consequence-for-the-two-name-alternative).
+Moreover [the graph of four-sets](fourset-graph.md#theorem)
+with intersection at most one as adjacency is bipartite on
+the whole active family. Its odd cycles would have to be
+triangles, which give the three disjoint triples already excluded.
+[The parity test](two-name-parity.md#what-the-test-decides) now
+allows arbitrary paths, with decisions fixed only through size five.
+An odd subcollection must contain both [a deficient triple in
+a four-set and a deficient pair in a triple](two-name-parity.md#a-pair-and-a-triple-must-both-be-deficient).
+Try to eliminate the odd sum in (4) using the fixed tuple at a
+triple and a pair missing the same name.
 The other case gives a rainbow pair of
 four-sets with at least two of the remaining three names on each
 side. Both alternatives hold with five alternating points.
 
-The first open order is fourteen. [All supports at twelve](twelve.md#theorem)
+The first open order is fifteen. [All supports at twelve](twelve.md#theorem)
 are settled. For total mass at least four the diversity budget forces
 enough near-stars to apply one of two deletion bounds. For smaller
 mass use [three marked points](trace-bound.md#exact-price-for-three-marked-points).
@@ -518,7 +547,7 @@ This formulation explains why marks keep returning. Stripping full stars from a 
 | [Sharp restricted distance](triangle-radius.md) | Exactly 27 from order ten onward | Unmarked. Every class either has a point missing at most three members, or lies in a triple-majority class |
 | [All ranks](robustness.md) | Finite eventual polynomial description of the distance. [Leading coefficient](radius-core.md) reduces to rank $r+1$ | The smaller-trace constraints in the marked problem are essential to the lifting argument |
 
-**Read the rank-five frontier as a first-failure statement.** If residue four fails, the least failing order is between 14 and 36. The last line of [five.txt](five.txt) gives one sufficient $Q$ per order. At that order test the uniform price $Qn-8$ at fold $5Q-4$. A saving at a smaller $q$ propagates to $Q$ by adding natural layers. For example the tests at 14 and 36 are respectively fold 6 at price 20 and fold 16 at price 136. These are sufficient tests jointly. Eliminating 37–42 as *first* failures does not establish unconditional prices there while smaller orders remain open.
+**Read the rank-five frontier as a first-failure statement.** If residue four fails, the least failing order is between 15 and 36. The last line of [five.txt](five.txt) gives one sufficient $Q$ per order. At that order test the uniform price $Qn-8$ at fold $5Q-4$. A saving at a smaller $q$ propagates to $Q$ by adding natural layers. For example the tests at 15 and 36 are both at fold 16, at prices 52 and 136 respectively. These are sufficient tests jointly. Eliminating 37–42 as *first* failures does not establish unconditional prices there while smaller orders remain open.
 
 ## What actually changed the proofs
 
