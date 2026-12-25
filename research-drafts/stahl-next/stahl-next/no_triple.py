@@ -6,7 +6,7 @@ from paid_centers import allowances, charges, profiles
 from triple_units import splits
 
 
-def test(n, r, u, a, d, k, f, long, three, many):
+def test(n, r, u, a, d, k, f, long, three, many, limit=4):
     """d includes the small classes with just two exceptions."""
     assert 2 <= r <= 4 and k <= u and f <= a
     two = d-three-many
@@ -20,8 +20,8 @@ def test(n, r, u, a, d, k, f, long, three, many):
     # Raise the assignment count to its upper bound and pay for
     # the most expensive entries first. These choices favor a saving.
     eligible = three if n >= 20 else 0
-    pay3 = min(4, eligible)
-    pay2 = min(4-pay3, two)
+    pay3 = min(limit, eligible)
+    pay2 = min(limit-pay3, two)
     pay_long = min(f, long)
     paid = k+2*(f-pay_long)+3*pay3+2*pay2
     singles = u-k

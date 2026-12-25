@@ -14,6 +14,7 @@ from thirtythree import verify as verify_thirtythree
 from thirtytwo import verify as verify_thirtytwo
 from thirtyone import verify as verify_thirtyone
 from thirty import verify as verify_thirty
+from twentynine import verify as verify_twentynine
 from large_thirteen import verify as verify_large_thirteen
 from thirteen import verify as verify_thirteen
 from heavy import verify as verify_heavy
@@ -63,6 +64,10 @@ from no_triple import verify as verify_no_triple
 from mass_ten import verify as verify_mass_ten
 from surplus_degrees import verify as verify_surplus_degrees
 from double_ten import verify as verify_double_ten
+from two_doubles_five import verify as verify_two_doubles_five
+from heavier_five import verify as verify_heavier_five
+from three_doubles import verify as verify_three_doubles
+from one_double import verify as verify_one_double
 
 def caps(n):
     A = C(n - 1, 4)
@@ -382,6 +387,10 @@ def verify():
     verify_mass_ten(caps)
     verify_surplus_degrees(caps)
     verify_double_ten(caps)
+    verify_two_doubles_five(caps)
+    verify_heavier_five(caps)
+    verify_three_doubles(caps)
+    verify_one_double(caps)
     prices = unit_cases() | verify_forty(caps, profile, multi_crossing)
     prices |= verify_thirtynine(caps, profile, multi_crossing)
     prices |= verify_thirtyeight(caps, profile, multi_crossing)
@@ -393,6 +402,7 @@ def verify():
     prices |= verify_thirtytwo(caps, forest)
     prices |= verify_thirtyone(caps, forest)
     prices |= verify_thirty(caps, forest)
+    prices |= verify_twentynine(caps, forest)
     for line in Path(__file__).with_name('prices.txt').read_text().splitlines():
         n,w,z,x,y,p = map(int,line.split())
         assert margin(n,w,z,x,y,p) > 0, line
@@ -431,6 +441,8 @@ def verify():
                                 continue
                             if z <= 4 or (z == 5 and n >= 27):  # four-marks.md, rainbow-greedy.md
                                 continue
+                            if n <= 29 and w > 10:  # mass-ten.md
+                                continue
                             if (n,w,z) not in prices:
                                 # no-triple.md
                                 largest = max(largest,min(2, w-z+1))
@@ -441,7 +453,7 @@ def verify():
         if d == 2:
             assert not tests
         else:
-            assert tests == dict.fromkeys(range(16, 30), 3)
+            assert tests == dict.fromkeys(range(16, 29), 3)
             assert all(crossing_test(n) for n in (41,42))
 
 

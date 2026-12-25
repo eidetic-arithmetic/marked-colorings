@@ -152,12 +152,17 @@ deficit histogram. A heuristic miss in `seek27.cpp` gives no lower bound.
 Prove the price $qn-8$ for fold $5q-4$, or find a saving. Read
 [five.md](five.md#theorems) and the first-failure qualification below.
 By [the exclusion of triple marks](no-triple.md#theorem) and
-[the order-30 calculation](thirty.md#result), the joint test is
-**$\chi_{11}(KG(n,5))=3n-8$ for $16\le n\le29$**.
+[the order-29 calculation](twentynine.md#result), the joint test is
+**$\chi_{11}(KG(n,5))=3n-8$ for $16\le n\le28$**.
 Every residual weight is one or two at a marked point.
 [Block deletions](mass-ten.md#theorem) leave total weight
 at most ten. [With a double](double-ten.md#result) the bound
-is nine. The useful split at the upper limit is between
+is nine. [Two doubles force four units](three-doubles.md#theorem)
+and no double can pay for a Hilton–Milner class or a list
+with four common points. [On five marked points](heavier-five.md#theorem) it is six.
+The [two lists at a double](double-lists.md#result) argument uses a
+[four-mark price with complementary omissions](opposite-column.md#theorem).
+The useful split at the upper limit is between
 [units shared by two blocks](across-blocks.md#the-shared-point)
 and [nearly tight counts on eighteen points](surplus-degrees.md#a-degree-obstruction).
 [All folds at fifteen](unpaid-fifteen.md#theorem) now hold.
@@ -246,7 +251,7 @@ this removes weight five at 16 through 22. Run
 [Grouped stars](star-prices.md#result) lower the sufficient fold
 to **21 for orders 23 through 31**. [Pricing ordinary degrees](thirtysix.md#result)
 excludes 36 as a first failure and [counting ordinary exceptions](thirtyfive.md#result)
-excludes 35. [Charging triangles](thirtyfour.md#result) excludes 34 and [counting additional payments](thirtythree.md#result) excludes 33. [Pricing the ordinary restrictions](thirtytwo.md#result) excludes 32. [Using pairs of marks](thirtyone.md#result) excludes 31. [Pricing their overlap](thirty.md#result) excludes 30. At 14 the [two surplus centers](fourteen-centers.md#result)
+excludes 35. [Charging triangles](thirtyfour.md#result) excludes 34 and [counting additional payments](thirtythree.md#result) excludes 33. [Pricing the ordinary restrictions](thirtytwo.md#result) excludes 32. [Using pairs of marks](thirtyone.md#result) excludes 31. [Pricing their overlap](thirty.md#result) excludes 30. [Combining the deletion tests](twentynine.md#result) excludes 29. At 14 the [two surplus centers](fourteen-centers.md#result)
 give fold 16, and [two successive restrictions](retained-fourteen.md#result)
 give fold 11. The [double-mark exclusion](unit-fourteen.md#result)
 gives fold 6, with price 20. [Assigning the last units](fourteen.md#theorem) proves this price. Four large classes at once
@@ -840,7 +845,7 @@ This formulation explains why marks keep returning. Stripping full stars from a 
 | [Sharp restricted distance](triangle-radius.md) | Exactly 27 from order ten onward | Unmarked. Every class either has a point missing at most three members, or lies in a triple-majority class |
 | [All ranks](robustness.md) | Finite eventual polynomial description of the distance. [Leading coefficient](radius-core.md) reduces to rank $r+1$ | The smaller-trace constraints in the marked problem are essential to the lifting argument |
 
-**Read the rank-five frontier as a first-failure statement.** If residue four fails, the least failing order is between 16 and 29. The last line of [five.txt](five.txt) gives one sufficient $Q$ per order. At that order test the uniform price $Qn-8$ at fold $5Q-4$. A saving at a smaller $q$ propagates to $Q$ by adding natural layers. The test is fold 11 throughout, from price 40 at 16 to price 79 at 29. These are sufficient tests jointly. Eliminating 30–42 as *first* failures does not establish unconditional prices there while smaller orders remain open.
+**Read the rank-five frontier as a first-failure statement.** If residue four fails, the least failing order is between 16 and 28. The last line of [five.txt](five.txt) gives one sufficient $Q$ per order. At that order test the uniform price $Qn-8$ at fold $5Q-4$. A saving at a smaller $q$ propagates to $Q$ by adding natural layers. The test is fold 11 throughout, from price 40 at 16 to price 76 at 28. These are sufficient tests jointly. Eliminating 29–42 as *first* failures does not establish unconditional prices there while smaller orders remain open.
 
 ## What actually changed the proofs
 
@@ -893,6 +898,14 @@ At the high end [the order-40 argument](forty.md#result) separates one double ma
 [At 30](thirty.md#result) the [698 rows](thirty.txt) cover 20 profiles. Run `leancap-run python3 -B thirty.py`. [Price the pairs in that subset](thirty.md#pairs-inside-a-subset) separately and use the two shared singleton groups on every such pair. With a double mark, [charge its forced memberships](thirty.md#the-single-marks) even though the rebate for excess over two applies only at the other marks. Omitting this step left a gap at seven marks and 60 ordinary edges.
 
 [Erasing down to five marks](rainbow-erasure.md#result) can leave arbitrary losses on sites with four of those marks. Preserve all memberships used on sites with at most two retained marks in their original colors. The rainbow construction applies with 22 originally ordinary points. When ordering the indexed colors, delete sets of **original** ordinary points only, inside the original saving. This removes $M_{43}$ at a unit among six marks from order 28. In the split case it also [raises the minimum number of exceptions](rainbow-erasure.md#a-split-exception) for $M_{33}$ inside the split site. The proof does need the full site of five marks and the sites with three marks and an ordinary pair.
+
+[At 29](twentynine.md#result) the [1,042 rows](twentynine.txt) cover 15 profiles. Run `leancap-run python3 -B twentynine.py`. For a color with three or more exceptions [retain the sharper allowance](cross-mixed.md#retaining-the-exception-bound) even when restriction deletes those exceptions. Extend every projected trace on just one side of the cross-intersection condition. Extending both sides can lose cross-intersection. Use [every choice of cheap colors](deletion-prices.md#proof) for the loss tests at ten, eleven and twelve, taking care to count marked centers by weight. With six units the last uncovered range in the earlier cycle test had 31–33 ordinary edges, no degree above six and no split pure exception. [Separating the triple and quadruple counts](twentynine.md#refining-the-ordinary-trace-cases) closes that range.
+
+[At six marks from order 28](rainbow-columns.md#result) no unit can have four ordinary leaves, even if all exceptions have an extra mark. After erasing it there can be several short sites at the same four-set. Keep the common name in all of them. If the four-set meets the indices being deleted, every added site and every loss disappears. If it misses those indices, use the [original classes](rainbow-columns.md#ordering-after-the-transfers). The previous argument requiring only original ordinary memberships can fail precisely at a transfer onto an ordinary site.
+
+[With a split and six units](split-traces.md#six-units-at-order-28), only the omitted mark can now center four-leaf classes at 28. Two distinct splits exclude every one. At a unit inside a pure exception, mixed traces with two or three ordinary leaves are [unique up to repetition](split-traces.md#counting-distinct-traces). A repetition has the same three ordinary leaves, so its two crossing groups coincide.
+
+At 28 the order-29 prices still leave gaps already with six or seven unit marks. In particular the seven-unit calculation can use several copies at a marked Hilton–Milner center at the same time as two pure exceptions having second copies. Track the position of these copies in the six-point block and which crossing groups they permit. A failed price gives no coloring.
 
 ## Verification and publication boundary
 

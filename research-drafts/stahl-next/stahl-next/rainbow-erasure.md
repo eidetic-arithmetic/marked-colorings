@@ -121,7 +121,7 @@ $E_i-y$. Both exceptions have exactly four retained marks,
 where $T=B_0-y$. There must be another exception missing the
 fourth point of $E_i-y$, since the whole common trace of the
 exceptions consists of the leaves. If there are only three exceptions in total, the
-third it cannot be $T$, which contains that
+third cannot be $T$, which contains that
 fourth point. It has either four or three retained marks.
 This gives the forbidden erasure in the preceding section.
 
