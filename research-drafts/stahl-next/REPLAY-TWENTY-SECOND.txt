@@ -53,4 +53,14 @@ double at ten, after group test [((1, 1), 2), ((1, 1, 1), 167), ((1, 2), 21), ((
 Retained five-set gaps 20 least new-pair gain 11
 30 profiles 20 rows 698 minimum margin 2364734 (6, 0, 7, 2, 0, 270) 52 54
 
-All eight targeted scripts exited successfully. Full cumulative five.py | diff - five.txt still pending; archived output has 14,684 bytes and 901 certified profiles, not yet a newly independent replay. These finite comparisons do not establish an independent written-proof audit or Lean verification.
+All eight targeted scripts exited successfully. Full cumulative replay passed as well:
+
+Command: set -eo pipefail; time python3 -B five.py | diff - five.txt
+Exact archived bytes: 14,684
+Exit status 0; no diff output; no normalization or truncation.
+real 3m22.680s; user 3m21.745s; sys 0m0.876s
+901 certified profiles
+residue 3 sufficient Q by order {}
+residue 4 sufficient Q by order {16: 3, 17: 3, 18: 3, 19: 3, 20: 3, 21: 3, 22: 3, 23: 3, 24: 3, 25: 3, 26: 3, 27: 3, 28: 3, 29: 3}
+
+These finite comparisons do not establish an independent written-proof audit or Lean verification.
