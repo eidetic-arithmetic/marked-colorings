@@ -1,0 +1,40 @@
+# Order 28 — fresh independent replay, 25 December 2026 UTC
+
+Math pin: b4a7210a366f95eb768a478061bccf7d6abec9ea
+Public baseline: 3dc2a628ecf33bb663363f7386f1930d4f7742c7
+Python 3.12.16, assertions enabled, 89 exact transitive checker and fixture blobs independently downloaded and Git-SHA1 checked. Eighty-four are byte-for-byte identical to the preceding public draft; five are new local checker/fixture files. ORDER28.md independently fetched and its original Git identity and SHA256 verified. The prior `five.py` / `five.txt` baseline is unchanged; the previous edition's fresh 916-profile replay is retained rather than repeated.
+
+## Test28 (exit 0)
+9 4 235853
+10 4 236892
+11 4 236892
+12 4 236892
+13 4 236892
+14 4 236892
+comparisons 1420313
+real 0m0.275s, user 0m0.258s, sys 0m0.016s
+
+## Audit28 (exit 0)
+Full s enumeration 17 rows. Nonpositive with price zero and other prices fixed 14
+real 0m4.873s, user 0m4.838s, sys 0m0.032s
+
+## Check28 with 4 workers (exit 0)
+Retained five-set gaps 20 least new-pair gain 11
+cross four, ordered witnesses [21, 54]
+rank 2 minimum 3 shapes 4 placements 25
+rank 2 minimum 4 shapes 10 placements 93
+rank 3 minimum 3 shapes 7 placements 131
+rank 3 minimum 4 shapes 55 placements 1647
+28 verified rows 936 minimum margin (2816376, (6, 0, 7, 2, 0, 0, 2, 37, 37))
+[(28, 6, 6), (28, 7, 6), (28, 7, 7), (28, 8, 7), (28, 8, 8), (28, 9, 8), (28, 9, 9), (28, 10, 10)]
+real 0m25.490s, user 1m18.959s, sys 0m0.466s
+
+New exact source blob hashes:
+53b45ba47538fa7e4470d0fda3134104f887fcb1 ORDER28.md
+dee1f16fadd47e1175e67728241c80d715c8e97a audit28.py
+8b08c2df066a1373ca7467e10ccddd527913df71 check28.py
+7430be6190752eb9536ab9480738f6cfe6aaac94 order28.txt
+46c480a1f2e358baca4513fa4ea1cf13b2bf4bde test28.py
+d2324bd2e9b155db910861ef38ed149ef08ff18d units28.py
+
+The written argument and integer price certificate exclude order 28 as a FIRST failure, so the remaining range is 16–27, all at sufficient fold 11. These are finite check results, not formal verification of every handwritten lemma. The optional floating-point certificate search is not needed for proof replay and is withheld from the exact public supplement.

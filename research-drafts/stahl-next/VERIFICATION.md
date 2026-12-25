@@ -1,4 +1,4 @@
-# Verification record — 23–24 December 2026, twenty-third edition
+# Verification record — 23–24 December 2026, twenty-fourth edition
 
 The third edition contained 23 continuation source files from Math `5f55c4b58c4c184373ffebab660592a9c71a0adb`. The fourth edition updates the guide and adds nine exact proof/checker files pinned to Math `111f0fc7c6839a2a9378f3f46237720e068086a6`; all other source bytes are unchanged. The sibling dependency files remain the exact previous public blobs. See SOURCE-BLOBS.tsv and SHA256SUMS. The second edition pinned to Math `b6bdffb0f13657ca668bdb71f3e35d6654f0da00` remains available at public commit `ebf55dabcc3c9766d1f227f15d34d8f1fa500fd3`.
 
@@ -298,3 +298,16 @@ Fresh exact order-30 table: 20 profiles, 698 integer rows, minimum scaled margin
 ## Twenty-third-edition fresh replay (25 December UTC)
 
 The 32 revised exact mathematical source files are pinned to Math `9a390f7a622d312aa7be4021218dff409e7386aa`. The 374 retrieved .md/.py/.txt source/checker paths matched their pinned Math Git blob SHA before replay. All nine new/updated targeted Python checks completed with assertions enabled, including the 15 order-29 profiles and 1,042 exact price rows (minimum positive margin 2,469,013 at scale $10^6$), cross-mixed bounds, one-double exclusion, and the marked-supply test. The complete output in [REPLAY-TWENTY-THIRD.txt](REPLAY-TWENTY-THIRD.txt) includes every result. Fresh cumulative `set -eo pipefail; time python3 -B five.py | diff - five.txt` exited 0: exact match of the 15,769-byte ASCII archive, 916 certified profiles, residue-three tests empty, sufficient fold eleven at orders 16–28. Wall time 4m19.323s. The last residue remains open; order 29 cannot be a first failure. Minimum-mass first failures have at most one double. No full written-proof reconstruction or Lean certification is asserted.
+
+## Twenty-fourth-edition independent check
+
+The six new source blobs are pinned to Math `b4a7210a366f95eb768a478061bccf7d6abec9ea`. Fresh checks on exact sources with Python 3.12.16 and assertions enabled:
+
+```sh
+cd stahl-next
+python3 -B test28.py
+python3 -B audit28.py
+python3 -B check28.py 4
+```
+
+All three commands exited zero. The new checker verifies 936 integer price rows, all eight possible order-28 mass/support profiles and the cover of all required integer rectangles. Minimum positive margin is 2,816,376 (scaled by $10^6$). Test and audit checks verify 1,420,313 small-ground comparisons and all 17 active-charge rows, respectively. [REPLAY-TWENTY-FOURTH.txt](REPLAY-TWENTY-FOURTH.txt) records exact output and hashes. The earlier 916-profile cumulative replay is unchanged: its printed upper endpoint 28 is intersected with the new, separate order-28 exclusion. The remaining first-failure range is 16–27, with all twelve fold-eleven tests open. This is an induction step, not unconditional order-28 evaluation. No full handwritten-proof audit or Lean certification asserted.

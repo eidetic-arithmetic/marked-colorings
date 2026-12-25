@@ -1,8 +1,22 @@
 # Marked losses and higher uniformity — research draft
 
-Public research-draft snapshot of the continuation of Jason Gray's marked-coloring program, 23–24 December 2026 (twenty-third edition, first failures 16–28 and uniform sufficient fold 11). The source notes and computations are preserved exactly from the pinned research revision. This is an additional draft, not a replacement of the earlier [all-orders size-four manuscript](../stahl-four-all-orders/README.md) or its [independent audit](../stahl-four-all-orders/independent-audit-2026-12-23/AUDIT.md).
+Public research-draft snapshot of the continuation of Jason Gray's marked-coloring program, 23–24 December 2026 (twenty-fourth edition, first failures 16–27 and uniform sufficient fold 11). The source notes and computations are preserved exactly from the pinned research revision. This is an additional draft, not a replacement of the earlier [all-orders size-four manuscript](../stahl-four-all-orders/README.md) or its [independent audit](../stahl-four-all-orders/independent-audit-2026-12-23/AUDIT.md).
 
 [Original continuation guide](stahl-next/README.md) · [Research handoff](stahl-next/HANDOFF.md) · [Four-subset theorem](stahl-next/four.md) · [Five-subset theorem and frontier](stahl-next/five.md) · [Distance to a cheaper cover](stahl-next/robustness.md) · [Local palette theorem](stahl-next/neighborhoods.md) · [Verification](VERIFICATION.md) · [Source and checksum manifest](SOURCE-BLOBS.tsv) · [Large fixture reassembly](SPLIT-FIXTURES.md)
+
+## Twenty-fourth-edition advance (25 December UTC)
+
+The [order-28 exclusion](stahl-next/ORDER28.md#theorem) rules out **28 as a first failure** of the rank-five last-residue formula, conditional on the formula at all smaller admissible orders and all folds. Together with the previous edition, the remaining joint sufficient test is
+
+$\chi_{11}(KG(n,5))=3n-8\qquad(16\le n\le27).$
+
+**All twelve tests remain open.** This does not evaluate order 28 unconditionally if a smaller failure exists.
+
+The new written proof prices the relationship between local crossing groups and global ordinary-star classes instead of treating each unit mark independently. It also improves saturation counting using actual single-hit and double-hit counts, packs star discounts within the degree-minimization bound, and combines deletion tests according to the marked center configuration. At order 28 the proof's support restriction leaves 8 (total mass, support) profiles. The independent exact checker verifies 936 price rows and covers every required branch of the integer rectangles, with minimum positive margin 2,816,376 at scale $10^6$.
+
+Fresh assertions-enabled checks all passed on exact source bytes: 1,420,313 saturated-set comparisons, all 17 rows requiring a nonzero new shared-edge charge re-evaluated over every integral local singleton-edge count (14 of those rows become nonpositive when the new charge is disabled with other prices fixed), and the complete 936-row certificate. The earlier cumulative archive `five.txt` and its code remain unchanged: that archive's 916-profile run stops at 28, and is to be intersected with this separate new exclusion. We retain the earlier fresh replay receipt rather than silently treating it as the new result. See [REPLAY-TWENTY-FOURTH.txt](REPLAY-TWENTY-FOURTH.txt).
+
+Six exact mathematical proof/checker/certificate sources are pinned to Math `b4a7210a366f95eb768a478061bccf7d6abec9ea`. All referenced mathematical dependencies are already in the preceding public draft; the optional heuristic search programs mentioned in the original note are not needed for replay and are not included in this supplement. No complete written-proof audit, Lean verification or solution at smaller orders is asserted. [Archived twenty-third edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/3dc2a628ecf33bb663363f7386f1930d4f7742c7/research-drafts/stahl-next).
 
 ## Twenty-third-edition advances (25 December UTC)
 
