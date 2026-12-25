@@ -12,7 +12,7 @@ There are no remaining tests for $r=3$. For $r=4$, [at most four marked points](
 |---|---:|---:|
 | 16 through 27 | 11 | $3n-8$ |
 
-[Ten unit marks](Ten-Units.md) force at most $n-8$ Hilton–Milner classes throughout orders 16–27. [Six exact prices](ten27.txt) exclude ten marks at order 27. [Palette and deletion compatibility](Coexistence.md) excludes four further patterns at 27, including [the last double](Coexistence.md#exclusion-with-a-marked-hm-center). Only **six, seven or eight unit marks** remain at 27. [Profile bounds](Coexistence.md#four-profile-checks) constrain all three. [The crossing inequality on arbitrary layers](Shared-Crossings.md) also gives a separate joint deletion test on the actual incidences.
+[Ten unit marks](Ten-Units.md) force at most $n-8$ Hilton–Milner classes throughout orders 16–27. [Six exact prices](ten27.txt) exclude ten marks at order 27. [Palette and deletion compatibility](Coexistence.md) excludes four further patterns at 27, including [the last double](Coexistence.md#exclusion-with-a-marked-hm-center). Only **six, seven or eight unit marks** remain at 27. [Common palettes and repeated centers](Unit-Blocks.md#uniform-bounds-in-all-twelve-orders) give $u-k\le n-14$ for seven and eight units throughout orders 16–27. At 27 the total HM ceilings for six, seven and eight units are respectively **15, 15 and 16**. [The crossing inequality on arbitrary layers](Shared-Crossings.md) also gives a separate joint deletion test on the actual incidences.
 
 This is a joint reduction. No unconditional price above an unresolved smaller order follows from the absence of a first failure there.
 

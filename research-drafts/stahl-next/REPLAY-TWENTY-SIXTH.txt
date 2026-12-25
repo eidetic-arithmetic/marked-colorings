@@ -1,0 +1,48 @@
+Twenty-sixth-edition independent targeted replay — 25 December 2026 UTC.
+Pinned Math source: e4ce308620003db3d6c654ee14947a8db467beba.
+Python 3.12.16, python-sat 1.9.dev27, assertions enabled.
+All 97 retrieved transitive .py/.txt inputs matched source Git SHA1; 90 are unchanged from the previous public baseline and 7 are the new checkers. The prior cumulative five.py (a6789e29a65ba76e0ec5dba96d1521376571604b) and five.txt (41e952b250e5036cc410f79a89971a3f9ded1263) are unchanged, as are the old arithmetic inputs. The fresh exact 931-profile replay is documented in REPLAY-TWENTY-FIFTH.txt. It was not redundantly repeated here.
+
+From stahl-next/:
+python3 -B matching44.py
+14 matrices, 28672 residue assignments, none survive
+Exit0; wall .253s.
+
+python3 -B rainbow_joint25.py 4
+47 contradiction rows, coverage check passed. Exit0; wall43.824s.
+python3 -B rainbow_joint24.py 4
+123 triple and 7 four-point contradiction rows, coverage check passed. Exit0; wall2m13.740s.
+python3 -B rainbow_double26.py
+36 contradiction rows. Exit0; wall1m41.369s.
+python3 -B rainbow_damage.py
+26 contradiction rows. Exit0; wall4.923s.
+Total 239 contradiction rows. Glucose4 generated proofs; separate MiniSat22 instances checked each proof addition by propagation under its negation, starting from the generated original clauses. Deletions ignored and contradiction required. No SAT result or failed proof addition reported.
+
+python3 -B unit_profiles27.py
+6 0 14 0 []
+6 1 15 19 [0, 1]
+7 0 13 71 [0]
+7 1 15 0 []
+7 2 15 149 [0, 1]
+8 0 13 0 []
+8 1 14 95 [0, 1]
+8 2 16 17 [2]
+8 3 17 6 [1, 2]
+Exit0; wall4.866s.
+
+python3 -B all_unit_blocks.py
+16 0 0
+17 0 0
+18 2 0
+19 2 0
+20 2 0
+21 2 0
+22 4 0
+23 5 0
+24 7 4
+25 12 6
+26 13 6
+27 17 6
+Exit0; wall20.942s.
+
+Scope: arithmetic checks support the 44-loss lower bound at twelve, not its sharpness. Ten losses on a fixed matching remains unchanged. The handwritten matching, switching, rainbow-palette and deletion/ceiling implications are not formalized by these checks. At orders24–26 the five-unit first-failure exclusions use the stated smaller-ground hypotheses. At 26 every five-mark pattern is excluded in the minimum-mass first-failure reduction. At 27 with six units the stated marked-center four-leaf families are excluded, and the uniform ceilings apply with the specified hypotheses. No entire additional order excluded. All twelve sufficient fold-11 tests at16–27 remain OPEN. No fresh Lean or complete independent written-proof review. The prior editions remain unchanged in their pinned commits.

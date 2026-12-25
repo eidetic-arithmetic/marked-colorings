@@ -1,4 +1,4 @@
-# Verification record — 23–25 December 2026, twenty-fifth edition
+# Verification record — 23–25 December 2026, twenty-sixth edition
 
 The third edition contained 23 continuation source files from Math `5f55c4b58c4c184373ffebab660592a9c71a0adb`. The fourth edition updates the guide and adds nine exact proof/checker files pinned to Math `111f0fc7c6839a2a9378f3f46237720e068086a6`; all other source bytes are unchanged. The sibling dependency files remain the exact previous public blobs. See SOURCE-BLOBS.tsv and SHA256SUMS. The second edition pinned to Math `b6bdffb0f13657ca668bdb71f3e35d6654f0da00` remains available at public commit `ebf55dabcc3c9766d1f227f15d34d8f1fa500fd3`.
 
@@ -326,3 +326,7 @@ python3 -B five.py | diff - five.txt
 ```
 
 The six price tables comprise 6, 139, 29, 230, 82 and 12 rows, respectively; all coverage obligations in the scripts are discharged, with positive minimum integer margins of 121919843, 323977, 5143030, 6438544, 1020973 and 125992555 at scale one million. Four-profile ceilings and forced repetition bounds agree with the source. The two sphere scripts are finite diagnostics in their stated small configurations, not formal checks of general parity claims. The 931-profile cumulative output (16,092 bytes) includes order 28 and is separate from the specialized order-27 price checks. Only unit supports 6, 7 and 8 remain at 27; 27 is not closed, and neither are the other first-failure orders 16–26. See [REPLAY-TWENTY-FIFTH.txt](REPLAY-TWENTY-FIFTH.txt). No fresh full Lean verification or complete written-proof audit is claimed.
+
+## Twenty-sixth-edition fresh checks
+
+See [REPLAY-TWENTY-SIXTH.txt](REPLAY-TWENTY-SIXTH.txt). The unchanged cumulative arithmetic scripts and archived output retain the prior independent 931-profile replay; new arithmetic and SAT/propagation tests are recorded separately. The source is an additional research draft, not a new all-orders or Lean certification.

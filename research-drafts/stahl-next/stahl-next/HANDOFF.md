@@ -2,24 +2,32 @@
 
 [Proof index](README.md) · [Wider program](../README.md) · [Separate size-four Lean audit](../stahl-four/README.md)
 
+## Two additional tests across orders
+
+[Switching two links](Link-Conflicts.md#theorem) uses the rank-four distance directly. For every equal-weight pair and every pairing fixing common entries, deletion of 26 individual slots still leaves opposite odd alternating walks based at the same slot. [The exposure inequality](Link-Conflicts.md#a-test-without-choosing-the-bijections) dispenses with the pairing. One single link requires vertex covers totaling at least 70. The unresolved step is to force one cheap repair from the available palette structure.
+
+[Forty-four losses at twelve](Matching-44.md#theorem) improves the weighted lower bound from 42 to 44. The two conditional inequalities test actual loss locations as well. Run `python3 -B matching44.py` for the finite congruence step. The order-27 four-profile maxima are unchanged. Both results are necessary conditions and the sufficient interval below is unchanged.
+
 ## Current frontier — after order 28
 
 [Order 28 cannot be the first failure](ORDER28.md#theorem). The remaining joint test is **$\chi_{11}(KG(n,5))=3n-8$ for $16\le n\le27$**. [Shared crossing costs](ORDER28.md#a-local-inequality-with-a-global-cost) bound the sum of local excesses by the classes that can supply them. [Saturation](ORDER28.md#saturation-with-the-actual-number-of-single-hits) and [ordinary star packing](ORDER28.md#ordinary-star-packing) give 936 positive integer certificates. Run `leancap-run python3 -B check28.py`, `test28.py` and `audit28.py`. This is a first-failure reduction, so smaller orders still matter.
 
-[Ten unit marks](Ten-Units.md) force at most $n-8$ Hilton–Milner classes throughout orders 16–27. [Six exact prices](ten27.txt) exclude ten marks at order 27. [Palette and deletion compatibility](Coexistence.md) excludes four further patterns at 27, including [the last double](Coexistence.md#exclusion-with-a-marked-hm-center). Only **six, seven or eight unit marks** remain at 27. [Profile bounds](Coexistence.md#four-profile-checks) constrain all three. [The crossing inequality on arbitrary layers](Shared-Crossings.md) also gives a separate joint deletion test on the actual incidences.
+[Joint rainbow palettes](Rainbow-Joint.md#proof) test both sides with the same names. [Five unit marks](Rainbow-Joint.md#order-24-with-five-units) are excluded at 24–26 and [all five-mark patterns](Rainbow-Joint.md#all-five-mark-first-failures-at-26) at 26 in the minimum-mass reduction. At 27 with six units, exclude [three marked and one ordinary leaf](Rainbow-Joint.md#erased-centers-on-21-ordinary-points) and [four ordinary leaves](Rainbow-Joint.md#four-ordinary-leaves-at-27) at a marked center. The four-exception bound at a split also transfers. Replay with python-sat 1.9.dev27 using `rainbow_joint25.py`, `rainbow_joint24.py`, `rainbow_double26.py`, `rainbow_damage.py`. The 239 finite contradictions use separate propagation checks. The remaining challenge is to force an erasure or a joint palette contradiction without any four-leaf class.
+
+[Ten unit marks](Ten-Units.md) force at most $n-8$ Hilton–Milner classes throughout orders 16–27. [Six exact prices](ten27.txt) exclude ten marks at order 27. [Palette and deletion compatibility](Coexistence.md) excludes four further patterns at 27, including [the last double](Coexistence.md#exclusion-with-a-marked-hm-center). Only **six, seven or eight unit marks** remain at 27. [Common palettes and repeated centers](Unit-Blocks.md#uniform-bounds-in-all-twelve-orders) give $u-k\le n-14$ for seven and eight units throughout orders 16–27. At 27 the total HM ceilings for six, seven and eight units are respectively **15, 15 and 16**. [The crossing inequality on arbitrary layers](Shared-Crossings.md) also gives a separate joint deletion test on the actual incidences.
 
 After the baseline run these independent replays from this directory. They leave the order range in five.py unchanged.
 
 ```sh
-for test in check_ten27.py check_nine27.py check_eight_double27.py check_seven_double27.py check_six_no_hm27.py check_six_core27.py four_profiles27.py
+for test in check_ten27.py check_nine27.py check_eight_double27.py check_seven_double27.py check_six_no_hm27.py check_six_core27.py four_profiles27.py unit_profiles27.py all_unit_blocks.py
 do
     python3 -B "$test" || exit 1
 done
 ```
 
-The [common incidence constraint](Coexistence.md#a-common-incidence-constraint) forces colors with no one-mark members when its right side is positive. Price these against the upper layers, retaining pair surcharges. The exact six-name argument used tightness at a double and does not automatically transfer. At six marks [the palette bound](Coexistence.md#a-common-palette-and-the-ordinary-cycle) also applies without a double. Three splits are impossible and two force trace case zero. At six units restore the three-exception alternative when the old exclusion used 22 ordinary points.
+Use [the new table](Unit-Blocks.md#uniform-bounds-in-all-twelve-orders) in future price searches. The [two columns](Unit-Blocks.md#the-two-columns-on-thirteen-points) exclude both eight-unit peaks after deleting down to thirteen. The next ground is fourteen, where the complement can have nine points. The six-unit single-center case still permits $u=n-12$. With no marked center the common palette is forced at minimum absence, but additional absent colors must be allowed. The [common incidence constraint](Coexistence.md#a-common-incidence-constraint) forces colors with no one-mark members when its right side is positive. Price these against the upper layers, retaining pair surcharges. The exact six-name argument used tightness at a double and does not automatically transfer. At six marks [the palette bound](Coexistence.md#a-common-palette-and-the-ordinary-cycle) also applies without a double. Three splits are impossible and two force trace case zero. At six units at 27 use the four-exception bound at a split by the joint erasure proof.
 
-Start with [the table format](ORDER28.md#certificate-and-replay) and [the optional search](ORDER28.md#additional-checks-and-search). At 27 there are only 21 ordinary points with six marks. Restore both $M_{40}$ and $M_{43}$ unless a new argument excludes them. Split traces restrict mixed lists, but an entirely ordinary trace is not mixed. Keep the two seven-mark branches separate. The next question is whether entire lists of local edge counts can be priced against one common allocation across all marks.
+Start with [the table format](ORDER28.md#certificate-and-replay) and [the optional search](ORDER28.md#additional-checks-and-search). At 27 there are only 21 ordinary points with six marks. With six units exclude both $M_{40}$ and $M_{43}$ by the joint proof above. Keep the older checker intact for the separately closed double branch. Split traces restrict mixed lists, but an entirely ordinary trace is not mixed. Keep the two seven-mark branches separate. The next question is whether entire lists of local edge counts can be priced against one common allocation across all marks.
 
 ## Session 1 — The universal loss is 27
 

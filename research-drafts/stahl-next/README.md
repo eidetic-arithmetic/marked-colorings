@@ -1,8 +1,19 @@
 # Marked losses and higher uniformity — research draft
 
-Public research-draft snapshot of the continuation of Jason Gray's marked-coloring program, 23–25 December 2026 (twenty-fifth edition, first failures 16–27 and uniform sufficient fold 11). The source notes and computations are preserved exactly from the pinned research revision. This is an additional draft, not a replacement of the earlier [all-orders size-four manuscript](../stahl-four-all-orders/README.md) or its [independent audit](../stahl-four-all-orders/independent-audit-2026-12-23/AUDIT.md).
+Public research-draft snapshot of the continuation of Jason Gray's marked-coloring program, 23–25 December 2026 (twenty-sixth edition, first failures 16–27 and uniform sufficient fold 11). The source notes and computations are preserved exactly from the pinned research revision. This is an additional draft, not a replacement of the earlier [all-orders size-four manuscript](../stahl-four-all-orders/README.md) or its [independent audit](../stahl-four-all-orders/independent-audit-2026-12-23/AUDIT.md).
 
 [Original continuation guide](stahl-next/README.md) · [Research handoff](stahl-next/HANDOFF.md) · [Four-subset theorem](stahl-next/four.md) · [Five-subset theorem and frontier](stahl-next/five.md) · [Distance to a cheaper cover](stahl-next/robustness.md) · [Local palette theorem](stahl-next/neighborhoods.md) · [Verification](VERIFICATION.md) · [Source and checksum manifest](SOURCE-BLOBS.tsv) · [Large fixture reassembly](SPLIT-FIXTURES.md)
+
+## Twenty-sixth-edition advance (25 December UTC)
+
+The last residue remains open: twelve joint sufficient fold-11 tests at orders 16–27. The new work gives necessary restrictions, not the exclusion of another whole order.
+
+- [Matching-44](stahl-next/Matching-44.md) improves the full twelve-point loss lower bound for a one-name saving from 42 to **at least 44** (not claimed sharp). The conditional one- and two-edge inequalities are $n_0+3n_1\ge81$ and $2m_1+5m_2\ge89$ under the stated counts. The sharp ten-loss bound on a fixed matching is unchanged.
+- [Link conflicts](stahl-next/Link-Conflicts.md) imports the earlier rank-four 26-loss tolerance into a paired-link necessary test. A successful switching after at most 26 slot deletions would rule out the saving. The exposure inequality is necessary, not a substitute for the alternating-walk condition.
+- [Joint rainbow palettes](stahl-next/Rainbow-Joint.md) excludes five unit marks at 24–26 under the stated first-failure hypotheses, and all five-mark patterns at 26 in the minimum-mass first-failure reduction. At 27 with six units it excludes the specified three-marked/one-ordinary and four-ordinary marked-center leaf cases.
+- [Unit blocks](stahl-next/Unit-Blocks.md) gives uniform Hilton–Milner copy ceilings at all twelve remaining orders, notably $u-k\le n-14$ for seven and eight unit marks. At 27 the maxima for six, seven and eight units are 15, 15 and 16, respectively. Three unit-mark support patterns remain at order 27; none is excluded in its entirety by these tools.
+
+The exact pinned source includes the corresponding arithmetic and finite SAT/propagation checkers. The [fresh replay receipt](REPLAY-TWENTY-SIXTH.txt) specifies the new tests and distinguishes them from the unchanged earlier cumulative replay. The handwritten structural implications and full theorem still require mathematical audit.
 
 ## Twenty-fifth-edition advance (25 December UTC)
 
