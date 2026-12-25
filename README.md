@@ -83,6 +83,8 @@ The Lean formalization, code, and certificate data use the [MIT License](LICENSE
 
 The twenty-seventh [research draft](research-drafts/stahl-next/README.md) excludes ten unit marks at order 16 and adds HM, palette and complete-decoding restrictions at order 27. The twelve sufficient tests remain open.
 
+The twenty-eighth [research draft](research-drafts/stahl-next/README.md) excludes both mass-nine patterns at order 16 under the minimum-mass first-failure hypotheses; that order now requires residual mass at most eight. It proves the sharp restricted 81-loss bound across all twelve remaining orders; nine targeted finite-check entry points passed. All twelve sufficient tests remain open.
+
 ## Research draft — the price of separating two vertices
 
 [The price of separating two vertices in graph multicoloring](research-drafts/edge-prices/README.md), Nick Etz and Jason Gray, gives a sharp common-neighborhood fractional price bound, exact named-list extension envelopes and the three-color rigidity theorem: failure at fold three on eleven names forces at least nine vertices and twenty joined edges under the stated hypotheses, with the unique nonisolated marked graph at the edge bound. Includes the supplement manuscript, proof map and six-subject verification overlay; the combined staging replay is recorded, while the public overlay has not yet had a fresh full replay.

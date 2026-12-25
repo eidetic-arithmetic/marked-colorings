@@ -2,6 +2,18 @@
 
 [Proof index](README.md) · [Wider program](../README.md) · [Separate size-four Lean audit](../stahl-four/README.md)
 
+## Opposite restrictions and repair lists
+
+[Opposite repairs](Opposite-Repairs.md) forces at least three small classes at every order 16–27, and at least four at 16–18. [Mass nine is excluded at sixteen](Opposite-Repairs.md#mass-nine-is-impossible-at-sixteen), both nine units and a double with seven units. Together with the separate mass-ten exclusion this leaves mass at most eight there. Here small means size at most the triangle size on the original ground. At sixteen with exactly four, all four obey the projection caps 874, 671, 516, 374 along the unreserved centers. The argument uses the sites containing all four deleted points to charge the lists repairing the complementary twelve. The caps rely on being able to select the three unreserved large classes alongside any one small class. The simultaneous test now covers two and three special choices. For any deletion of four points the [global count](Opposite-Repairs.md#a-bound-without-classifying-any-family) leaves at most five positive lists beyond the residual saving budget. At lower masses one still needs to force enough of the special traces or control more general lists.
+
+For the mass-nine extension run `python3 -B two16.py` and `python3 -B nine16.py` (imports high16), and compile and run both `opposite_pairs.cpp` and `opposite_three.cpp` with `g++ -O3 -march=native`. Keep the earlier checks below.
+
+Run `python3 -B four16.py` and `g++ -O3 -march=native seven_lists.cpp -o /tmp/seven-lists && /tmp/seven-lists`. The [tail calculation](Opposite-Repairs.md#the-eleven-point-test-works-at-all-twelve-orders) is included inline. The seven-list test leaves the eight-list boundary at orders 19 and 22–27 in the three-small-class case.
+
+## Unlimited triangles through order 27
+
+[Triangle losses across all twelve orders](Triangle-Orders.md) proves the sharp 81 bound for stars and triangles with no triangle count limit, mass at most ten and at most one double. At sixteen, even just the classes of size at most 936 must discard at least 27, 22, 16, 21, 29 incidences respectively at masses 5–9 to fit individual stars or triangles. These are necessary bounds and do not establish existence at any mass. See the [three checks](Triangle-Orders.md#replay). What remains is to control how the discarded members of general intersecting families can repair the common deficit.
+
 ## Ten unit marks excluded at sixteen
 
 [Simultaneous triangle losses](Sixteen-Triangles.md) excludes this pattern in a minimum-mass first failure. The four-class case uses the mixed loss test to force six long lists before estimating the individual small classes. Replay with `g++ -O3 triangle_sixteen.cpp -o /tmp/tri16 && /tmp/tri16` and `python3 -B ten16.py`. The four classes counted here are size classes, independent of the lower-layer remainder.

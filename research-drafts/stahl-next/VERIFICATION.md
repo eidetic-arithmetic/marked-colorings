@@ -1,4 +1,4 @@
-# Verification record — 23–25 December 2026, twenty-seventh edition
+# Verification record — 23–25 December 2026, twenty-eighth edition
 
 The third edition contained 23 continuation source files from Math `5f55c4b58c4c184373ffebab660592a9c71a0adb`. The fourth edition updates the guide and adds nine exact proof/checker files pinned to Math `111f0fc7c6839a2a9378f3f46237720e068086a6`; all other source bytes are unchanged. The sibling dependency files remain the exact previous public blobs. See SOURCE-BLOBS.tsv and SHA256SUMS. The second edition pinned to Math `b6bdffb0f13657ca668bdb71f3e35d6654f0da00` remains available at public commit `ebf55dabcc3c9766d1f227f15d34d8f1fa500fd3`.
 
@@ -334,3 +334,7 @@ See [REPLAY-TWENTY-SIXTH.txt](REPLAY-TWENTY-SIXTH.txt). The unchanged cumulative
 ## Twenty-seventh-edition fresh checks
 
 See [REPLAY-TWENTY-SEVENTH.txt](REPLAY-TWENTY-SEVENTH.txt) for exact replay scope and results. The source is pinned to Math `cda40e4d7bbdc171f841f120da4257efc038ba59`; the written reductions and partial-domain diagnostics do not certify the full conjecture or close any of the twelve remaining tests.
+
+## Twenty-eighth-edition fresh checks
+
+Nine targeted exact-check entry points completed successfully with assertions enabled (see [REPLAY-TWENTY-EIGHTH.txt](REPLAY-TWENTY-EIGHTH.txt)). The 97 source inputs were checked against pinned Math Git blob identities; 13 exact originals, including 12 new files and the updated handoff, are preserved. The unchanged 931-profile integrated checker retains the prior fresh replay. Both mass-nine patterns are excluded under the minimum-mass first-failure hypotheses at sixteen, not the entire order. The sharp 81-loss theorem concerns the stated star/triangle families; the unrestricted problem is still open. No complete independently audited combinatorial argument or full Lean certification is asserted.

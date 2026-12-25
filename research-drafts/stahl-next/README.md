@@ -1,8 +1,16 @@
 # Marked losses and higher uniformity — research draft
 
-Public research-draft snapshot of the continuation of Jason Gray's marked-coloring program, 23–25 December 2026 (twenty-seventh edition, first failures 16–27 and uniform sufficient fold 11). The source notes and computations are preserved exactly from the pinned research revision. This is an additional draft, not a replacement of the earlier [all-orders size-four manuscript](../stahl-four-all-orders/README.md) or its [independent audit](../stahl-four-all-orders/independent-audit-2026-12-23/AUDIT.md).
+Public research-draft snapshot of the continuation of Jason Gray's marked-coloring program, 23–25 December 2026 (twenty-eighth edition, first failures 16–27 and uniform sufficient fold 11). The source notes and computations are preserved exactly from the pinned research revision. This is an additional draft, not a replacement of the earlier [all-orders size-four manuscript](../stahl-four-all-orders/README.md) or its [independent audit](../stahl-four-all-orders/independent-audit-2026-12-23/AUDIT.md).
 
 [Original continuation guide](stahl-next/README.md) · [Research handoff](stahl-next/HANDOFF.md) · [Four-subset theorem](stahl-next/four.md) · [Five-subset theorem and frontier](stahl-next/five.md) · [Distance to a cheaper cover](stahl-next/robustness.md) · [Local palette theorem](stahl-next/neighborhoods.md) · [Verification](VERIFICATION.md) · [Source and checksum manifest](SOURCE-BLOBS.tsv) · [Large fixture reassembly](SPLIT-FIXTURES.md)
+
+## Twenty-eighth-edition advance (25 December UTC)
+
+[Opposite restrictions and repair lists](stahl-next/Opposite-Repairs.md) exclude **both mass-nine patterns at order 16** in a minimum-mass first failure: nine distinct units, or a double and seven units. With the previous ten-unit exclusion, total residual mass is at most eight at sixteen. The proof couples repairs on complementary grounds, controls the common restriction count, and uses simultaneous tests for two and three special traces. At least three small classes are necessary at all orders 16–27 and at least four at 16–18.
+
+[Triangle losses across all twelve orders](stahl-next/Triangle-Orders.md) extend the sharp 81-loss bound to arbitrary repetitions and numbers of stars/triangles for the stated mass at most ten and at most one double. At sixteen the necessary lower bounds on discarded incidences in the small classes alone are 27, 22, 16, 21 and 29 at masses 5–9. These bounds do not assert feasibility of a saving at any mass. The remaining order-16 patterns require controlling arbitrary intersecting small families and their repair contributions.
+
+Pinned Math `93372ed7f49e30bd243d328c50c842be91cf03fe`. Nine targeted finite-check entry points passed independently, including the four single-point exceptions and the seven-list and simultaneous-trace orbit enumerations; see [REPLAY-TWENTY-EIGHTH.txt](REPLAY-TWENTY-EIGHTH.txt). The unchanged integrated 931-profile checker retains the preceding replay. No full independent written-proof or Lean audit. The [twenty-seventh edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/5b82103fe8488c14677b13836807684807abf78c/research-drafts/stahl-next) remains available. **All twelve joint sufficient tests at 16–27 are still open.**
 
 ## Twenty-seventh-edition advance (25 December UTC)
 
