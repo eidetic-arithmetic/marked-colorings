@@ -93,7 +93,7 @@ python check28.py 4
 python five.py
 ```
 
-The worker count is optional. The new checker uses integer arithmetic independently of the floating-point search. The last command replays the earlier baseline unchanged, so its printed interval still ends at 28. Intersect that baseline with the exclusion proved here. The three computations respectively check small configurations, the new table, and the inherited arithmetic. They do not formally verify the handwritten lemmas.
+The worker count is optional. The new checker uses integer arithmetic independently of the floating-point search. The last command incorporates this exclusion in the full replay, ending at order 27. The three computations respectively check small configurations, the new table, and the inherited arithmetic. They do not formally verify the handwritten lemmas.
 
 The first nine integers are $z,d$, exception case, trace case, seven-mark branch (1 absent, 2 present, 0 elsewhere), lower and upper $X$, lower and upper $E$. Trace case 5 imposes no cycle condition and covers all five cases 0–4. The checker takes the union of rectangles separately for every required branch and trace case. Overlaps are harmless.
 

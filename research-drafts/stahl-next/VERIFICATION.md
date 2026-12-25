@@ -1,4 +1,4 @@
-# Verification record — 23–24 December 2026, twenty-fourth edition
+# Verification record — 23–25 December 2026, twenty-fifth edition
 
 The third edition contained 23 continuation source files from Math `5f55c4b58c4c184373ffebab660592a9c71a0adb`. The fourth edition updates the guide and adds nine exact proof/checker files pinned to Math `111f0fc7c6839a2a9378f3f46237720e068086a6`; all other source bytes are unchanged. The sibling dependency files remain the exact previous public blobs. See SOURCE-BLOBS.tsv and SHA256SUMS. The second edition pinned to Math `b6bdffb0f13657ca668bdb71f3e35d6654f0da00` remains available at public commit `ebf55dabcc3c9766d1f227f15d34d8f1fa500fd3`.
 
@@ -311,3 +311,18 @@ python3 -B check28.py 4
 ```
 
 All three commands exited zero. The new checker verifies 936 integer price rows, all eight possible order-28 mass/support profiles and the cover of all required integer rectangles. Minimum positive margin is 2,816,376 (scaled by $10^6$). Test and audit checks verify 1,420,313 small-ground comparisons and all 17 active-charge rows, respectively. [REPLAY-TWENTY-FOURTH.txt](REPLAY-TWENTY-FOURTH.txt) records exact output and hashes. The earlier 916-profile cumulative replay is unchanged: its printed upper endpoint 28 is intersected with the new, separate order-28 exclusion. The remaining first-failure range is 16–27, with all twelve fold-eleven tests open. This is an induction step, not unconditional order-28 evaluation. No full handwritten-proof audit or Lean certification asserted.
+
+## Twenty-fifth-edition independent check
+
+Pin: Math `546b838416c3d7002f5d1f58d98ed3e997462651`. All 171 exact `.py` and `.txt` files in the top-level proof directory were independently retrieved and their Git identity checked before replay (this is the input directory, not a claim that each file was executed). The six new price checkers and four-profile program, run with Python assertions enabled, all exited zero:
+
+```sh
+cd stahl-next
+for test in check_ten27.py check_nine27.py check_eight_double27.py check_seven_double27.py check_six_no_hm27.py check_six_core27.py four_profiles27.py sphere_nine.py sphere_chains.py; do
+  python3 -B "$test"
+done
+set -o pipefail
+python3 -B five.py | diff - five.txt
+```
+
+The six price tables comprise 6, 139, 29, 230, 82 and 12 rows, respectively; all coverage obligations in the scripts are discharged, with positive minimum integer margins of 121919843, 323977, 5143030, 6438544, 1020973 and 125992555 at scale one million. Four-profile ceilings and forced repetition bounds agree with the source. The two sphere scripts are finite diagnostics in their stated small configurations, not formal checks of general parity claims. The 931-profile cumulative output (16,092 bytes) includes order 28 and is separate from the specialized order-27 price checks. Only unit supports 6, 7 and 8 remain at 27; 27 is not closed, and neither are the other first-failure orders 16–26. See [REPLAY-TWENTY-FIFTH.txt](REPLAY-TWENTY-FIFTH.txt). No fresh full Lean verification or complete written-proof audit is claimed.

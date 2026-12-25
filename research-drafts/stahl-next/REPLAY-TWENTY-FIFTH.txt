@@ -1,0 +1,166 @@
+# Order 27 pattern exclusions — twenty-fifth-edition fresh replay
+
+25 December 2026 UTC. Math pin 546b838416c3d7002f5d1f58d98ed3e997462651; public parent ebbb25afee8bb6af4f158783a806ea040c0a96de.
+Exact proof directory checker/fixture files fetched: 171 top-level .py/.txt files, all Git SHA-1 identities independently compared. The source pin differs from the replay pin e2fcefa99b49a3965f8872483125dc45178ac4e6 only in two mathematical guide/proof Markdown blobs, Coexistence.md and five.md; all replay inputs are identical. Source SHA-1 and SHA-256 identities in SOURCE-BLOBS.tsv.
+
+Python 3.12, assertions enabled. Command: set -o pipefail; time python3 -B five.py | diff - five.txt
+Exit: 0; exact archived output 16,092 bytes (931 certified profiles; residue 3 sufficient tests {}; residue 4 sufficient Q=3 at orders 16–27). Order 28 exclusion integrated into cumulative check. The specialized six price tables below are separate from this cumulative output.
+
+real	4m45.174s
+user	4m43.380s
+sys	0m1.679s
+
+
+## check_ten27.py (exit 0)
+16 3
+17 8
+18 21
+19 21
+20 23
+21 24
+22 27
+23 29
+24 33
+25 35
+26 39
+27 36
+0 15 121919843 with one more HM -347286492
+16 23 985857871 with one more HM 637085008
+24 31 293698404 with one more HM -89446796
+32 38 175214293 with one more HM -368142450
+39 45 240894983 with one more HM -452226940
+46 140 2314673038 with one more HM 2135145502
+
+real	0m1.975s
+user	0m1.944s
+sys	0m0.026s
+
+
+## check_nine27.py (exit 0)
+16 0 0 []
+17 0 0 []
+18 0 0 []
+19 0 0 []
+20 0 0 []
+21 0 0 []
+22 0 0 []
+23 0 0 []
+24 0 0 []
+25 0 0 []
+26 3 0 []
+27 3 0 []
+rows 139 minimum 323977 missing 0
+
+real	0m7.187s
+user	0m7.126s
+sys	0m0.056s
+
+
+## check_eight_double27.py (exit 0)
+8 16 3
+8 17 5
+8 18 7
+8 19 7
+8 20 7
+8 21 10
+8 22 14
+8 23 21
+8 24 30
+8 25 39
+8 26 42
+8 27 46
+rows 29 minimum 5143030 missing 0
+
+real	0m2.935s
+user	0m2.881s
+sys	0m0.048s
+
+
+## check_seven_double27.py (exit 0)
+7 16 3
+7 17 3
+7 18 7
+7 19 7
+7 20 7
+7 21 7
+7 22 11
+7 23 14
+7 24 21
+7 25 30
+7 26 39
+7 27 42
+no marked HM, final rows 2
+rows 230 minimum 6438544 missing 0
+
+real	0m6.728s
+user	0m6.676s
+sys	0m0.052s
+
+
+## check_six_no_hm27.py (exit 0)
+marked HM centers 0 profiles 0
+marked HM centers 1 profiles 5
+rows 82 minimum 1020973 missing 0
+
+real	0m3.735s
+user	0m3.700s
+sys	0m0.034s
+
+
+## check_six_core27.py (exit 0)
+marked HM centers 0 profiles 0
+marked HM centers 1 profiles 5
+rows 12 minimum 125992555 missing 0
+
+real	0m2.898s
+user	0m2.858s
+sys	0m0.034s
+
+
+## four_profiles27.py (exit 0)
+6 6 0 14 ['0']
+6 6 1 15 ['0', '1']
+6 7 0 13 ['0']
+6 7 1 14 ['0', '1']
+7 7 0 13 ['0']
+7 7 1 15 ['1']
+7 7 2 15 ['0', '1']
+8 8 0 13 ['0']
+8 8 1 14 ['0', '1']
+8 8 2 16 ['1', '2']
+8 8 3 17 ['1', '2']
+
+real	0m5.667s
+user	0m5.628s
+sys	0m0.032s
+
+
+## test28.py (exit 0) — repeated on latest checker dependencies
+9 4 235853
+10 4 236892
+11 4 236892
+12 4 236892
+13 4 236892
+14 4 236892
+comparisons 1420313
+real 0m0.317s
+
+## audit28.py (exit 0)
+Full s enumeration 17 rows. Nonpositive with price zero and other prices fixed 14
+real 0m4.173s
+
+## sphere_nine.py (exit 0)
+nonbipartite forbidden graphs [(1, 1, 0), (1, 1, 1), (1, 2, 0), (1, 2, 1), (1, 3, 0), (1, 3, 1), (1, 4, 0), (1, 4, 1), (2, 2, 0), (2, 2, 1), (2, 3, 0), (2, 3, 1), (2, 4, 1), (3, 3, 1)]
+
+## sphere_chains.py (exit 0)
+6 3 image 9 kernel 1
+7 3 image 35 kernel 35
+8 3 image 90 kernel 190
+9 3 image 189 kernel 651
+8 4 image 34 kernel 1
+9 4 image 189 kernel 126
+10 4 image 650 kernel 925
+11 4 image 1749 kernel 4026
+
+## Scope
+The six price programs verify their numeric necessary-condition tables; these are not formal proofs of every written combinatorial lemma. Order 27 is NOT closed. Conditional on the minimum-mass first-failure reductions, the possible patterns at 27 are six, seven or eight distinct unit marks; the other orders 16–26 also remain open. The general last residue remains open. No new full Lean or complete specialist audit. Previous editions preserved; no optional floating-point searches or private failed scratch included.

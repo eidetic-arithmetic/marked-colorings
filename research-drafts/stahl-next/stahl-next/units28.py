@@ -21,7 +21,7 @@ def special(z, d, case):
     return 0
 
 
-def paired(m, z, d, case, lo, hi, cap, row):
+def paired(m, z, d, case, lo, hi, cap, row, tails=()):
     """Minimum pair cost, separately inside the marked subset and elsewhere."""
     if not any(row[39:44]+row[50:58]):
         return 0
@@ -38,6 +38,7 @@ def paired(m, z, d, case, lo, hi, cap, row):
         fixed = q*q0-two*max(0, q-1)-three*max(0, q-2)
         for r in range(m+1):
             amount = fixed+r*r0+low*max(0, 9-r)
+            amount += sum(w*max(0,r-2*j) for j,w in enumerate(tails,1))
             amount += high*max(0, r-20)+h9*max(0, r-18)+h11*max(0, r-22)
             extra = 4*(add*q+above*max(0, r-(18 if case == 3 else 20)))
             least = 0 if r == m else max(0, lo-4*r)
@@ -111,13 +112,13 @@ def lists(m):
     return out
 
 
-def unit_total(m, z, d, case, lo, row, weights, limit):
+def unit_total(m, z, d, case, lo, row, weights, limit, tails=()):
     units = z-d
     y, price, levy, pay = row[1], row[7], row[8], row[23]
     p, group = row[12:17], row[47:50]
     h9, h10, h11, low, above = row[50], row[43], row[51], row[52], row[57]
     selected = special(z, d, case)
-    slope = (units-1)*(h9+h10+h11)+max(0, selected-1)*above
+    slope = (units-1)*(h9+h10+h11+sum(tails))+max(0, selected-1)*above
     assert all(p[j-1]+(group[j-1] if j < 4 else 0)+j*slope <= y*L(m+1, j)
                for j in range(1, 5))
     credit_at = [sum(w*reserve(m, r, h, b, a) for h, b, a, w in weights)
@@ -125,6 +126,7 @@ def unit_total(m, z, d, case, lo, row, weights, limit):
     regular = large = 0
     for c, r, excess, w, bonus, repeat in lists(m):
         raw = dot(p, c)
+        raw += (units-1)*sum(w*max(0,r-j) for j,w in enumerate(tails,1))
         raw += (units-1)*(h9*max(0, r-9)+h10*max(0, r-10)+h11*max(0, r-11))
         raw += ((units-1)*low*max(0, 9-r-4*c[3])+1)//2
         if r < m:

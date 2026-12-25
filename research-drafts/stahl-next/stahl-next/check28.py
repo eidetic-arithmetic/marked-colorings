@@ -39,7 +39,7 @@ def discounts(n, z, d, case, b, row, branch):
         h = 0
     caps = (0, 2 if case else z+d, z+d)
     start,k,lim=extra(z,d,case,branch)
-    return deletion_prices.maximum(n,k,b,lim,row[start:start+6])+sum(deletion_prices.maximum(n, k, b, n-13+(h if i else 0),
+    return deletion_prices.maximum(n,k,b,lim-int(n==27 and z==7),row[start:start+6])+sum(deletion_prices.maximum(n, k, b, n-13+(h if i else 0),
                                        row[58+6*i:64+6*i])
                for i, k in enumerate(caps))
 
@@ -86,8 +86,8 @@ def unforced(n, t, g):
     return cross_mixed.bound(n-1-t, 5-t, g)
 
 
-def skipped(m, d, kind, g, groups, size, e, price, p, allowance):
-    if not price:
+def skipped(m, d, kind, g, groups, size, e, price, p, allowance, hit=0):
+    if not price and not hit:
         return 0
     if kind == 'ordinary':
         count = C(m-1, 3)-C(m-1-e, 3)
@@ -97,11 +97,11 @@ def skipped(m, d, kind, g, groups, size, e, price, p, allowance):
     assert 0 <= j <= d
     cost = (d-j)*count*price
     if j:
-        cost += j*min(price*L(m+1, size), count*price+p[size-1]+allowance)
+        cost += j*min(price*L(m+1, size)+hit, count*price+p[size-1]+allowance)
     return cost
 
 
-def bills(n, caps, z, d, case, cl, row, maximum, removals, color, available, branch):
+def bills(n, caps, z, d, case, cl, row, maximum, removals, color, available, branch, zero=0, hit=0, ex=0, bonus=0, overlap=0, core=0, stray=0):
     m = n-z
     y, p, q = row[:6], row[12:17], row[17:20]
     edge, _, levy, hm, left, right = row[6:12]
@@ -115,11 +115,14 @@ def bills(n, caps, z, d, case, cl, row, maximum, removals, color, available, bra
             continue
         if case >= 3 and (kind, t, k) == ('marked', 4, 4):
             continue
-        if z == 6 and d <= 1 and kind=="marked" and t==4 and k in (0,3):
+        if n==28 and z == 6 and d <= 1 and kind=="marked" and t==4 and k in (0,3):
             continue
         if not d and z==6 and case in (4,5,6) and kind=="marked" and t==4: continue
         a, b, c, h = traces(kind, t, k)
         value = dot(y, f)-hm*is_hm+e*(edge+left-right+levy*g)
+        if kind == "ordinary" and t == 0: value += zero
+        if pure: value += ex
+        if case==2 and kind=="marked" and is_hm: value -= bonus
         if kind == "ordinary": value += row[-1]*k*max(0,e-2)
         if kind == "ordinary" and e >= 2: value -= row[74+e]
         value += triangle_charge(d, kind, t, k, e, triangle, row[36:39])
@@ -136,7 +139,7 @@ def bills(n, caps, z, d, case, cl, row, maximum, removals, color, available, bra
             value -= groups*p[size-1]
         allowance = color+e*available if e else 0
         value += (z-d-groups)*allowance
-        value -= skipped(m, d, kind, g, groups, size, e, row[44], p, allowance)
+        value -= skipped(m, d, kind, g, groups, size, e, row[44], p, allowance, (hit+overlap) if kind=="ordinary" and t==5 and k<5 else 0)
         if h:
             for role, level in possibilities(kind, t, k, case, d, False):
                 cap = n-5 if level == 3 else rest
@@ -159,17 +162,30 @@ def bills(n, caps, z, d, case, cl, row, maximum, removals, color, available, bra
             if case == 3 and not d and (kind, t, k) == ('marked', 3, 3) and level < 4:
                 total -= 3*row[56]
             if kind != 'ordinary' or not is_hm:
+                if core or stray:
+                    if not t or (kind in ('marked','triangle') and t==k):
+                        # A core class has no ordinary members. For t=0, undo
+                        # the removal allowance and count this inactive color.
+                        principal = value + core - deduction(kind,t,k,role,row,branch)
+                        if not t:
+                            principal -= inactive + path + quad*(cl in JOINT)
+                            principal -= (sum(w*cost2(kind,t,k,a2,r,cap0)
+                                              for a2,r,cap0,w in removals)+1)//2
+                        cheap = max(0,cap+sum(f[3:])-2421)
+                        yield principal + cap*S - cheap*(S-y[2])
+                    if (kind=='marked' and k) or (kind=='triangle' and k==3):
+                        total -= stray
                 yield total
                 continue
-            yield total+(mate+t0-first)*pure-sum(v*majority(z, k, j) for j, v in zip(ODD, q))
+            yield total+(mate+t0-first-overlap)*pure-sum(v*majority(z, k, j) for j, v in zip(ODD, q))
             if pure:
                 if case != 7:
                     yield total-mate-second-split+s0
                 if case in (3, 5, 7, 8):
-                    yield total-mate-second-(5-d)*pay
+                    yield total-mate-second-(5-d)*pay-bonus
 
 
-def margin(n, caps, z, d, case, cl, xmin, xmax, lo, hi, row, branch):
+def margin(n, caps, z, d, case, cl, xmin, xmax, lo, hi, row, branch, tails=(), zero=0, hit=0, number=None, ex=0, bonus=0, overlap=0, core=0, stray=0):
     m, b, units = n-z, n-9+z+d, z-d
     y, q = row[:6], row[17:20]
     edge, price, _, hm, left, right = row[6:12]
@@ -179,22 +195,35 @@ def margin(n, caps, z, d, case, cl, xmin, xmax, lo, hi, row, branch):
     alpha, beta = row[45:47]
     weights, removals, mix = terms(row[99:-1])
     count, separate, together, one = BOUNDS[case]
-    assert m >= 18 and 0 <= d <= min(4, z) and cl in range(len(OFFSETS))
+    ten = (n,z,d,case,cl,branch)==(27,10,0,0,5,0)
+    nine = (n,z,d,case,cl,branch)==(27,9,0,0,5,0)
+    assert not tails or (nine and len(tails)==8 and min(tails)>=0)
+    eight = (n,z,d,case,branch)==(27,8,1,0,0) and 0<=cl<=5
+    seven = (n,z,d,case)==(27,7,1,0) and branch in (1,2) and 0<=cl<=5
+    six = (n,z,d,branch)==(27,6,1,0) and case in (2,3,4,5,6) and 0<=cl<=5
+    assert not (core or stray) or (six and case==2 and 0<=cl<=3 and min(core,stray)>=0)
+    assert not bonus or (six and bonus>0)
+    assert not overlap or (six and overlap>0)
+    assert not zero or six or nine or eight or seven
+    assert (not hit and number is None) or ((seven or six) and hit>=0 and number in range(4))
+    assert number!=3 or zero>=0
+    assert not ex or seven
+    assert (six or seven or eight or nine or ten or (n==28 and m>=18)) and 0 <= d <= min(4, z) and cl in range(len(OFFSETS))
     start,K,_=extra(z,d,case,branch)
     assert not any(row[80:start]+row[start+6:98])
     if z!=7 and (z!=6 or d or case==2): assert not any(row[80:98])
-    assert not row[98]  # Reserved for a lower price on marked HM classes.
+    assert not row[98] or (six and case==2)
     assert not (branch==1 and row[35])
     assert min(row) >= 0 and max(y) <= S and not y[0] and not unused
     assert not row[44] or (d > 0 and row[44] <= y[1])
     assert max(row[36:39]) <= triangle
     assert not d or not any(row[39:44]+row[47:58])
     assert not any(row[47:50]) or (not d and case in (3, 7, 8))
-    assert not centers or (z in CENTERS and d <= 1)
+    assert not centers or ten or (z in CENTERS and d <= 1)
     assert not any(row[20:25]) or count
     assert not pay or together
     assert not single or one
-    assert not pure or case == 0
+    assert not pure or case == 0 or (six and case==3)
     assert not inactive or cl != 5
     assert not short or cl in (2, 6, 7, 10)
     assert not quad or cl in JOINT or cl == 6
@@ -216,12 +245,23 @@ def margin(n, caps, z, d, case, cl, xmin, xmax, lo, hi, row, branch):
         sum(w*fifth10(m, j, u, v) for u, v, w in mix)
         +5*edge*j-10*units*price*max(0,4-j)-10*high*max(0,j-4)
         +10*(beta-alpha)*max(0,j-6)-10*pack[j] for j in range(m))//10
-    required -= overlap_prices.unit_total(m, z, d, case, lo, row, weights, together)
-    required += overlap_prices.paired(m, z, d, case, lo, hi, xmax, row)
-    required += row[98]
-    required -= hm*(b-3)+CENTERS.get(z, 0)*centers
+    required -= overlap_prices.unit_total(m, z, d, case, lo, row, weights, together, tails)
+    required += overlap_prices.paired(m, z, d, case, lo, hi, xmax, row, tails)
+    required += 6*core-stray
+    required += row[98]+(max(0,zero) if number is None else number*zero)-4*hit-5*overlap
+    required += (6 if ex>0 else 5)*ex
+    cap = b-3
+    if ten: cap=19
+    if nine: cap=17
+    if eight: cap=16
+    if seven: cap=12 if branch==1 else 15
+    if six: cap=14 if case==2 else 13
+    required -= hm*cap+(9 if ten else CENTERS.get(z,0))*centers
+    if six:
+        if case==2: required -= 2*bonus+max(0,bonus-hm)
+        else: required -= bonus
     required -= 4*sum(a*C(z, j) for j, a in zip(ODD, q))
-    required -= (first+second)*count+split*separate+single*one+pure*pure_limit(z, d)
+    required -= (first+second)*count+split*separate+single*one+pure*(5-OFFSETS[cl] if six and case==3 else pure_limit(z, d))
     minimum = (1, 1) if case in (3, 8) and not d else MINIMA.get(case, (0, 0))
     required += dot((t0, s0), minimum)
     slack = b-(m-8)
@@ -230,7 +270,7 @@ def margin(n, caps, z, d, case, cl, xmin, xmax, lo, hi, row, branch):
     required -= quad*(3 if cl == 6 else slack-5 if cl == 9 else slack-4)
     required -= discounts(n, z, d, case, b, row, branch)
     required += sum(w*removal2(m, a2, r, cap) for a2, r, cap, w in removals)//2
-    return required-b*max(bills(n, caps, z, d, case, cl, row, maximum, removals, color, available, branch))
+    return required-b*max(bills(n, caps, z, d, case, cl, row, maximum, removals, color, available, branch, zero, hit, ex, bonus, overlap, core, stray))
 
 
 def cases():

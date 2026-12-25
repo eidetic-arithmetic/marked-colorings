@@ -2,6 +2,25 @@
 
 [Proof index](README.md) · [Wider program](../README.md) · [Separate size-four Lean audit](../stahl-four/README.md)
 
+## Current frontier — after order 28
+
+[Order 28 cannot be the first failure](ORDER28.md#theorem). The remaining joint test is **$\chi_{11}(KG(n,5))=3n-8$ for $16\le n\le27$**. [Shared crossing costs](ORDER28.md#a-local-inequality-with-a-global-cost) bound the sum of local excesses by the classes that can supply them. [Saturation](ORDER28.md#saturation-with-the-actual-number-of-single-hits) and [ordinary star packing](ORDER28.md#ordinary-star-packing) give 936 positive integer certificates. Run `leancap-run python3 -B check28.py`, `test28.py` and `audit28.py`. This is a first-failure reduction, so smaller orders still matter.
+
+[Ten unit marks](Ten-Units.md) force at most $n-8$ Hilton–Milner classes throughout orders 16–27. [Six exact prices](ten27.txt) exclude ten marks at order 27. [Palette and deletion compatibility](Coexistence.md) excludes four further patterns at 27, including [the last double](Coexistence.md#exclusion-with-a-marked-hm-center). Only **six, seven or eight unit marks** remain at 27. [Profile bounds](Coexistence.md#four-profile-checks) constrain all three. [The crossing inequality on arbitrary layers](Shared-Crossings.md) also gives a separate joint deletion test on the actual incidences.
+
+After the baseline run these independent replays from this directory. They leave the order range in five.py unchanged.
+
+```sh
+for test in check_ten27.py check_nine27.py check_eight_double27.py check_seven_double27.py check_six_no_hm27.py check_six_core27.py four_profiles27.py
+do
+    python3 -B "$test" || exit 1
+done
+```
+
+The [common incidence constraint](Coexistence.md#a-common-incidence-constraint) forces colors with no one-mark members when its right side is positive. Price these against the upper layers, retaining pair surcharges. The exact six-name argument used tightness at a double and does not automatically transfer. At six marks [the palette bound](Coexistence.md#a-common-palette-and-the-ordinary-cycle) also applies without a double. Three splits are impossible and two force trace case zero. At six units restore the three-exception alternative when the old exclusion used 22 ordinary points.
+
+Start with [the table format](ORDER28.md#certificate-and-replay) and [the optional search](ORDER28.md#additional-checks-and-search). At 27 there are only 21 ordinary points with six marks. Restore both $M_{40}$ and $M_{43}$ unless a new argument excludes them. Split traces restrict mixed lists, but an entirely ordinary trace is not mixed. Keep the two seven-mark branches separate. The next question is whether entire lists of local edge counts can be priced against one common allocation across all marks.
+
 ## Session 1 — The universal loss is 27
 
 [The exact theorem and proof](distance.md#theorem) settle the first
@@ -153,7 +172,7 @@ Prove the price $qn-8$ for fold $5q-4$, or find a saving. Read
 [five.md](five.md#theorems) and the first-failure qualification below.
 By [the exclusion of triple marks](no-triple.md#theorem) and
 [the order-29 calculation](twentynine.md#result), the joint test is
-**$\chi_{11}(KG(n,5))=3n-8$ for $16\le n\le28$**.
+**$\chi_{11}(KG(n,5))=3n-8$ for $16\le n\le27$**.
 Every residual weight is one or two at a marked point.
 [Block deletions](mass-ten.md#theorem) leave total weight
 at most ten. [With a double](double-ten.md#result) the bound
@@ -845,7 +864,7 @@ This formulation explains why marks keep returning. Stripping full stars from a 
 | [Sharp restricted distance](triangle-radius.md) | Exactly 27 from order ten onward | Unmarked. Every class either has a point missing at most three members, or lies in a triple-majority class |
 | [All ranks](robustness.md) | Finite eventual polynomial description of the distance. [Leading coefficient](radius-core.md) reduces to rank $r+1$ | The smaller-trace constraints in the marked problem are essential to the lifting argument |
 
-**Read the rank-five frontier as a first-failure statement.** If residue four fails, the least failing order is between 16 and 28. The last line of [five.txt](five.txt) gives one sufficient $Q$ per order. At that order test the uniform price $Qn-8$ at fold $5Q-4$. A saving at a smaller $q$ propagates to $Q$ by adding natural layers. The test is fold 11 throughout, from price 40 at 16 to price 76 at 28. These are sufficient tests jointly. Eliminating 29–42 as *first* failures does not establish unconditional prices there while smaller orders remain open.
+**Read the rank-five frontier as a first-failure statement.** If residue four fails, the least failing order is between 16 and 27. The last line of [five.txt](five.txt) gives one sufficient $Q$ per order. At that order test the uniform price $Qn-8$ at fold $5Q-4$. A saving at a smaller $q$ propagates to $Q$ by adding natural layers. The test is fold 11 throughout, from price 40 at 16 to price 73 at 27. These are sufficient tests jointly. Eliminating 28–42 as *first* failures does not establish unconditional prices there while smaller orders remain open.
 
 ## What actually changed the proofs
 
@@ -905,7 +924,7 @@ At the high end [the order-40 argument](forty.md#result) separates one double ma
 
 [With a split and six units](split-traces.md#six-units-at-order-28), only the omitted mark can now center four-leaf classes at 28. Two distinct splits exclude every one. At a unit inside a pure exception, mixed traces with two or three ordinary leaves are [unique up to repetition](split-traces.md#counting-distinct-traces). A repetition has the same three ordinary leaves, so its two crossing groups coincide.
 
-At 28 the order-29 prices still leave gaps already with six or seven unit marks. In particular the seven-unit calculation can use several copies at a marked Hilton–Milner center at the same time as two pure exceptions having second copies. Track the position of these copies in the six-point block and which crossing groups they permit. A failed price gives no coloring.
+Before the shared-cost argument, at 28 the order-29 prices left gaps already with six or seven unit marks. In particular the seven-unit calculation can use several copies at a marked Hilton–Milner center at the same time as two pure exceptions having second copies. Track the position of these copies in the six-point block and which crossing groups they permit. A failed price gives no coloring.
 
 ## Verification and publication boundary
 

@@ -1,8 +1,22 @@
 # Marked losses and higher uniformity — research draft
 
-Public research-draft snapshot of the continuation of Jason Gray's marked-coloring program, 23–24 December 2026 (twenty-fourth edition, first failures 16–27 and uniform sufficient fold 11). The source notes and computations are preserved exactly from the pinned research revision. This is an additional draft, not a replacement of the earlier [all-orders size-four manuscript](../stahl-four-all-orders/README.md) or its [independent audit](../stahl-four-all-orders/independent-audit-2026-12-23/AUDIT.md).
+Public research-draft snapshot of the continuation of Jason Gray's marked-coloring program, 23–25 December 2026 (twenty-fifth edition, first failures 16–27 and uniform sufficient fold 11). The source notes and computations are preserved exactly from the pinned research revision. This is an additional draft, not a replacement of the earlier [all-orders size-four manuscript](../stahl-four-all-orders/README.md) or its [independent audit](../stahl-four-all-orders/independent-audit-2026-12-23/AUDIT.md).
 
 [Original continuation guide](stahl-next/README.md) · [Research handoff](stahl-next/HANDOFF.md) · [Four-subset theorem](stahl-next/four.md) · [Five-subset theorem and frontier](stahl-next/five.md) · [Distance to a cheaper cover](stahl-next/robustness.md) · [Local palette theorem](stahl-next/neighborhoods.md) · [Verification](VERIFICATION.md) · [Source and checksum manifest](SOURCE-BLOBS.tsv) · [Large fixture reassembly](SPLIT-FIXTURES.md)
+
+## Twenty-fifth-edition advance (25 December UTC)
+
+The rank-five last residue remains open. The joint sufficient tests are still
+
+$\chi_{11}(KG(n,5))=3n-8\qquad(16\le n\le27).$
+
+At order 27, the [ten-unit theorem and six checked prices](stahl-next/Ten-Units.md) and [coexistence/ceiling argument](stahl-next/Coexistence.md) eliminate the nine- and ten-unit cases and every remaining one-double case. Only **six, seven or eight distinct unit marks** remain at a minimum-mass first failure of order 27. These are three support patterns, not three complete configurations. No order-27 closure is asserted. The other eleven sufficient tests also remain open.
+
+The [shared crossing constraint](stahl-next/Shared-Crossings.md) applies on arbitrary layers and enforces simultaneous deletion and incidence restrictions. The ten- and nine-unit HM ceilings are uniform across orders 16–27. The final five-unit-plus-double branch uses a common palette of six classes, upper-layer capacity from complementary triples, and a checked joint charge against the remaining marked stars. The separate [sphere parity](stahl-next/sphere-stars.md), [nine-point cut](stahl-next/sphere-nine.md), and [asymmetric defect](stahl-next/sphere-defects.md) notes preserve useful written structural reductions rather than closing the general sphere obstruction.
+
+Fresh exact checker results: six ten-unit price rows (minimum 121,919,843), 139 nine-unit rows (323,977), 29 seven-unit-plus-double rows (5,143,030), 230 six-unit-plus-double rows (6,438,544), 82 five-unit-plus-double rows without a marked HM center (1,020,973), and twelve rows for the marked-center branch (125,992,555), all at scale $10^6$. Every required rectangle is covered in these checks. The four-profile program reproduces the HM ceilings and forced repetitions on the remaining patterns, and two small sphere parity checkers pass. The integrated full `five.py` replay now includes order 28, with 931 certified profiles and the same first-failure interval 16–27. See [REPLAY-TWENTY-FIFTH.txt](REPLAY-TWENTY-FIFTH.txt).
+
+The exact new mathematical source set is pinned to Math `546b838416c3d7002f5d1f58d98ed3e997462651`. All changed source bytes are preserved; optional floating-point search and failed scratch are withheld. The previous [twenty-fourth edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/ebbb25afee8bb6af4f158783a806ea040c0a96de/research-drafts/stahl-next), separate size-four audit, and earlier receipts remain available. The new arithmetic checks do not constitute a complete review of the handwritten structural lemmas or a Lean proof.
 
 ## Twenty-fourth-edition advance (25 December UTC)
 

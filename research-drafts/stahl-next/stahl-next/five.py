@@ -403,6 +403,11 @@ def verify():
     prices |= verify_thirtyone(caps, forest)
     prices |= verify_thirty(caps, forest)
     prices |= verify_twentynine(caps, forest)
+    from check28 import verify as verify_order28
+    prices |= verify_order28()
+    # one-double.md and double-ten.md exclude the remaining heavier profiles.
+    prices.update((28,w,z) for w in range(6,11) for z in range(6,w+1)
+                  if w-z>1 or (w==10 and z==9))
     for line in Path(__file__).with_name('prices.txt').read_text().splitlines():
         n,w,z,x,y,p = map(int,line.split())
         assert margin(n,w,z,x,y,p) > 0, line
@@ -453,7 +458,7 @@ def verify():
         if d == 2:
             assert not tests
         else:
-            assert tests == dict.fromkeys(range(16, 29), 3)
+            assert tests == dict.fromkeys(range(16, 28), 3)
             assert all(crossing_test(n) for n in (41,42))
 
 
