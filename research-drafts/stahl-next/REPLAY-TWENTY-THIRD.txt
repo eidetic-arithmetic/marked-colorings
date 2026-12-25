@@ -1,0 +1,61 @@
+Twenty-third Stahl draft — independent targeted and cumulative replay, 25 December 2026 UTC
+Math pin: 9a390f7a622d312aa7be4021218dff409e7386aa
+Public predecessor: f488d09cf80f5a2dcd0b0858fd2fea08a9023ddc
+Staged exact source commit: 9b0bfdac96d9fd02d30d2fc10092adae0976390f
+Python 3.12.16, assertions enabled.
+Verified 374 exact .md/.py/.txt source files in the temporary checkout against pinned Math Git identities (228 Markdown, 133 Python, 13 text tables). All 32 changed source paths have exact original SHA and mode.
+
+cross_mixed.py git 66e1a1b95a51f07d731aba4fea0cedaa6823de7e sha256 b6b9e3e3402610cc1e860e243473b2b859c46970ab77e39228cc50ef5b1de3a5
+deletion_prices.py git c164773b9bdd36d5fa0b963a1cc3c4300514bd91 sha256 f7c4ea5d6554c32f3ed1236352f29feb2cf2ed32e56d51f7c36ac57d745e364b
+heavier_five.py git a9b37e14b8991f29aebc7640ca374d096de99e68 sha256 1224e7e73f94476fcae69a91b3eef08590d7739af5433592ec3d2abd376af137
+marked_supply.py git 9e32bd27de2a875519ee27bf489356df0c865c13 sha256 a8ed6c25be4f428893887a7072948cf3456da5580c6b1858abca37e46bed99d8
+no_triple.py git 221f93a63a85a73635a459a22fd7daff97992f21 sha256 09ccd760b492cddbd912e811892823f75cdeda8a0580b4ea3c11d513bcb29994
+one_double.py git 868b1e7315fbb535dc1abb38ac3dd9569e5ae726 sha256 ec4a6032c81802aff997d77330ba38d11f1ef37a4f9fa1d8427bceca3f02b460
+three_doubles.py git e1d427386ed270d3f8b83328931f387ed992fc5b sha256 ffea9e0ec93f0bbb71603cd4b63a4d5eb4edbd519c02ebeb3f71d4d35b3aa178
+twentynine.py git 52daafa6556b562cd54e0cef11723cd663dc524f sha256 9e1bfbbe8b01b2ce975944e9ed60e9cdb679651feef51ba829397088725de8d5
+two_doubles_five.py git a58c60b770d0167dbda63a3a6af545b808730bc9 sha256 ca06143b947b84270f5d9834d2f6011d529559f07fd97012100e90f7e6a8c437
+five.py git 4506490c3ca83b219f52430d815b2b1168a5c196 sha256 f136dad00e66ab7aed3741abafae63f9eb6c3aa183e857f23714d833dd256891
+five.txt git 1ad8bddf9b00bfb8d6b0f868eb2589c1b51858f0 sha256 3578891c6507dfc8bba5e4f9a25c5b275fc417da191f6f9a4d18d18707b56793
+twentynine.txt git 764a54fda5fdadfbef424727d6840fdf163b77cd sha256 58d2c5de9bf29d7b1c00b294c3ae7c1ee43d8fc3bc09d823f09be1cffee48fe6
+
+Command: for s in cross_mixed.py deletion_prices.py heavier_five.py marked_supply.py no_triple.py one_double.py three_doubles.py twentynine.py two_doubles_five.py; do python3 -B "$s"; done
+All nine scripts exited 0 with assertions enabled.
+
+==== cross_mixed.py
+rank 2 minimum 3 shapes 4 placements 25
+rank 2 minimum 4 shapes 10 placements 93
+rank 3 minimum 3 shapes 7 placements 131
+rank 3 minimum 4 shapes 55 placements 1647
+==== deletion_prices.py
+==== heavier_five.py
+three or four doubles among five marks [((8, 'HM'), 11096), ((8, 'ordinary'), 2379), ((8, 'paid'), 8376), ((8, 'sorted'), 449), ((9, 'HM'), 4574), ((9, 'ordinary'), 1017), ((9, 'paid'), 288), ((9, 'sorted'), 244)]
+==== marked_supply.py
+marked supply [((9, '11'), 68), ((9, '12'), 36), ((9, 'charge'), 5572), ((9, 'sorted'), 613), ((10, '11'), 6), ((10, 'charge'), 4687), ((10, 'projection'), 1), ((10, 'sorted'), 450)]
+==== no_triple.py
+no triple, mass 7 rows 480 [('10', 5047), ('11', 432), ('sorted 11', 5953), ('sorted 12', 3527)]
+no triple, mass 8 rows 236 [('10', 673), ('11', 343), ('12', 61), ('sorted 11', 377), ('sorted 12', 1168)]
+==== one_double.py
+two doubles and four units [((0, '10'), 95), ((0, '11'), 211), ((0, '12'), 3), ((0, 'sorted 12'), 539), ((1, '10'), 151), ((1, '11'), 214), ((1, '12'), 36), ((1, 'sorted 11'), 259), ((1, 'sorted 12'), 425)]
+==== three_doubles.py
+multiple doubles at nine [((6, 'HM'), 9171), ((6, 'initial'), 8714), ((6, 'loss'), 22), ((6, 'skip'), 33), ((6, 'sorted'), 646), ((7, 'HM'), 6517), ((7, 'initial'), 6359), ((7, 'loss'), 22), ((7, 'sorted'), 295)]
+==== twentynine.py
+Retained five-set gaps 20 least new-pair gain 11
+cross four, ordered witnesses [21, 54]
+rank 2 minimum 3 shapes 4 placements 25
+rank 2 minimum 4 shapes 10 placements 93
+rank 3 minimum 3 shapes 7 placements 131
+rank 3 minimum 4 shapes 55 placements 1647
+29 profiles 15 rows 1042 minimum margin 2469013 (6, 0, 7, 7) 0 2 34 36
+==== two_doubles_five.py
+two doubles among five marks [('five assignments', 158), ('projection', 7), ('restriction', 57), ('rows', 480), ('three losses', 50)]
+
+
+Full cumulative replay:
+Command: set -eo pipefail; time python3 -B five.py | diff - five.txt
+Exit status 0; exact 15,769-byte ASCII archive match, no diff output, normalization or truncation.
+real 4m19.323s; user 4m18.167s; sys 0m1.080s
+916 certified profiles
+residue 3 sufficient Q by order {}
+residue 4 sufficient Q by order {16: 3, 17: 3, 18: 3, 19: 3, 20: 3, 21: 3, 22: 3, 23: 3, 24: 3, 25: 3, 26: 3, 27: 3, 28: 3}
+
+Remaining joint sufficient fold-eleven tests at orders 16–28 are all open. Order 29 is excluded only as a first failure. These finite comparisons are not a complete independent written-proof audit or Lean verification.

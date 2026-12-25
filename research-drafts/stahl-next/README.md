@@ -1,8 +1,24 @@
 # Marked losses and higher uniformity — research draft
 
-Public research-draft snapshot of the continuation of Jason Gray's marked-coloring program, 23–24 December 2026 (twenty-second edition, first failures 16–29 and uniform sufficient fold 11). The source notes and computations are preserved exactly from the pinned research revision. This is an additional draft, not a replacement of the earlier [all-orders size-four manuscript](../stahl-four-all-orders/README.md) or its [independent audit](../stahl-four-all-orders/independent-audit-2026-12-23/AUDIT.md).
+Public research-draft snapshot of the continuation of Jason Gray's marked-coloring program, 23–24 December 2026 (twenty-third edition, first failures 16–28 and uniform sufficient fold 11). The source notes and computations are preserved exactly from the pinned research revision. This is an additional draft, not a replacement of the earlier [all-orders size-four manuscript](../stahl-four-all-orders/README.md) or its [independent audit](../stahl-four-all-orders/independent-audit-2026-12-23/AUDIT.md).
 
 [Original continuation guide](stahl-next/README.md) · [Research handoff](stahl-next/HANDOFF.md) · [Four-subset theorem](stahl-next/four.md) · [Five-subset theorem and frontier](stahl-next/five.md) · [Distance to a cheaper cover](stahl-next/robustness.md) · [Local palette theorem](stahl-next/neighborhoods.md) · [Verification](VERIFICATION.md) · [Source and checksum manifest](SOURCE-BLOBS.tsv) · [Large fixture reassembly](SPLIT-FIXTURES.md)
+
+## Twenty-third-edition advances (25 December UTC)
+
+The unrestricted last residue at rank five is **still open**. The [order-29 proof](stahl-next/twentynine.md#result) excludes order 29 as a **first** failure. The possible first-failure interval is now **16–28**, and the single joint sufficient fold remains
+
+$\chi_{11}(KG(n,5))=3n-8\qquad(16\le n\le28).$
+
+All thirteen tests remain open. No unconditional conclusion at order 29 in isolation follows before the lower orders are proved.
+
+- The [at-most-one-double theorem](stahl-next/one-double.md#theorem) excludes the last two-double pattern, leaving a minimum-mass first failure with **five through ten unit marks, or one double and four through seven unit marks**. These are ten coarse weight multisets, not ten complete structural cases. The assignment classes are paid at unit marks only; removing the last double at an order would lower its sufficient fold to six, but that is not yet proved. The [five-mark exclusion](stahl-next/heavier-five.md#theorem) and [two-double reduction](stahl-next/three-doubles.md#theorem) are included as written proof dependencies.
+- The [marked-supply theorem](stahl-next/marked-supply.md#theorem) forces $2k+h+f\ge8$ at total mass 9, and $2k+h+f\ge13$ at mass 10, where $k$ is the number of distinct marked Hilton–Milner centers, $h$ counts those with multiple classes and $f$ counts further marked centers of large four-set-trace classes. In particular a double with seven units requires a unit Hilton–Milner center, and ten units require at least two such centers; with exactly two, both repeat and at least seven further units supply four-set classes. This is a structural restriction, not an exclusion of all those cases.
+- The new [mixed cross-intersection bound](stahl-next/cross-mixed.md#theorem), [deletion prices](stahl-next/deletion-prices.md#theorem), [star of top losses](stahl-next/top-star.md#theorem) and [ordinary-column repairs](stahl-next/rainbow-columns.md#result) give further scope-limited tools. The complete order-29 price table eliminates 15 profiles in 1,042 exact integer rows (minimum margin 2,469,013 at scale $10^6$).
+
+Nine targeted Python checks passed independently with assertions enabled. The full cumulative archive of 916 certified profiles has empty residue-three tests and sufficient $Q=3$, fold 11, at each remaining order 16–28. See [REPLAY-TWENTY-THIRD.txt](REPLAY-TWENTY-THIRD.txt) for the full fresh replay result.
+
+The 32 changed mathematical proof/guide/checker sources come from Math `9a390f7a622d312aa7be4021218dff409e7386aa`; exact source identities are preserved in the manifest. The [twenty-second edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/f488d09cf80f5a2dcd0b0858fd2fea08a9023ddc/research-drafts/stahl-next) remains available, with its independently replayed 901-profile table. Older ranges and folds in the historical sections below are superseded. These are written, computer-assisted research-draft arguments, not a complete independent proof review or Lean certification.
 
 ## Twenty-second-edition advances (25 December UTC)
 
