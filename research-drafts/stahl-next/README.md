@@ -1,8 +1,24 @@
 # Marked losses and higher uniformity — research draft
 
-Public research-draft snapshot of the continuation of Jason Gray's marked-coloring program, 23–24 December 2026 (twenty-first edition, first failures 16–30 and fold 11 sufficient at sixteen and seventeen). The source notes and computations are preserved exactly from the pinned research revision. This is an additional draft, not a replacement of the earlier [all-orders size-four manuscript](../stahl-four-all-orders/README.md) or its [independent audit](../stahl-four-all-orders/independent-audit-2026-12-23/AUDIT.md).
+Public research-draft snapshot of the continuation of Jason Gray's marked-coloring program, 23–24 December 2026 (twenty-second edition, first failures 16–29 and uniform sufficient fold 11). The source notes and computations are preserved exactly from the pinned research revision. This is an additional draft, not a replacement of the earlier [all-orders size-four manuscript](../stahl-four-all-orders/README.md) or its [independent audit](../stahl-four-all-orders/independent-audit-2026-12-23/AUDIT.md).
 
 [Original continuation guide](stahl-next/README.md) · [Research handoff](stahl-next/HANDOFF.md) · [Four-subset theorem](stahl-next/four.md) · [Five-subset theorem and frontier](stahl-next/five.md) · [Distance to a cheaper cover](stahl-next/robustness.md) · [Local palette theorem](stahl-next/neighborhoods.md) · [Verification](VERIFICATION.md) · [Source and checksum manifest](SOURCE-BLOBS.tsv) · [Large fixture reassembly](SPLIT-FIXTURES.md)
+
+## Twenty-second-edition advances (25 December UTC)
+
+The unrestricted last residue at rank five is **still open**. The [no-triple theorem](stahl-next/no-triple.md#theorem) excludes all residual marks of weight three, and the [order-30 calculation](stahl-next/thirty.md#result) excludes order 30 as a **first** failure. Thus it suffices to prove the single fold formula
+
+$\chi_{11}(KG(n,5))=3n-8\qquad(16\le n\le29).$
+
+All fourteen tests remain open. Exclusion as a first failure does not assert the formula at order 30 in isolation.
+
+- The [mass-ten theorem](stahl-next/mass-ten.md#theorem) bounds the total residual mark weight by ten in a minimum-mass first failure, with at least five distinct positive marks, all weights one or two. The [mass-ten double exclusion](stahl-next/double-ten.md#result) further shows any double mark forces total mass at most nine: at mass ten the support must consist of ten distinct unit marks. This is not an exclusion of doubles at all masses.
+- The [shared-block transfer](stahl-next/across-blocks.md#the-shared-point), [repeated-center count](stahl-next/mass-ten.md#how-many-classes-lose-a-point) and [degree obstruction on eighteen points](stahl-next/surplus-degrees.md#a-degree-obstruction) close their stated auxiliary cases. The [near-triangle restriction lemma](stahl-next/surplus-degrees.md#a-restriction-lemma), [mixed-list transfer](stahl-next/mixed-extensions.md#allowing-further-classes-in-the-transfer) and the exact [colored-edge count](stahl-next/colored-edges.md#result) give further structural tools, not a complete solution.
+- The exact order-30 source table eliminates 20 profiles in 698 integer rows (minimum margin 2,364,734 at scale $10^6$). The new cumulative archive reports 901 profiles, residue three empty, $Q=3$ (fold $5Q-4=11$) at every remaining order 16–29.
+
+Eight targeted Python checks passed independently with assertions enabled, including the complete order-30 exact price table. The full cumulative replay is running; only the source-reported 901-profile archive is claimed at this stage. See [REPLAY-TWENTY-SECOND.txt](REPLAY-TWENTY-SECOND.txt).
+
+The 34 changed proof/checker/guide sources come from Math `7fc8ea881b590fc0de7b714f958a9b94f41c5a0e`; prior source identities remain preserved in the manifest. The previous [twenty-first edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/336890d42d9292e070ca568b14a43df213f0821c/research-drafts/stahl-next) remains available, including its independently replayed 881-profile table. Older first-failure ranges and sufficient folds in the historical sections below are superseded. These are written, computer-assisted research-draft arguments, not a full independent written-proof audit or Lean certification.
 
 ## Twenty-first-edition advances (24 December)
 

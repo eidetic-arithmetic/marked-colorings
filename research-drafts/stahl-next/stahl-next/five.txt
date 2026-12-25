@@ -143,6 +143,26 @@ weight five, sorted link [((4, 'capacity'), 152), ((4, 'small ground'), 66), ((4
 weight at least four, paid centers [((8, '10'), 198), ((8, '11'), 5747), ((8, 'HM'), 872), ((8, 'four'), 515), ((9, '10'), 266), ((9, '11'), 13203), ((9, '12'), 36), ((9, 'HM'), 1261), ((9, 'four'), 50), ((10, '11'), 6552), ((10, '12'), 8), ((10, 'HM'), 251), ((10, 'matching'), 1), ((11, '11'), 219)]
 triple mark, mass at least ten [((10, '10'), 10), ((10, '11'), 10231), ((10, '12'), 387), ((10, 'charges'), 957), ((11, '11'), 1177), ((11, '12'), 62), ((11, 'six'), 16), ((12, '11'), 69)]
 triple mark, other marks all units [(7, 442), (8, 20014), (9, 29099)] last row (16, 8, 5, 2, 8, 0, 0, 5) prefixes 216
+no triple, mass 7 rows 480 [('10', 5047), ('11', 432), ('sorted 11', 5953), ('sorted 12', 3527)]
+no triple, mass 8 rows 236 [('10', 673), ('11', 343), ('12', 61), ('sorted 11', 377), ('sorted 12', 1168)]
+mass test 11 8 61 0
+mass test 11 10 430 26
+mass test 11 11 4381 433
+mass test 12 6 17 0
+mass test 12 12 104 0
+mass test arrow (1, 6) 19
+mass test arrow (2, 5) 11
+mass test arrow (5, 2) 11
+mass test ordinary (1, 1, 1, 1) 4
+mass test ordinary (1, 1, 1, 1, 1) 86
+mass test ordinary (1, 1, 1, 2) 25
+mass test ordinary (1, 2, 3) 16
+mass test ordinary (2, 2, 2) 11
+mass test ordinary (2, 2, 3) 67
+mass test ordinary (2, 5) 11
+eighteen, ordinary degree choices [(0, 1, 10, 2)]
+double at ten, after initial test [((6, 1), 2), ((7, 1), 2), ((7, 2), 281), ((8, 3), 7), ((9, 2), 35), ((9, 3), 333), ((9, 4), 897)]
+double at ten, after group test [((1, 1), 2), ((1, 1, 1), 167), ((1, 2), 21), ((1, 3), 71), ((2, 2), 99), ((4,), 2)]
 41 2 net crossing margin 6779042
 41 3 net crossing margin 76639512
 41 4 net crossing margin 108125406
@@ -177,6 +197,8 @@ Retained five-set gaps 20 least new-pair gain 11
 32 profiles 22 rows 289 minimum margin 5556070 (7, 0, 0, 0) 68 68
 Retained five-set gaps 20 least new-pair gain 11
 31 profiles 19 rows 212 minimum margin 6046312 (6, 0, 5, 5, 0, 280) 37 40
-881 certified profiles
+Retained five-set gaps 20 least new-pair gain 11
+30 profiles 20 rows 698 minimum margin 2364734 (6, 0, 7, 2, 0, 270) 52 54
+901 certified profiles
 residue 3 sufficient Q by order {}
-residue 4 sufficient Q by order {16: 3, 17: 3, 18: 4, 19: 4, 20: 4, 21: 4, 22: 4, 23: 4, 24: 4, 25: 4, 26: 4, 27: 4, 28: 4, 29: 4, 30: 4}
+residue 4 sufficient Q by order {16: 3, 17: 3, 18: 3, 19: 3, 20: 3, 21: 3, 22: 3, 23: 3, 24: 3, 25: 3, 26: 3, 27: 3, 28: 3, 29: 3}

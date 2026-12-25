@@ -85,7 +85,8 @@ def minimum(m, lo, hi, cap, y, prices):
     for q in range(4):
         for r in range(m+1):
             cost = q*qprice+r*rprice+high*max(0, r-20)+low*max(0, 8-r)
-            for e in range(max(0, lo-4*r), hi+1):
+            least = 0 if r == m else max(0, lo-4*r)
+            for e in range(least, hi+1):
                 if best is not None and 4*(cost+e*edge) >= best:
                     break
                 need = shortage(m, q, r, e, min(cap, 2*hi))

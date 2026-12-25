@@ -31,7 +31,8 @@ $\ell$ and $u$ edges, then
 $$
                      (\ell-4r)_+\le e\le u .
 $$
-Indeed a group color has at most four ordinary edges. Let
+Indeed a group color has at most four ordinary edges. If $r$ is
+truncated at $m$ use zero as the lower endpoint at $r=m$. Let
 $X=\sum_i(\deg_G(i)-6)_+$ and take an upper bound $x$ on $X$.
 The sum of the degrees in $H$ on any $s$ vertices is at most
 $6s+x$. We may always cap $x$ at $2u$.

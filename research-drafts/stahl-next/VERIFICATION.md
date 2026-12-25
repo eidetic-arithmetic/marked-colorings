@@ -1,4 +1,4 @@
-# Verification record — 23–24 December 2026, twenty-first edition
+# Verification record — 23–24 December 2026, twenty-second edition
 
 The third edition contained 23 continuation source files from Math `5f55c4b58c4c184373ffebab660592a9c71a0adb`. The fourth edition updates the guide and adds nine exact proof/checker files pinned to Math `111f0fc7c6839a2a9378f3f46237720e068086a6`; all other source bytes are unchanged. The sibling dependency files remain the exact previous public blobs. See SOURCE-BLOBS.tsv and SHA256SUMS. The second edition pinned to Math `b6bdffb0f13657ca668bdb71f3e35d6654f0da00` remains available at public commit `ebf55dabcc3c9766d1f227f15d34d8f1fa500fd3`.
 
@@ -280,3 +280,17 @@ for script in triple_units.py thirtyone.py check_paired_marks.py rainbow_slots.p
 done
 ```
 All four targeted checks freshly completed with assertions enabled. The order-31 checker covers 19 profiles/212 price rows with strictly positive minimum scaled margin 6,046,312. The triple-unit comparison counts total 49,555, paired-mark checks cover 129,024 labelled graphs and 864 grouped samples, and the rainbow-slots certificate verifies 9,355 inputs, 33,668 additions, empty clause, xz integrity and exit 0. See [REPLAY-TWENTY-FIRST.txt](REPLAY-TWENTY-FIRST.txt). The full current cumulative `five.py | diff -u five.txt -` equivalent independently completed using exact pinned source and numerical input text. Captured output matched the whole archive exactly without normalization or truncation (13,644 ASCII bytes, 881 certified profiles; exit 0). No implied new Lean or independent full written-proof verification.
+
+
+## Twenty-second-edition independent targeted replay (25 December UTC)
+
+Pinned Math `7fc8ea881b590fc0de7b714f958a9b94f41c5a0e` updates seven sources and adds 27 exact source files. All copied source Git identities and checksums match the pinned revision. Previous local fixtures, earlier proof/checker sources and old editions are preserved. In a clean temporary directory, with assertions enabled, the following commands passed:
+
+```sh
+cd stahl-next
+for script in check_colored_edges.py check_pair_overlap.py check_paired_marks.py no_triple.py mass_ten.py surplus_degrees.py double_ten.py thirty.py; do
+  python3 -B "$script"
+done
+```
+
+Fresh exact order-30 table: 20 profiles, 698 integer rows, minimum scaled margin 2,364,734; the retained-five-set gaps were 20 with minimum new-pair gain 11. The no-triple test checked 480 mass-seven and 236 mass-eight rows; the repeated-center mass table, mass-ten double groups and unique eighteen-point degree condition all returned their asserted outputs. The colored-edge, pair-overlap and paired-mark finite samples were reproduced. See [REPLAY-TWENTY-SECOND.txt](REPLAY-TWENTY-SECOND.txt) for actual output. The cumulative `five.txt` is an exact source archive of 14,684 ASCII bytes, 901 certified profiles, residue-three tests empty and sufficient fold eleven at each order 16–29. The fresh complete replay is pending at this commit; do not infer a new independent replay from the source output. No full independent written-proof audit or Lean verification is asserted. The last residue remains open; order 30 is ruled out only as a first failure.

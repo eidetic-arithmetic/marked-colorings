@@ -1,0 +1,56 @@
+Twenty-second Stahl draft — independent targeted replay, 25 December 2026 UTC
+Math pin: 7fc8ea881b590fc0de7b714f958a9b94f41c5a0e
+Public predecessor: 336890d42d9292e070ca568b14a43df213f0821c
+Python 3.12.16; assertion checks enabled; exact source blobs verified.
+
+check_colored_edges.py git 5972abc0caa4a2d2fb47229b89cee4caa94aea47 sha256 4c1585b452bda6fdff889944eacb37224220aa8c5b73b34774c23a77f85c1869
+check_pair_overlap.py git 4b4ff487f23f3a6dae77f3b6bc4c36de90b1c85c sha256 2e136afb2f9eea89d75580ede32d60fe10e6e78b658cc75632bb47fd3a934bd7
+paired_marks.py git 30bbde060bc4ef272e3d2d6797d2433868e57b89 sha256 fc7238ea604e996e4ca32c2f35497083ec9359de95f799834e473832ba184d67
+no_triple.py git b145ddb09a3a5f63527de5c1538f6b70254f6186 sha256 3cbee263d00823030bed4ac2dec90cbb167656204732ddb8e53296d60ba378bd
+mass_ten.py git 0e05c219619ae2799f1e8a6a7750ee94622c1805 sha256 cdec13d76678dcec4033ed6031998f35d42df9381c77bcae5044c09289798dee
+surplus_degrees.py git 23a39b92dd93c8644a68db3dc41256ff69398959 sha256 61338fd1472dbc22b40eab8a329f2997872c21a69ba76dae8c1bef64e00718dc
+double_ten.py git ff8d6ba04cf2d7b318f1f8d4097c9e79de731864 sha256 6b5824cc7deaf1f64b92c87825e795cf31490e8ade9bab626db60b14cbb01c66
+thirty.py git 1098d2a640c120830955d064ade518982798990b sha256 e2c85734a36e9ba10cfd3389ad3090de72ccfe162d4ea2fbc5a1b493798b8574
+five.py git 8ecc468b0a71436aed65fd0402a75e78bbabb181 sha256 f0f824e8b12ac21351a3f68ec7a206acade493082e5991916d020fdf777bf5cf
+five.txt git 35cbbf053cc504771a1e23becba83ab70beeff61 sha256 d34299d0eff824f7ed9d03c920081acf7dfc1fc134e7688213f11e916bb0b356
+
+Passed:
+==== check_colored_edges.py
+Five-point tests 248832 larger samples 1368
+Example 1138 1362
+==== check_pair_overlap.py
+Small, grouped, class totals 129024 1584 286
+==== check_paired_marks.py
+Labelled graphs with sorted hits, grouped samples 129024 864
+==== no_triple.py
+no triple, mass 7 rows 480 [('10', 5047), ('11', 432), ('sorted 11', 5953), ('sorted 12', 3527)]
+no triple, mass 8 rows 236 [('10', 673), ('11', 343), ('12', 61), ('sorted 11', 377), ('sorted 12', 1168)]
+
+==== mass_ten.py
+mass test 11 8 61 0
+mass test 11 10 430 26
+mass test 11 11 4381 433
+mass test 12 6 17 0
+mass test 12 12 104 0
+mass test arrow (1, 6) 19
+mass test arrow (2, 5) 11
+mass test arrow (5, 2) 11
+mass test ordinary (1, 1, 1, 1) 4
+mass test ordinary (1, 1, 1, 1, 1) 86
+mass test ordinary (1, 1, 1, 2) 25
+mass test ordinary (1, 2, 3) 16
+mass test ordinary (2, 2, 2) 11
+mass test ordinary (2, 2, 3) 67
+mass test ordinary (2, 5) 11
+
+==== surplus_degrees.py
+eighteen, ordinary degree choices [(0, 1, 10, 2)]
+==== double_ten.py
+
+double at ten, after initial test [((6, 1), 2), ((7, 1), 2), ((7, 2), 281), ((8, 3), 7), ((9, 2), 35), ((9, 3), 333), ((9, 4), 897)]
+double at ten, after group test [((1, 1), 2), ((1, 1, 1), 167), ((1, 2), 21), ((1, 3), 71), ((2, 2), 99), ((4,), 2)]
+==== thirty.py
+Retained five-set gaps 20 least new-pair gain 11
+30 profiles 20 rows 698 minimum margin 2364734 (6, 0, 7, 2, 0, 270) 52 54
+
+All eight targeted scripts exited successfully. Full cumulative five.py | diff - five.txt still pending; archived output has 14,684 bytes and 901 certified profiles, not yet a newly independent replay. These finite comparisons do not establish an independent written-proof audit or Lean verification.
