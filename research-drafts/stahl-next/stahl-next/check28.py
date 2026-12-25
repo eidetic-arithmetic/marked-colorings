@@ -101,7 +101,7 @@ def skipped(m, d, kind, g, groups, size, e, price, p, allowance, hit=0):
     return cost
 
 
-def bills(n, caps, z, d, case, cl, row, maximum, removals, color, available, branch, zero=0, hit=0, ex=0, bonus=0, overlap=0, core=0, stray=0):
+def bills(n, caps, z, d, case, cl, row, maximum, removals, color, available, branch, zero=0, hit=0, ex=0, bonus=0, overlap=0, core=0, stray=0, pairmax=0, limits=()):
     m = n-z
     y, p, q = row[:6], row[12:17], row[17:20]
     edge, _, levy, hm, left, right = row[6:12]
@@ -109,6 +109,7 @@ def bills(n, caps, z, d, case, cl, row, maximum, removals, color, available, bra
     pure_price, mate, t0, s0, inactive, short, quad = row[27:34]
     path, centers = row[34:36]
     divisor = 4 if z == 6 else 4*z//3
+    twice = (n,z,d,case)==(27,6,0,5)
     for item in labelled(n, z, caps(n), 4 if case >= 3 else 5, case == 2):
         kind, t, k, f, rest, _, is_hm, pure, e, g, size = item
         if not allowed(kind, t, k, 3 if case == 7 else case, d):
@@ -121,6 +122,12 @@ def bills(n, caps, z, d, case, cl, row, maximum, removals, color, available, bra
         a, b, c, h = traces(kind, t, k)
         value = dot(y, f)-hm*is_hm+e*(edge+left-right+levy*g)
         if kind == "ordinary" and t == 0: value += zero
+        if limits:
+            mode, cut, four, tree = limits
+            if mode==2 and kind=="marked" and not k and t>=3: value -= cut
+            if mode==9 and kind=="ordinary" and t>=4: value -= cut
+            if kind=="marked" and t==k==4: value -= four+2*tree
+            if kind=="marked" and t==k==3: value -= tree
         if pure: value += ex
         if case==2 and kind=="marked" and is_hm: value -= bonus
         if kind == "ordinary": value += row[-1]*k*max(0,e-2)
@@ -162,7 +169,12 @@ def bills(n, caps, z, d, case, cl, row, maximum, removals, color, available, bra
             if case == 3 and not d and (kind, t, k) == ('marked', 3, 3) and level < 4:
                 total -= 3*row[56]
             if kind != 'ordinary' or not is_hm:
-                if core or stray:
+                if twice or core or stray or pairmax or limits:
+                    block_pair = (kind=='marked' and k) or (kind=='triangle' and k==3)
+                    if (limits or pairmax) and block_pair and kind=='marked' and t<=3 and level==2:
+                        continue
+                    if twice and kind=='marked' and t==k and k>=2 and level<4:
+                        continue
                     if not t or (kind in ('marked','triangle') and t==k):
                         # A core class has no ordinary members. For t=0, undo
                         # the removal allowance and count this inactive color.
@@ -171,8 +183,13 @@ def bills(n, caps, z, d, case, cl, row, maximum, removals, color, available, bra
                             principal -= inactive + path + quad*(cl in JOINT)
                             principal -= (sum(w*cost2(kind,t,k,a2,r,cap0)
                                               for a2,r,cap0,w in removals)+1)//2
+                        if twice and kind=='marked' and t==3:
+                            cap = min(cap,253)
                         cheap = max(0,cap+sum(f[3:])-2421)
-                        yield principal + cap*S - cheap*(S-y[2])
+                        if not (twice and kind=='marked' and level<3):
+                            yield principal + cap*S - cheap*(S-y[2]-(row[42] if not d else 0)) - k*pairmax
+                    if twice and ((kind=='marked' and k>=2) or (kind=='triangle' and k==3)):
+                        continue
                     if (kind=='marked' and k) or (kind=='triangle' and k==3):
                         total -= stray
                 yield total
@@ -185,7 +202,7 @@ def bills(n, caps, z, d, case, cl, row, maximum, removals, color, available, bra
                     yield total-mate-second-(5-d)*pay-bonus
 
 
-def margin(n, caps, z, d, case, cl, xmin, xmax, lo, hi, row, branch, tails=(), zero=0, hit=0, number=None, ex=0, bonus=0, overlap=0, core=0, stray=0):
+def margin(n, caps, z, d, case, cl, xmin, xmax, lo, hi, row, branch, tails=(), zero=0, hit=0, number=None, ex=0, bonus=0, overlap=0, core=0, stray=0, pairmax=0, limits=(), gaps=0):
     m, b, units = n-z, n-9+z+d, z-d
     y, q = row[:6], row[17:20]
     edge, price, _, hm, left, right = row[6:12]
@@ -197,22 +214,27 @@ def margin(n, caps, z, d, case, cl, xmin, xmax, lo, hi, row, branch, tails=(), z
     count, separate, together, one = BOUNDS[case]
     ten = (n,z,d,case,cl,branch)==(27,10,0,0,5,0)
     nine = (n,z,d,case,cl,branch)==(27,9,0,0,5,0)
-    assert not tails or (nine and len(tails)==8 and min(tails)>=0)
+    twice = (n,z,d,case,cl,branch)==(27,6,0,5,0,0)
+    assert not gaps or (twice and gaps>0)
+    assert not tails or ((twice or nine or (n,z,d,case,branch)==(27,6,0,2,0)) and len(tails)==8 and min(tails)>=0)
     eight = (n,z,d,case,branch)==(27,8,1,0,0) and 0<=cl<=5
     seven = (n,z,d,case)==(27,7,1,0) and branch in (1,2) and 0<=cl<=5
+    unit6 = (n,z,d,case,branch)==(27,6,0,2,0) and 0<=cl<=3
+    assert not limits or (unit6 and len(limits)==4 and limits[0] in (2,9) and min(limits)>=0)
+    assert not pairmax or (unit6 and pairmax>0)
     six = (n,z,d,branch)==(27,6,1,0) and case in (2,3,4,5,6) and 0<=cl<=5
-    assert not (core or stray) or (six and case==2 and 0<=cl<=3 and min(core,stray)>=0)
-    assert not bonus or (six and bonus>0)
+    assert not (core or stray) or (twice and core>=0 and not stray) or ((six or unit6) and case==2 and 0<=cl<=3 and min(core,stray)>=0)
+    assert not bonus or ((six or unit6) and bonus>0)
     assert not overlap or (six and overlap>0)
     assert not zero or six or nine or eight or seven
     assert (not hit and number is None) or ((seven or six) and hit>=0 and number in range(4))
     assert number!=3 or zero>=0
     assert not ex or seven
-    assert (six or seven or eight or nine or ten or (n==28 and m>=18)) and 0 <= d <= min(4, z) and cl in range(len(OFFSETS))
+    assert (twice or unit6 or six or seven or eight or nine or ten or (n==28 and m>=18)) and 0 <= d <= min(4, z) and cl in range(len(OFFSETS))
     start,K,_=extra(z,d,case,branch)
     assert not any(row[80:start]+row[start+6:98])
     if z!=7 and (z!=6 or d or case==2): assert not any(row[80:98])
-    assert not row[98] or (six and case==2)
+    assert not row[98] or unit6 or (six and case==2)
     assert not (branch==1 and row[35])
     assert min(row) >= 0 and max(y) <= S and not y[0] and not unused
     assert not row[44] or (d > 0 and row[44] <= y[1])
@@ -246,11 +268,16 @@ def margin(n, caps, z, d, case, cl, xmin, xmax, lo, hi, row, branch, tails=(), z
         +5*edge*j-10*units*price*max(0,4-j)-10*high*max(0,j-4)
         +10*(beta-alpha)*max(0,j-6)-10*pack[j] for j in range(m))//10
     required -= overlap_prices.unit_total(m, z, d, case, lo, row, weights, together, tails)
-    required += overlap_prices.paired(m, z, d, case, lo, hi, xmax, row, tails)
-    required += 6*core-stray
+    required += overlap_prices.paired(m, z, d, case, lo, hi, xmax, row, tails, simple=unit6, gaps=gaps)
+    required += (4 if twice else 6)*core+8*gaps-(0 if unit6 else stray)
     required += row[98]+(max(0,zero) if number is None else number*zero)-4*hit-5*overlap
     required += (6 if ex>0 else 5)*ex
     cap = b-3
+    if unit6:
+        cap=15
+        if limits: required -= limits[0]*limits[1]+limits[2]+3*limits[3]
+        required -= bonus+15*pairmax
+    if twice: cap=13
     if ten: cap=19
     if nine: cap=17
     if eight: cap=16
@@ -262,7 +289,7 @@ def margin(n, caps, z, d, case, cl, xmin, xmax, lo, hi, row, branch, tails=(), z
         else: required -= bonus
     required -= 4*sum(a*C(z, j) for j, a in zip(ODD, q))
     required -= (first+second)*count+split*separate+single*one+pure*(5-OFFSETS[cl] if six and case==3 else pure_limit(z, d))
-    minimum = (1, 1) if case in (3, 8) and not d else MINIMA.get(case, (0, 0))
+    minimum = (2, 1) if twice else (1, 1) if case in (3, 8) and not d else MINIMA.get(case, (0, 0))
     required += dot((t0, s0), minimum)
     slack = b-(m-8)
     required -= inactive*(slack-OFFSETS[cl])+path*slack
@@ -270,7 +297,7 @@ def margin(n, caps, z, d, case, cl, xmin, xmax, lo, hi, row, branch, tails=(), z
     required -= quad*(3 if cl == 6 else slack-5 if cl == 9 else slack-4)
     required -= discounts(n, z, d, case, b, row, branch)
     required += sum(w*removal2(m, a2, r, cap) for a2, r, cap, w in removals)//2
-    return required-b*max(bills(n, caps, z, d, case, cl, row, maximum, removals, color, available, branch, zero, hit, ex, bonus, overlap, core, stray))
+    return required-b*max(bills(n, caps, z, d, case, cl, row, maximum, removals, color, available, branch, zero, hit, ex, bonus, overlap, core, stray, pairmax, limits))
 
 
 def cases():

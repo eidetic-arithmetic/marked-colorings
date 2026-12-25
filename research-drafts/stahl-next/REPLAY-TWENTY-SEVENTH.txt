@@ -1,0 +1,238 @@
+# Twenty-seventh edition — fresh replay
+
+Math pin cda40e4d7bbdc171f841f120da4257efc038ba59; public parent c8d5d456c72c005dbbbdcf033be2aa671636e1d6. Python 3.12.16; assertions enabled. 191 top-level checker, fixture and one C++ source blobs retrieved independently, local Git SHA-1 identities matched. All changed originals preserved.
+
+Full integrated command: set -o pipefail; time python3 -B five.py | diff - five.txt
+Exit 0, exact 16092-byte source archive; 931 profiles and remaining sufficient Q=3 at 16–27. Modified check28/units28 replayed without changing the order range.
+
+real	5m24.945s
+user	5m22.059s
+sys	0m2.296s
+
+
+## check_six_unit.py (exit 0)
+rows 36 minimum 10124205 missing 0
+
+
+## check_two_repeats.py (exit 0)
+0 15 3562819614
+16 23 881392961
+24 27 682665116
+28 30 379023867
+31 32 399736319
+33 34 309564007
+35 38 162209773
+39 45 494683510
+46 60 1654027088
+61 120 7890171524
+10 162209773
+
+
+## common_realization.py (exit 0)
+decoded 3060
+completion 4
+completion 8
+
+
+## four_remainder.py (exit 0)
+11 100 139100 130300 1183 1183 0 22500 19300 16100
+12 100 178600 165400 1470 1470 0 46200 41000 35800
+13 100 224600 206000 1800 1800 0 69100 61700 54300
+14 100 277600 252500 2176 2176 0 90600 80800 71000
+15 100 338100 305300 2601 2601 0 110400 98000 85600
+16 82 385810 345522 3078 3138 0 109136 111702 114268
+17 84 460100 409480 3610 3764 0 102692 104832 106972
+18 87 545095 483140 4200 4465 0 92846 91661 90476
+19 88 637600 562000 4851 5245 0 78064 76764 75464
+20 90 741850 651910 5632 6108 68 12160 13390 14620
+
+
+## intersecting_bad.py (exit 0)
+[(11, 8, 1, 2, 0, 0, 0, 5)]
+
+
+## lower_six.py (exit 0)
+10 1083 936 1083 831
+11 1391 1183 1383 1200
+12 1786 1470 1734 1616
+13 2246 1800 2140 2045
+14 2776 2176 2605 2482
+15 3381 2601 3133 2925
+16 4066 3138 3728 2836
+17 4836 3764 4394 2456
+18 5696 4465 5135 1951
+19 6651 5245 5955 1332
+20 7706 6108 6858 618
+
+
+## remainder27.py (exit 0)
+(108, 36)
+0 855100
+1 846379
+2 840835
+3 839815
+4 844375
+5 855280
+15018759
+[(3, 4, 3, 1, 6447), (4, 4, 3, 1, 6495)]
+1 0 4393
+1 1 4393
+2 0 4906
+2 1 4735
+2 2 4564
+3 0 5518
+3 1 5212
+3 2 4906
+3 3 4600
+4 1 5790
+4 2 5382
+4 3 4974
+5 2 5958
+5 3 5478
+6 3 6078
+
+
+## six_witness.py (exit 0)
+minimum column deficit 24
+
+
+## ten16.py (exit 0)
+{(4, 16, 6, 0, 7): 11, (5, 16, 6, 0, 6): 36, (4, 15, 7, 0, 6): 15, (5, 15, 7, 1, 4): 10, (5, 14, 7, 0, 5): 13, (5, 15, 7, 0, 5): 45}
+
+
+## triangle_sixteen.cpp (exit 0)
+1 shapes 1
+2 shapes 4
+3 shapes 16
+2 11 121 0
+3 11 134 0
+3 12 108 0
+4 11 96 0
+4 12 128 0
+4 shapes 93
+4 13 81 0
+5 shapes 651
+5 11 42 19
+5 12 112 0
+5 13 105 0
+5 14 108 0
+6 shapes 6363
+6 11 17 786
+6 12 87 0
+6 13 168 0
+6 14 192 0
+6 15 180 0
+
+
+## link_packing.py 24,25,26,27 (exit 0, partial-domain witnesses only)
+24 30246 251 141
+25 36996 276 156
+26 44801 305 172
+27 53766 343 189
+
+## Targeted previous-table and unit-block regression (all exit 0)
+== check_ten27.py
+16 3
+17 8
+18 21
+19 21
+20 23
+21 24
+22 27
+23 29
+24 33
+25 35
+26 39
+27 36
+0 15 121919843 with one more HM -347286492
+16 23 985857871 with one more HM 637085008
+24 31 293698404 with one more HM -89446796
+32 38 175214293 with one more HM -368142450
+39 45 240894983 with one more HM -452226940
+46 140 2314673038 with one more HM 2135145502
+== check_nine27.py
+16 0 0 []
+17 0 0 []
+18 0 0 []
+19 0 0 []
+20 0 0 []
+21 0 0 []
+22 0 0 []
+23 0 0 []
+24 0 0 []
+25 0 0 []
+26 3 0 []
+27 3 0 []
+rows 139 minimum 323977 missing 0
+== check_eight_double27.py
+8 16 3
+8 17 5
+8 18 7
+8 19 7
+8 20 7
+8 21 10
+8 22 14
+8 23 21
+8 24 30
+8 25 39
+8 26 42
+8 27 46
+rows 29 minimum 5143030 missing 0
+== check_seven_double27.py
+7 16 3
+7 17 3
+7 18 7
+7 19 7
+7 20 7
+7 21 7
+7 22 11
+7 23 14
+7 24 21
+7 25 30
+7 26 39
+7 27 42
+no marked HM, final rows 2
+rows 230 minimum 6438544 missing 0
+== check_six_no_hm27.py
+marked HM centers 0 profiles 0
+marked HM centers 1 profiles 5
+rows 82 minimum 1020973 missing 0
+== check_six_core27.py
+marked HM centers 0 profiles 0
+marked HM centers 1 profiles 5
+rows 12 minimum 125992555 missing 0
+== unit_profiles27.py
+6 0 14 0 []
+6 1 15 19 [0, 1]
+7 0 13 71 [0]
+7 1 15 0 []
+7 2 15 149 [0, 1]
+8 0 13 0 []
+8 1 14 95 [0, 1]
+8 2 16 17 [2]
+8 3 17 6 [1, 2]
+== all_unit_blocks.py
+16 0 0
+17 0 0
+18 2 0
+19 2 0
+20 2 0
+21 2 0
+22 4 0
+23 5 0
+24 7 4
+25 12 6
+26 13 6
+27 17 6
+== test28.py
+9 4 235853
+10 4 236892
+11 4 236892
+12 4 236892
+13 4 236892
+14 4 236892
+comparisons 1420313
+== audit28.py
+Full s enumeration 17 rows. Nonpositive with price zero and other prices fixed 14
+
+Scope: The arithmetic and finite witness checks pass; the new necessary restrictions do not exclude any entire remaining order. The six-unit decoded system remains to be ruled out; ten units at 16 are excluded under the stated minimum-mass first-failure hypotheses. No full handwritten proof or Lean verification; partial-domain counterexample does not refute the conjecture.

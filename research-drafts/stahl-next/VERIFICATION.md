@@ -1,4 +1,4 @@
-# Verification record — 23–25 December 2026, twenty-sixth edition
+# Verification record — 23–25 December 2026, twenty-seventh edition
 
 The third edition contained 23 continuation source files from Math `5f55c4b58c4c184373ffebab660592a9c71a0adb`. The fourth edition updates the guide and adds nine exact proof/checker files pinned to Math `111f0fc7c6839a2a9378f3f46237720e068086a6`; all other source bytes are unchanged. The sibling dependency files remain the exact previous public blobs. See SOURCE-BLOBS.tsv and SHA256SUMS. The second edition pinned to Math `b6bdffb0f13657ca668bdb71f3e35d6654f0da00` remains available at public commit `ebf55dabcc3c9766d1f227f15d34d8f1fa500fd3`.
 
@@ -330,3 +330,7 @@ The six price tables comprise 6, 139, 29, 230, 82 and 12 rows, respectively; all
 ## Twenty-sixth-edition fresh checks
 
 See [REPLAY-TWENTY-SIXTH.txt](REPLAY-TWENTY-SIXTH.txt). The unchanged cumulative arithmetic scripts and archived output retain the prior independent 931-profile replay; new arithmetic and SAT/propagation tests are recorded separately. The source is an additional research draft, not a new all-orders or Lean certification.
+
+## Twenty-seventh-edition fresh checks
+
+See [REPLAY-TWENTY-SEVENTH.txt](REPLAY-TWENTY-SEVENTH.txt) for exact replay scope and results. The source is pinned to Math `cda40e4d7bbdc171f841f120da4257efc038ba59`; the written reductions and partial-domain diagnostics do not certify the full conjecture or close any of the twelve remaining tests.

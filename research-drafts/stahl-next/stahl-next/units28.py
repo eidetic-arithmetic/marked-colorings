@@ -21,9 +21,9 @@ def special(z, d, case):
     return 0
 
 
-def paired(m, z, d, case, lo, hi, cap, row, tails=()):
+def paired(m, z, d, case, lo, hi, cap, row, tails=(), simple=False, gaps=0):
     """Minimum pair cost, separately inside the marked subset and elsewhere."""
-    if not any(row[39:44]+row[50:58]):
+    if not gaps and not any(row[39:44]+row[50:58]):
         return 0
     assert not d
     q0, r0, edge, price, high, _ = row[39:45]
@@ -34,8 +34,8 @@ def paired(m, z, d, case, lo, hi, cap, row, tails=()):
     assert count or not (add or above)
     assert z <= 9 or not (two or three)
     best = inside = None
-    for q in range(4):
-        fixed = q*q0-two*max(0, q-1)-three*max(0, q-2)
+    for q in range(2 if simple else 4):
+        fixed = q*q0-gaps*(q==0)-two*max(0, q-1)-three*max(0, q-2)
         for r in range(m+1):
             amount = fixed+r*r0+low*max(0, 9-r)
             amount += sum(w*max(0,r-2*j) for j,w in enumerate(tails,1))

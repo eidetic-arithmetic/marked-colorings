@@ -1,8 +1,18 @@
 # Marked losses and higher uniformity — research draft
 
-Public research-draft snapshot of the continuation of Jason Gray's marked-coloring program, 23–25 December 2026 (twenty-sixth edition, first failures 16–27 and uniform sufficient fold 11). The source notes and computations are preserved exactly from the pinned research revision. This is an additional draft, not a replacement of the earlier [all-orders size-four manuscript](../stahl-four-all-orders/README.md) or its [independent audit](../stahl-four-all-orders/independent-audit-2026-12-23/AUDIT.md).
+Public research-draft snapshot of the continuation of Jason Gray's marked-coloring program, 23–25 December 2026 (twenty-seventh edition, first failures 16–27 and uniform sufficient fold 11). The source notes and computations are preserved exactly from the pinned research revision. This is an additional draft, not a replacement of the earlier [all-orders size-four manuscript](../stahl-four-all-orders/README.md) or its [independent audit](../stahl-four-all-orders/independent-audit-2026-12-23/AUDIT.md).
 
 [Original continuation guide](stahl-next/README.md) · [Research handoff](stahl-next/HANDOFF.md) · [Four-subset theorem](stahl-next/four.md) · [Five-subset theorem and frontier](stahl-next/five.md) · [Distance to a cheaper cover](stahl-next/robustness.md) · [Local palette theorem](stahl-next/neighborhoods.md) · [Verification](VERIFICATION.md) · [Source and checksum manifest](SOURCE-BLOBS.tsv) · [Large fixture reassembly](SPLIT-FIXTURES.md)
+
+## Twenty-seventh-edition advance (25 December UTC)
+
+The last residue is still open: twelve joint sufficient fold-11 tests at orders 16–27. At order 16, [ten unit marks](stahl-next/Sixteen-Triangles.md) are excluded in a minimum-mass first failure. The restricted triangle loss bound is 81; the finite triangle-shape checks and profile inequalities support that exclusion. It does not close order 16.
+
+At order 27, [four-column](stahl-next/Fourteen-Columns.md) and [facet-overlap](stahl-next/Facet-Overlap.md) constraints lower the preferred Hilton–Milner ceilings to 13, 15 and 16 for six, seven and eight units. The six-unit marked-HM branch is excluded; 36 and 10 exact price rows check specific six-unit and repeated-exception subcases. No whole order is excluded.
+
+[Common realization](stahl-next/Common-Realization.md), [lower-layer decoding](stahl-next/Lower-Six.md), [exceptional pairs](stahl-next/Intersecting-Bad.md), [column selection](stahl-next/Column-Selection.md) and [pooled links](stahl-next/Pooled-Links.md) impose simultaneous restrictions on the actual palettes. For six units at 16–27, under the preferred saving at 27, the latest written reduction forces complete decoding and any four removed names cost at least 47 lower incidences; excluding the fully decoded records remains open. [Link packing](stahl-next/Link-Packing.md) gives counterexamples on partial domains to a proposed incompatibility, not counterexamples to the conjecture.
+
+Pinned Math `cda40e4d7bbdc171f841f120da4257efc038ba59`. Fresh exact checks are recorded in [REPLAY-TWENTY-SEVENTH.txt](REPLAY-TWENTY-SEVENTH.txt). No complete independent handwritten proof or Lean audit. The [prior edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/c8d5d456c72c005dbbbdcf033be2aa671636e1d6/research-drafts/stahl-next) is preserved.
 
 ## Twenty-sixth-edition advance (25 December UTC)
 
