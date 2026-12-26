@@ -1,5 +1,21 @@
 # Marked losses and higher uniformity — research draft
 
+**Thirty-seventh edition — 26 December 2026 UTC.** Pinned Math source `fb9f9178b60ba58577a49976c20d8db55713df13` (16:41:32 UTC). The [thirty-sixth edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/56824378ae7075687631e78f02fd1b64373749ea/research-drafts/stahl-next) remains intact in Git history.
+
+## New near-diagonal cases and transfer results
+
+- [Three exchanges](stahl-next/Three-Exchanges.md#theorem) gives the one-change antipodal geodesic theorem on eighteen points and the marked Stahl price for all folds of KG(18,8). [Loaded paths](stahl-next/Loaded-Paths.md#theorem) and [the spectral argument](stahl-next/Twenty-Points.md) give the all-fold arbitrary-point-weight price at KG(20,9); the later [five-exchange theorem](stahl-next/Five-Exchanges.md#theorem) gives the one-change antipodal geodesic on twenty points itself. [Four exchanges](stahl-next/Four-Exchanges.md#the-price) and [eleven layers](stahl-next/Eleven-Layer.md#theorem) give the all-fold arbitrary-point-weight price at KG(22,10). These are **particular near-diagonal orders**, not proofs for all ground sets of uniformities eight, nine or ten. The formula at these orders remains qn−2r+W for fold kq−r>0, 0≤r<k.
+- On KG(2k+2,k), [nine routes](stahl-next/Nine-Routes.md#theorem) gives the price W+2d+2 at demand d+e(S) for 1≤d≤k when k≤9d or at most 18d+1 points carry positive weight. [Four exchanges](stahl-next/Four-Exchanges.md#the-price) extends the latter support count to 21 at every permitted base demand, and all weights at k≤10. Any conversion to a higher fold is subject to the support condition **after** adding uniform stars. The new [cutoff](stahl-next/Fold-Cutoff.md#a-uniform-cutoff-with-prescribed-losses) bounds the weights needed in finite tests independently of ground-set order, even with prescribed loss; this is a reduction, not a resolution for general k.
+- [Four marked points](stahl-next/Four-Columns-Anchors.md#the-result) admits arbitrary weights at sufficiently large k above the displayed order bound; [bounded weights](stahl-next/Four-Columns-Linear.md#the-theorem) give a linear-in-k order bound with the stated dependence on W and ε. [Reversal collisions](stahl-next/Reversal-Collisions.md#theorem) improves the square-root threshold to depend on the number of weighted matching pairs instead of all pairs.
+- [Disjoint transversal pairs](stahl-next/Grids-Complete.md#the-theorem) now force the sharp 90 missed sites on twelve points within its specified 560-site test. [Shared pairs](stahl-next/Shared-Pair.md#a-sharp-105-on-twelve-points) give 105 for overlapping transversal pairs. These results constrain two small-transversal families; the unrestricted three-color loss theorem is not asserted solved. [Private interlacing](stahl-next/Private-Interlacing.md#the-theorem-in-every-rank) proves a parity obstruction with distinct private spare points.
+- [Cut paths](stahl-next/Cut-Paths.md), [weighted cuts](stahl-next/Weighted-Cuts.md), and the Johnson median, tree and palette compression notes give structural criteria and partial results in higher rank. The cross-program analogy in Weighted-Cuts.md references a separate private working file; the local mathematical criterion is included unchanged and does not require that analogy.
+
+[Verification](VERIFICATION.md) · [Targeted replay record](REPLAY-THIRTY-SEVENTH.txt) · [Source manifest](SOURCE-BLOBS.tsv) · [Checksums](SHA256SUMS). The finite checks, including the larger C++ certificates linked by the source, do not in themselves prove the written structural reductions. No new full independent proof or Lean audit is claimed. The earlier all-fold five-subset theorem and its source-reported seven-group replay remain published; the general conjecture and unrestricted rank six remain open.
+
+## Historical editions
+
+# Marked losses and higher uniformity — research draft
+
 **Thirty-sixth edition — 26 December 2026 UTC.** Pinned Math source `18732d6e387aba63164cdbca12144ac2569bd4f2` (14:41:37 UTC). The [thirty-fifth edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/0c0839a2e6cf22daa026ed36c69f98562dff7b0a/research-drafts/stahl-next) remains accessible in Git history.
 
 ## Current scope

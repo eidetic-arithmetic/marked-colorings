@@ -1,0 +1,7 @@
+Thirty-seventh edition targeted finite-check record, 26 December 2026 UTC
+Math checkpoint fb9f9178b60ba58577a49976c20d8db55713df13.
+Fresh exact integer translations (JavaScript; no external packages):
+- twenty_points.py rounding(): 1771 histogram rows, 1689 retained, best numerator 3267264. Mass of each retained histogram equals binom(20,10). The distance kernel and entire original script were not independently rerun.
+- grid_neighborhoods.py check_cuts(): 260 admissible paired profiles; all local loss/cost inequalities and equality checks passed. The canonical small-family enumeration was not rerun.
+- three_exchanges.cpp: all 524288 patterns, least slack 0, tight 46. Constructed 36 three-step paths per complementary pair and evaluated exact integer cut slack.
+These are finite local checks only. See the original source checkers and verification record for the separately reported C++ counts and mathematical hypotheses.

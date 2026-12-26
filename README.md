@@ -3,6 +3,11 @@
 How much can a single edge change a fractional chromatic number? Which assignments of colors at marked vertices extend to a whole graph, and what do they cost?
 
 
+
+## Near-diagonal Stahl continuations — 26 December 2026
+
+The [thirty-seventh research draft](research-drafts/stahl-next/README.md) gives all folds with arbitrary nonnegative point weights for KG(18,8), KG(20,9), and KG(22,10), the latter a specific order at rank ten. The near-diagonal support theorem at base demands covers up to 21 marked points in every rank, and the new cutoff bounds fold testing independently of ground-set size. These are not full higher-uniformity closures. Source and verification links are in the dated guide; no full independent written audit or Lean certificate is asserted.
+
 ## Latest denominator and Stahl continuations — 26 December 2026
 
 [Sharp denominator companion](research-drafts/sharp-denominators-2026-12-26/README.md), Nick Etz and Jason Gray, now extends determinant-scale one-edge jumps to every fixed rational price >2 and prices tending to two. The new odd-girth law is Θ(min(N log N, N²/g)) for the logarithm of the largest denominator and separately first tight fold, for odd 3≤g≤c₀N with small absolute c₀, lower examples of exact odd girth g. A matching positive edge-jump construction at 2+1/k is included. This is a research draft, with source-reported independent review through Theorem 26 and 23,758 freshly translated exact arithmetic checks for 27, not a full independent proof or formal audit.
