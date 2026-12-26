@@ -172,6 +172,11 @@ the arbitrary individual switches.
 
 ## A simultaneous test with no private-face or six-set hypotheses
 
+**Update.** The [curl projection](Curl-Projection.md#what-the-graph-bound-gives-for-partial-colorings)
+together with the [flag price](Flag-Price.md#twenty-six-marks-on-the-six-cube)
+gives 110 from the first condition below alone. The proof with
+both tests remains an alternative using the path count.
+
 Return to a partial proper three-coloring of five-sets on twelve
 points. Fix $w$ as above. First choose bits $x_{D,i}$ at colored
 sites, requiring (1) to vanish whenever both endpoints are

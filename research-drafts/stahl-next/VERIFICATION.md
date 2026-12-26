@@ -1,3 +1,11 @@
+# Verification — forty-first edition, 26 December 2026 UTC
+
+63 original mathematical files copied byte-for-byte from `c62421d15504911ab283a642d1d94f666f5d3b1d`, with each destination Git blob SHA-1 identical to the source and independently computed SHA-256/size recorded in SOURCE-BLOBS.tsv. Direct relative links among the new individual proof notes and checker dependencies resolve in the combined public inventory. The source README/HANDOFF retain historic links beyond this collection, not an assertion of copying all private dependencies. Earlier published editions remain in Git history.
+
+Source-reported exact checks: both Twelve-At-53 sign replays (slack 12,400 orbits; equality 33,888; final eligible lists 210 and 1,399, zero survivors); full Eighteen-On-Cube charge-18 enumeration (410,920,755 base assignments, zero unresolved cases), Four-Walks all 45 four-axis classes, Five-Axes 12,150 orbits to 892 to 23 with 848 integer tables and exact output comparison, Curl-Pressure four RUP cases (334031, 519334, 359300, 247199 inferences), Winding-Rows 19,115,884 positive-cost assignments. The earlier exact table file cube_prices.txt and four_axes.py are identical to the current source. Source-reported counts are not a new independent computational replay; no full written proof or Lean audit claimed. Reproduction commands and precise hypotheses appear in individual notes.
+
+## Earlier verification (historical)
+
 # Verification — fortieth edition, 26 December 2026 UTC
 
 Seventy-nine mathematical source/checker/data files newly included or changed at source `720b58f06531e043173edf2e2488b271d00bea23`; exact Git blob, byte count and SHA-256 verified. Direct same-directory Markdown file links and quoted C++ includes resolve in the combined inventory. Fresh replay of original matching_periods.py, assertions enabled, passed at ranks 1 through 256 (doubled periods at 2,6,14,30,62,126,254).

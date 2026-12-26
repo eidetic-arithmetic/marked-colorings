@@ -1,4 +1,5 @@
-// Check twelve deficits subject to Eight-Omissions.md. See Twelve-Deficits.md.
+// Check twelve deficits subject to Eight-Omissions.md or Nine-Omissions.md.
+// See Twelve-Deficits.md and Twelve-At-53.md.
 #include "loss_orbits.hpp"
 #ifdef NDEBUG
 #error Assertions are required
@@ -10,6 +11,12 @@ constexpr int R = 12;
 #endif
 #include "loss_search.hpp"
 #include "ten_spread.hpp"
+
+#ifdef NINE_OMISSIONS
+constexpr int omissionLimit = 9, priceLimit = 84, oneDirection = 2;
+#else
+constexpr int omissionLimit = 8, priceLimit = 60, oneDirection = 3;
+#endif
 
 using Signature = array<signed char, 32>;
 Signature impact[6][64];
@@ -46,13 +53,14 @@ Signature addSite(Signature a, int i, int x) {
 bool eligible(const Signature &a, const Vec &counts) {
     int W = 0, S = 0;
     for (int i = 0; i < 15; ++i) W += abs(a[i]);
-    if (W > 20) return false;
+    if (W > priceLimit / 3) return false;
     for (auto row : blocksOfThree) {
         int u = a[row[0]], v = a[row[1]], w = a[row[2]];
         S += max(abs(v + w) - u, abs(v - w) + u);
     }
     int b = *max_element(counts.begin(), counts.end());
-    return b == 8 ? 3 * W + S == 36 : b < 8 && 3 * W + S <= 60;
+    if (omissionLimit == 8 && b == 8) return 3 * W + S == 36;
+    return b <= omissionLimit && 3 * W + S <= priceLimit;
 }
 
 // For the equality case, try the edge capacities alone before generating
@@ -72,7 +80,7 @@ bool fillSites(int j, int left, Signature a) {
     }
     for (; j < int(edges.size()) && suffix[j] >= left; ++j) {
         const auto &e = edges[j];
-        int limit = min({e.capacity, 8 - counts[e.i], left});
+        int limit = min({e.capacity, omissionLimit - counts[e.i], left});
         Signature b = a;
         int old = counts[e.i];
         for (int n = 1; n <= limit; ++n) {
@@ -108,7 +116,7 @@ int mag[6][16];
 long long affordable, small, survivors;
 void inspect(const Signature &a, const Vec &counts) {
     ++affordable;
-    if (*max_element(counts.begin(), counts.end()) > 8) return;
+    if (*max_element(counts.begin(), counts.end()) > omissionLimit) return;
     ++small;
     if (eligible(a, counts)) {
         ++survivors;
@@ -146,7 +154,7 @@ void saturated(int d, const Edges &D) {
 
 // With smaller sign budget, scan every reduction of total price
 // at most twelve. Any componentwise lower bound must itself
-// have at most eight losses per direction on the chosen matching.
+// respect the omission bound on the chosen matching.
 struct Reductions {
     array<array<int, 32>, 6> offsets{};
     Vec counts{};
@@ -157,7 +165,7 @@ struct Reductions {
             inspect(a, counts);
             return;
         }
-        for (int r = 0; r <= min({units, 8, 12 - loss}); ++r) {
+        for (int r = 0; r <= min({units, omissionLimit, 12 - loss}); ++r) {
             int add = 0;
             Signature b = a;
             for (int j = 0; j < 32; ++j) {
@@ -166,7 +174,7 @@ struct Reductions {
                 add += q;
                 for (int z = 0; z < q; ++z) b = addSite(b, i, vertex[0][j / 2]);
             }
-            if (add > 8 || loss + add > 12) break;
+            if (add > omissionLimit || loss + add > 12) break;
             counts[i] = add;
             visit(i + 1, units - r, loss + add, b);
         }
@@ -326,8 +334,8 @@ void magnitude(int start, int left, int t) {
         for (int i = 0; i < 6; ++i) total += abs(H[x] + H[x ^ (1 << i)]);
     assert(total % 4 == 0);
     room = budget - total / 4;
-    // If just one direction has nonzero averages, four or more outside
-    // losses consume at least three slack units (see Twelve-Deficits.md).
+    // If just one direction has nonzero averages, use the required slack.
+    // The budget for R = 11 already saves one unit.
     int active = 0;
     for (int i = 0; i < 6; ++i) {
         bool used = false;
@@ -338,7 +346,7 @@ void magnitude(int start, int left, int t) {
         }
         active += used;
     }
-    if (R == 11 && active == 1) room -= 2;
+    if (R == 11 && active == 1) room -= oneDirection - 1;
     int score = 0;
     Code rem = 0;
     Vec a{}, b{};
@@ -416,7 +424,7 @@ int main() {
          << Support::leaves << " lists\n";
     cout << generated << " columns, " << retained << " after norm test\n";
     cout << Spread::large << " sums using spread, " << Spread::pruned << " prefixes pruned\n";
-    cout << affordable << " reductions, " << small << " within eight, " << survivors
+    cout << affordable << " reductions, " << small << " within bound, " << survivors
          << " survivors" << endl;
     assert(!survivors);
 }

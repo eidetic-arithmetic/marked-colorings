@@ -1,5 +1,5 @@
 // Two-edge tables. See Eight-Remainder.md and Simultaneous-Pairings.md.
-// Compile with -DCOVER_19 or -DCOVER_21 for the higher multiplicities.
+// For 13, see also Thirteen-Cover.md. Use -DCOVER_13, -DCOVER_19 or -DCOVER_21.
 #include <algorithm>
 #include <cassert>
 #include <iostream>
@@ -8,7 +8,10 @@
 #endif
 
 constexpr int n = 12;
-#ifdef COVER_21
+#ifdef COVER_13
+constexpr int L = 56, floorT = 105, floorB = 116;
+long long marginal;
+#elif defined(COVER_21)
 constexpr int L = 89, floorT = 168, floorB = 186;
 #elif defined(COVER_19)
 constexpr int L = 81, floorT = 153, floorB = 169;
@@ -62,7 +65,22 @@ void triples() {
                     if (l != i && l != j && l != k) r -= minimum(i, j, k, l);
                 least = std::min(least, r);
             }
-#if defined(COVER_21) || defined(COVER_19)
+#ifdef COVER_13
+    if (least >= 0) {
+        ++marginal;
+        // All degree residues coincide. The exceptional T values form a matching.
+        for (int i = 0; i < n; ++i) {
+            assert(d[i] == d[0] && d[i] % 5 == 0);
+            int count = 0;
+            for (int j = 0; j < n; ++j)
+                if (i != j) {
+                    assert(t[i][j] == 106 || t[i][j] == 116);
+                    count += t[i][j] == 116;
+                }
+            assert(count == 1);
+        }
+    }
+#elif defined(COVER_21) || defined(COVER_19)
     assert(least < 0);
 #else
     if (least >= 0) {
@@ -151,7 +169,10 @@ int main() {
     std::cout << lists << " degree lists, " << tables << " tables";
     if (tables) std::cout << ", " << best << " best minimum triple slack";
     std::cout << "\n";
-#ifdef COVER_21
+#ifdef COVER_13
+    std::cout << marginal << " tables with nonnegative slack\n";
+    assert(lists == 1240 && tables == 110 && best == 0 && marginal == 2);
+#elif defined(COVER_21)
     assert(lists == 1232 && tables == 21 && best == -8);
 #elif defined(COVER_19)
     assert(lists == 342 && tables == 0);

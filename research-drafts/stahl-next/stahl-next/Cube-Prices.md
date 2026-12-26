@@ -106,5 +106,6 @@ g++ -std=c++17 -O3 -march=native -Wall -Wextra -DPROVE_79 cube_extension.cpp -o 
 leancap-run /tmp/proof79
 ~~~
 
-The unrestricted lower bound remains [75](Seventeen-On-Cube.md#theorem)
-pending complete enumeration and checking of the counts.
+The [completed enumeration](Eighteen-On-Cube.md#replay) gives
+the unrestricted lower bound **79**. All 410,920,755 assignments
+closed, including 1,135 exclusions using the prices.

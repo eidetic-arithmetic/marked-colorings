@@ -11,7 +11,10 @@
 #include <vector>
 using namespace std;
 
-#ifdef PROVE_79
+#ifdef CUBE_LIBRARY_90
+#define PROVE_79
+constexpr int limit = 20, target = 90;
+#elif defined(PROVE_79)
 constexpr int limit = 18, target = 79;
 #else
 constexpr int limit = 17, target = 75;
@@ -466,6 +469,7 @@ bool test_order(int c, const Block *cache) {
     return true;
 }
 
+#ifndef CUBE_LIBRARY_90
 // Greedy pieces can depend on the order of the ground points.
 // Change coordinates and retry only when a packing leaves no branch.
 long long retries[limit + 1], attempts, unresolved;
@@ -750,3 +754,4 @@ int main() {
     assert(!unresolved);
 #endif
 }
+#endif // CUBE_LIBRARY_90

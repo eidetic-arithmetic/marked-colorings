@@ -1,5 +1,22 @@
 # Marked losses and higher uniformity — research draft
 
+**Forty-first public edition — 26 December 2026 UTC.** Nick Etz and Jason Gray. Pinned Math source `c62421d15504911ab283a642d1d94f666f5d3b1d` (23:52:11 UTC). [Fortieth public edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/ad41fe00a0f87a196b9b8870de7161cbe2267381/research-drafts/stahl-next) remains intact.
+
+## New exact lower bounds and remaining cases
+
+- [Fifty-four marked deficits](stahl-next/Twelve-At-53.md): arbitrary nonnegative integral point marks of total W on twelve points, W+3 intersecting families of five-sets, and demand 1+e(S) entail at least **54 missing incidences**. Both source-reported exact sign searches completed: 210 and 1,399 eligible lists, zero survivors. This improves 53; it is a repeated-demand result distinct from unweighted ordinary coverage.
+- [Seventy-nine ordinary misses](stahl-next/Eighteen-On-Cube.md): three intersecting families on five-subsets of twelve points leave at least **79** of 792 sites uncovered. The charge-18 enumeration reports 410,920,755 complete assignments, zero two-empty assignments and zero unresolved calls. Known construction: 90 misses. The gap of eleven remains; outside tests at total budget 81 are not yet complete.
+- [Four-coordinate sharp 90](stahl-next/Four-Walks.md) proves 90 ordinary misses if one minimizing matching has complementary palettes depending on at most four coordinates. All 45 restricted four-coordinate classes are now excluded below 90. [Five-coordinate classification](stahl-next/Five-Axes.md) leaves exactly 23 necessary patterns after packing and 848 integer price tables. The five-coordinate and general six-coordinate cases remain open.
+- [Curl pressure](stahl-next/Curl-Pressure.md) forces at least 28 marks in the six-cube and hence 118 vertices for odd disjoint graphs in the four-face kernel. The source reports checked RUP certificates (1,459,864 inferences across four distances). [Winding rows](stahl-next/Winding-Rows.md) gives at least 86 ordinary misses under six-set coverage and private faces at active misses, or 90 with the additional inactive-neighbor constraints stated there. These winding bounds are restricted, not the general ordinary bound.
+- [Thirteenfold matching cover](stahl-next/Thirteen-Cover.md) gives N(13+16t) ≥ 57+66t for t≥0, even with signed integer multiplicities. This is a matching-cover lower bound, not attainability at 57.
+- Other continuations: [matching winding](stahl-next/Matching-Winding.md), [palette expansions](stahl-next/Palette-Expansion.md), [sampled entropy](stahl-next/Sampled-Entropy.md), [adaptive refreshment](stahl-next/Adaptive-Refreshment.md), and [pilot selectors](stahl-next/Pilot-Selectors.md).
+
+Exact original proof notes, source-side [guide](stahl-next/README.md) and [handoff](stahl-next/HANDOFF.md), C++ and Python checks, integer tables including the compressed five-coordinate certificate, and original path/blob/byte manifests are supplied. The long source guides retain earlier checkpoints and historical cross-program references; the dated summary above states the current result. [Verification](VERIFICATION.md) distinguishes source-reported replays from independent byte verification. No fresh full exhaustive replay, Lean or written proof audit claimed. The existing all-fold size-five Stahl draft is unchanged and unrestricted rank six and all-rank conjecture remain open.
+
+## Earlier public editions (historical)
+
+# Marked losses and higher uniformity — research draft
+
 **Fortieth public edition — 26 December 2026 UTC.** Nick Etz and Jason Gray. Pinned mathematical source `720b58f06531e043173edf2e2488b271d00bea23` (22:44:47 UTC); [thirty-ninth public edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/24b07d589b8761536bed9d6555d6296a98cc01eb/research-drafts/stahl-next) remains available.
 
 ## New results and boundaries

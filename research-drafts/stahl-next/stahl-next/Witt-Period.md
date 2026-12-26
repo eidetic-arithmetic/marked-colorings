@@ -18,11 +18,13 @@ matched pair is contained in the set. No coloring is assumed.
 |---|---:|
 | $3+16t$ | $16+66t$ |
 | $5+16t$ | $24+66t$ |
+| [$7+16t$](Seven-Cover.md#the-result) | $32+66t$ |
 | $10+16t$ | $44+66t$ |
 | $11+16t$ | $49+66t$ |
 | $12+16t$ | $52+66t$ |
+| $13+16t$ | $57+66t$ |
 
-The last row is [an equality for every $t$](Cycle-Cover.md#the-exact-progression),
+The row for twelve is [an equality for every $t$](Cycle-Cover.md#the-exact-progression),
 including with signed integer multiplicities.
 
 In particular **any 81 occurrences admit a matching retaining
@@ -143,7 +145,7 @@ uses positivity only for the excess **on matchings**. A signed
 input has the same conditional mean identities, integral degrees,
 residues and indicator span. Padding a smaller signed total by
 positive sites is still valid. Exactly the same observation
-applies to the following four arguments.
+applies to the following five arguments.
 
 * [Twenty-one](Simultaneous-Pairings.md#a-cutoff-at-twenty) uses
   nonnegative conditional slacks and triple sums.
@@ -155,9 +157,12 @@ applies to the following four arguments.
   matching excesses, independent of site multiplicities.
 * [Twelve](Matching-52.md#the-finite-count) uses only the two
   conditional means, the four-set identity and row budgets.
+* [Thirteen](Thirteen-Cover.md#the-alternating-cycles) uses
+  [reconstruction of a matching count](Thirteen-Cover.md#reconstruction-on-twelve-points)
+  and its integrality after the row and triple tests.
 
-Hence $Z_A(21),Z_A(10),Z_A(11),Z_A(12)$ are at least
-$90,44,49,52$ respectively. Translate these and the nineteen
+Hence $Z_A(21),Z_A(10),Z_A(11),Z_A(12),Z_A(13)$ are at least
+$90,44,49,52,57$ respectively. Translate these and the nineteen
 bound in **both** directions by the Witt profile. Since
 $N(h)\ge Z_A(h)$, this gives the whole table, including its
 first two entries at three and five.

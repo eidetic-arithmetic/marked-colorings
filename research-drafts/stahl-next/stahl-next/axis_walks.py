@@ -25,7 +25,7 @@ def conflict(v, w):
     return (s == t and i != j) or (i == j and not (s & t))
 
 
-def verify(head, lines, target=90):
+def verify(head, lines, target=90, fixed=()):
     name, scale, expected = head
     scale, expected = int(scale), int(expected)
     r = len(name).bit_length() - 1
@@ -41,6 +41,13 @@ def verify(head, lines, target=90):
         kind[s] = key
         assert allowed_type.setdefault(key, mask | 8) == mask | 8
         costs.setdefault(key, [0]*4)[3] += scale
+
+    for site, color, present in fixed:
+        assert site in kind and 0 <= color < 3
+        key = kind[site]
+        assert costs[key][3] == scale  # The type is a single site.
+        allowed_type[key] &= (1 << color) if present else ~(1 << color)
+        assert allowed_type[key] != 0
 
     def charge_matching(matching, amount):
         for s in SITES:

@@ -51,6 +51,12 @@ void read_prices(const char *name) {
                 sum[type(s)][j] += amount;
                 sum[type(t)][j] += amount;
                 penalty += amount;
+#ifdef CUBE_LIBRARY_90
+            } else if (ch == 'T') {
+                // The minimum matching retains at most limit misses.
+                for (int s : on_sites) sum[type(s)][3] += amount;
+                penalty += (long long)limit * amount;
+#endif
             } else {
                 int j;
                 assert(ch == 'M' && f >> j);

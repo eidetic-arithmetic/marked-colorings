@@ -1,5 +1,9 @@
 # Marked colorings
 
+## 54 marked deficits, 79 ordinary misses and 118-vertex odd kernel graphs — 26 December 2026 UTC
+
+The [forty-first marked-coloring research draft](research-drafts/stahl-next/README.md) proves at least 54 deficits for arbitrary nonnegative point marks at the indicated twelve-point demand, 79 ordinary missed five-sets (construction 90), sharp 90 when a minimizing matching has at most four essential coordinates, and a lower bound of 118 vertices for the odd disjoint graph in the four-face kernel. The five-coordinate restriction leaves 23 patterns. These are draft results with original source-reported computational replays, not a resolution of the unrestricted loss or general Stahl conjecture. Earlier status below is historical.
+
 How much can a single edge change a fractional chromatic number? Which assignments of colors at marked vertices extend to a whole graph, and what do they cost?
 
 ## Further sharp bounds at price three and matching periods — 26 December 2026 UTC

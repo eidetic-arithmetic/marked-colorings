@@ -1,5 +1,8 @@
 # Four essential coordinates at a minimum matching
 
+[Odd walks and a split at one site](Four-Walks.md#the-theorem)
+now exclude all five remaining patterns.
+
 ## The remaining patterns
 
 Suppose a partial proper three-coloring of the five-sets of twelve
