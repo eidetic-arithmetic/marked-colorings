@@ -90,3 +90,7 @@ The twenty-ninth [research draft](research-drafts/stahl-next/README.md), release
 ## Research draft — the price of separating two vertices
 
 [The price of separating two vertices in graph multicoloring](research-drafts/edge-prices/README.md), Nick Etz and Jason Gray, gives a sharp common-neighborhood fractional price bound, exact named-list extension envelopes and the three-color rigidity theorem: failure at fold three on eleven names forces at least nine vertices and twenty joined edges under the stated hypotheses, with the unique nonisolated marked graph at the edge bound. Includes the supplement manuscript, proof map and six-subject verification overlay; the combined staging replay is recorded, while the public overlay has not yet had a fresh full replay.
+
+The thirtieth [Stahl research draft](research-drafts/stahl-next/README.md), released 26 December UTC, excludes order 27 as a first failure under the stated hypotheses, leaving eleven sufficient fold-eleven tests at orders 16–26. The source certificate has 3,014 price rows, and independent interval coverage and two targeted replays pass; complete independent price-margin and SAT replays are not claimed. The new order-16 trace constraints remain necessary, not a closure.
+
+[Every denominator at degree four and treewidth three](research-drafts/degree-four-denominators/README.md), research draft dated 26 December UTC: 2-connected planar constructions attain fractional chromatic number `(3q+1)/q` in logarithmically many vertices with simultaneous maximum-degree-four and treewidth-three bounds.

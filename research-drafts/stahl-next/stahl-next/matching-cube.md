@@ -19,6 +19,12 @@ without extremal family theorems, finite enumeration or a solver.
 The lower bound below uses the incidence of edges of a cube and an
 inequality for the degree-five Fourier projection of an odd sign function.
 
+The [paired-flip proof](paired-steps.md#theorem) now covers this
+range using square diagonals. Together with [random faces](face-centering.md#theorem)
+it treats all $k$ under either $k\le4d+1$ or
+$2d+1\ge11(k+1)^{2/3}$. The quantitative Fourier estimates below
+are used in the [sharp loss calculation](ten-losses.md#theorem).
+
 ## From a coloring to signs
 
 Put $m=k+1$. A vertex $x$ of $\{-1,1\}^m$ chooses one point from

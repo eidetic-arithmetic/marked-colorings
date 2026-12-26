@@ -217,6 +217,12 @@ rank 2 minimum 4 shapes 10 placements 93
 rank 3 minimum 3 shapes 7 placements 131
 rank 3 minimum 4 shapes 55 placements 1647
 28 verified rows 936 minimum margin (2816376, (6, 0, 7, 2, 0, 0, 2, 37, 37))
-931 certified profiles
+cross four, ordered witnesses [21, 54]
+rank 2 minimum 3 shapes 4 placements 25
+rank 2 minimum 4 shapes 10 placements 93
+rank 3 minimum 3 shapes 7 placements 131
+rank 3 minimum 4 shapes 55 placements 1647
+27 verified rows 3014 minimum margin in units of 1/(10*S) (47574, (8, 0, 5, 43, 43, 25, 26, 0, 4, 0))
+946 certified profiles
 residue 3 sufficient Q by order {}
-residue 4 sufficient Q by order {16: 3, 17: 3, 18: 3, 19: 3, 20: 3, 21: 3, 22: 3, 23: 3, 24: 3, 25: 3, 26: 3, 27: 3}
+residue 4 sufficient Q by order {16: 3, 17: 3, 18: 3, 19: 3, 20: 3, 21: 3, 22: 3, 23: 3, 24: 3, 25: 3, 26: 3}

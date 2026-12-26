@@ -1,0 +1,9 @@
+# Thirtieth-edition finite verification, 26 December 2026 UTC
+Pinned original Math snapshot 14d4cf83792073c86fa94f1c0b28b3d5bb182447.
+
+Fresh exact checks in the release preparation:
+- Independent integer-mask port of check_upper.py coverage: 3,014 rows, 22 profiles, 268,373 occupied profile/E/X boxes, and 51,300 necessary (z,side,E,X) cases; every necessary B range covered, zero missing. Certificate SHA256 0a8c371065d54b4223f986f1b8826b8514a2b61334386a99ffb77d5d642a171c. This repeats coverage, not the price-dot-product or preceding combinatorial proofs.
+- opposite_eight.py executed as exact source with assertions: retained counts 10 through 33; order 23,24,25,26 counts 1,3,6,10; respective minima 8043,6962,4682,830; no order-22 profiles.
+- lower16_surplus.py executed as exact source: Counter({'same component': 44286, 'antipodal path': 21170, (1, 10): 64, (1, 11): 16}).
+- The full 3,014 price margins, smallest 47574/(10*10^6), and integrated 946 profile result are source-reported in five.txt. No fresh full price-margin replay, full SAT replay, C++ or Lean check is claimed here. The current environment did not include python-sat. 
+All archived math source and fixture blob identities matched the pinned Git objects. Previous proof versions remain accessible at the previous public commit.

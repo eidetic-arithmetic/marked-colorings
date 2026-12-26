@@ -146,15 +146,22 @@ set $H$ of at least two retained marks, sharing the name $c$ on $Q+y$.
 Here $y$ is the erased point. Only sites containing $Q$ can have
 new memberships.
 
-If $y$ is outside both sides, $Q$ meets both. Indeed if it misses
-$B$, the ordinary site $Q+y$ misses $B\cup T$, forcing its chosen
-color to be indexed, necessarily $c_y$ by comparison with $B+v$.
-But $B+y$ misses the short sites, impossible. Interchange sides
-for the other assertion. Consequently none of our tested sites
-contains $Q$. Every membership on them belongs to its chosen
-family, whether original or repaired. As before, ordinary
-completion works separately on each side and the joint test at
-thirteen outside points gives the contradiction.
+Suppose $y$ is outside both sides. On sites in a test avoiding
+$B$ or $X$, each indexed name still needs its index and a witness
+contact. Indeed for $v\in Q$ we chose the repaired family. For
+$v\in R_0\setminus Q$ a newly added membership would use $Q$ and
+the name would serve $Q+i$ for every $i\in H$. If the site avoids
+$B$, this contradicts $B+v$, and likewise for $X$. The index $y$
+itself is unavailable since the sites omit $y$ and avoid one side.
+
+No short site survives the forbidden pairs in a test. Indeed if
+$Q+i$ misses $B$, the ordinary site $Q+y$ misses $B\cup T$.
+Its name is indexed and occurs on the short site too. Whether its
+index is $y$ or lies in $Q$, this excludes the site by the preceding
+paragraph. Interchange sides for the other case. This includes the
+columns $X+i,B+i$ since they avoid all forbidden pairs. Ordinary completion
+works separately on each side, and the joint test at thirteen
+originally ordinary outside points gives the contradiction.
 
 If $y$ is on a side then $|R_0|=14$. Unless a side equals $Q$, use
 [the undamaged-side argument](rainbow-columns.md#the-damaged-four-set-and-the-two-sides)

@@ -1,4 +1,8 @@
-# Verification record — 23–26 December 2026, twenty-ninth edition
+# Verification record — 23–26 December 2026, thirtieth edition
+
+## Thirtieth-edition checks (26 December UTC)
+
+Fresh interval-coverage check for order 27 and original Python exact tests are recorded in [REPLAY-THIRTIETH.txt](REPLAY-THIRTIETH.txt). Source-reported 3,014 price-margin rows and 946 integrated profiles are distinguished from the independent coverage and two fresh checker runs. The current Math snapshot is pinned in SOURCE-BLOBS.tsv. No full independent written proof or Lean audit. Eleven sufficient fold-11 tests (16–26) remain.
 
 ## Twenty-ninth-edition checks (26 December UTC)
 

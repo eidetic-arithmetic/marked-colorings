@@ -193,6 +193,10 @@ Both failure counts are zero.
 
 ## Consequences at twelve surviving points
 
+The [opposite eight-point calculation](Opposite-Eight.md#theorem)
+now gives a fourth small class through order 26. We record the
+intermediate bounds here.
+
 Select $s=n-12$ unreserved large classes if possible and delete as
 above. Define $p$ as before. The matching result and the
 [ten-loss theorem](ten-losses.md) force $p\ge8$. The retained classes
