@@ -1,0 +1,8 @@
+26 December 2026 UTC — thirty-first edition
+Pinned Math source 1c17c31dc86d8bd8aa60877ddbe7d28ecd139631
+Independent BigInt replay of the interval coverage in check_upper26.py (not the price margins) using the exact upper26.txt fixture:
+{"rows":4880,"edgeCount":1603,"necessary":102671,"missing":0,"sha256":"8dcf02d231bc4f28b838c61a4c4bca51cee4b2d7df75bce8621a6bb8b2d95eab"}
+Validated mode/trace ranges, rectangle bounds, no duplicate price keys, coverage across every allowed mode and edge count.
+Source log five.txt: 4,880 order-26 price rows, minimum margin 1,069,520 in units of 1/(10*S), 961 certified profiles, sufficient Q table {16:3,...,25:3}; these source-reported checks were not rerun.
+Original trace-audit source and logs exact SHA-identical, complete searches not rerun.
+No fresh Lean, complete written-proof audit or full price/SAT verification.

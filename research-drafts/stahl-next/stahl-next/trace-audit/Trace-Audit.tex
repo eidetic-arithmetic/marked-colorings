@@ -1,0 +1,293 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{123C50}\definecolor{sea}{HTML}{08655F}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Four-point deletions at sixteen}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}RANK FIVE\quad / \quad INDEPENDENT AUDIT}
+\fancyhead[R]{\small\color{ink}25 DECEMBER 2026}\fancyfoot[R]{\small\thepage}
+\fancyfoot[L]{\small\color{ink}Four-point deletions at sixteen}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\repo}[2]{\href{https://github.com/Jason1649/Math/blob/93372ed7f49e30bd243d328c50c842be91cf03fe/research/marked-coloring-costs/stahl-next/#1}{#2}}
+\newcommand{\com}[2]{\href{https://github.com/Jason1649/Math/commit/#1}{\texttt{#2}}}
+\newcommand{\bi}[2]{\binom{#1}{#2}}
+\newcommand{\PP}{\mathrm{P}}\newcommand{\TT}{\mathrm{T}}
+\newcommand{\LL}{\mathrm{L}}
+\newcommand{\code}[1]{\texttt{#1}}
+\raggedbottom
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+{\Huge\bfseries\color{ink} Four-point deletions at sixteen\par}
+\vspace{3pt}
+{\large Matching traces, paying reservations and excluding mass nine\par}
+\vspace{7pt}
+\lead{Verdict.} Both mass-nine exclusions hold, subject to the earlier rank-five inputs listed below. A shorter selection proof works even when some marks have no assigned large class. The same method, with a new four-triple argument, leaves \textbf{exactly five small classes at mass eight}. This is a necessary condition. Mass eight and the lower masses remain open here.
+
+\sect{Setting and scope}
+Take the minimum-mass saving at a first failing order of sixteen in the rank-five reduction. Thus on a set $V$ of size sixteen there are $7+W$ maximal nonstar intersecting families of five-sets, called classes. Every five-set $S$ belongs to at least $1+e(S)$ classes, where $e(S)=\sum_{x\in S}e_x$, $W=e(V)$. Use the \repo{one-double.md}{weight reduction} to units and at most one double. A small class has at most 936 members. Write $j$ for their count. A large class is assigned to a maximum-degree point, called its center.
+
+\lead{Main conclusions.} For any four-set $X$, put $Y=V\setminus X$, $h=e(X)$ and $w=e(Y)$. If exactly $3+w+p$ classes have a nonempty restriction to $Y$, then
+\[
+                       1\le p\le4.
+\]
+In particular at least $h$ classes have empty restriction. The upper bound uses no classification of the original families. At mass nine neither nine units nor a double with seven units is possible. At mass eight a surviving profile has $j=5$, at least two distinct marked Hilton--Milner centers, and at most one Hilton--Milner copy in total beyond the first at each marked center, counting all ordinary copies in that excess.
+
+\lead{Inputs.} The main local input is the \repo{ten-losses.md}{ten-loss theorem}. On twelve points, for every perfect matching, $3+w$ intersecting classes leave at least ten missing incidences of $1+e(S)$ on five-sets containing no matched edge. The proof here also uses the \repo{cycle-cover.md}{thirteen-point cycle bound}, the \repo{heavy.md}{large-family classification}, \repo{projection.md}{projection bounds}, \repo{paid-centers.md}{charges}, \repo{triple-mass.md}{extra charges}, and earlier marked-center and diversity results specified below. These are mathematical inputs. This audit does not independently certify the entire first-failure reduction or the underlying ten-loss computation.
+
+\lead{Versions.} The proof in \com{6a43daa1d45102c9cd47db41d41ade176ecf95ed}{6a43daa1} changed before the \com{93372ed7f49e30bd243d328c50c842be91cf03fe}{93372ed7} handoff. In particular \com{772a0820be17a168fe3c198cf9fb7df7ffe038cc}{772a0820} uses the same selection on fourteen, and \com{bb910c23a2390693b13d732b3526fea61da2d27a}{bb910c23} tests the threshold $2(558-516)>51$. See also the \repo{Opposite-Repairs.md}{revised proof}. The independent argument below bypasses its more delicate five-positive-list case.
+
+\lead{Correction during the audit.} The greedy step in both requested snapshots has a gap, illustrated on page 5. A subsequent commit \com{9810dd2bfcb1dd6e0689c611f4896e7c5c59ce87}{9810dd2b} repairs it by changing the choice of classes. I verified that repair as well. The matching-first argument here works with any three eligible classes.
+
+\newpage
+\sect{Five positive lists are already impossible}
+Call the nonempty restrictions positive. Their number is $N=3+w+p$, and $4+h-p$ classes are empty on $Y$. For a positive restriction write $r_i$ for its size and $t_i$ for the size of its common intersection, called its core. The ten-loss theorem gives $p\ge1$. Any $p$ positive classes can be removed along with all empty classes. Their lists must then supply at least ten retained incidences on every matching of $Y$. This freedom of choice will be used repeatedly.
+
+The total size on $Y$ is at least $792+330w$. Each size is at most 330 by the intersecting bound. A class serving $X+y$ has $y$ in its core if positive. Summing over $y$ gives
+\[
+ \sum_i(330-r_i)\le198+330p,\qquad
+ \sum_i(t_i-1)\ge 11p-39.                                      \tag{1}
+\]
+Indeed opposite demand is $12(1+h)+w$, of which the empty classes supply at most $12(4+h-p)$. The costs of cores of size $2,3,4,5$ are at least $210,294,322,329$, from $r_i\le\bi{12-t_i}{5-t_i}$. Each cost is at least $329(t_i-1)/4$. At $p=6$ the necessary comparison fails by $329\cdot27-4\cdot2178=171$ after clearing denominators, and the gap grows.
+
+Suppose $p=5$. Let $r$ now count cores of size at least two, and $z$ count zero cores. For the $r$ sizes, $\sum(t-1)\ge16+z$ while their total cost is at most 1848. Hence $4\le r\le8$. The table lists the componentwise minimal largest five sizes in increasing order, using all four at $r=4$. Digits encode sizes. To reproduce it, take every nondecreasing $r$-tuple on $2,3,4,5$, apply both tests with $z=0$, retain the last five entries, then discard dominated tuples.
+\begin{center}
+\begin{tabular}{cl}
+\toprule $r$ & Minimal tuples\\\midrule
+4 & 5555\\
+5 & 24555,\quad 33555,\quad 34455,\quad 44445\\
+6 & 23555,\quad 24455,\quad 33355,\quad 34445,\quad 44444\\
+7 & 22555\\
+8 & none\\\bottomrule
+\end{tabular}
+\end{center}
+For $r=5,6$, remove the five selected classes. A five-core costs one site, a four-core at most eight, of which at most four survive a matching. Five four-cores have at most 40 sites, averaging $40\cdot8/33<10$ retained. The same works for 44445. Hit the pair or triple in 24555, 24455, 34455 and 34445 and one four-core if needed, leaving at most nine sites. A pair and triple can always be hit together. Any three triples can be hit together by the small enumeration in Section 4. This handles the remaining rows.
+
+At $r=4,7$ the full tuples are respectively $5555$ and $2222555$, with $z=0$. Discarding the singleton lists leaves at most $w+4$ or $w+5$ stars after enlargement. For star counts $c_x$, the integers $c_x-e_x$ sum to 4 or 5. Smoothing two entries differing by at least two cannot increase total deficit, by pairing sites containing exactly one of them and using convexity of $(1-s)_+$. The balanced vectors thus miss at least $\bi85=56$ or $\bi75=21$, more than four or three singletons. This proves the bound.
+\newpage
+\sect{Matching certificates and the audit of the code}
+A matching \emph{hits} a trace if it has an edge inside it. It retains a site otherwise. Use the following descriptions of lists on $Y$.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $\LL$ has at most four arbitrary sites, or extensions of a four-set and at most one extra site. In the latter case it has at most nine sites.
+\item $\PP$ consists of sites through a prescribed pair.
+\item $\TT$ consists of sites through a prescribed triple and at most two extra sites.
+\end{itemize}
+A trace destroyed by deletion leaves only its extra sites. The classification and the \repo{Opposite-Repairs.md}{tail calculation} put each large class in $\LL$ off its center. Repetitions of lists count separately.
+
+\lead{Pool test.} With prescribed traces hit, let $B_i$ be the matchings retaining exactly $i$ of the $q$ four-sets. A retained four-set has four retained extensions. For $I\subseteq\{0,1,2\}$, put $B=\bigcup_{i\in I}B_i$. A sufficient certificate for $a$ arbitrary extra sites is
+\[
+ a\max_{|S|=5}|\{M\in B:M\text{ retains }S\}|
+ <\sum_{i\in I}(10-4i)|B_i|.
+\]
+Summing retained incidences over $B$ proves the assertion, including multisets. Ignoring higher pools weakens the search only. Here are verified allowances $a$ by $q$. A star in the first column means pairs are disjoint from every other trace. All other rows allow arbitrary overlaps.
+\begin{center}\small
+\begin{tabular}{lrrrrl}
+\toprule Traces & 0 & 1 & 2 & 3 & Ordered configurations by $q$\\\midrule
+P &26&21&15&9&1, 3, 36, 1254\\
+T &33&28&21&15&1, 4, 59, 2534\\
+PP$^*$ &17&12&7&2&1, 9, 240, 16023\\
+PT$^*$ &21&15&9&7&1, 11, 357, 28541\\
+PT &17&12&7&&3, 29, 865\\
+TT &23&16&11&&4, 46, 1683\\
+PPP$^*$ &12&7&2&&1, 23, 1301\\
+PPT$^*$ &14&9&5&&1, 26, 1715\\
+PTT$^*$ &15&9&5&&4, 111, 8081\\
+TTT &12&7&2&&39, 1170, 88486\\\bottomrule
+\end{tabular}
+\end{center}
+\lead{Independent check.} The accompanying \code{pools.cpp} pairs the last available point with every partner and scans the resulting six edges directly. It builds ordered four-set rows, including repeats, by splitting each current cell by every possible cardinality. Cells are the points with identical previous memberships. Their permutations fix the prefix, proving completeness by induction. Exactly 10,395 matchings, 792 sites and 152,663 configurations were checked. No original headers or saved matching data are used.
+
+\lead{Why the original sorting is safe.} Among point relabelings and reorderings of the four-set suffix, take the lexicographically least row sequence of integer masks. Each cell must use its lowest bits, since swapping a skipped lower bit with a used higher one improves the current row while fixing its prefix. Re-sorting the suffix can only help. The masks are nondecreasing within the suffix. The independent counts are larger because this last sorting restriction was removed.
+\newpage
+\sect{A local theorem for four simultaneous lists}
+\lead{Theorem.} Suppose a deletion leaves $3+w$ classes and all removed lists have types $\LL,\PP,\TT$. It is impossible if every subcollection of at most four live traces can be hit simultaneously, allowing an exception for four triples. No disjointness condition is needed beyond this matching requirement.
+
+\lead{Reduction.} Exchange retained empties for removed positive classes. Now exactly $p\le4$ positive removed lists remain. No live trace is added. With no prescriptions there are at most 36 sites, too few by averaging. With one or two, merge identical pair prescriptions. For $s$ prescriptions, $t$ of them triples, the individual bill is at most $2t+4(4-s)-3q$ for $q$ long lists. Section 3 suffices, including an overlapping pair and triple. With three prescriptions and a pair present, simply hit all three. At most four outliers and one list contributing at most five survive. With three triples use the TTT row at $q=0,1$. Four jointly hittable traces leave at most eight outliers.
+
+\lead{The exceptional configuration.} Suppose the four triples cannot be hit together. Their union has at most seven points. Here is a finite proof. Start with the empty system and adjoin any triple, allowing repetition, splitting the cells of equal previous membership in every way. Identify systems under permutations of rows and points by sorting the incidence columns for each row ordering and taking a minimum. There are $1,4,16,93$ types at lengths one through four on sixteen points. To test a system, try each edge in its first triple, remove all rows containing that edge and forbid its endpoints for subsequent edges. All systems of length at most three pass, and seven types at length four fail, all supported on at most seven points. The code in \code{selection.py} uses this recursion. One example is $012,034,135,245$. Each edge meets the requirement of at most one triple and four disjoint edges would need eight points.
+
+Write $D$ for the union. If a removed list has two core points outside $D$, it has at most three entries, since at most one principal site can contain both. Its three companions cost at most six outliers, so hit their triples. If two removed lists each have a core point outside $D$, each principal part lies through a four-set. Use TT with $q=2$ and eight outliers. Thus some eight-set $I$ contains $D$ and all four cores. Put $O=Y\setminus I$.
+
+No other positive class has two core points in $O$. Otherwise remove that class instead of one of the four, hit the pair in $O$ and hit the other three triples inside $I$. At most six outliers remain. This exchange is allowed because any four positive lists may be removed when $p=4$.
+
+\lead{The decisive count.} There are exactly $h$ empty restrictions. For each $y\in O$ reserve $1+e_y$ positive classes serving $X+y$. They are all distinct across $O$ and none is one of the four removed lists. On a uniform site with four points of $I$ and one of $O$ they contribute at most $1+e(O)/4$ in expectation. The $w_I-1$ other retained classes, where $w_I=e(I)$, each contribute at most $1/2$ by pairing complementary halves of $I$ with distinct points of $O$. A negative count already contradicts the reservations. Demand averages $1+w_I/2+e(O)/4$, so the four lists must contribute at least $1/2$. Yet they give at most
+\[
+                4\cdot\frac5{70}+\frac8{280}=\frac{11}{35}<\frac12.
+\]
+This disposes of the matching obstruction itself.
+\newpage
+\sect{Reservations and simultaneous choice}
+At each point reserve up to its weight in assigned large classes, Hilton--Milner (HM) first. Let $d_x$ be the unpaid amount and $b=\sum d_x$. If $r$ large classes are unreserved, then
+\[
+                 r=7-j+b,\qquad r\le3 .
+\]
+Indeed four surplus classes and the reservations at their centers, padded to a four-point deletion by ordinary points, would use only $\LL$ lists. Every surplus center is fully paid. Fix all $r$ classes. Project away any subset of their centers for which we have size information. The final deletion will contain every projection point.
+
+An eligible small class on this projection has either a fixed center with a triple through all but at most two exceptions ($\TT$), or a defining triangle, every member containing two of its three points. In the latter case choose any of the three as center, leaving the opposite pair ($\PP$). Record a triple in either case. Only the triangle type has a free center. Further deletions can destroy a prescription but cannot increase its outliers.
+
+\lead{Selection theorem.} The following numbers of eligible small classes on one projection are impossible. The last row requires $r\ge1$. No disjointness hypotheses on the recorded triples are required.
+\begin{center}
+\begin{tabular}{ccl}\toprule
+$j$ & Sufficient number & Method\\\midrule
+4, 5, 6 & $j-3$ & Orient along a matching\\
+7 & 5 & Choose four avoiding a single flexible triple\\
+8 & 7 & Choose five or pay directly\\\bottomrule
+\end{tabular}
+\end{center}
+The table is independent of the mass in the stated weight range. In particular the first row is enough for the final mass-nine selection in the handoff.
+
+\lead{Paying for the centers.} Write $q=4-r$, so $q+b=j-3$. For $q+b$ oriented choices, let $a_x$ count chosen centers. Since $\sum(a_x-d_x)_+\ge q$, take precisely $q$ units of this positive excess. At each used point take $d_x$ further choices there. This uses at most $q$ distinct new points. If $X$ consists of these centers and the surplus centers, padded by ordinary points, then the chosen small classes number $q+\sum_{x\in X}d_x$. Removing them, the $r$ surplus classes and the $h-\sum_{x\in X}d_x$ large reservations removes exactly $4+h$. This works even when two units are unpaid at one point. No paid class is counted twice.
+
+\lead{Orientation.} If the recorded triples admit disjoint edges hitting all of them, center each flexible triangle opposite a witnessing edge. Every surviving prescription still contains its edge, even after dropping some choices for payment. This proves the first row by the three-triple check. The pairs need not be disjoint from whole triples. For fixed triples alone, even four unmatchable surviving triples are covered by Section 4.
+
+\lead{A gap in the original greedy rule.} A triangle can meet two earlier live triples at different vertices. Take $012$ with earlier fixed traces $034,156$ and assume no other deleted point meets these sets. Centering at 0 kills $034$ but leaves $12$ meeting $156$. Centering at 1 has the symmetric defect, and 2 kills neither. Thus the stated disjointness conclusion does not follow. This is a local counterexample to the rule, not to the exclusion. Edges $12,03,56$ hit all three recorded triples, exactly what the proof above needs.
+\newpage
+\sect{Finite selection with four or five choices}
+\lead{Four choices.} Take four of five eligible classes with either no flexible triangle or at least two. This is always possible. Fixed-only choices work by Section 4. It remains to test the seven unmatchable types of four triples. For each nonempty flexibility mask place $b$ unpaid units on the support or on new points, allowing at most one double. For every fixed center use either an unpaid label or a formal paid label. A paid label costs one new point per selected occurrence. Ignoring its intersections with the support is conservative, since an actual extra deletion only destroys traces.
+
+Enumerate selected subfamilies and all center choices for their flexible triangles. Require the selected count to be $4-b$ plus the debt on used points, with strictly positive excess at every used unpaid point. Test the surviving prescriptions for a simultaneous matching. Thus distinct centers cost at most $4-b=q$. On the range $1\le b\le3$ there are 232,989 tests. All 25 unresolved rows have exactly one flexible triangle, a case avoided by the initial choice. At zero debt the corresponding counts are 105 and five, again all failures with just one flexible triangle. These unresolved rows concern this particular test alone.
+
+\lead{Five choices from seven.} For $j=8$ and $1\le r\le3$, $b=r+1$ and $q=5-b$. Any five matchable recorded triples suffice. Generate triple multisets up to point and row permutations, discarding extensions as soon as any five are matchable. The counts at sizes one through seven are
+\[
+                           1,\ 4,\ 16,\ 93,\ 125,\ 176,\ 141.
+\]
+Every prefix of a surviving system survives. The canonical key groups rows by the multiset of their vertex degrees, tries every order within ties, and minimizes the sorted list of incidence columns. Equality of keys gives an actual isomorphism.
+
+For each remaining system mark every possible subset as flexible. Seek five choices and fixed orientations such that for \emph{every} subfamily the surviving traces satisfy Section 4. Only chosen flexible centers need to be deleted in testing this. In a subfamily of five live traces one can test its four-subsets. Fixed-only subfamilies always work. There remain 376 decorated systems.
+
+For each such system enumerate an auxiliary deletion $Z$ of at most $q$ points and a subset $B$ of fixed classes. Each selected unpaid fixed center must be in $Z$ and each paid one costs one of the remaining $q-|Z|$ slots. Every triangle touching $Z$ may be taken. It vanishes if touched twice. Drop as few of the other touched triangles as needed to hit all live traces together. For each debt placement and fixed-center assignment require at least $q+d(Z)$ selected small classes including $B$. Trim any excess, keeping the deletion. Adding actual paid centers and padding cannot spoil the test. All 376 systems pass separately at debts 2, 3 and 4.
+\newpage
+\sect{A common eligibility threshold}
+The following table puts every small class reaching the threshold into one of the two types on the indicated projection. The caps are for small maximal classes on the original ground. The price of a failure is the cap minus the largest integer below the threshold.
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Ground & 16&15&14&13\\\midrule
+Cap &936&731&558&413\\
+Eligibility threshold &875&672&517&390\\
+Price of failure &62&60&42&24\\\bottomrule
+\end{tabular}
+\end{center}
+For the last three columns use \repo{wide-fifteen.md}{fifteen}, \repo{wide-fourteen.md}{fourteen} and \repo{wide-thirteen.md}{thirteen}. At thirteen the charge is at most 105. Up to ten exceptions use the charge-111 triple conclusion. From eleven through 37 use the charge-105 test. In the upper range even one outlier from a triangle of size 405 limits the size to $405-20+1=386$. Thus the flexible alternative is an exact containment.
+
+\lead{Strengthening the sixteen-point test.} Let $f\in[875,936]$, and $g$ be the number of exceptions off a point of maximum degree. Let $K(g,k,s)$ be the Kruskal--Katona lower bound for the $s$-shadow of $g$ distinct $k$-sets. Complement the exceptions on the fifteen other points. Their four-shadow consists of forbidden choices at the center, of size at most $D=g+490$. The maximum degree is at most $M=1365-K(g,10,4)$ and every degree is at least $f-731$ by projection. For $\mu=5f/16$,
+\[
+ \frac{1001}{182}\left(\frac{490 f^2}{4368}-28 f\right)
+ \le\sum_x(d_x-\mu)^2\le16(M-\mu)(\mu-f+731).
+\]
+The lower estimate follows from the disjointness form as in \repo{Sixteen-Triangles.md}{the variance argument}. Its eigenvalues on constants and centered point indicators are 462 and $-210$, and at least $-28$ on their orthogonal complement. The point projection has squared norm $\sum(d_x-\mu)^2/1001$. The upper estimate sums $(M-d_x)(d_x-f+731)\ge0$.
+
+For $g\ge26$ the tests $M\ge\max(\mu,f-g)$ and the display leave only $26$--$66$ and $225$--$286$. The next page forces respectively three and two common points among exceptions. In the latter range a through-center member avoiding both could meet at most $\bi{13}3-\bi93=202$ exceptions, giving triangle containment.
+
+For $4\le g\le25$ use the prefix check in \code{arithmetic.py}. Fix the first exception. Extend by a candidate maximizing the number of newly forbidden four-sets \emph{among the intended remaining family}. Thus later candidates cannot have had a larger gain at this node. Discard those disjoint from the new exception or already exceeding the final budget in combination with it. All filters are invariant within cells of the prefix, so one next choice per cell-count vector suffices. Prune if one triple already covers all but two of the prefix and its entire candidate pool. At completion any qualifying triple occurs in the first three rows. All checks pass. For $g\le3$ take a triple from one exception, or any triple if empty.
+\newpage
+\sect{Checking the shadow and capacity inequalities}
+\lead{Two-point check.} Put $l(a)=K(g-a,9,3)$. For a point of exception degree $a$, at least $l(a)$ forbidden four-sets contain it. Those avoiding it number at least $\max(K(a,10,4),K(g-a,9,4))$. Discard degrees where the sum exceeds $D$. For two degrees $a,c$ and codegree $v$, put $u=g-a-c+v$. Splitting the shadow into four membership patterns gives the lower bound
+\begin{align*}
+ &\max\{K(v,10,4),K(a-v,9,4),K(c-v,9,4),K(u,8,4)\}\\
+ &+\max\{K(a-v,9,3),K(u,8,3)\}
+ +\max\{K(c-v,9,3),K(u,8,3)\}+K(u,8,2).
+\end{align*}
+Indeed in each pattern use the largest applicable shadow bound after removing the two points. Discard pairs where this exceeds $D$.
+
+Suppose exactly $t$ points belong to all exceptions, with $t$ below the desired number. Fix the largest other degree $a<g$. For the $n'=14-t$ remaining points the degree sum is $S=(5-t)g-a$, and the codegrees with the fixed point sum to $(4-t)a$. Over the admissible $(c,v)$ with $S-(n'-1)a\le c\le a$, the checker finds integers $x,y$ with
+\[
+ n'\min\{l(c)-xc-yv\}+xS+y(4-t)a+l(a)>4D
+\]
+or the pool is empty or $S>n'a$. This is impossible by counting point incidences in the shadow. Every comparison uses integers. In particular the code needs no rounding of a numerical optimization.
+
+\lead{Counting after projection.} Let $k$ count distinct marked HM centers, $u$ the HM count and $U=u-k$. At masses eight and nine only units can be HM centers and $k\le W-5$, by the \repo{mass-ten.md}{marked-center bounds} for support at most nine and \repo{one-double.md}{the weight reduction}. In fact $k\le z-5$ for $z$ positive marks in this range. Write $a,d$ for the other large counts with four and fewer common exception points, respectively. Thus $u+a+d=7+W-j$. Since HM classes are reserved first, $U\le r\le3$.
+
+On $m=16-U$ points write $A=\bi{m-1}4$. The charges (lower bounds on $A$ minus size) for small, $d$, $a$ and HM classes are
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+$m$ &16&15&14&13\\\midrule
+$J$ &429&270&157&82\\
+$D_m$ &348&215&123&63\\
+$B$ &292&180&103&53\\
+$H$ &209&125&69&34\\\bottomrule
+\end{tabular}
+\end{center}
+Two surplus HM copies cannot have the same center. Otherwise delete that point, those two copies and at most one reserved HM companion. Retaining one fewer class than a saving at fifteen requires
+\[
+ 5(1001)-\bi{15}5-j(270)-(u-3)125-(7+W-j-u)180+3\ge0.
+\]
+Allowing the companion increases the bound. The left side is negative for $j\ge4$, $2\le u\le W-2$ at both masses. Here $j\ge4$ follows already from $r\le3$.
+\newpage
+\sect{The two mass comparisons}
+Project away all $U$ surplus HM centers. For $c$ marked companions the removed classes supply at most $U+c$ surviving exceptions, leaving a saving budget on the projection. The room for all additional charges is therefore at most
+\[
+ R=(m-9)A-\bi m5-jJ-dD_m-aB-(k-U)H+2U.                    \tag{2}
+\]
+This takes $c=U$ since each companion increases room by $H+1$. To recover the actual bound subtract $(U-c)(H+1)$. Maximizing formally at $d=0,k=W-5$ yields the following upper bounds, even if a formal count becomes negative.
+\begin{center}
+\begin{tabular}{c|rrrr|rrrr}
+\toprule &\multicolumn{4}{c|}{$W=8$, by $U$}&\multicolumn{4}{c}{$W=9$, by $U$}\\
+$j$&0&1&2&3&0&1&2&3\\\midrule
+4&508&415&262&106&299&290&193&72\\
+5&371&325&208&77&162&200&139&43\\
+6&234&235&154&48&25&110&85&14\\
+7&97&145&100&19&$-112$&20&31&$-15$\\
+8&$-40$&55&46&$-10$&$-249$&$-70$&$-23$&$-44$\\
+9&$-177$&$-35$&$-8$&$-39$&$-386$&$-160$&$-77$&$-73$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The entries decrease with $j$ in each column. If $C$ is the failure price in Section 7, at least $j-\lfloor R/C\rfloor$ small classes are eligible. At mass nine this gives two, three and five or more for $j=5,6,7$. At mass eight it gives at least three for $j=6$, five for $j=7$, and seven for $j=8$ (where $U\ge1$). Section 5 excludes these rows.
+
+\lead{The four-class row.} Here all four must fail eligibility, so subtract $4C$. The earlier \repo{triple-mass.md}{extra charges} bound the number $L$ of units spent on large classes by
+\[
+ L\le\min\{a+2d,\lfloor(R-4C)/(\bi{m-8}2-1)\rfloor\}.
+\]
+Every $a$ with three or more exceptions costs a unit. A $d$ with three costs one, with four or more two. Since there are at most three surplus centers, choose thirteen points avoiding them. At every retained point through-center large coverage is at most the weight. Thus four arbitrary classes must cover ordinary demand except for the exceptions of the large classes. A long $a$ costs a four-set, and a two-unit $d$ costs at most four individual sites or one four-set and one site by the tail bound. The latter statement also holds on thirteen points by the original tail structure.
+
+Counting a four-set as three gives at most $2(7+W-4)-u+L$. Substitution over $0\le k\le W-5$, $0\le d\le W+3-u$ gives maxima $27,25,23,17$ for mass eight and $21,21,19,$ infeasible for nine in ascending $U$. Without four-sets replace $L$ by $\min(L,2d)$ for this representation, giving at most 26. Both violate the \repo{cycle-cover.md}{cycle theorem}. This closes mass nine and leaves $j=5$ at eight.
+\newpage
+\sect{What survives at eight}
+For $j=5$ at most one small class can be eligible on any one allowed projection. With $W=8$ subtract four failure prices from (2). The following residual budgets use $d=0$ and all possible companions, before any additional shrinkage.
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+ & $U=0$&$U=1$&$U=2$&$U=3$\\\midrule
+$k=2$ &40&30&6&$-38$\\
+$k=3$ &123&85&40&$-19$\\\bottomrule
+\end{tabular}
+\end{center}
+Decreasing $k$ by one costs $B-H$, so $k\ge2$. Each missing companion costs $H+1$, forcing every surplus HM center to be marked. A $d$ class costs $D_m-B$. Thus $d=0$ when $k=2$, and $d\le2$ when $k=3$.
+
+\lead{In fact $U\le1$.} At $U=2,k=3$ there are eight unit marks by the \repo{marked-copies.md}{marked-copy bound}. The two repeated centers lie in different six-point blocks, since two centers of one block have at most three copies between them. At most one block is a singleton in its center set, because only five marks are noncenters and two singleton blocks cannot use the same leaves. Hence one of the repeated centers is in a block with a surviving center. Its deletion shrinks that surviving HM class by at least $\bi83+1=57$, exceeding 40.
+
+At $U=2,k=2$ the residual six buys no extra charge unit at fourteen, so every large list off its center has at most two sites. Every projected small class has size at least $558-42-6=510$, since at least three of the other four fail. Apply the full \repo{wide-fourteen.md}{fourteen-point theorem}. Each class has a flexible triangle with at most one outlier, a fixed triple with at most two outliers, or at most 18 exceptions at a fixed center. This uses the charge-212 conclusion for diversity at least 19 in the lower range.
+
+Choose two flexible classes if possible. Orient using a matching hitting their defining triples. Otherwise take two fixed classes. The same payment argument applies since $q+b=2$. For a vanished flexible trace only one outlier remains. After exchanges, two short fixed lists plus two large lists give at most 40 sites. A short list and a triple cost at most $18+2+4=24$ individual sites beside that triple. A single short list costs at most $18+6=24$ total. The remaining combinations use the single pair, single triple, PP or TT rows, with at most eight individual sites for two prescriptions. This excludes the last $U=2$ case.
+
+\lead{Remaining problem.} At mass eight the surviving profile must have
+\[
+ j=5,\quad k\in\{2,3\},\quad U\in\{0,1\},\quad u=k+U,\quad a=10-u-d.
+\]
+Any surplus HM is a repeated marked copy. At least four small classes have size at most 874 on the original ground. On every projection deleting one surplus center at least four have size at most 671, and on deleting two distinct surplus centers at least four have size at most 516. The four failures need not be the same four classes. Controlling that dependence could be more useful than another matching table.
+\newpage
+\sect{Audit record and reproducibility}
+\small
+\lead{Original replay.} I ran the six checks specified in the \repo{HANDOFF.md}{handoff}, with Python assertions enabled and the C++ programs compiled with \code{-O3 -march=native}. The three Python entry points \code{four16.py}, \code{two16.py} and \code{nine16.py} passed. The last imports \code{high16.py} and returned the following rows in the source notation.
+\[
+ (d,a,u,k,R)=(0,5,5,4,110),(0,6,4,3,55),(0,6,4,4,25),(1,4,5,4,75).
+\]
+The revised high-profile argument treats $U=2$ separately before printing those rows. I also replayed the three earlier wide-ground checks at 13, 14 and 15.
+
+The original pair and triple executables attained all stated budgets. At two four-sets the triple counts were $960,1212,5695,63040$. The seven-list executable tested 163,161 six-row prefixes and 16,723,961 final extensions, of which 1,307 required its fallback test, with zero failures. For a last extension where a matching hits all four-sets, seven single extras are harmless. The descending update of the pools preserves the old preceding pool, and the unused zero mask in the original matching generator imposes no condition. The third trace is intersected into every pool before the first two are tested. No arithmetic overflow is needed or approached in the integer frequency comparisons.
+
+\lead{Scope of those checks.} They certify numerical implications under the hypotheses represented in the programs. In particular the disjoint-pair generator does not test arbitrary overlaps. The greedy example in Section 5 is not detectable by that replay. Section 3 includes unrestricted PT and uses a different argument for three traces with a pair. The printed five-list argument is unnecessary once (1) is combined with the choice of positive classes. The new proof also avoids relying on how a size bin in \code{two16.py} is interpreted as a core bound.
+
+\lead{Subsequent work.} I compared the handoff with \com{0c05aaeb1d9366b582eb87c6757fae20181a0541}{0c05aaeb}, thirty commits ahead. The change in this directory points to \href{https://github.com/Jason1649/Math/blob/0c05aaeb1d9366b582eb87c6757fae20181a0541/proof-discovery/Two-Mark-Loss.md}{the two-mark loss proof}. It raises the four-name lower-layer price from 47 to 107 for six units and gives 180 deficits on the specified two-mark layer. Its six-unit premise does not supply the two eligible classes needed here at eight. No use of that estimate was made.
+
+\lead{Later selection repair.} At \com{9810dd2bfcb1dd6e0689c611f4896e7c5c59ce87}{9810dd2b} the repository first uses three fixed choices if possible. Otherwise four available choices guarantee two triangles. With zero debt it avoids leaving a lone triangle to resolve two triples. With one unpaid point two triangles can usually use paid vertices. If all pairwise intersections are precisely the unpaid point, three triangles can pay there together. For just two triangles use the two paid fixed choices if available, or a forced fixed choice at the unpaid point. Moving one triangle to an intersection with that fixed trace kills both. With two unpaid units a triangle has a paid vertex and one choice suffices. I replayed \code{trace\_selection.py}. It passes 173 PPP and 173 PPT rows at zero debt and 621 PPP and 367 PPT rows at one. It generates all choices of old points and labels new ones by first occurrence. The fixed-only and two-debt steps are analytic, outside this enumeration.
+
+\lead{Independent replay.} From the extracted source archive, run the following with Python 3.10 or later and a C++17 compiler. No repository checkout or external numerical package is required for these new computations.
+\begin{verbatim}
+python3 -B arithmetic.py
+python3 -B selection.py
+g++ -std=c++17 -O3 pools.cpp -o pools
+./pools
+\end{verbatim}
+The archive includes the LaTeX source and output logs. The programs check the finite steps. The translations from families to those steps, and the earlier inputs on page one, remain part of the mathematical proof.
+\end{document}

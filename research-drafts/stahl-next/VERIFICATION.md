@@ -1,4 +1,10 @@
-# Verification record — 23–26 December 2026, thirtieth edition
+# Verification record — thirty-first edition, 26 December 2026 UTC
+
+Exact source identities and SHA-256 hashes checked against the pinned source. A fresh independent integer/BigInt coverage replay of the 4,880 row order-26 fixture finds no missing rectangles (102,671 necessary edge/excess pairs, 1,603 edge+profile combinations); it does not replay the price optimization. The source's integrated 961-profile run and 1,069,520/10^7 smallest margin are reported as such. The original finite trace-audit logs and checkers are preserved without rerunning their complete searches. No fresh Lean, full C++/SAT or full written-proof audit. The earlier greedy trace-selection implication is INVALID; the new independent audit and uniform matching completion are the repair, as described in the guide. Only the ten sufficient tests listed in the guide remain open.
+
+[Replay receipt](REPLAY-THIRTY-FIRST.txt).
+
+## Earlier verification records (historical)
 
 ## Thirtieth-edition checks (26 December UTC)
 

@@ -607,6 +607,56 @@ vertices of each successive triple in order of first appearance.
 For PPT it ignores deletion of the paid T center or takes the
 forced T center to be the unpaid point, as appropriate.
 
+### Matching before payment
+
+There is a second proof which works with **any three** choices of
+P or T, even if only one triangle is flexible. This repairs the
+arbitrary-order rule without needing a fourth candidate. For example
+with fixed triples 034 and 156, centering 012 at 0 leaves 12
+meeting 156, and centering at 1 gives the reverse obstruction.
+Instead use the three edges 03, 56, 12.
+
+Record the whole triangle for P and the prescribed triple for T.
+Any three triples admit a matching hitting each in an edge. Take a
+shared edge first if there is one, then hit the remaining triple
+unless already hit. Otherwise the three triples have union at least
+six by inclusion-exclusion, and Hall gives two representatives per
+triple. Center each P opposite a witnessing edge. Every live pair
+then equals such an edge. Every live T still contains one. This
+property survives passing to a subcollection and deleting centers,
+since destroying a trace leaves only the outliers.
+
+More generally let $j$ be the number of small classes, $d_x$ the
+unpaid weight at $x$ after reserving large classes, $b=\sum d_x$,
+$r=7-j+b\le3$ the number of excess large classes and $q=4-r$.
+Use $j-3=q+b$ oriented choices (here $j=6$). If $a_x$ count their
+centers then $\sum(a_x-d_x)_+\ge q$. Allocate exactly $q$ positive
+excess units among these points without exceeding those bounds.
+Take the allocated choices and also $d_x$ further choices at each
+used point. These occupy at most $q$ points. Add all excess large
+centers, which have no unpaid weight, then pad to four with ordinary
+points. At deleted weight $h$ and deleted debt $D$, drop the
+$r$ excess classes, $h-D$ reservations and $q+D$ choices, exactly
+$4+h$. This also covers two unpaid units at the same point.
+
+Use [at most four positive lists](Lower-Cores.md#theorem) after
+exchanges. With three live prescriptions including a pair, hit
+them with the chosen matching. At most four outliers and at most
+five entries of the fourth list survive. With three T use the TTT
+row above. With two live prescriptions the only new case is an
+overlapping pair and triple. The [independent check](trace-audit/pools.cpp)
+allows respectively 17, 12, 7 individual entries with zero, one,
+two four-sets, against a bill of at most 10, 7, 4. Equal pairs
+merge. With disjoint pairs, two triples or at most one prescription
+use the previous tables. Vanished prescriptions cost at most two
+individual entries each in place of large lists. This proves the
+contradiction without assuming separation of a pair and a triple.
+
+Sections 3–6 of the [independent proof](trace-audit/Trace-Audit.tex)
+extend this to four and five choices, including nonmatchable
+four-triple systems. [Replay instructions](trace-audit/README.md)
+cover the matching pools, payment cases and size checks.
+
 The three-trace result now contradicts the proposed saving. Neither
 nine units nor one double with seven units can be a minimum-mass
 first failure at order sixteen.

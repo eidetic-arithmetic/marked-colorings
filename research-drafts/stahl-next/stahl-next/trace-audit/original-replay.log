@@ -1,0 +1,59 @@
+four16.py
+Four small classes excluded at mass nine
+two16.py
+Five small classes excluded at mass nine
+nine16.py
+[(0, 5, 5, 4, 110), (0, 6, 4, 3, 55), (0, 6, 4, 4, 25), (1, 4, 5, 4, 75)]
+Order sixteen, mass nine checks passed
+trace_selection.py
+unpaid 0 PPP 173
+unpaid 0 PPT 173
+unpaid 1 PPP 621
+unpaid 1 PPT 367
+opposite_pairs.cpp
+12 0 1 17
+12 1 9 12
+12 2 198 7
+12 3 9675 2
+28 0 1 21
+28 1 11 15
+28 2 282 9
+28 3 15601 7
+opposite_three.cpp
+0 0 1 12
+0 1 23 7
+0 2 960 2
+1 0 1 14
+1 1 26 9
+1 2 1212 5
+2 0 4 15
+2 1 111 9
+2 2 5695 5
+3 0 39 12
+3 1 1170 7
+3 2 63040 2
+seven_lists.cpp
+1 1 0 0
+2 5 0 0
+3 30 0 0
+4 317 0 0
+5 5621 0 0
+6 163161 163161 0
+7 16723961 1307 0
+Projections at 13, 14 and 15
+13 charge 117 diversity 4 10 trace 2 misses 2 prefixes 29482
+13 charge 117 diversity 11 16 trace 2 misses 0 prefixes 92093
+13 charge 96 diversity 4 4 trace 3 misses 1 prefixes 86
+13 charge 99 diversity 5 5 trace 3 misses 1 prefixes 159
+13 charge 105 diversity 6 16 trace 3 misses 1 prefixes 19588
+13 charge 111 diversity 4 10 trace 3 misses 2 prefixes 24321
+14 charge 170 diversity 4 11 trace 3 misses 0 prefixes 454
+14 charge 184 diversity 5 11 trace 3 misses 1 prefixes 1752
+14 charge 194 diversity 6 11 trace 3 misses 1 prefixes 5003
+14 charge 198 diversity 4 11 trace 3 misses 2 prefixes 12912
+14 charge 198 diversity 12 18 trace 3 misses 0 prefixes 45509
+14 charge 212 diversity 4 11 trace 2 misses 2 prefixes 13920
+14 charge 212 diversity 12 18 trace 2 misses 0 prefixes 27125
+fifteen, charge 281 diversity 4 14 triple misses 0 prefixes 270
+fifteen, charge 304 diversity 3 14 triple misses 1 prefixes 1602
+fifteen, charge 329 diversity 4 20 triple misses 2 prefixes 31031

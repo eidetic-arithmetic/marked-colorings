@@ -61,7 +61,10 @@ def demand(site):
 
 
 def clauses(code):
-    family = sites(code)
+    yield from family_clauses(sites(code))
+
+
+def family_clauses(family):
     # Two disjoint sites can be trimmed and their names put in consecutive slots.
     _, _, x, y = max((demand(x)+demand(y), max(demand(x), demand(y)), x, y)
                      for x in family for y in family if not x & y)
@@ -84,9 +87,9 @@ def clauses(code):
                     yield [-i*n-c, -j*n-c]
 
 
-def verify(code):
+def verify(code, generate=clauses):
     with Solver(name="glucose4", with_proof=True) as solver, Solver(name="m22") as verifier:
-        for count, clause in enumerate(clauses(code), 1):
+        for count, clause in enumerate(generate(code), 1):
             solver.add_clause(clause)
             verifier.add_clause(clause)
         if solver.solve():

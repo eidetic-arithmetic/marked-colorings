@@ -1,0 +1,11 @@
+PPP separated 1 23 1301
+TPP separated 1 26 1715
+TTP separated 4 111 8081
+TTT separated 39 1170 88486
+PP separated 1 9 240 16023
+TP separated 1 11 357 28541
+TP unrestricted 3 29 865
+TT unrestricted 4 46 1683
+P unrestricted 1 3 36 1254
+T unrestricted 1 4 59 2534
+All 152663 ordered cases passed.

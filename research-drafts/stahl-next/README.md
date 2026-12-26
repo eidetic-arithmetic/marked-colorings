@@ -1,5 +1,18 @@
 # Marked losses and higher uniformity — research draft
 
+Public research-draft snapshot, 23–26 December 2026, thirty-first edition. **Current source checkpoint:** `1c17c31dc86d8bd8aa60877ddbe7d28ecd139631`, 26 December 2026 04:41:04 UTC. Proof updates were originally committed 26 December 2026 between 02:41 and 03:28 UTC; public release date 26 December UTC. Earlier edition guides below are historical.
+
+## Thirty-first edition (26 December UTC): ten sufficient tests remain
+
+- [Order 26 as a first failure](stahl-next/Upper-26.md), from source checkpoint [a2ca8251fe](https://github.com/Jason1649/Math/commit/a2ca8251fe), excludes order 26 under the stated minimum-order/minimum-mass hypotheses. The [4,880-row price certificate](stahl-next/upper26.txt) is preserved, with source-reported smallest margin 1,069,520/10^7 and [961 integrated profiles](stahl-next/five.txt). Independent interval coverage was replayed on the exact bytes (102,671 necessary edge/excess pairs, 1,603 edge+profile combinations, no missing covered rectangle); price-margin, cumulative Python and SAT checks are source-reported, not freshly replayed.
+- [Corrected matching-before-payment](stahl-next/Opposite-Repairs.md#matching-before-payment) and [independent trace audit](stahl-next/trace-audit/Trace-Audit.tex) replace the invalid greedy orientation implication in the earlier mass-nine proof; see the explicit counterexample and uniform completion repair in [Trace-Completion](stahl-next/Trace-Completion.md). The latter establishes the three-trace lemma without a pool search, and adds restrictions at five/six units when the number of unreserved large classes equals three. The written audit has its own [reproduction guide](stahl-next/trace-audit/README.md), source and dated logs. This is not an independent audit of the full reduction from Stahl.
+- [Mass eight excluded](stahl-next/Lower-Mass-Eight.md) and [only five or six unit marks at sixteen](stahl-next/Lower-Seven.md) (source [d301d111ce](https://github.com/Jason1649/Math/commit/d301d111ce)), after the [fold-six reduction](stahl-next/Lower-Units.md). At six units [no marked HM center](stahl-next/Lower-Six-Block.md) and [at most four common facet names](stahl-next/Lower-Six-Columns.md). Both five and six units remain OPEN.
+- In the [joint reduction](stahl-next/five.md#theorems), the sufficient tests still open are price **24 at fold 6 on sixteen points**, and **3n−8 at fold 11 on orders 17–25**. This does not verify the full rank-five residue-four conjecture or any general-rank solution. [Star quotient](stahl-next/Star-Quotient.md) supplies independent structural methods.
+
+[Latest verification](VERIFICATION.md) · [Replay receipt](REPLAY-THIRTY-FIRST.txt) · [Exact source manifest](SOURCE-BLOBS.tsv) · [Checksums](SHA256SUMS)
+
+## Previous editions (historical)
+
 Public research-draft snapshot of the continuation of Jason Gray's marked-coloring program, 23–26 December 2026 (thirtieth edition, first failures 16–26 and uniform sufficient fold 11). The source notes and computations are preserved exactly from the pinned research revision. This is an additional draft, not a replacement of the earlier [all-orders size-four manuscript](../stahl-four-all-orders/README.md) or its [independent audit](../stahl-four-all-orders/independent-audit-2026-12-23/AUDIT.md).
 
 [Original continuation guide](stahl-next/README.md) · [Research handoff](stahl-next/HANDOFF.md) · [Four-subset theorem](stahl-next/four.md) · [Five-subset theorem and frontier](stahl-next/five.md) · [Distance to a cheaper cover](stahl-next/robustness.md) · [Local palette theorem](stahl-next/neighborhoods.md) · [Verification](VERIFICATION.md) · [Source and checksum manifest](SOURCE-BLOBS.tsv) · [Large fixture reassembly](SPLIT-FIXTURES.md)
