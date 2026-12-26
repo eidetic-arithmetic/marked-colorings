@@ -85,6 +85,8 @@ The twenty-seventh [research draft](research-drafts/stahl-next/README.md) exclud
 
 The twenty-eighth [research draft](research-drafts/stahl-next/README.md) excludes both mass-nine patterns at order 16 under the minimum-mass first-failure hypotheses; that order now requires residual mass at most eight. It proves the sharp restricted 81-loss bound across all twelve remaining orders; nine targeted finite-check entry points passed. All twelve sufficient tests remain open.
 
+The twenty-ninth [research draft](research-drafts/stahl-next/README.md), released 26 December 2026 UTC, fixes an invalid marked-price charge in the earlier rank-four proof and restores the sharp 27 and 70 loss values through the corrected reduction. It gives the exact higher-saving formula (126 for three names from order nine), forces at least five small classes at sixteen, and raises the preferred six-unit four-name lower-layer bound to 222. Nine targeted Python replays passed; the revised full C++ marked-radius replay is source-reported only. All twelve sufficient fold-eleven tests remain open.
+
 ## Research draft — the price of separating two vertices
 
 [The price of separating two vertices in graph multicoloring](research-drafts/edge-prices/README.md), Nick Etz and Jason Gray, gives a sharp common-neighborhood fractional price bound, exact named-list extension envelopes and the three-color rigidity theorem: failure at fold three on eleven names forces at least nine vertices and twenty joined edges under the stated hypotheses, with the unique nonisolated marked graph at the edge bound. Includes the supplement manuscript, proof map and six-subject verification overlay; the combined staging replay is recorded, while the public overlay has not yet had a fresh full replay.

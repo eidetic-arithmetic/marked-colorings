@@ -27,9 +27,11 @@ if [[ $stage == all || $stage == small ]]; then
 fi
 
 if [[ $stage == all || $stage == middle ]]; then
+    echo 'Saving at least three names'
+    python3 multiple_loss.py
     echo 'Saving two names'
     python3 two_savings.py
-    for step in three layers two crossing return return-ten return-eleven independent; do
+    for step in three layers marked-radius two crossing return return-ten return-eleven independent; do
         echo "replay-$step.sh"
         bash "replay-$step.sh"
     done

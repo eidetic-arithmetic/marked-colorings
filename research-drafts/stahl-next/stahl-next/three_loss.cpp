@@ -149,7 +149,7 @@ template<int M> struct Search {
     bool solve() {
         k = M-4-j;
         assert(3 <= k && k <= 7 && 0 <= slack && slack < 2*gap);
-        assert(slack == k*K + j*H - V - 3*A + 41-M);
+        assert(slack == k*K + j*H - V - 3*A + std::max(29, 41-M));
         int block[3];
         for (int i = 0; i < j; ++i) block[i] = exception[i] | (1 << center[i]);
         Row r{};

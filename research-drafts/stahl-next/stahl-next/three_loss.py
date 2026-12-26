@@ -16,7 +16,7 @@ def regular_cap(m):
 def slack(m, j):
     a = comb(m - 1, 3)
     h = a - comb(m - 5, 3) + 1
-    return j*h + (m - 4 - j)*regular_cap(m) - comb(m, 4) - 3*a + 41 - m
+    return j*h + (m - 4 - j)*regular_cap(m) - comb(m, 4) - 3*a + max(29, 41 - m)
 
 
 def gap_check(m, gap):

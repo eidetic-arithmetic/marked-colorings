@@ -4,38 +4,34 @@
 
 If a palette of $n-7+W$ intersecting four-families on $n\ge8$
 points has loss at most 26 at demand $1+e(S)$, where $W=\sum e_i$,
-there is one with no larger loss on **12 to 17 points and with
+there is one with no larger loss on **12 to 20 points and with
 zero or one mark**. One may require the new point weights to fit
 below the input under an injection. The reduction also holds when
 the smaller-trace constraints are imposed on both palettes.
 
 In particular, to prove the universal lower bound 27 it suffices
 to prove it without marks and with a single unit mark. At the
-latter mass the [retained order](pair-layers.md#result) is at most
-14, and at mass zero it is at most 15.
+latter mass the [retained order](Marked-Radius-Audit.md#retained-profiles-with-at-most-29-losses)
+is at most 13. At mass zero it is [at most 15](pair-layers.md#result).
 
 ## Budget on the restriction
 
 Use the [same minimality convention](three-loss.md#theorem). By
 the earlier reduction only mass two needs exclusion. The original
-order is $12\le n\le16$. Remove the $o$ ordinary Hilton–Milner
-centers and their classes. We cannot reach eight points since the
-loss there would be at most $26+16-8=34$, whereas each of the 35
-complementary pairs costs at least one. By the
-[layer bound](pair-layers.md#result), $9\le m=n-o\le13$.
+order is $12\le n\le18$ by the
+[original order calculation](Marked-Radius-Audit.md#original-and-retained-orders).
+Remove the $o$ ordinary Hilton–Milner centers and their classes.
+At most [three exceptions](center-loss.md#restricting-the-other-classes)
+survive, so the loss on the remaining ground is at most 29.
+The [extended layer test](Marked-Radius-Audit.md#retained-profiles-with-at-most-29-losses)
+gives $10\le m=n-o\le13$, with a marked Hilton–Milner class at 13.
 
 On this ground $U$ there are $j$ marked Hilton–Milner colors with
 distinct centers and intact exceptions, and $k=m-5-j$ regular
 colors. Set $A=\binom{m-1}3$, $M=A-\binom{m-5}3+1$ and
-$K=3\binom{m-3}2+m-3$. Let $a$ count the removed colors whose
-exception is **not** contained in $U$. Then the loss on $U$ is
-at most $26+o-a\le42-m-a$. Each such removed color with exception
-outside contributes nothing on $U$. Consequently the sum of
-
-* the shortfalls of the regular restrictions from $K$,
-* all memberships above demand, and
-* $a$
-
+$K=3\binom{m-3}2+m-3$. For compatibility with the earlier
+checks, allow $42-m\ge29$ losses. Thus the sum of the shortfalls
+of the regular restrictions from $K$ and all memberships above demand
 is at most $s=kK+jM-\binom m4-2A+42-m$.
 
 | $m$ | $j=0$ | $j=1$ | $j=2$ |
@@ -77,7 +73,8 @@ If the current budget is $b$ with $l$ classes left, some next
 price is at most $\lfloor b/l\rfloor$. Branch on all such choices,
 and retain for later positions all choices costing at most $b$.
 Use the [center limits](pair-layers.md#center-counts) on the
-three-edge stars, counting the marked centers already placed. Allow
+three-edge stars, counting the marked centers already placed.
+The exception bounds remain strict since $3(18-4)=42<44$. Allow
 repetitions, including arbitrary reuse of triangle vertices.
 In consecutive runs of ordinary labels
 still interchangeable, put a center first, then leaves or triangle
@@ -147,6 +144,11 @@ enumerate it as well. The 7,946 last-color tests at nine and
 106,611 at ten all fail. Seven complete lists remain at $m=9,j=1$.
 
 ## Returning the ordinary centers
+
+The following earlier nine-point test is redundant. Its budget
+assumes $n\le16$. In this paragraph only let $a$ count deleted
+classes with exception outside $U$. Loss on $U$ is at most
+$26+o-a\le42-m-a$, so $a$ also counts against $s$.
 
 Here $s=1$, so the actual restrictions differ from the chosen
 completions by at most one added member in total, and $a\le1$.

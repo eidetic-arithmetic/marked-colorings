@@ -14,6 +14,10 @@ For each take the pairs among these fourteen points that meet
 every member of the **original** class. The [retained bounds](retained-pairs.md#theorem)
 give both the capacities and forced memberships.
 
+The count below using a limit of two roles at the mark is for
+$n\le18$. For the full range through 20, use the same argument
+without this limit as in the [extended replay](Marked-Radius-Audit.md#retained-profiles-with-at-most-29-losses).
+
 ## Which edges may repeat?
 
 No pair is repeated. Two classes on a common ordinary pair can

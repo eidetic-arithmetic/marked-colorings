@@ -1,5 +1,11 @@
 # The cost of saving one color on four-sets
 
+**Proof audit, December 26.** The old preliminary reduction at positive
+mass undercounted forced supply. [The corrected reduction](radius-core.md#residue-three)
+uses [three savings](Multiple-Loss.md#theorem), then [two](two-savings.md#theorem).
+The [marked profile audit](Marked-Radius-Audit.md#original-and-retained-orders)
+handles the extended order ranges. The sharp numbers below are unchanged.
+
 ## Theorem
 
 Let $n\ge8$, $q\ge1$ and let $e_i$ be arbitrary nonnegative
@@ -70,12 +76,15 @@ regular, so they have at least two members off every point.
 Break remaining ties by maximizing the number of Hilton–Milner
 classes.
 
-1. The [order and mass table](radius-core.md#residue-three),
+1. The [order and mass table](radius-core.md#residue-three) gives
+   $12\le n\le20$ and $W\le5$. At zero mass the
    [endpoint deletion](endpoints.md#deleting-the-cheaper-endpoints)
    and [neighborhood bound](neighborhood-price.md#result) give
-   $12\le n\le17$. [Losses through a center](center-loss.md#theorem),
-   [recognition of pairs](three-loss.md#theorem) and the
-   [two-unit exclusion](two-loss.md#theorem) give $W\le1$.
+   $n\le17$. [Losses through a center](center-loss.md#theorem)
+   and [recognition of pairs](three-loss.md#theorem) give $W\le2$.
+   For two units the [profile audit](Marked-Radius-Audit.md#original-and-retained-orders)
+   gives $n\le18$, then the [two-unit exclusion](two-loss.md#theorem)
+   gives $W\le1$.
 2. Remove the ordinary Hilton–Milner centers and their colors.
    Each had its own center. Each removed class pays at most
    one site in the retained ground. The centers of classes paying
@@ -86,7 +95,7 @@ classes.
 3. Write $m$ for the retained order. The [lower bound through
    eleven](return-eleven.md#theorem) gives $m\ge12$. The
    [unmarked independent-set estimate](independent-gain.md#theorem)
-   and the [marked crossing count](crossing-degree.md#theorem)
+   and the [extended marked crossing count](Marked-Radius-Audit.md#retained-profiles-with-at-most-29-losses)
    give $m\le13$.
 4. At most $j\le W$ Hilton–Milner colors remain, centered at the
    mark when present, with [intact exception](three-loss.md#what-survives-deletion).
@@ -120,7 +129,7 @@ with Python assertions enabled and a C++17 compiler. The
 |---|---|
 | `bounds` | The [basic estimates](four.md#theorem), triangle losses, finite thresholds, pinned marks and neighborhood prices |
 | `small` | The unmarked and weighted bounds at nine through eleven |
-| `middle` | [Two savings](two-savings.md#theorem), center and layer counts, deletion and return bounds |
+| `middle` | [Multiple savings](Multiple-Loss.md#theorem), [two savings](two-savings.md#theorem), center and layer counts, [marked audit](Marked-Radius-Audit.md#replay), deletion and return bounds |
 | `last` | Regression tests and [all six retained targets](retained-search.md#replay) at twelve and thirteen |
 
 The first three stages took about two hours together in the

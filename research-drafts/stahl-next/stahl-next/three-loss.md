@@ -3,19 +3,19 @@
 ## Theorem
 
 If loss below 27 is possible for intersecting four-families, it is
-possible on **12 to 17 points with at most two mark units**, at most
-one unit at 17. As in the [center reduction](center-loss.md#theorem),
+possible on **12 to 20 points with at most two mark units**, at most
+one unit at 20. As in the [center reduction](center-loss.md#theorem),
 one can require the new vector to fit below the original vector under
 an injection and the loss to be no larger. Thus three units can be
 excluded also in the [constrained problem](radius-core.md#residue-three).
 
 Use the same minimality convention, minimizing loss, then order, then
-mass. Only $W=3$ remains to exclude and it requires $12\le n\le15$.
+mass. Only $W=3$ remains to exclude and it requires $12\le n\le18$.
 Write $d(S)=1+e(S)$. All classes are maximal nonstars. There are
 $n-4$ classes, and the loss is at most 26.
 
 For the version with smaller-trace constraints minimize within the
-constrained problem. The [order reduction](neighborhood-price.md#smaller-traces)
+constrained problem. The [order reduction](radius-core.md#residue-three)
 and the unrestricted bounds through eleven still apply. Here is why
 the [center reduction](center-loss.md#theorem) also applies. A
 Hilton–Milner color at $x$ accepts no smaller trace missing $x$.
@@ -32,10 +32,10 @@ four-sets. This proves the reduction separately for the two minima.
 ## What survives deletion?
 
 Remove all ordinary Hilton–Milner centers and their classes. These
-centers are distinct and every loss avoids them. We cannot reach
-eight points. On each of the 35 complementary pairs the two demands
-sum to five and only four colors remain. But each deletion costs at
-most one loss, giving a total of at most $26+15-8<35$.
+centers are distinct and every loss avoids them. The [four-center argument](center-loss.md#restricting-the-other-classes)
+limits the increase in loss to three, so we cannot reach nine
+points. The same calculation below excludes every $m\ge15$ up
+to eighteen in the [updated comparison](radius_core.py).
 
 Write $m$ for the number of points left. At most $j\le3$ Hilton–Milner
 classes remain, all at marks, with centers fitting under their
@@ -52,12 +52,13 @@ maximal family of diversity at least two. The respective size bounds are
 $$
  M=\binom{m-1}{3}-\binom{m-5}{3}+1,\qquad K=3\binom{m-3}{2}+m-3.
 $$
-Dropping each ordinary center costs at most one loss, so the loss is
-at most $41-m$. The sum of shortfalls from $K$ of the **actual**
+The loss is at most 29. For compatibility with the original
+small-instance counts use the slightly larger allowance
+$\max(29,41-m)$. The sum of shortfalls from $K$ of the **actual**
 regular restrictions, plus the number of memberships in excess of
 demand, is at most
 $$
- s=jM+kK-\binom m4-3\binom{m-1}3+41-m .
+ s=jM+kK-\binom m4-3\binom{m-1}3+\max(29,41-m) .
 $$
 
 | $m$ | $j=0$ | $j=1$ | $j=2$ | $j=3$ | Gap $g$ |
@@ -66,9 +67,9 @@ $$
 | 10 | −11 | −6 | −1 | 4 | 3 |
 | 11 | −16 | −7 | 2 | 11 | 6 |
 | 12 | −25 | −11 | 3 | 17 | 10 |
-| 13 | −42 | −22 | −2 | 18 | 15 |
-| 14 | −72 | −45 | −18 | 9 | 21 |
-| 15 | −121 | −86 | −51 | −16 | |
+| 13 | −41 | −21 | −1 | 19 | 15 |
+| 14 | −70 | −43 | −16 | 11 | 21 |
+| 15 | −118 | −83 | −48 | −13 | |
 
 ## Recognizing a transversal before restriction
 

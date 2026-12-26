@@ -39,102 +39,87 @@ center rule does not apply to triangle vertices.
 
 ## Reduction for the theorem
 
-Suppose the theorem fails and minimize the loss $D$ among failures,
-then the order and then the mass. Complementary pairs cost at least
-two losses apiece at eight points. Elsewhere fill any star-contained
-color to a star, then consume a mark there or restrict away from
-the point, contradicting minimality. Enlarge all classes to maximal
-nonstars.
+Suppose loss at most 69 is possible. Choose the least such order,
+then least mass. At eight points the complementary pairs already
+cost 70. Otherwise no class lies in a star since we could fill it,
+then consume a unit at its center or delete the unmarked point.
+Enlarge the classes to maximal nonstars.
 
-Use the [order and weight calculation](radius-core.md#residue-three)
-with $b=n-8+W$ and loss budget 69. Specifically, test
-$$
- \binom n4 + W\binom{n-1}3 - bM_n\le69,\qquad
- M_n=\binom{n-1}3-\binom{n-5}3+1.
-$$
-At $W=0$ the excess over 69 has positive forward differences of
-orders zero through four at 37. Each mark increases the left side.
-From 13 to 36 also use the two pair-price tests, replacing 2600
-by 6900 in the required bill. These tests use just the local bounds
-on each family. The upper bounds on mass are as follows.
+Use [the two safe pair tests](Multiple-Loss.md#two-safe-tests-on-the-pairs)
+with $a=8$. In particular the weighted price is used on ordinary
+points only. This corrects the preliminary reduction that charged
+marked extras even on the whole ground, where a second forced
+pair could supply such an extra. The size test and independent-set
+test on the whole ground here are separate. The [replay](two_savings.py)
+gives the following upper bounds, retaining also the minimum
+number of Hilton–Milner classes for each pair $(n,W)$.
 
 | $n$ | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |
 |---|---|---|---|---|---|---|---|---|---|
-| $W$ | 1 | 2 | 2 | 2 | 2 | 1 | 1 | 0 | 0 |
+| $W$ | 1 | 2 | 2 | 3 | 3 | 3 | 3 | 2 | 1 |
 
-At eighteen use the [unmarked neighborhood price](neighborhood-price.md#no-marks).
-The leaves in any star of transversal pairs must still be independent,
-since otherwise the class could be replaced by a full star and removed
-without increasing loss. Now $48D\ge18\cdot4925-10\cdot7928>48\cdot69$.
-Thus $n\le17$, $W\le2$ and $b\le9$.
+Each ordinary Hilton–Milner center has no loss through it.
+Otherwise deleting it and its class costs at most one exception
+and saves at least one loss. Two classes there are impossible.
+Delete both with the point and restore one class. If the loss
+before restoration is 70 or 71, two distinct deficient sites
+meet, since disjoint sites have total demand at most
+$\lfloor(n-1)/4\rfloor+W$. Restore both with one class.
+If it is less than 70 any restoration suffices.
+At a mark $x$ at most $e_x$ such classes occur by
+[the neighbor inequality](center-loss.md#a-forced-loss-at-each-neighbor).
+Indeed the same argument at this loss threshold would give
+$4e_x\le W$ in case of an excess, impossible at mass at most three.
 
-The [center argument](center-loss.md#a-forced-loss-at-each-neighbor)
-applies unchanged. Indeed a drop of $e_x+1$ Hilton–Milner classes and
-$x$ preserves the two-name saving. Hence a marked center carries at
-most its weight in such classes since $4e_x>W$. At an ordinary center
-$D_x=0$. If it carried two such classes, drop both along with the
-center and put one class back. The loss before putting it back
-is at most $D+2$. Only equality matters since one missing incidence
-can always be restored. At equality two distinct deficient sets must
-meet. Otherwise their total demand is at most four plus $W$, whereas
-$D+2\ge8$ by the [five-loss bound](four.md#theorem) after adding
-a spare color. Give the new color to both sets for a contradiction.
+## At most three exceptions survive
 
-Remove all $o$ ordinary Hilton–Milner centers with their classes,
-and consume marks to remove the $j$ marked Hilton–Milner classes.
-The $k=b-o-j$ other colors have diversity at least two, so can be
-completed on the remaining ground to maximal families of diversity
-at least two by the [restriction lemma](nonstar-ten.md#restriction-while-preserving-diversity)
-when $m=n-o\ge8$. For $m\ge10$ this gives $k=m-8+w$ colors with
-$w=W-j$ units and loss at most $69+9-k$. We show they require
-at least $70+9-k$.
+Delete any $o$ ordinary Hilton–Milner centers and their classes
+leaving $m=n-o\ge9$ points. Four of their exceptions cannot
+survive. Otherwise the four-set of the corresponding centers is
+missed by their classes, yet needs and receives an incidence.
+Delete these four points and five colors, taking those four
+classes and one covering the four-set. At most four losses are
+added. On $n-4\ge9$ points this is a three-color saving, requiring
+[126 losses](Multiple-Loss.md#theorem). Consequently the restricted
+loss is at most $69+\min(o,3)$.
 
 ## Small remaining grounds
 
-Here take $m\le9$. If $W>0$, first stop at nine points, retaining
-all marked classes. The loss there is at most $69+n-9$, while
-the $1+W$ nonstar restrictions supply at most $53(1+W)$, leaving
-at least $73+3W$. Thus only $W=1,n=16$ is possible, and both
-classes must have size 53 with no excess. They were Hilton–Milner
-already since the regular restrictions have size at most 51.
-If both centers are ordinary, an ordinary four-set through both
-centers and meeting both exceptions belongs to both colors. Such
-a set exists by using an ordinary point from each exception and
-padding if necessary. The two exceptions are intact since otherwise
-size 53 is impossible. Hence one center is marked and $m=8$, $j=1$.
+Stop at nine points if possible. All remaining restrictions have
+size at most 53 by [preservation of diversity](nonstar-ten.md#restriction-while-preserving-diversity)
+and Hilton–Milner. The loss is at least
+$126+56W-53(1+W)\ge73$, impossible. Thus we delete all ordinary
+centers with $m\ge10$ remaining.
 
-At $m=8$ we have either this case or the unmarked case. Count
-deficits on all core four-sets and all sets consisting of one
-ordinary center and a core triple. There are no regular colors.
-On the core the marked class, if present, supplies at most 35,
-exactly the size of a star. On the second collection it supplies
-at most the extra marked demand. Indeed its exception avoids the
-ordinary centers by the [neighbor argument](three-loss.md#what-survives-deletion).
-Each ordinary class can help beyond its own star only at its
-exception. If the exception is counted here, a disjoint core triple
-exists, so the class also misses a counted site of its star.
-Summing gives at least 70 losses. In the unmarked case $m<8$ is
-impossible by the number of colors.
-
-For $m=9,W=0$ let $F$ be the actual restriction of the one regular
-class. At size at most 45 even all ordinary exceptions leave
-at least $126-45-8>69$ losses in the core. Otherwise count the
-core sites outside $F$ and the sets consisting of one center and
-a core triple disjoint from some member of $F$. The regular color
-is absent throughout. For an ordinary exception counted here, at
-least five core points lie outside it. Among any five core points
-some triple is disjoint from a member of $F$. Otherwise all members
-would take at least three of those points, giving at most
-$\binom53\cdot4+\binom54=45$. Each counted exception therefore
-costs its own class a counted star site. This leaves at least
-$126-|F|\ge75$ losses.
+Let $j\le W$ count the marked Hilton–Milner classes and put
+$k=m-8+W-j$. The $k$ other classes are called regular and can
+be completed to maximal classes of diversity at least two by
+the same restriction lemma. Put
+$$
+ M_m=\binom{m-1}3-\binom{m-5}3+1,\qquad
+ K_m=3\binom{m-3}2+m-3 .
+$$
+The necessary capacity test before removing the marked classes is
+$$
+ \binom m4+W\binom{m-1}3-jM_m-kK_m\le69+\min(o,3).
+$$
+Replace these $j$ classes by stars at their original centers and
+consume the corresponding marks. This leaves $w=W-j$ units and
+loss at most $69+\min(o,3)+j$. Use capacity once more with just the
+$k$ regular classes. The loop in `bounds` checks all $m,j$ satisfying
+these tests and $o+j$ at least the initial minimum Hilton–Milner count.
 
 ## The regular colors
 
-For $10\le m\le17$ each class has size at most
-$K_m=3\binom{m-3}2+m-3$. Directly use
-$\binom m4+w\binom{m-1}3-kK_m$ whenever this gives the required
-bound $70+9-k$. This settles $w=2$ and $w=1,m\le12$.
+For all survivors $m\le17$ and $w\le1$. The loss allowance is at
+most $69+9-k$ except as covered by these three additional lower
+bounds, checked by the same regular-color count below.
+
+| $m$ | $w$ | Required loss |
+|---|---|---|
+| 14 | 0 | 74 |
+| 14 | 1 | 73 |
+| 15 | 0 | 73 |
 
 For $w=0,m\ge14$ and $w=1,m\ge13$ use the two counts of
 [the core lemma](../stahl-four/core.tex) on the $u=m-w$ ordinary

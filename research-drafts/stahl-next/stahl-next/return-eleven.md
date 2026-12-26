@@ -9,7 +9,8 @@ constraints.
 
 By [returning a point to ten](return-ten.md#theorem) we need only
 exclude eleven. Write $U$ for the eleven retained points. There are
-at most six removed centers, at most three of them with exceptions
+at most nine removed centers (at most six without marks), at most
+three of them with exceptions
 internal to $U$. The [center graph](center-graph.md#the-graph-of-ordinary-hiltonmilner-centers)
 gives loss at most 29 on $U$. Every regular class has a maximal
 [regular completion](nonstar-ten.md#restriction-while-preserving-diversity)

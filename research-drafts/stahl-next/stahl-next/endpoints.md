@@ -1,6 +1,6 @@
-# No improvement on 27 first occurs at order 19
+# No unmarked improvement on 27 first occurs at order 19
 
-All [nine profiles](radius-core.md#retaining-an-independent-set-in-the-price-calculation) are impossible. Consequently **18 points suffice** in the residue-three optimization, including with arbitrary marks. This is an upper bound on the size of a smallest witness. We still have to evaluate the smaller instances.
+All [nine profiles](radius-core.md#retaining-an-independent-set-in-the-price-calculation) are impossible. Consequently **18 points suffice** in the residue-three optimization, for zero weight. For marked inputs use the [corrected reduction](radius-core.md#residue-three). This is an upper bound on the size of a smallest witness. We still have to evaluate the smaller instances.
 
 ## A local cost for one transversal pair
 

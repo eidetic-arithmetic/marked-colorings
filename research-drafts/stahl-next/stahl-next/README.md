@@ -4,11 +4,57 @@
 
 This continuation keeps the new proofs separate from the audit of the earlier [size-four manuscript](../stahl-four/README.md).
 
+* [Saving three or more names](Multiple-Loss.md#theorem) now has an exact answer at rank four with arbitrary weights. From nine points the third saving costs **126**, from ten the fourth costs **210**. [The general capacity test](Multiple-Loss.md#one-capacity-test-in-every-rank) works from the second saving at rank three and the fifteenth at rank five. At rank five, five disjoint triangle majorities beat the star construction for two savings.
+* [Correction to the marked reduction](radius-core.md#residue-three). Extra marked demand cannot be charged to an all-point independent-set test that omits forced payments. The [two-saving proof](two-savings.md#at-most-three-exceptions-survive) uses the third saving instead and still gives **70**. The revised one-saving proof covers [four or more units](center-loss.md#restricting-the-other-classes) and [three](three-loss.md#what-survives-deletion). The [marked audit](Marked-Radius-Audit.md#original-and-retained-orders) finishes masses one and two through the corrected cutoffs, with 47 and 15 ordinary graph tests. This restores [27](distance.md#theorem) for every choice of weights. Run `leancap-run bash replay-marked-radius.sh`.
 * [The exact cost of saving one color on four-sets](distance.md#theorem) is **35 at eight points, 30 at nine and 27 from ten onwards** for fold $4q-3$ with arbitrary marks. The price at every rank-four fold survives **26 arbitrary incidence losses**. [The leading coefficient at residue three](distance.md#consequences-in-higher-ranks) is 27 in every higher rank, measured in units of $\binom n{k-4}$. The proof uses exhaustive computations and has not been formalized in Lean. [Replay all four stages](distance.md#replay) with `leancap-run bash replay-distance.sh`.
 * [Five arbitrary missing incidences](four.md#theorem) gives a shorter proof of the full affine price without SAT. Its [two-name descent](four.md#reduction) transfers the sharp base-one bound to every fold. Run `python3 four.py` and compare [four.txt](four.txt).
 * The main open question is the last residue at rank five. At rank four it remains to determine the sharp distance at the other three residues at each finite order.
 
 ## Five-subsets
+
+The [joint reduction](five.md#theorems) leaves **fold 11 at orders
+16–27**. All twelve tests are open. At sixteen the remaining mass
+is at most eight by the [ten-unit](Sixteen-Triangles.md) and
+[mass-nine](Opposite-Repairs.md#mass-nine-is-impossible-at-sixteen)
+exclusions. The latter uses [a joint choice of centers](Opposite-Repairs.md#choosing-the-traces-together)
+before invoking the disjoint-pair matching tables. Choosing the
+triangles in arbitrary order fails. Run `python3 -B trace_selection.py`.
+At all twelve orders the [opposite restrictions](Opposite-Repairs.md#the-eleven-point-test-works-at-all-twelve-orders)
+require at least three classes of at most triangle size, and
+[four through order 18](Opposite-Repairs.md#consequences-at-twelve-surviving-points).
+At sixteen [at least five classes have size at most 936](Lower-Five.md#theorem).
+The [size gap](Lower-Five.md#the-size-gap) finds a center in any
+intersecting family of at least 830 members whose exceptions number
+at most 22 or all but two contain a fixed pair. A [cycle through
+two triples and seven four-sets](Lower-Five.md#nine-prescriptions-on-thirteen-points)
+excludes the last placements. Run `python3 -B lower16_five.py`.
+
+At sixteen [forced colors on shorter traces](Lower-Cores.md#theorem)
+give $c(X)\ge |X|+e(X)-4$ for every triple and four-set with arbitrary
+weights, where $c(X)$ counts classes meeting $X$ in every member.
+In a minimum-mass first failure the bound holds at all sizes through five.
+Run `python3 -B lower16_cores.py`.
+[Four lists on the complementary twelve](Lower-Four-Lists.md#theorem)
+cannot all be short, concentrate on a triple up to two exceptions, or
+lie on prescribed disjoint pairs avoiding the triples. [Any four
+nonempty restrictions](Lower-Four-Lists.md#consequences-for-short-lists-and-centers)
+include one of size at least 21.
+
+For **six unit marks** the [lower-layer theorem](Lower-Six.md#four-residual-names-are-impossible-too)
+forces full degree-three decoding at every remaining order. Use a
+minimum-order, minimum-mass failure and the preferred saving at 27.
+With maximal classes, [deleting any four names](Verification-December26.md#any-four-names-cost-at-least-222-lower-incidences)
+leaves at least **222** missing incidences on sites with at most two
+marks. The [sharp local bound is 360 on the two-mark layer alone](Diagonal-Loss.md#the-pair-layer-of-a-five-set-saving)
+for nine intersecting families on six marks and ten ordinary points.
+Equality requires whole marked stars, so a first failure at sixteen
+loses at least **361** on that layer. [All savings on weighted pairs](Diagonal-Loss.md#all-savings-on-pairs)
+transfer exactly to products admitting a diagonal. [Changing one site at a time](Diagonal-Loss.md#carrying-equality-through-the-product)
+transports the actual color names, with a zero-loss exception at
+the exact alphabet threshold. Run `python3 -B diagonal_loss.py`.
+These constraints still allow the logical possibility of an entire
+decoded record meeting the demands. The [facet intersection theorem](Facet-Overlap.md#the-entire-four-mark-layer-is-forced)
+restricts that same record before trimming.
 
 [Full coverage and stronger complementary ceilings](Pooled-Links.md#a-simultaneous-barrier-with-full-coverage) still permit at least $\binom{n-5}3$ losses for every ordinary triple at one name above the saving budget. [The nonstar comparison](Pooled-Links.md#what-the-nonstar-hypothesis-forces) counts forced changes but leaves their simultaneous retention open.
 

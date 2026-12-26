@@ -28,7 +28,7 @@ through its center.
 ## The graph of ordinary Hilton–Milner centers
 
 Take the [minimal improvement](center-loss.md#theorem) with
-$D\le26$, $12\le n\le17$ and $W\le3$. The argument works both
+$D\le26$, $n\ge12$ and $W\le5$. The argument works both
 with and without [smaller-trace constraints](three-loss.md#theorem).
 The ordinary Hilton–Milner centers are distinct and all losses
 avoid them. On these centers draw $y\to z$ when $z$ lies in the

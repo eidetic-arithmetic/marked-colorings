@@ -3,39 +3,53 @@ from itertools import combinations, combinations_with_replacement, product
 from math import comb
 
 from four import capacity, costs, forced, lower, pieces
-from radius_core import separated
+from multiple_loss import possible
 from three_loss import gap_check, regular_cap, subsets
 
 
 def bounds():
-    """Order and mass before any Hilton–Milner substitutions."""
-    def deficit(m):
-        return comb(m, 4) - (m-8)*(comb(m-1, 3)-comb(m-5, 3)+1) - 69
+    """Use only actual supports in the ordinary price. See Multiple-Loss.md."""
+    rows = list(possible(8, 69))
+    upper = {n: w for n, w, b, h in rows}
+    assert upper == {10: 1, 11: 2, 12: 2, 13: 3, 14: 3, 15: 3, 16: 3, 17: 2, 18: 1}
+    print("Upper weights", upper)
+    checks = set()
+    for n, w, b, h in rows:
+        # At nine points, restricting even without regularity already fails.
+        assert comb(9, 4) + w * comb(8, 3) - (1+w) * 53 > 69 + 3
+        for m in range(10, n+1):
+            o = n - m
+            for j in range(w+1):
+                if o+j < h:
+                    continue
+                k = b - o - j
+                assert k == m-8+w-j
+                K = regular_cap(m)
+                H = comb(m-1, 3)-comb(m-5, 3)+1
+                allowed = 69 + min(o, 3)
+                if comb(m, 4)+w*comb(m-1, 3)-k*K-j*H > allowed:
+                    continue
+                u = w-j
+                allowed += j
+                if comb(m, 4)+u*comb(m-1, 3)-k*K > allowed:
+                    continue
+                assert 0 <= u <= 1 and m <= 17
+                if allowed <= 69 + 9-k:
+                    assert k <= 9 and (u == 0 or m >= 13)
+                else:
+                    checks.add((m, u, allowed+1))
+    print("Additional regular-family targets", sorted(checks))
+    for m, u, threshold in sorted(checks):
+        records(m, u, threshold)
 
-    row = [deficit(m) for m in range(37, 42)]
-    while row:
-        assert min(row) > 0
-        row = [y-x for x, y in zip(row, row[1:])]
-    possible = {}
-    for m in range(9, 37):
-        w = 0
-        while deficit(m) + w*(comb(m-5, 3)-1) <= 0:
-            if m < 13 or (not separated(m, w, 0, 2, 69) and
-                          (not w or any(not separated(m, w, z, 2, 69)
-                                        for z in range(1, w+1)))):
-                possible[m] = w
-            w += 1
-    print("Upper weights", possible)
-    assert possible == {10: 1, 11: 2, 12: 2, 13: 2, 14: 2,
-                        15: 1, 16: 1, 17: 0, 18: 0}
 
-
-def records(m, marks):
+def records(m, marks, threshold=None):
     """The graph and size tests on the remaining regular colors."""
     b = m-8+marks
     v = comb(m, 4) + marks*comb(m-1, 3)
     u = m-marks  # zero or one unit
-    threshold = 70 + 9-b
+    if threshold is None:
+        threshold = 70 + 9-b
     best = threshold
     types = (0, 1, 2, 3, 5)
     for ts in combinations_with_replacement(types, b):

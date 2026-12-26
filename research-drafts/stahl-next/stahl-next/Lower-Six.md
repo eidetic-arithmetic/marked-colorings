@@ -1,5 +1,12 @@
 # Counting colors on the first three layers at six units
 
+The [stronger four-deletion theorem](Verification-December26.md#any-four-names-cost-at-least-222-lower-incidences)
+uses the same first-failure hypotheses and maximal classes. It gives
+**222** lower-layer losses across the twelve orders, using a shared
+bill for different layers on eleven ordinary points. At sixteen the
+[sharp diagonal argument](Diagonal-Loss.md#the-pair-layer-of-a-five-set-saving)
+gives **361** for this deletion on the two-mark layer alone.
+
 ## Five residual names are impossible
 
 Let a minimum-order, minimum-mass first failure have six unit marks and $m$ ordinary points. At order 27 use the preferred saving of the endpoint theorem throughout. In **every trimming**, the sites with at most two marks use at least $m-1$ distinct colors, for $10\le m\le21$. The [order-27 theorem](Common-Realization.md#twenty-colors-cannot-carry-the-lower-layers-at-27) gives $m$ at the last order. Here is one argument for the other eleven orders. It makes no assumption on the support of the remaining names or the order of decoding.

@@ -2,7 +2,74 @@
 
 [Proof index](README.md) · [Wider program](../README.md) · [Separate size-four Lean audit](../stahl-four/README.md)
 
+## Higher savings and the marked price check
+
+[Saving three or more names on four-sets](Multiple-Loss.md#theorem)
+costs exactly the uncovered complete family on $6+h$ points when
+$n\ge6+h$. Start with the third saving to bound simultaneous losses
+after deleting several centers. Use the [ordinary-ground price](Multiple-Loss.md#two-safe-tests-on-the-pairs)
+only with the true number of marked points. Giving marked forced
+members no credit while charging for extra marked demand is invalid.
+Run `python3 -B multiple_loss.py`.
+
+The [corrected table](radius-core.md#residue-three) goes through 20.
+The invalid all-point charge was used in the robustness reductions
+with positive weights. It is absent from the [revised 70 proof](two-savings.md#reduction-for-the-theorem).
+The 126 theorem bounds simultaneous exceptional payments there by
+three. The 70 theorem gives the same [three exceptions](center-loss.md#restricting-the-other-classes)
+for one saving. This closes weights five, four and [three](three-loss.md#what-survives-deletion)
+under the corrected cutoffs. The [marked audit](Marked-Radius-Audit.md#original-and-retained-orders)
+excludes two units at nineteen and treats the retained profiles
+through original order twenty. This completes [27](distance.md#theorem).
+Run `leancap-run bash replay-marked-radius.sh`. The separate five-loss proof and unmarked
+orders do not need the disputed charge.
+
+## Five small classes at sixteen
+
+[At least five classes have size at most 936](Lower-Five.md#theorem)
+in a minimum-mass first failure on sixteen points. [Covering nine
+prescriptions by paths](Lower-Five.md#nine-prescriptions-on-thirteen-points)
+lets one cycle absorb losses on two triples and seven four-sets.
+This eliminates the previous case of exactly four small classes.
+Run `python3 -B lower16_five.py`.
+
+## Joint loss after four deletions
+
+For six units the [lower-layer audit](Verification-December26.md#any-four-names-cost-at-least-222-lower-incidences)
+raises 107 to **222**. After retaining eleven ordinary points,
+price the same two ordinary contributors on the one-mark columns
+and the two-mark layer. This closes the thin margin on marked
+stars. Run `python3 -B verification_december26.py`. The result
+still needs the preferred choice at 27. At sixteen the
+[four-list theorem](Lower-Four-Lists.md#theorem) allows an exchange
+when all outside points must lie in a single remaining core.
+
+## Names on a diagonal
+
+For a product of graph layers, a homomorphism into a vertex-transitive
+factor [transfers all loss bounds exactly](Diagonal-Loss.md#a-product-identity)
+when demand comes from the source. At equality transport the same
+named stars by changing a single row at a time. [Weighted pairs](Diagonal-Loss.md#which-pairs-are-forced)
+give **360** in place of the local 180, and at least **361** after
+four deletions from a minimum-mass first failure on six units at
+sixteen. With no saving on the pair layer, constancy of the loss
+vector says nothing about the triangle. Ten ordinary stars realize
+that boundary. A spare letter restores transport.
+
 ## Opposite restrictions and repair lists
+
+At sixteen use [all shorter traces](Lower-Cores.md#theorem) before
+choosing the repair lists. On twelve remaining points there are
+at most $7+e(Y)$ nonempty restrictions. At equality **any four**
+must supply at least ten memberships together on **every** matching.
+The argument applies at arbitrary weights and uses the same names
+across the opposite deletions.
+
+Use the [joint choice of traces](Opposite-Repairs.md#choosing-the-traces-together)
+and run `python3 -B trace_selection.py`. Choosing the last triangle in
+an arbitrary order can leave a pair hitting a live triple. With four
+eligible classes one can always select three fixed triples or at
+least two triangles, then choose the centers together.
 
 [Opposite repairs](Opposite-Repairs.md) forces at least three small classes at every order 16–27, and at least four at 16–18. [Mass nine is excluded at sixteen](Opposite-Repairs.md#mass-nine-is-impossible-at-sixteen), both nine units and a double with seven units. Together with the separate mass-ten exclusion this leaves mass at most eight there. Here small means size at most the triangle size on the original ground. At sixteen with exactly four, all four obey the projection caps 874, 671, 516, 374 along the unreserved centers. The argument uses the sites containing all four deleted points to charge the lists repairing the complementary twelve. The caps rely on being able to select the three unreserved large classes alongside any one small class. The simultaneous test now covers two and three special choices. For any deletion of four points the [global count](Opposite-Repairs.md#a-bound-without-classifying-any-family) leaves at most five positive lists beyond the residual saving budget. At lower masses one still needs to force enough of the special traces or control more general lists.
 
@@ -28,7 +95,7 @@ Run `python3 -B four16.py` and `g++ -O3 -march=native seven_lists.cpp -o /tmp/se
 
 ## Current frontier — after order 28
 
-[Six units now force complete decoding](Lower-Six.md#four-residual-names-are-impossible-too) throughout orders 16–27, using the preferred saving at 27. Every trimming uses at least n−6 colors through the two-mark layer. [Any four names cost at least 47 lower incidences](Lower-Six.md#every-four-names-cost-at-least-47-on-the-lower-layers) even with maximal surviving palettes. Run `python3 lower_six.py` and `python3 four_remainder.py`. The remaining problem at six units is the full decoded system, including the simultaneous tight-site constraints. The earlier nonempty remainder alternatives below are superseded for these orders.
+[Six units now force complete decoding](Lower-Six.md#four-residual-names-are-impossible-too) throughout orders 16–27, using the preferred saving at 27. Every trimming uses at least n−6 colors through the two-mark layer. [Deleting any four names now costs at least 107 lower incidences](../../../proof-discovery/Two-Mark-Loss.md#any-four-names-cost-at-least-107) with maximal surviving palettes, improving the [47-incidence bound](Lower-Six.md#every-four-names-cost-at-least-47-on-the-lower-layers). After three deletions costing h, each fourth name occurs on at least 107−h lower sites at or below demand. The new inputs are [180 deficits on two-mark sites alone](../../../proof-discovery/Two-Mark-Loss.md#theorem) for nine colors on ten ordinary points and a second ordinary contributor at eleven. Run `python3 lower_six.py`, `python3 four_remainder.py` and `python3 -B ../../../proof-discovery/check_two_mark.py`. The remaining problem at six units is the full decoded system, including the simultaneous tight-site constraints. The earlier nonempty remainder alternatives below are superseded for these orders.
 
 [Two disjoint exceptional pairs](Intersecting-Bad.md#three-marks-without-the-top-layer) exclude a six-name remainder after degree-three extraction with six units at orders 18–27. Run `python3 intersecting_bad.py` for the core check. [Five names left](Intersecting-Bad.md#rigidity-with-five-names-left) force complementary orientations across disjoint exceptional pairs. The four- and five-name alternatives are now excluded above.
 

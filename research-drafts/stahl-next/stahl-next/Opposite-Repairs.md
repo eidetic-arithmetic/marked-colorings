@@ -538,60 +538,70 @@ can select three classes all of type P or T, or three all with at
 most twelve exceptions. In the latter case the five-list bound alone
 suffices as $3\cdot12+2\cdot2<44$.
 
-Here is the selection detail for all three grounds (fourteen, fifteen and sixteen). The ten large classes
-have $1+b$ surplus classes where $0\le b\le2$ is the number of
-unpaid weight units. Use all these surplus classes, so the projection
-point, if any, is always deleted. We have at least three available
-special classes of the indicated kind. A triangle can choose any
-of its vertices, in particular one not short of reservations.
+### Choosing the traces together
 
-* For $b=0$ use three special classes.
-* For $b=1$ use two with fully paid centers if possible. Otherwise
-  at least two are forced to the same unpaid point. Use three,
-  including those two. One supplies the missing reservation.
-* For $b=2$ use one with a fully paid center if possible. Otherwise
-  two centers coincide at a point short by one, or all three are at
-  a point short by two. Use two or three respectively.
+Here is the selection detail for all three grounds (fourteen, fifteen
+and sixteen). The ten large classes have $1+b$ surplus classes where
+$0\le b\le2$ is the number of unpaid weight units. Use all these
+surplus classes, so every projection point is deleted. It suffices
+to find $3-b$ further classes beyond the reservations at the chosen
+centers. Use at most three further classes in total. This leaves at
+most four distinct centers, since any extra class paying an unpaid
+unit below shares its center with another choice. Pad the centers to
+four points with ordinary points.
 
-In each case there are exactly four classes beyond the reservations
-at deleted points, and at most four distinct centers. Pad by ordinary
-points. When using fully paid triangle centers, avoid conflicts
-between surviving traces as follows. If a triangle meets a prescribed
-triple at a fully paid point, choose that point as center, killing
-the triple. If it meets a triple only at an unpaid point the same
-choice need not be available. The following detail addresses this.
+For three short lists no trace condition is needed. With $b=0$
+take all three. With $b=1$ use two with paid centers if possible.
+Otherwise take all three, since at least two centers coincide at
+the unpaid point. With $b=2$ take one with a paid center if possible.
+Otherwise two centers coincide at a point short by one, or all three
+are at a point short by two. Take two or three respectively. This
+last rule works for P and T as well. A triangle can always choose a
+paid center, so in the coincidence cases only T is needed.
 
-With no unpaid point process triangles last, in any order. Choose
-a point of intersection with a still live earlier trace if possible,
-so that trace vanishes. If a triangle already meets a deleted
-point, choose a different vertex to make its own pair vanish.
-This leaves every live pair disjoint from every earlier live trace.
-With two unpaid units a selected triangle is used alone.
-With one unpaid point $v$ and fewer than two fully paid choices,
-the two forced centers are $v$, so their traces avoid $v$. Any
-one remaining triangle can use the preceding rule, or vanish
-because $v$ is deleted.
+We can now assume **at least four P or T choices**. Indeed we have
+at least five on fourteen or fifteen points. On sixteen, if three
+short lists are unavailable, at least four of the six classes admit
+P or T. Fix one description per such class. A P has a choice of
+center in its triangle. Its opposite pair vanishes if another vertex
+of the triangle is deleted. A T has a fixed center and a prescribed
+triple, leaving at most two individual sites if that triple is hit.
 
-Finally suppose two fully paid choices are available with one
-unpaid point. Two T choices need no adjustment. A triangle and
-another prescription that are disjoint or meet at a paid point can
-be used together (for two triangles make the second pair vanish
-by deleting a different vertex). If no such choice works, every
-pair of fully paid choices involves a triangle and intersects only
-at $v$, comparing defining triangles and prescribed triples.
-If there are at least two such triangles use both centered at $v$
-and a third available class. Their remaining pairs are disjoint.
-A third flexible triangle can also use $v$ and a third fully paid
-T meets them only at $v$. If the third is forced to $v$, its
-triple could meet a remaining pair. In that case instead use
-one flexible triangle centered at $v$, the forced class there,
-and the other triangle centered at a paid vertex of intersection
-with the forced triple. The latter triangle vanishes and the forced
-triple is killed. If there is just one flexible triangle and one
-fully paid T, there are at least two forced T choices. Indeed we
-had at least five eligible classes for $U=1,2$, and at least four
-for $U=0$ unless three short lists already suffice. Use the two
-forced classes and the fully paid T. This completes the selection.
+If there are three T choices, use the rule for three short lists.
+Triples need no disjointness from one another. Otherwise there are
+at least two triangles.
+
+* With $b=0$ choose two triangles and one T if a T is available.
+  If a triangle meets the triple, center it at a point of that
+  intersection **first**, killing the triple. If there is no such
+  intersection, both pairs already avoid the triple. In either case
+  the second triangle can kill the first pair by centering in it if
+  they meet. With three triangles, put two that meet first if
+  possible. Center one at a shared vertex and the other at a
+  different vertex, so the latter pair vanishes. The last triangle
+  has at most one live pair to avoid and can kill it if necessary.
+  Three disjoint triangles work in any order.
+* With $b=1$ let $v$ be the unpaid point. Two disjoint triangles
+  work at paid centers. If two meet at a paid point, use that point
+  for one and a different paid point for the other, killing the
+  latter pair. Otherwise every two triangles meet exactly at $v$.
+  If there are three, center all three at $v$, leaving disjoint
+  pairs. If there are just two, there are at least two T choices.
+  Two paid T choices suffice. Otherwise use a T centered at $v$
+  together with the two triangles centered there. If the triple
+  meets one of their remaining pairs, move that triangle's center
+  to the intersection. This kills the triple and the moved
+  triangle's pair, since $v$ is still deleted.
+
+The order matters. A triangle meeting two live triples at different
+vertices need not admit a center that kills both or leaves a pair
+disjoint from both. The selection above avoids asking it to do so.
+The independent [selection check](trace_selection.py) tests the
+counterexample and the PPP and PPT choices, with zero or one unpaid
+unit. It fixes the unpaid point when present and labels the new
+vertices of each successive triple in order of first appearance.
+For PPT it ignores deletion of the paid T center or takes the
+forced T center to be the unpaid point, as appropriate.
 
 The three-trace result now contradicts the proposed saving. Neither
 nine units nor one double with seven units can be a minimum-mass

@@ -28,21 +28,31 @@ The [exact rank-four theorem](distance.md#consequences-in-higher-ranks) gives $L
 
 Here are the preliminary weight bounds for a strict improvement by order, from [radius_core.py](radius_core.py).
 
-| Order | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Weight | 2 | 4 | 5 | 5 | 4 | 3 | 3 | 2 | 1 | 1 | 0 |
+| Order | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Weight | 2 | 4 | 5 | 5 | 5 | 5 | 5 | 5 | 4 | 3 | 2 | 1 |
 
-For a first failure the [surplus center argument](center-loss.md#theorem) excludes all masses above three and the [transversal test](three-loss.md#theorem) excludes three. The [endpoint argument](endpoints.md) eliminates the last column. The [neighborhood price](neighborhood-price.md#result) eliminates eighteen. At the low end the exact marked minima are [30 at nine](marked-nine.md#theorem) and 27 at [ten](marked-ten.md#theorem) and [eleven](two-eleven.md#theorem). These unrestricted lower bounds hold also with the smaller-trace constraints. The [forward differences](triangle_radius.py) exclude orders from 37 onwards. Through 36 first test Hilton–Milner with loss at most 26. From 13 onwards apply the [pair profile bounds](../stahl-four/pair-prices.tex) with the extra allowances in [four.py](four.py). These local bounds on a single family do not depend on mark mass or class count. Enlarge each family to maximal size under inclusion.
+**Correction, December 26.** The earlier all-point test charged
+extra demand at marked sites but gave no payment to the forced
+memberships on them. Two forced colors can pay both incidences at
+a site with one unit. Use [the ordinary-ground test](Multiple-Loss.md#two-safe-tests-on-the-pairs)
+with the actual support. The replay now rejects a zero support
+parameter for positive mass. It uses Hilton–Milner below 13 and
+the [forward differences](triangle_radius.py) from 37. The larger
+preliminary table is intentional.
 
-Use either all points or just the unmarked points, say $u$ points. On them draw all pair transversals of the classes. Write $D=\binom m4+WA-\binom u4$. Charge $x$ for each unit of demand beyond the first on chosen four-sets and for every unit elsewhere. Also charge 100 for the first on each independent chosen four-set. With $0\le x\le100$ the total required, allowing losses, is at least $xD+100 I_4-2600$. For the all-point test the first incidence can be assigned arbitrarily before charging the extras.
-
-A class with $a$ transversal pairs on the chosen points and $t$ overall costs at most
-$$100 R_t+x(L_m(t)-L_u(a)),$$
-where $L$ counts forced star members and $R_t$ is the extra allowance in **costs**. Indeed at least $L_u(a)$ members are forced on chosen points and cannot receive the independent-set premium. At most $R_t$ members avoid all pairs, and the total size is at most $L_m(t)+R_t$. These two bounds also handle triangles. Add $pa$ to each bill for $p\ge0$ and $p$ times the number of distinct edges to the requirement. The latter can only rise less than or equally to the combined bills. Minimize the required side on balanced clique unions by [cloning](five.md#single-demand-certificates). For each tested $x$, **separated** intersects strict rational half-lines in $p$ to check whether every row exceeds $b$ times every individual bill. Either successful test excludes the profile. Failure of separation makes no assertion about existence.
+For unmarked problems the [endpoint argument](endpoints.md) at
+19 and [neighborhood price](neighborhood-price.md#no-marks) at
+18 apply as before. For positive mass use the
+[three-exception bound](center-loss.md#restricting-the-other-classes)
+from [two savings](two-savings.md#theorem) before relying on
+any of the former marked order cutoffs. This handles masses five
+and four, and [the revised three-unit test](three-loss.md#theorem)
+uses an allowance of 29 at orders thirteen and fourteen.
 
 ## Retaining an independent set in the price calculation
 
-At the largest remaining order 19, a star-free strict improvement has no marks. After maximal enlargement its twelve classes must have one of these nine profiles, where a digit counts transversal pairs in a star and 5 denotes a triangle.
+In the unmarked case at 19, a star-free strict improvement after maximal enlargement has twelve classes. They must have one of these nine profiles, where a digit counts transversal pairs in a star and 5 denotes a triangle.
 
 ```
 000444444445

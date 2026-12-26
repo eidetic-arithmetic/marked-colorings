@@ -8,7 +8,7 @@ with or without the smaller-trace constraints.
 
 By the [center graph](center-graph.md#the-graph-of-ordinary-hiltonmilner-centers)
 we need only exclude ten. Write $U$ for those ten points. There
-are $o=n-10$ removed centers, $2\le o\le7$. On $U$ we have mass
+are $o=n-10$ removed centers, $2\le o\le10$. On $U$ we have mass
 $w=0$ or 1. When $w=1$ call the mark $x$. There may be one
 Hilton–Milner class at $x$, with exception $A\subset U-x$ by the
 [neighbor test](three-loss.md#what-survives-deletion). Write $j=1$
@@ -25,7 +25,9 @@ point outside $U+y$. Enlarge its intersection with $U$ to a triple
 $E$. Credit this color on all $y+T$ with $T$ meeting $E$. This
 leaves ordinary demand on $U$ and on the 35 sets $y+T$ with $T$
 outside $E$, plus the extra unit through $x$ if present. Allow
-$26+o-1\le32$ losses. We will rule out this case for both weights.
+32 losses. In fact deleting all centers other than $y$ costs
+at most [three exceptions](center-graph.md#the-graph-of-ordinary-hiltonmilner-centers),
+so the loss is at most 29. We will rule out this case for both weights.
 
 We may then assume all exceptions are internal, so $o\le3$.
 Write $E$ for the four-set exception at $y$. Credit that class as

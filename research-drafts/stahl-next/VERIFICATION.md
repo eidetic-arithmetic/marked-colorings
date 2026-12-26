@@ -1,4 +1,10 @@
-# Verification record — 23–25 December 2026, twenty-eighth edition
+# Verification record — 23–26 December 2026, twenty-ninth edition
+
+## Twenty-ninth-edition checks (26 December UTC)
+
+The updated proofs correct the marked all-point charge, retain the exact rank-four one- and two-saving theorems, and supply the higher-saving formula. The new size-gap argument and trace-selection repair are important structural improvements at sixteen; the coupled 222 lower-incidence bound remains conditional on the preferred six-unit saving at 27. No whole additional order is excluded.
+
+Fresh assertion-enabled Python 3.12 checks executed the exact pinned code bytes using an in-memory import loader, because this run's computer allowed read-only files. The nine unchanged supporting imports were compared against their public blob identities; changed imports are in the exact source manifest. No source was edited to make the tests pass. For ordinary reproduction, from `research-drafts/stahl-next/stahl-next/` run `python3 -B` on `trace_selection.py`, `lower16_cores.py`, `diagonal_loss.py`, `lower16_five.py`, `verification_december26.py`, `multiple_loss.py`, `radius_core.py`, and `two_savings.py`. For the preliminary checker in the root `proof-discovery/` directory set `PYTHONPATH` to the public `research-drafts/stahl-next/stahl-next/` directory (its own source-specific import path uses the original Math tree). The older note's original research paths refer to the corresponding files in the public continuation guide, not to a second repository checkout. See the fresh [replay log](REPLAY-TWENTY-NINTH.txt). The large C++ replay (`replay-marked-radius.sh`, `three_loss.cpp`) and cumulative integrated 931-profile check were not rerun in this release. No Lean or complete written-proof audit is claimed.
 
 The third edition contained 23 continuation source files from Math `5f55c4b58c4c184373ffebab660592a9c71a0adb`. The fourth edition updates the guide and adds nine exact proof/checker files pinned to Math `111f0fc7c6839a2a9378f3f46237720e068086a6`; all other source bytes are unchanged. The sibling dependency files remain the exact previous public blobs. See SOURCE-BLOBS.tsv and SHA256SUMS. The second edition pinned to Math `b6bdffb0f13657ca668bdb71f3e35d6654f0da00` remains available at public commit `ebf55dabcc3c9766d1f227f15d34d8f1fa500fd3`.
 

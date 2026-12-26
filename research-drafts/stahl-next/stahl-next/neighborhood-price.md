@@ -2,16 +2,15 @@
 
 ## Result
 
-A strict improvement below 27 cannot first occur at eighteen points.
-Thus **17 points suffice** to find a first improvement, including
-with arbitrary marks. The argument also applies to the constrained
+At eighteen points a strict improvement below 27 is impossible
+at mass zero or one under the minimality hypotheses below. For
+higher masses use the [corrected bounds](radius-core.md#residue-three). The argument also applies to the constrained
 leading coefficient at residue three. For the distinction between
 this reduction and zero extension of marked finite-order optima see
 [completing traces](outside-points.md#an-explicit-bound-at-rank-four).
 
 We use the existing [order and mass bounds](radius-core.md#residue-three)
-and [order 19 exclusion](endpoints.md). At eighteen only mass zero
-and mass one remain. Fix a palette with loss at most 26, first
+and [order 19 exclusion](endpoints.md). Here we treat mass zero and mass one. Fix a palette with loss at most 26, first
 minimizing loss and then order and mass among the admissible smaller
 inputs. Here one can require the new weights to fit below a given
 input under an injection. Every change below that reduces order or

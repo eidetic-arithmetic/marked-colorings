@@ -1,0 +1,94 @@
+# Fresh independent finite checks, 26 December 2026 UTC
+Pinned source 5d4b23dea4b188169d942820a78c306b69c1e422. Python 3.12.16, assertions enabled.
+Exact source bytes executed in memory; import dependencies verified against
+destination blob identities. Full amended C++ and aggregate replay not rerun.
+Earlier integrated 931-profile record is unchanged and not a fresh run here.
+
+REPLAY trace_selection
+unpaid 0 PPP 173
+unpaid 0 PPT 173
+unpaid 1 PPP 621
+unpaid 1 PPT 367
+PASS trace_selection
+REPLAY lower16_cores
+12 large cores 17
+13 large cores 40
+14 large cores 83
+14 outside weight 3 remaining rows 7
+14 outside weight 4 remaining rows 7
+14 outside weight 5 remaining rows 4
+PASS lower16_cores
+REPLAY diagonal_loss
+weight profiles, candidate palettes: 23 42060
+flexible pairs: 620
+six units, m=10, nine colors: 360
+PASS diagonal_loss
+REPLAY lower16_five
+5 0 82 0 {}
+6 0 15 214 {'three HM': 5, 'marked HM and four-sets': 123, 'two triples': 86}
+6 1 1 0 {}
+7 0 0 0 {}
+7 1 0 0 {}
+8 0 0 0 {}
+8 1 0 0 {}
+PASS lower16_five 1.269
+REPLAY verification_december26
+Minimum price gaps at scale 5000 1105448 1263605
+Eleven-point shadow bounds 110 135 182
+Four-name lower-layer loss bound 222
+PASS verification_december26 0.018
+REPLAY check_two_mark
+120 colex prefixes, 90 star profiles, lower bound 180
+31 price gaps, minimum 12160 hundredths, four-name bound 107
+PASS check_two_mark 0.015
+REPLAY multiple_loss
+rank, first a checked 3 6
+rank, first a checked 4 12
+rank, first a checked 5 23
+rank, first a checked 6 41
+rank, first a checked 7 67
+rank, first a checked 8 102
+rank, first a checked 9 149
+rank, first a checked 10 208
+a, (n, W, colors, minimum HM) 9 [(12, 0, 3, 0), (13, 1, 5, 5), (14, 1, 6, 4), (15, 1, 7, 4), (16, 1, 8, 4)]
+a, (n, W, colors, minimum HM) 10 []
+a, (n, W, colors, minimum HM) 11 []
+three-pair case 14 7
+three-pair case 15 22
+three-pair case 16 35
+PASS multiple_loss 0.163
+REPLAY radius_core
+{9: 2, 10: 4, 11: 5, 12: 5, 13: 5, 14: 5, 15: 5, 16: 5, 17: 4, 18: 3, 19: 2, 20: 1}
+Retained allowances after deleting ordinary HM centers
+3 {(10, 3): 2, (11, 2): 1, (11, 3): 10, (12, 2): 3, (12, 3): 17, (13, 3): 19, (14, 3): 11}
+4 {(11, 5): 0}
+5 {}
+PASS radius_core 0.178
+REPLAY two_savings
+Upper weights {10: 1, 11: 2, 12: 2, 13: 3, 14: 3, 15: 3, 16: 3, 17: 2, 18: 1}
+Additional regular-family targets [(14, 0, 74), (14, 1, 73), (15, 0, 73)]
+8 points outside transversal, 313 closed states
+10 points, gap 3 checked 4 closed links
+10 overlap table [[0, 1, 2, 3], [0, 2, 4, 6], [0, 3, 6, 9]] minimum loss at least 77
+10 points, 0 units, required bound 77 verified
+9 points outside transversal, 164 closed states
+11 points, gap 6 checked 4 closed links
+11 overlap table [[0, 1, 2, 3, 4, 5, 6], [0, 2, 4, 6, 8, 10, 12], [0, 3, 6, 9, 12, 15, 18]] minimum loss at least 78
+11 points, 0 units, required bound 76 verified
+10 points outside transversal, 91 closed states
+12 points, gap 10 checked 4 closed links
+12 overlap table [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [0, 2, 4, 6, 8, 10, 12, 14, 16, 17], [0, 3, 6, 9, 12, 15, 18, 21, 23, 24]] minimum loss at least 78
+12 points, 0 units, required bound 75 verified
+11 points outside transversal, 85 closed states
+13 points, gap 15 checked 4 closed links
+13 overlap table [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10], [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 19, 19, 19], [0, 3, 6, 9, 12, 15, 18, 21, 24, 26, 27, 27, 27]] minimum loss at least 75
+13 points, 0 units, required bound 74 verified
+13 points, 1 units, required bound 73 verified
+14 points, 0 units, required bound 73 verified
+14 points, 1 units, required bound 72 verified
+15 points, 0 units, required bound 72 verified
+15 points, 1 units, required bound 71 verified
+16 points, 0 units, required bound 71 verified
+16 points, 1 units, required bound 70 verified
+17 points, 0 units, required bound 70 verified
+PASS two_savings 1.672

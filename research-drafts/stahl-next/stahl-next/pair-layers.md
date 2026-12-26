@@ -16,6 +16,11 @@ At $w=2,m=13$ some Hilton–Milner color at a mark is necessary.
 The proof uses no catalog of large intersecting families beyond
 the [retained pair bounds](retained-pairs.md#theorem).
 
+For positive weights the [extended proof](Marked-Radius-Audit.md#retained-profiles-with-at-most-29-losses)
+gives these conclusions at all original orders still possible, and
+improves the marked row at $w=1$ to 13. The numerical allowances
+below are for the indicated smaller initial ranges.
+
 ## Center counts
 
 Start at the original $n$, where $12\le n\le17$ and $w\le2$,
