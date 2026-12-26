@@ -1,5 +1,11 @@
 # Verification — 26 December 2026 UTC
 
+Five new/changed originals matched pinned Git identities and independently computed SHA-256, including updated cost.tex, constant-degree.tex and check_constant_degree.py; older originals unchanged. The exact-integer JavaScript translation of the new constant-degree checker passed all 164,328 signed admission comparisons, line-sum perturbation checks and all batch-edge tests; at m=255 its maximum batch degree was 20. This is an independent translation, not the original Python execution or a written-proof audit. No new TeX/PDF build or Lean replay.
+
+## Earlier verification
+
+# Verification — 26 December 2026 UTC
+
 Thirteen changed/new original source files verified by matching the pinned Git blob IDs and independently computed SHA-256 digests; all five unchanged TeX sections also matched the pin. All eleven TeX inputs resolve, 76 labels and 43 distinct references, none missing. No fresh TeX/PDF build or Lean replay.
 
 Fresh independent integer BigInt translation of the exact source check_repeated_blocks.py: all 50 choices of matrix size/block count/switch setting, all 23,758 inequalities passed, including exactly one missing symbol at each active final test. This is an arithmetic regression, not the original Python invocation nor a verification of the asymptotic written proof. The original checker is preserved. Source-reported independent review through Theorem 26 at 26b933bea found no gap; the source's circle, higher tensor and binary-label regressions passed again (28 circle prices/528 maximum supports, 18,674 higher-tensor row equalities, 534 binary label readings/3,214 rows). Theorem 27's written construction remains unaudited independently. All original checkers are included.

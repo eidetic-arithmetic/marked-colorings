@@ -1,5 +1,17 @@
 # Sharp denominators and prescribed fractions — research draft, 26 December 2026 UTC
 
+Nick Etz and Jason Gray. Exact research companion [The cost of a marked coloring](cost.tex), source checkpoint `819a4e54b78d9cece8a2a90b58d3def70abfb1c3` (18:41:29 UTC). Prior [edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/60a8e19888a12623abf54caf14949b9cafc7fbcb/research-drafts/sharp-denominators-2026-12-26) is preserved in Git history; Paper I and its certified release are untouched.
+
+## New fixed-degree result
+
+[Theorem 28 (Twenty neighbors)](constant-degree.tex) proves the sharp full determinant scale at maximum degree **twenty**, including the inserted edge: for every sufficiently large N a price-three N-vertex graph has a nonedge e with 0 < χ_f(G+e)−3 ≤ exp(−N log N/2 + O(N)); its first tight fold and the new reduced denominator are at least exp(N log N/2−O(N)). The earlier unrestricted upper bound matches this scale. The new construction retains the coefficient of a product when two signs change and reuses test vertices as later tests; the batched graph bounds degree while preserving the target array constraints.
+
+The original [finite checker](check_constant_degree.py) is included. A fresh exact-integer translation passes 164,328 admissions at both signs for m=7,31,127,255; perturbation and degree checks pass, attaining degree 20 in the tested batch graph at m=255. This is not a proof audit of the asymptotic construction nor new Lean or TeX verification. See [verification](VERIFICATION.md), [source identity](SOURCE-BLOBS.tsv) and [checksums](SHA256SUMS). Earlier results below are historical.
+
+## Prior edition
+
+# Sharp denominators and prescribed fractions — research draft, 26 December 2026 UTC
+
 Nick Etz and Jason Gray. Exact research companion [The cost of a marked coloring](cost.tex), source checkpoint `18732d6e387aba63164cdbca12144ac2569bd4f2` (14:41:37 UTC). This source-only continuation preserves the [earlier price-three edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/0c0839a2e6cf22daa026ed36c69f98562dff7b0a/research-drafts/sharp-denominators-2026-12-26); Paper I and its certified archive are unchanged.
 
 ## New results

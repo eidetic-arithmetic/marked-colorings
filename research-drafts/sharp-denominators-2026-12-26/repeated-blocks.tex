@@ -72,11 +72,11 @@ arbitrary subset $D$ of the block's bins for the cost of one
 right vertex, provided the core has a bit of frequency
 $\theta=2a|D|-b\in[0,1]$. We can equally test the sum for
 two consecutive blocks using one subset of their disjoint bin
-collections. Restrict to the right exterior $R$ and the active
-palette, and join to the one or two variable vertices. Allow
-only $D$ in sector zero, nothing in sector one and $1-\theta$
-in sector two, by the reversed rule using the left bin readings.
-If $w$ is the total being tested, the available active mass is
+collections. Use $R$ and the active palette, joining to the
+variable vertices. Exclude sector one by its anchor. With spill
+into sector one, exclude the false switch in sector zero, bins
+outside $D$ by their left readings and a bit of frequency $\theta$
+in sector two. For tested total $w$ the available active mass is
 \[
                        2a|D|-w+1-\theta=1+b-w.
 \]

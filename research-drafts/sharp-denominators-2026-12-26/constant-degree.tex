@@ -1,0 +1,246 @@
+\section{The determinant scale at a fixed degree}\label{sec:fixedden}
+
+\begin{thm}[Twenty neighbors]\label{thm:fixedden}
+For every sufficiently large $N$ there is a graph $G$ of order $N$
+and price three with a nonedge $e$ such that $\Delta(G+e)\le20$ and
+\[
+  0<\cf(G+e)-3\le \exp(-\tfrac12N\log N+O(N)).
+\]
+The first tight fold of $G$ and the reduced denominator of $\cf(G+e)$
+are at least $\exp(\tfrac12N\log N-O(N))$.
+\end{thm}
+
+A test vertex can supply signals to other test vertices. Either
+sign of a pair of simultaneous sign tests gives the same coefficient
+on the product. Changing both signs therefore lets one vertex block
+another without changing the equation on the array. We force a
+whole square of tests at once by counting their total admissions,
+which takes much less work than reading each pair.
+
+\subsection{Two uses of the three sectors}\label{sec:fixedseed}
+Measure coverage at scale one. Use the compiler of
+Lemma~\ref{transfer} with the same anchor for three separate
+systems of trials, one in each sector, before degree reduction.
+To extend, identify the three sectors with copies of the same
+unit interval, splitting atoms as needed. Repeat each system's
+own trials across the copies as in the lemma. Different systems
+can use different partitions of that interval. Rotate the role of sector
+zero in that lemma and keep the auxiliary triangles of the three
+systems separate. One can also equate frequencies across systems.
+Indeed each output bit is balanced across sectors, so two bits can
+be compared by the same bridge bit as in Lemma~\ref{transfer},
+using their copies on two distinct sectors. The bridge can be
+completed on its third sector with any set of the common mass.
+In particular Lemma~\ref{long} applies to lists of frequencies
+from different systems.
+
+Suppose the core has a Boolean test in each sector, giving a set
+$C$ on the whole palette, required to have total mass one by a
+frequency equation. We can make a vertex use exactly $C$.
+For each $t\in\Z/3$ introduce a fresh balanced bit $d$ agreeing
+with the test in sector $t$ by the two local pair exclusions.
+Join the vertex to the entry $p=t$ for $p=r+d$.
+This blocks the complement of $C$ in sector $t$. The only spill
+is at $t-1$, where it blocks the true set of $d$. Writing $p_t$
+for the mass of $C$ in sector $t$, we can place this spill of
+mass $p_t$ outside $C$ since $p_t+p_{t-1}\le1$. Complete the
+bit arbitrarily with the same frequency in the third sector.
+Thus the construction extends and forces the desired set.
+
+\subsection{Signed tests of the array equations}\label{sec:fixedsign}
+Use the blocks, interior order (row-major), border, routing and
+endpoint equations of Section~\ref{sec:tensorarrays}, now with
+\[
+              \tau=1/100,\qquad a=\tau/m^2,\qquad
+              R_{b+1}=a_b .
+\]
+In sector zero use the $X,Y$ trials as there, each type of total
+mass $\tau$. Require all row and column sums of $x,y,z$ to be
+$ma$. The rest of the palette, including the other two sectors,
+will be filler. The two desired equations are
+\[
+        B(x-a\one)+(y-a\one)=0,\qquad
+        B(y-a\one)+(z-a\one)=0.                       \tag{I}
+\]
+Here $B$ acts by $H$ on both indices, with the same $0,1$
+orthogonality matrix $H$ as before.
+
+Partition the $m$ nonzero indices into groups of five with at
+most a bounded number left over. In each group four indices form
+an affine plane over $\mathbb F_2$. Indeed partition the ambient
+vector space into parallel planes, discard the plane containing
+zero and take the remaining planes five at a time. To each of
+the first four give one point of the fifth. Give the four plane
+indices in each group signs $+,+,+,-$ and the fifth sign $-$.
+Write these signs as $u_i$, setting arbitrary signs on the
+remaining indices. Also label the places in each group by
+$1,\ldots,5$, giving leftover indices any place.
+
+Each of the two equations gets its own square of vertices.
+For the first square use a Walsh test on $X$ at its source
+position and a singleton test on $Y$ at its position. For the
+second square use a Walsh test on $Y$ and a singleton test on
+$X$ at its destination. On a trial with first coordinate $r$
+the row sign is
+\[
+  A_i=\begin{cases}
+       u_i(-1)^{i\cdot r} &\text{on a Walsh test},\\
+       u_i(1-2\mathbf 1_{i=r}) &\text{on a singleton test}.
+      \end{cases}
+\]
+Use the same rule for the column sign $D_l$ on the second
+coordinate. At every such trial each group of five row signs and
+each group of five column signs contains both signs. For the
+Walsh test the product on the plane is $-1$ because its indices
+sum to zero. For the singleton test at most one sign changes.
+
+We specify the signs on filler so that the target admission set
+of a vertex may be either
+\[
+                C_{il}=\{A_i=D_l=\epsilon_{il}\},
+                  \qquad \epsilon_{il}\in\{+1,-1\}.
+\]
+For a uniform array of mass $\tau$, the average of the
+Walsh factor $(-1)^{i\cdot r}$ is $-1/m$ and that of the
+singleton factor is $1-2/m$. Put
+\[
+ \alpha=\tau(1-3/m),\qquad
+ \eta=\tau\big(m^{-2}+(1-2/m)^2\big),\qquad
+ L'=3-2\tau-25/9 .
+\]
+Use the following finite list of filler types, the same for both
+squares.
+\begin{itemize}
+\item On mass $25/9$ take a uniform common sign, reversing it
+in one uniformly chosen place of every row group, and likewise
+in one independently chosen place of every column group.
+Use the same place throughout the row groups, and likewise for
+the columns. The rule also uses the assigned places at leftover
+indices. This contributes zero to each sign integral and
+$(25/9)(1-2/5)^2=1$ to each product integral.
+\item For $s,t\in\{+1,-1\}$ take $A_i=su_i$, $D_l=tu_l$ on
+mass
+\[
+                     \frac{L'-\alpha(s+t)-\eta st}{4}.
+\]
+These masses are positive since $L'>2|\alpha|+|\eta|$.
+They contribute $-\alpha u_i,-\alpha u_l$ and $-\eta u_i u_l$
+to the respective integrals.
+\end{itemize}
+Every group still contains both signs. Split the filler types
+in fixed rational amounts among the three sectors of available
+capacities $1-2\tau,1,1$. Impose the corresponding frequencies.
+The list has constant length and the numbers have denominators
+$O(m^2)$, by taking consecutive pieces with the displayed masses.
+
+At the uniform arrays the integrals of $A_i,D_l,A_i D_l$ on the
+whole palette are $0,0,1$. Thus the mass of $C_{il}$ is one,
+by expanding
+\[
+            \mathbf 1_{C_{il}}=
+         (1+\epsilon_{il} A_i)(1+\epsilon_{il}D_l)/4 .
+\]
+For general arrays with the required marginals only the product
+term changes. In the first square this gives
+\[
+ |C_{il}|=1+u_i u_l\big[B(x-a\one)+(y-a\one)\big]_{il}.
+                                                               \tag{J}
+\]
+Indeed on deviations with zero line sums the Walsh factors
+$2H-\one$ give four times the operator $B$ in the product,
+and the singleton factors $\one-2I$ give four times the identity.
+The second square gives the other equation of (I) in the same
+way. Hence requiring every admission set to have mass one is
+exactly (I), regardless of the signs $\epsilon_{il}$.
+
+\subsection{Making each square supply its own signals}\label{sec:fixedbatch}
+Take batches of $K=5\lceil\sqrt m\rceil$ indices made up of
+whole groups of five, with fewer than $K+O(1)$ indices left
+over. Number the full batches starting at zero. At row batch $h$
+and column batch $k$ use $\epsilon_{il}=(-1)^{h+k}$, using
+arbitrary signs at leftover indices. Make all vertices with a
+leftover index or a batch index zero by
+Section~\ref{sec:fixedseed}, including their individual frequency
+equations. There are $O(mK)$ such vertices.
+
+In each square proceed by increasing $h+k$ for $h,k\ge1$.
+Join the vertex $(i,l)$ to the five vertices of its row in
+the preceding column batch $k-1$ whose group has the same
+ordinal within its batch as the group of $l$. Join it also
+to the analogous five vertices of its column in row batch
+$h-1$. These ten neighbors use the opposite sign.
+If their sets are as prescribed, the first five together block
+exactly $A_i=-\epsilon_{il}$ because their column signs always
+include both signs. The other five together block exactly
+$D_l=-\epsilon_{il}$. Thus the available set is $C_{il}$.
+Each vertex is used by at most five successors along each axis.
+
+For each such pair of batches impose just one equation in the
+core, namely
+\[
+             \sum_{i\text{ in }h,\ l\text{ in }k}|C_{il}|=K^2 .
+\]
+This forces every one of the $K^2$ available sets to have
+mass one, since each has to supply a unit. It also forces
+the vertices to take precisely these sets, completing the
+induction. Conversely when (I) holds the prescribed sets satisfy
+every edge by the opposite signs at its ends on the shared
+coordinate. They satisfy all the total equations by (J).
+
+Here is the size check for the core, counting incidences as
+well as vertices. Use binary addresses for source and destination,
+with range and tag tests, and check the row-major routing by
+subtraction with the boundary cases. All this takes
+$O(\log m)$ gates, and the marginal tests, scalar calculations
+and endpoint readings take $O(m\log m)$ gates and incidences,
+by the binary operations of Section~\ref{sec:tensorread}.
+Each initial vertex takes $O(\log m)$ since a fixed parity
+or singleton test has this cost. For a pair of batches, count
+the row signs equal to $(-1)^{h+k}$ and likewise the column
+signs. Multiply these two binary counts. This gives the
+number of admissions in the square of batches on each trial.
+The three circuits together use $O(K\log m)$ operations,
+including all sign tests, binary running sums and ordinary
+binary multiplication. Use the frequencies of their output
+bits to impose the single total equation. For example divide
+both sides by a power of two larger than $6K^2$, form the
+dyadic multiples by halving and add. This uses $O(\log^2 m)$
+scalar operations with all values in $[0,1]$. These extra
+equations extend whenever the total is correct.
+
+Consequently the core costs
+\[
+       O\big((mK+(m/K)^2 K)\log m\big)=O(m^{3/2}\log m)
+\]
+per block. Count all contacts to later vertices and the
+eventual added edge at their core endpoints. Split the core
+alone by Section~\ref{sec:degreebudget} with degree bound four,
+keeping one edge per contact at a suitable copy. At price
+three this changes none of the signals. Every other vertex has
+degree at most twenty by the predecessor and successor counts.
+
+\subsection{The resulting denominator}\label{sec:fixedresult}
+Equations (I) give
+$z-a\one=c(x-a\one)$, hence
+\[
+     R_{j+1}=c_j^{L_j}R_j,\qquad R_1=1/Q,\qquad
+     Q=100m_b^2\prod_j c_j^{L_j}.
+\]
+The extension of Section~\ref{sec:tensorforce} applies to the
+new nonincreasing values of $a_j$. It gives the additional
+column sums of $y$ and both marginals of $z$ since $B$ preserves
+zero line sums. All trials and the new filler lists can be
+placed separately for each block within each sector. This
+realizes price three by the anchor triangle. The compulsory
+intersection of the sector-zero anchor with the true reading of
+$R_1$ forces every tight fold to be divisible by $Q$. Adding
+the edge there, at its allotted copies, raises the price
+strictly and by at most $1/Q$ as in Section~\ref{sec:tensorforce}.
+
+Finally take the base-four expansion in
+Section~\ref{sec:tensororder} with $N-N^{7/8}$ in place of
+$N-N^{3/4}$. The total order is at most
+$2\sum_j m_j^2+O(N^{3/4}\log N)$, so padding to $N$ is possible.
+The same geometric sum gives
+$\log Q\ge\tfrac12 N\log N-O(N)$, proving
+Theorem~\ref{thm:fixedden}.

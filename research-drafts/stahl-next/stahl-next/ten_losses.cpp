@@ -5,7 +5,12 @@
 #error Assertions are required
 #endif
 
-constexpr int R = 9, budget = 24+R, maximum = budget-8;
+#ifdef MATCHING_EQUALITY
+constexpr int R = 10;
+#else
+constexpr int R = 9;
+#endif
+constexpr int budget = 24+R, maximum = budget-8;
 constexpr int depth = maximum/2+1;
 using Qvec = array<int,32>;
 int maxnorm[maximum+1];
@@ -49,7 +54,9 @@ void vary(Word h, int margin, int c, int start) {
     int alpha = dot(a,a)+2*dot(a,b)+dot(b,b);
     if (room >= c && margin*room >= (16-R)*alpha*c) {
         ++kept;
-        slope[h] = max(slope[h],(margin+c-1)/c);
+        // At equality normalize immediately to reduce peak memory.
+        Word key = R==10 ? Orbit::key(h) : h;
+        slope[key] = max(slope[key],(margin+c-1)/c);
     }
     for (int i = start; i < int(prices.size()); ++i) {
         auto [price,j] = prices[i];
@@ -191,6 +198,10 @@ void pack() {
     }
 }
 
+#ifdef MATCHING_EQUALITY
+#include "ten_equality.hpp"
+#endif
+
 // Check the best possible allocation of net weights in the six
 // directions. The parity of the 32 caps in a direction is common.
 void losses(int d, const Edges &D) {
@@ -219,8 +230,13 @@ void losses(int d, const Edges &D) {
         next[i] += freq[i][top[i]];
         need -= 2;
     }
+#ifdef MATCHING_EQUALITY
+    assert(paid==R);
+    Equality::check_all(d,D);
+#else
     cerr << "Survivor at sign " << h << ", loss " << paid << endl;
     abort();
+#endif
 }
 
 // Within a fixed cost and gap, group signs with the same index and
@@ -280,11 +296,18 @@ void direct(int d) {
             dp[b] = best;
         }
     }
-    assert(need > 0 && need%2 == 0 && (need > 12*R || dp[need/2] > R));
+    assert(need > 0 && need%2 == 0 && (need > 12*R || dp[need/2] >= 10));
 }
+#ifdef MATCHING_EQUALITY
+#include "ten_spread.hpp"
+#endif
+
 void complete(int d) {
     ++exact;
     direct(d);
+#ifdef MATCHING_EQUALITY
+    if (Spread::use(d)) return;
+#endif
     expand(0,d,0,Edges{});
 }
 
@@ -329,7 +352,8 @@ vector<int> sym[depth];
 bool keep(int d, int k, const Block &p) {
     auto &v = sym[d+1];
     v.clear();
-    if (d >= 4 || p.end-p.first > 800) return true;
+    if (R == 10 ? (d >= 10 || sym[d].empty()) : (d >= 4 || p.end-p.first > 800))
+        return true;
     const auto &a = atoms[groups[k].first];
     for (int u : sym[d]) {
         Code y = indexOf(Orbit::transform(a.f,u));
@@ -341,6 +365,11 @@ bool keep(int d, int k, const Block &p) {
 
 void walk(int d, int start, int left, int slack, Code rem, const Qvec &q) {
     ++nodes;
+#ifdef MATCHING_EQUALITY
+    if (nodes%100000000==0)
+        cout << nodes << " nodes, " << exact << " sums, " << expanded
+             << " allocations, " << Spread::pruned << " prefixes pruned" << endl;
+#endif
     if (!rem && q == Qvec{}) complete(d);
     if (left < 2 || start >= int(groups.size())) return;
     int first = groups[start].block, want = A*left-slack;
@@ -438,8 +467,16 @@ int main() {
             cout << done << " orbits, " << nodes << " nodes, " << exact
                  << " sums, " << expanded << " allocations" << endl;
     }
+#ifdef MATCHING_EQUALITY
+    assert(done == 4221);
+    cout << Spread::large << " sums using spread, " << Spread::pruned
+         << " prefixes pruned\n";
+    cout << Equality::records << " equality collections and "
+         << Equality::distributions << " optimal reductions\n";
+#else
     assert(done == 1273 && number[0] == 1273 && number[1] == 242 && number[2] == 4);
     assert(nodes == 606828866 && exact == 195879 && expanded == 126042743);
+#endif
     for (int i = 0; i < 32; ++i) if (number[i])
         cout << i << " increments: " << number[i] << " targets\n";
     cout << generated << " columns, " << retained << " after norm test\n";

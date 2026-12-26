@@ -33,7 +33,10 @@ def check(q, s, on):
         assert set(D) <= set(lists)
         level = 2*a*len(D)-bound
         assert 0 <= level <= (2*m+2)*a <= Q
-        available = sum(2*a-lists[i] for i in D)+Q-level
+        # The sector-zero false switch and the unused bins are disjoint.
+        zero = Q-(1-int(on))*Q-(B-len(D))*2*a-sum(lists[i] for i in D)
+        assert zero == sum(2*a-lists[i] for i in D)
+        available = zero+Q-level
         rows += 1
         return Q-available
 

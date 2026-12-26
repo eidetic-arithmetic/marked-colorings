@@ -1,5 +1,20 @@
 # Marked losses and higher uniformity — research draft
 
+**Thirty-eighth edition — 26 December 2026 UTC.** Pinned Math source `819a4e54b78d9cece8a2a90b58d3def70abfb1c3` (18:41:29 UTC). The [thirty-seventh edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/60a8e19888a12623abf54caf14949b9cafc7fbcb/research-drafts/stahl-next) is preserved in Git history.
+
+## Near-diagonal and robustness results
+
+- [Twelve pairs](stahl-next/Twelve-Pairs.md#the-price) and [twelve approximation](stahl-next/Twelve-Approximation.md#price-at-rank-eleven) give every fold and arbitrary nonnegative integer point weights at KG(24,11); [thirteen cubes](stahl-next/Thirteen-Cubes.md#price-at-rank-twelve) gives the analogous price at KG(26,12): qn−2r+W at positive fold kq−r. These are specific near-diagonal orders, **not** all orders at ranks eleven or twelve. At KG(2k+2,k), the latter result gives price W+2d+2 at base demand 1≤d≤k with support at most 25; higher demands one through seven reach ranks 12,24,42,65,94,128,166. The next unrestricted near-diagonal case at this stage is KG(28,13).
+- The [one-change result](stahl-next/Thirteen-Signs.md) asserts that more than 3/125 of starts in any antipodal signing of the thirteen-sets on 26 points have a one-change shortest complement path, not a full rank-thirteen Stahl theorem. The source reports 2,615,062 five-cube lists for the rank-twelve theorem and 2,556,550 clipped diagonal lists for the signing proof; these exhaustive checks were not freshly replayed. A fresh independent exact rational translation of thirteen_signs.py confirms its central-increment bound 28505/56628 and strict combined inequality.
+- [Centered comparison](stahl-next/Centered-Comparison.md#the-price) and [common complements](stahl-next/Complemented-Slots.md#result) yield the marked price W+2d+2 at KG(2k+2,k) for sufficiently large d≤k when k or the number of weighted points is at most d²(log d)^a for any fixed a<1/3. Uniformity for bounded d outside the earlier ranges remains open. The previous [quadratic range](stahl-next/Beyond-Square-Root.md#the-price-consequence) is included.
+- [Matching robustness](stahl-next/Matching-48.md#the-bound) raises the marked lower bound for one color saving on twelve points at rank five, demand 1+e(S), to at least 48 lost incidences; one matching retaining exactly ten entails 49. The target of 90 remains open. Fresh exact integer translation confirms the three matching averages on all 600 sites and 16 orbits. [Signed pairs](stahl-next/Signed-Pairs.md#the-result), [projecting misses](stahl-next/Projecting-Misses.md#results), [monochromatic swaps](stahl-next/Monochrome-Swaps.md#the-theorem) and [separated support](stahl-next/Separated-Support.md#the-bound) address sharp 90 under the individual restricted hypotheses, not all marked losses.
+
+[Verification](VERIFICATION.md) · [Exact source manifest](SOURCE-BLOBS.tsv) · [Checksums](SHA256SUMS). Prior results and verification records below are historical.
+
+## Earlier editions
+
+# Marked losses and higher uniformity — research draft
+
 **Thirty-seventh edition — 26 December 2026 UTC.** Pinned Math source `fb9f9178b60ba58577a49976c20d8db55713df13` (16:41:32 UTC). The [thirty-sixth edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/56824378ae7075687631e78f02fd1b64373749ea/research-drafts/stahl-next) remains intact in Git history.
 
 ## New near-diagonal cases and transfer results

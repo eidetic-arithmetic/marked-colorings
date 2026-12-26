@@ -4,6 +4,10 @@ How much can a single edge change a fractional chromatic number? Which assignmen
 
 
 
+## Sharp fixed-degree denominator scale and further Stahl orders — 26 December 2026
+
+[Theorem 28](research-drafts/sharp-denominators-2026-12-26/constant-degree.tex) gives the full leading logarithmic coefficient 1/2 at maximum degree twenty, including the edge insertion at price three. [Thirty-eighth Stahl research edition](research-drafts/stahl-next/README.md) gives all folds with arbitrary point weights at KG(24,11) and KG(26,12), the latter specifically rank twelve at order 26, not all orders at rank twelve. It also improves the marked near-diagonal price range to d²(log d)^a for fixed a<1/3 and the rank-five twelve-point marked loss lower bound to 48. Targeted exact finite checks passed; no full independent written proof or Lean certification is claimed. Earlier status below is historical.
+
 ## Near-diagonal Stahl continuations — 26 December 2026
 
 The [thirty-seventh research draft](research-drafts/stahl-next/README.md) gives all folds with arbitrary nonnegative point weights for KG(18,8), KG(20,9), and KG(22,10), the latter a specific order at rank ten. The near-diagonal support theorem at base demands covers up to 21 marked points in every rank, and the new cutoff bounds fold testing independently of ground-set size. These are not full higher-uniformity closures. Source and verification links are in the dated guide; no full independent written audit or Lean certificate is asserted.
