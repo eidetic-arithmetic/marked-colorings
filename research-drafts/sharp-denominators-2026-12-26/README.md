@@ -1,5 +1,19 @@
 # Sharp denominators and prescribed fractions — research draft, 26 December 2026 UTC
 
+Nick Etz and Jason Gray. Exact research companion [The cost of a marked coloring](cost.tex), pinned to Math commit `a4ef9a0ccba50b4703186802d6ab6147781b07ed` (20:41:55 UTC). The [previous edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/1c7c8f4ef30614f6974a8282833669d3b487fdeb/research-drafts/sharp-denominators-2026-12-26) is preserved in Git history.
+
+## New results in this edition
+
+- [Theorem 31](subcubic-sharp.tex): for every sufficiently large N, at maximum degree three, a graph at fractional chromatic price 9/4 admits a single inserted edge giving a strictly positive increase at most exp(-N log N/2 + O(N)); the first tight fold and reduced denominator after insertion have matching lower logarithmic scale. Thus log D_N^(3) = N log N/2 + O(N). The ladder and theta transfer notes are included.
+- [Theorem 34](five-prescribed.tex): price-three degree-five exact prescribed fractions reach the order 2T + O(T log log T / log T); single-edge insertion also attains the full N log N/2 + O(N) logarithmic scale.
+- [Theorem 35](four-paths.tex): at price three and degree four, the full leading determinant coefficient and single-edge scale are attained with O(N sqrt(log N log log N)) logarithmic error. Improving this to O(N) here remains open.
+- [Theorem 37](four-prescribed.tex): every sufficiently large reduced denominator Q, every reduced p/Q in [0,1], is exactly represented at price three and maximum degree four including mark joins, on at most 2T + O(T sqrt(log log T / log T)) vertices, where T log T = log Q. Degree four is optimal at price three for nonintegral exact singleton representation by Brooks' theorem.
+- [List budgets and valuation](list-prescribed.tex), [remaining incidences](spare-prescribed.tex): Theorems 41–42 identify the least degree budget achieving order (2+o(1))T uniformly for a fixed list of s fractions as s+3, and max(4,s+2) on powers of two (the degree floor is four). See the precise quantifiers and valuation ranges in the source.
+
+See [verification](VERIFICATION.md), [exact source identities](SOURCE-BLOBS.tsv) and [SHA-256 manifest](SHA256SUMS). No new PDF or full independent written proof/Lean audit is claimed.
+
+## Previous edition (historical)
+
 Nick Etz and Jason Gray. Exact research companion [The cost of a marked coloring](cost.tex), source checkpoint `819a4e54b78d9cece8a2a90b58d3def70abfb1c3` (18:41:29 UTC). Prior [edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/60a8e19888a12623abf54caf14949b9cafc7fbcb/research-drafts/sharp-denominators-2026-12-26) is preserved in Git history; Paper I and its certified release are untouched.
 
 ## New fixed-degree result

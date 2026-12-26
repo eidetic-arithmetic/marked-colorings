@@ -1,0 +1,464 @@
+\section{Prescribing a fraction with six neighbors}\label{sec:sixprescribed}
+
+\begin{thm}[Six neighbors for any numerator]\label{thm:sixprescribed}
+For all sufficiently large $Q$ and each $0\le p\le Q$ coprime
+to $Q$, there is an exact representation of the singleton $p/Q$
+at price three, of degree at most six including the mark joins
+and order at most
+\[
+              2T+O\left(\frac{T\log\log T}{\log T}\right),
+                    \qquad T\log_2 T=\log_2 Q .
+\]
+\end{thm}
+
+The lower bound $2T$ is Theorem~\ref{thm:prescribed}.
+We use three inputs to a vertex. Two carry bits for a pair test.
+The third, coming from an earlier square of vertices, can
+also check reported digits. We store two symbols on each such
+edge. On one row of a pair of rows, the first endpoint tests
+the symbol while the second selects the column. On the other
+row the first selects the pair and the second tests the symbol.
+In both cases the two endpoints together select the address.
+
+\subsection{Bundles of arrays}\label{sec:sixbundle}
+Let $M=3\cdot 10!$ and $b=\lceil\log_2 T\rceil$. Use bundles
+of $b$ stacks each, with $M$ array blocks in a stack. Every
+block of a bundle has the same parameter $q$ and we write
+\[
+              m=4q-1,\qquad A=(2q-1)^2+1 .
+\]
+As in Section~\ref{sec:powerlist} take $q$ a power of two
+above a sufficiently large absolute cutoff. Greedily subtract
+whole bundles from the same bit budget, then order the blocks
+by nondecreasing $q$. With $H_*,P$ as there, we have
+\[
+          P/Q\le H_*^{-4},\qquad \log_2(Q/P)=O(\log T).
+\]
+Indeed the smallest allowed bundle writes $O(b)$ bits.
+The number of bundles of each size is bounded since consecutive
+allowed sizes have bounded ratio. The largest parameter
+$q_*$ has $q_*^2=\Theta(T/b)$. In the sums below $j$
+indexes individual blocks. Geometric summation gives
+\[
+ \sum_j m_j=O(\sqrt{bT}),\qquad
+ \sum_j L_j|\log_2(c_j/T)|=O(T\log b),\qquad
+ \sum_j m_j^2=T+O(T\log b/\log T).
+\]
+Here $L_j=(m_j-1)(m_j-2)$ and $c_j=q_j^2$. For the middle
+estimate sum $O(T4^{-l}(\log b+l))$ at $q=q_*/2^l$.
+The last follows from $\log_2 P=\sum_j L_j\log_2 c_j$.
+
+Use one chain with $u_0=R_1$ and the terminal scalar initially
+free, keeping the row-major routing, border and endpoint conditions (D)
+of Section~\ref{sec:tensorarrays}. Impose all line sums
+of $x,y,z$ equal to $ma$. In each bundle use
+\[
+       C_* b M m^2 a + r u_0=1,\qquad
+       r=Q\bmod (C_* b M m^2),\qquad C_*=10000,\qquad
+       \tau=m^2a .
+\]
+The two equations per block to be forced are
+\[
+                      Bx+y=Aa\one,\qquad By+z=Aa\one ,          \tag{S}
+\]
+with the same binary orthogonality matrix $H$ acting on
+both indices in $B$. The two numbers $Q,p$ use the digit
+reports of Section~\ref{sec:digits} at source addresses on
+$X$, including zeros on the border.
+
+Work with the three systems on one palette of
+Section~\ref{sec:fixedseed}, with the signed integer carries
+in the proof of Theorem~\ref{main} for weighted equations.
+Thus trial tests on different sectors can be counted together,
+and prescribed sets of total mass one can be supplied as
+vertices of the core. All these operations extend integrally
+as in Section~\ref{sec:writeplaces}. The core also supplies
+copies as needed by the degree reduction of
+Section~\ref{sec:degreebudget}.
+
+In each bundle separately partition the palette into ten
+phases of mass $h_0$ and three residual parts indexed by
+$\mathbb Z/3$, each of mass $r_0 u_0$, where
+\[
+                   r_0=Q\bmod 20,\qquad 10h_0+3r_0u_0=3 .
+\]
+Thus at $u_0=1/Q$ the number of positions per phase at fold
+$Q$ is $6\lfloor Q/20\rfloor$. Different bundles may reuse
+the same palette independently.
+
+\subsection{Three inputs at each position}\label{sec:sixinputs}
+Use the following ten roles, also indexing the phases.
+The rows $\sigma,\rho,\kappa$ are permutations of these roles.
+\[
+\begin{array}{c|cccccccccc}
+       & C&D&T&O_1&O_2&Z_1&Z_2&Z_3&Z_4&Z_5\\ \hline
+ \sigma& Z_1&D&C&Z_2&Z_3&O_1&O_2&Z_4&Z_5&T\\
+ \rho  & C&Z_2&D&Z_1&Z_3&Z_4&Z_5&O_1&O_2&T\\
+ \kappa& Z_1&Z_2&T&Z_3&Z_4&C&D&O_2&Z_5&O_1
+\end{array}
+\]
+Here $T$ as a role denotes a pair test. Roles $C,D$ carry
+bits, the $O$ roles are one, and the $Z$ roles are zero.
+Use two families of squares, one for each equation of (S),
+with one square per stack in each family.
+
+As in Section~\ref{sec:role-table}, let $S$ be an invertible
+linear map cycling the $m$ nonzero binary vectors. In a square
+use layers $t=0,\ldots,m$ with positions
+\[
+        (g,e,i)\in\mathfrak S_{10}\times\mathbb Z/3
+            \times(\mathbb F_2^{\log_2(4q)}\setminus\{0\}).
+\]
+A position plays role $g(s)$ in phase $s$ and takes just the
+residual part $e+t$. Its first two parents for $t\ge1$ are in
+layer $t-1$ at
+\[
+                         (\sigma g,e,i),\qquad(\rho g,e,Si).
+\]
+It is used twice by the next layer. Put
+$L_0=\operatorname{lcm}(6,\operatorname{ord}\rho)$.
+Within a family give some positions a third parent in the
+square of the immediately preceding stack, using a matching
+between the two squares on layers $1,\ldots,m$. Such a parent
+is at
+\[
+             (\kappa g,e+1,i')\quad\text{in layer }t',
+                          \qquad t'\equiv t\pmod {L_0}.
+\]
+We call these the digit edges. In particular their two ends
+play $T$ in the same phase. All remaining third parents,
+including those for the first stack, are supplied by the
+core. A core parent takes the whole phases in which the child
+plays $Z_1,Z_2,Z_5$, one third of its $Z_3$ phase and no
+other phase colors. In both cases the third parent takes
+residual part $e+t-2$. There are only constantly many types
+of core parent and each has mass $(10/3)h_0+r_0u_0=1$.
+
+For layer zero prescribe the roles directly in the core,
+using any set of mass $h_0/3$ for $T$ in its phase.
+Write
+\[
+             \lambda=(s,d,e),\qquad d(s)=C,
+                    \quad d\in\mathfrak S_{10}.
+\]
+There are $M$ such labels, one for each block of a stack.
+In phase $s$ the $C$ input at $(d,e,u)$ is $U_{\lambda,u}$,
+and every $D$ input at vector $v$ is $V_v$ independent of
+the permutation and of $e$. All bits are specific to a
+square and a phase.
+
+The intended later sets take the stated constant roles,
+complement each carried bit at each step and at role $T$
+take the NOR of the first two parents. Inspection of the
+table shows that avoiding the three parents allows at most
+these sets, provided the parents take their intended sets.
+Indeed a zero has a constant one among the first two
+parents except at $Z_5$, where the third parent supplies it.
+On the residual parts exactly the intended part is available.
+The only possible loss from an intended set is at $T$ on a
+digit edge, when both ends take the color. At $g(s)=T$,
+the reading is the pair
+\[
+       \lambda=(s,\rho^{t-1}\sigma g,e),\qquad
+       u=S^{t-1}i,\qquad v=Si=S^{2-t}u ,
+\]
+testing $U_{\lambda,u}=V_v=1$ for even $t$ and
+$U_{\lambda,u}=V_v=0$ for odd $t$. As in
+Section~\ref{sec:role-table}, every pair for each label
+occurs once, and each position reads a pair in just one phase.
+
+\subsection{Which trials use a square?}\label{sec:sixtrials}
+In every phase place the $X,Y$ types of all its blocks
+in all $b$ stacks, each of mass $\tau$. Also allow twelve
+auxiliary types per $X$, each of the same mass. All these
+types are disjoint over the bundle and lie in sector zero.
+Their combined mass is at most $14/C_*$ and at the intended
+solution they fit in their phases. The rest of each phase
+is filler.
+
+On a square's own $X,Y$ types use precisely the rule of
+Section~\ref{sec:role-input}. In the first family, on $X$
+of label $\lambda$ at $(r,l)$ put $U_{\lambda,u}=H_{ur}$
+and $V_v=H_{vl}$, and on $Y$ use the two equality tests.
+All other row labels in that phase have input zero.
+In the second family use orthogonality on $Y$ and equality
+on $X$ at its destination. The default on nonfiller types
+where a square has no task is $U=1,V=0$ throughout, making
+every pair test false at either parity.
+
+For $j=2,\ldots,b$, use the digit edges between stacks
+$j-1,j$ to check reports from stack $j+3$, reading the
+source index cyclically modulo $b$. Call $j-1$ the tail
+and $j$ the head. On the relevant $X$ types we give both
+endpoints in both families a task. Since $b\ge7$, the
+source stack using its own array tests is separated from
+both endpoints by at least one intervening stack.
+Thus on such a trial the only digit edges where a collision
+is possible are those of this link between stacks.
+For the one omitted source stack check all reports directly
+in the core by Section~\ref{sec:digitedges}.
+Auxiliary types will use at most one square each.
+
+\subsection{Two rows per edge}\label{sec:sixdigits}
+Identify the $m$ indices with $[m]$ in a fixed order.
+Put
+\[
+        w=\lfloor\log_2 m-8\log_2\log_2 m\rfloor,\qquad
+        n=4\left\lfloor (m-m/\log_2 m)/4\right\rfloor .
+\]
+Take the cutoff on $q$ sufficiently large for all estimates
+here. At each source address concatenate the two binary
+digits, each of length $\log_2(q^2)$ bits. Use four parts
+of $w$ bits each and a tail of $O(\log\log m)$ bits.
+Take trial fields reporting these strings. The four parts
+on $[n]^2$ will be checked on digit edges, two parts in
+each family. Elsewhere use the default pair inputs in
+both endpoint squares. Check the tail everywhere and all
+bits off $[n]^2$ directly in the core.
+
+Fix one link, one family and one source label $\lambda$.
+Pair the $n$ rows as $(a',0),(a',1)$, $a'\in[n/2]$.
+For each row pair, column $c\in[n]$ and each of the two
+parts make one request for an edge. Its two ends will check
+the following conditions on reports, with the row pair and
+column selected as specified below.
+\begin{itemize}
+\item On row side zero the tail accepts unconditionally and
+the head accepts for disagreement with the prescribed part
+in row $(a',0)$ of that column.
+\item On row side one the head accepts unconditionally and
+the tail accepts for disagreement with the prescribed part
+in row $(a',1)$ of that column.
+\end{itemize}
+Here acceptance at an end means the vertex uses the color,
+so simultaneous acceptance is forbidden.
+
+At the tail use an address $f=(a',\mathbf1_{c>n/2})$ in
+$[n]$ by a fixed bijection, and at the head the address $c$.
+Assign the request parity $(a'+c)\bmod 2$. For each parity
+separately form the bipartite multigraph of requests from
+$f$ to $c$. The degrees are $n/2$ on both sides since
+$n$ is divisible by four. Refine each vertex by the part
+and prescribed value its endpoint is to test. Color these
+edges by the $L_0/2$ residues of this parity modulo $L_0$,
+as equally as possible at every refined vertex. This is the
+splitting and matching argument of Section~\ref{sec:writeload}.
+Consequently at any address $f$ or $c$ and residue $H_0$
+there are at most
+\[
+                   n/L_0+2\cdot 2^w < \lfloor m/L_0\rfloor
+\]
+requests for sufficiently large $m$. At each such address
+assign distinct times in $[m]$ of that residue, consecutively
+in order of (part, value), with arbitrary defaults for
+unused times. Do this independently at the two ends.
+
+For $\lambda=(s,d,e)$ and residue $H_0$, determine $g$
+from $d=\rho^{H_0-1}\sigma g$, so $g(s)=T$.
+Use the assigned time $t$ at the head and $t'$ at the tail,
+joining the positions
+\[
+          (g,e,S^{1-t}c)\quad\text{and}\quad
+          (\kappa g,e+1,S^{1-t'}f).
+\]
+This is a matching. Indeed from either position and its
+time we recover the residue, $g,e$, the phase $s$ where
+$g(s)=T$, hence the source label, and the address at
+that end. Each link in a family uses $Mn^2$ edges.
+
+Here are the input circuits on $X$ of label $\lambda$ in
+the source stack, at an address inside $[n]^2$. Compute
+its parity, side and addresses $f,c$ as above. At the head
+take the logical row bits
+\[
+                    [\lambda'=\lambda][u=c]
+                      \quad\text{at }(\lambda',u).
+\]
+At the tail take $[u=f]$ for every row label. To compute
+the logical column bit at $v$ at either end, let $x_0$
+be its current address ($c$ or $f$). Find the unique time
+$k\in[m]$ with
+\[
+                            v=S^{2-k}x_0.
+\]
+Use the unconditional one on the unconditional side,
+and on the other side test for disagreement of the
+reported part with the value specified at address $x_0$
+and time $k$ for this source label. Finally if the trial
+parity is odd, complement all logical input bits, row and
+column, at both ends to obtain the actual inputs.
+
+Any edge of the wrong parity cannot have both ends accept,
+since the unconditional end has logical column bit one
+and a test of the wrong parity needs both logical bits zero.
+At the right parity each end tests for two logical ones.
+The head row bit selects exactly this label and column,
+and the tail row bit selects the required $f$. In particular
+the times recovered from $v$ at both ends are the times
+assigned to this request. Thus the edge forbids precisely
+the indicated wrong report. This proves the check in both
+directions whenever the intended sets are used.
+
+The circuit size and incidence count for these inputs are
+$O(m\,2^w\log^2 m)$ per label. Indeed convert the selected
+address to an exponent of $S$ by a table on $m$ indices,
+using one fixed vector as origin. For each $v$ compute
+$k$ by subtraction modulo $m$, and its residue and ordinal
+among times of that residue, in $O(\log^2 m)$ gates.
+For each residue and (part, value), select the range
+boundaries by the address using disjunctions with its $m$
+indicators. Compare each ordinal with the selected ranges
+and use the corresponding disagreement bit. There are only
+$O(2^w)$ ranges per address. All these circuits are for
+the current source label, with the outputs selected by
+trial type. The permutation and lane indices have constant
+size. No circuit lists the individual requests.
+
+\subsection{Keeping the pair masses}\label{sec:sixbalance}
+For each $X$ used for digit edges there are four squares
+serving as endpoints. Give each of them three auxiliary
+copies of the type $X$, accounting for the twelve types
+reserved above. On an auxiliary trial the indicated square
+alone uses its digit inputs, with a fixed additional flip
+of the whole row list, the whole column list, or both,
+one choice on each of its three copies. Apply the flip
+also to the default inputs outside $[n]^2$. Every other
+square uses its default. For an omitted source's auxiliary
+trials use defaults throughout.
+
+For the indicated square take as record the inside flag,
+address $x_0$ at that end, parity and side, using a dummy
+record outside. On each auxiliary copy supply a record
+and reports. For each of the four parts separately equate
+the frequencies of every (record, reported part value)
+to those on $X$. This costs $O(m\,2^w\log m)$ per source
+label and extends integrally by copying. For any fixed
+row and column input of that square the two bits before
+additional flips depend only on the record and at most
+one reported part, which is determined by the record
+and the input indices. Thus even before report checking
+their joint distribution, before the flips, agrees on
+all four types. After the flips the contribution to each
+of the four joint cells from these types together is
+exactly $\tau$.
+
+Fix now a square and a phase. At the uniform arrays
+$x=y=z=a\one$ the nonfiller contributions to the four
+joint masses of any $U_{\lambda,u},V_v$ are independent
+of $\lambda,u,v$. Indeed for the square's own $X,Y$
+types this follows from the constant row sums of $H$
+and the identity, exactly as in Section~\ref{sec:role-input},
+with $M/10$ labels per phase. Its digit tasks give the
+just computed uniform contribution, and every other
+type gives the default pair. The contributions are integer
+multiples of $a$ with coefficients $O(b M m^2)$.
+For general arrays with the imposed line sums the single
+masses are unchanged. If $J_{uv}$ is the entry on the
+corresponding left side of (S) in block $\lambda$ of
+this stack, the change in each of the joint $11$ and
+$00$ masses is exactly $J_{uv}-Aa$.
+
+On filler in the phase give each square a common pair
+of bits for all its inputs. In each family forbid adjacent
+squares to have pair $11$ simultaneously, and likewise
+$00$ simultaneously. This suffices for every digit edge
+since the two times have the same parity. Require by
+scalar equations that the filler masses for each square
+plus the nonfiller uniform-array contributions just computed
+give the table
+\[
+   \begin{array}{c|cccc}
+           &00&01&10&11\\ \hline
+     \text{mass}&h_0/3&h_0/6&h_0/6&h_0/3 .
+   \end{array}
+\]
+These equations use the actual variables $a,h_0$.
+They need only the four single-square counts and the
+adjacency restrictions are local trial tests.
+
+At $u_0=1/Q$ all the prescribed filler counts are integral
+at fold $Q$ since $Qh_0$ is divisible by six and
+$Qa=\lfloor Q/(C_* b M m^2)\rfloor$. They are nonnegative
+since $14/C_*<h_0/6$ for large $Q$. Place the pairs in
+each family successively along the path of squares, on
+the same filler positions. At each step match the new
+list to the preceding one avoiding the two prohibited
+pairs of types. For either forbidden type the two counts
+sum to at most $2Qh_0/3$, less than the number of filler
+positions. Any two distinct types together can use all
+positions, so Hall's condition holds. This constructs
+the filler integrally, independently in each family, with
+the positions split among the three sectors as necessary.
+
+\subsection{Forcing and counting}\label{sec:sixend}
+Every carried bit has mass $h_0/2$ in its phase, even
+when complemented. At layer zero each set has mass
+\[
+                  (2+1/2+1/2+1/3)h_0+r_0u_0=1 .
+\]
+At a later position the intended mass is $1+J_{uv}-Aa$
+from its unique pair test. Impose in the core both sums
+of (S) on each diagonal $(u,S^{2-t}u)$, block by block,
+using (R) of Section~\ref{sec:role-diag} and its second
+version. These cost $O(m\log^2 m)$ per block with integer
+carries. For each layer of a square, the deviations from
+one therefore sum to zero.
+
+Proceed in stack order and within each square in layer
+order. At each step every vertex must take mass one inside
+its intended set by the parent calculation. Since these
+sets have total mass equal to the number of vertices in
+the layer, every one has mass one and is taken in full.
+This proves (S) entry by entry and makes all the digit
+checks effective. Conversely, under (S) and correct reports
+the intended sets have mass one and meet all edge constraints
+with the stated filler and auxiliary choices.
+
+Now (H) of Section~\ref{sec:powerlist} holds. Apply
+Section~\ref{sec:digits} to the verified reports, imposing
+$Qu_0=1$ and reading $pu_0$ at the mark. At that solution
+$P/Q\le H_*^{-4}\le a$ throughout for large $Q$, since
+$b M m^2=O(T)$. The extension of Section~\ref{sec:tensorforce}
+gives the integral arrays with all the required line sums.
+The trials and input sets constructed above extend at the
+same scale, including the arbitrary thirds of phases and
+the residual parts. This gives price three and the exact
+representation, using dedicated mark copies as in
+Section~\ref{sec:digitedges}. The fraction forces divisibility
+by $Q$ and repetition supplies all multiples.
+
+There are precisely $2bMm^2$ vertices beyond the core per
+bundle. Each has at most three parents, two uses within
+its square and one use as a third parent. Split the core
+to degree four including all contacts and mark joins.
+The core parents for the first stack and for the unmatched
+positions cost $O(Mm^2+bM(m^2-n^2))$ including splitting.
+Direct verification for the omitted source costs $O(Mm^2)$.
+For all other blocks the cost of direct checks per block is
+\[
+               O\left(m^{3/2}\log m+
+                           \frac{m^2\log\log m}{\log m}\right).
+\]
+Indeed for a rectangle of $r'$ rows and $c'$ columns
+Section~\ref{sec:digitedges} uses
+$O(m^{3/2}+r'\lceil c'/\lfloor(\log_2 m)/2\rfloor\rceil)$
+operations and incidences per bit. Apply this to the two
+rectangles covering the omitted rows and columns, and
+to the full table for the tail bits.
+
+The remaining per-block costs are $O(m\,2^w\log^2 m)$
+for the input lists and auxiliary comparisons, and
+$O(m\log^2 m+\log b)$ for the layer zero contacts,
+diagonals, routing, line sums and scalar arithmetic.
+Trial types can be indicated individually with a single
+linear size exact-one test per bundle. At each square the
+inputs differ from default only on its own data, data
+for at most two links, the corresponding auxiliary types,
+and filler, so no factor $b$ is needed in selecting inputs.
+Summing the first-stack and omitted-source costs gives
+$O(T/b)$. For the remaining costs, blocks with $m<T^{1/4}$
+cost $O(b\sqrt T\log^2 T)$ in total by geometric summation,
+and on larger blocks $\log m$ is comparable to $\log T$.
+Including the $O(\log T)$ final quotient costs gives
+$O(T\log\log T/\log T)$ for the core. The bundle count
+proves Theorem~\ref{thm:sixprescribed}.

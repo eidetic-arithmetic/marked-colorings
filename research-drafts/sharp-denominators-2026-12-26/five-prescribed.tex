@@ -1,0 +1,509 @@
+\section{Prescribing a fraction with five neighbors}\label{sec:fiveprescribed}
+
+\begin{thm}[Five neighbors for any numerator]\label{thm:fiveprescribed}
+For every sufficiently large $Q$ and every reduced $p/Q$ in
+$[0,1]$, there is an exact representation at price three with
+degree at most five including the mark joins, of order
+$2T+O(T\log\log T/\log T)$ where $T\log T=\log Q$.
+Moreover for every sufficiently large $N$, there is a graph $G$ of price
+three on $N$ vertices with a nonedge $e$ satisfying all the
+bounds in Theorem~\ref{thm:fixedden} with $\Delta(G+e)\le5$.
+\end{thm}
+
+Pair the vertices of each layer and give each vertex two
+neighbors in each adjacent layer. We force the choices on
+one pair by the restrictions on pairs in the next layer.
+An array with two short sides and a long side then allows
+arbitrary permutations in the edges carrying one of the
+bits. These permutations preserve the array calculation
+and let a single pair check four reported symbols on four
+different addresses.
+
+\subsection{The arrays and the palette}\label{sec:fivearrays}
+Take an integer $d$ above a sufficiently large absolute cutoff.
+Use parameters
+\[
+   r=4q-1=2^d-1,\qquad k=4q'-1,\qquad
+   q'=2^{\lceil6\log_2 d\rceil},\qquad n=rk^2 .
+\]
+One block uses three coordinates of sizes $k,r,k$.
+Write $H_k,H_r$ for the corresponding binary orthogonality
+matrices. Use
+\[
+ B=H_k\otimes H_r\otimes H_k,\quad
+ c=q(q')^2,\qquad A=(2q-1)(2q'-1)^2+1 .
+\]
+Use the interior $[k-2]\times[r-2]\times[k-2]$ in
+lexicographic order and the free routing on the border
+and from the first position of the interior, as in
+Sections~\ref{sec:higher-rows} and~\ref{sec:higher-extension}.
+Write $L=(k-2)^2(r-2)$. Keep the endpoint equations (D)
+of Section~\ref{sec:tensorarrays} on one chain of blocks.
+In a block let $a$ be the common uniform entry.
+The trial types $X,Y$ have mass $\tau=na$ each.
+Require the line sums of all three arrays $x,y,z$ to be
+those of $a\one$. We will force the two equations
+\[
+                         Bx+y=Aa\one,\qquad By+z=Aa\one .     \tag{W}
+\]
+The line sums give $B^2(x-a\one)=c(x-a\one)$, so we get
+(H) of Section~\ref{sec:powerlist} with these $c,L$.
+The extension of Section~\ref{sec:higher-extension} works
+verbatim with unequal sizes, provided the outgoing scalar
+is at most $a$. Indeed take the last coordinate label on
+each axis as spare label for the final tensor, and the
+penultimate label on that axis for all earlier tensors.
+The $B$-images of these products of differences still have
+entries of absolute value at most one. This also gives
+every additional line sum and preserves integrality.
+
+Put $M=3\cdot19!$. One bundle has four stacks of $M$
+blocks each, all of the same parameter $d$. Greedily use
+whole bundles within the bit budget of
+Section~\ref{sec:powerlist}, then put the blocks in
+nondecreasing order of $d$. Consecutive bundle bit counts
+$4ML\log_2 c$ have bounded ratio and grow at least
+geometrically, so the multiplicities are bounded. For
+$T\log_2 T=\log_2 Q$ the largest $n$ has order $T$,
+and with sums and products over individual blocks,
+\[
+       \sum n=T+O(T/\log T),\qquad
+       P=\prod c^{L},\qquad P/Q\le H_*^{-4},\qquad
+       \log_2(Q/P)=O(\log T).
+\]
+Indeed $c=\Theta(n)$, $n-L=O(n/d^6)$ and the geometric
+sum of $L|\log_2(c/T)|$ is $O(T)$ as in
+Section~\ref{sec:powerlist}.
+
+Use the core of Section~\ref{sec:sixbundle}, with the
+terminal scalar free, $u_0=R_1$, and
+\[
+         C_* n a+(Q\bmod C_* n)u_0=1,
+                     \qquad C_*=10000\cdot4M .
+\]
+Here and below a remainder is taken modulo the entire
+indicated product. Use nineteen phases of mass $h_0$ and
+three residual parts of mass $r_0u_0$ each, where
+\[
+                r_0=Q\bmod 38,\qquad 19h_0+3r_0u_0=3 .
+\]
+At $u_0=1/Q$ the phase counts $Qh_0=6\lfloor Q/38\rfloor$
+are divisible by six.
+
+\subsection{Nineteen roles}\label{sec:fiveroles}
+The nineteen roles indexing the phases are
+\[
+       C,D,T,Z_C,Z_D,\ O_i,Z_i\ (1\le i\le5),\
+                 E_j,F_j\ (1\le j\le2).
+\]
+Let $\eta$ interchange $C,Z_C$ and $D,Z_D$, each $O_i,Z_i$,
+and each $E_j,F_j$, and fix $T$. The two parent permutations
+$\sigma,\rho$ are specified by
+\[
+\begin{array}{c|ccccccc}
+     & C&D&T& Z_C&Z_D& Z_1&Z_2\\ \hline
+  \sigma&E_1&D&C&O_1&T&O_5&Z_C\\
+  \rho&C&Z_5&D&T&O_1&Z_C&O_5
+\end{array}
+\qquad
+\begin{array}{c|cccccc}
+     & Z_3&Z_4&E_1&F_1&E_2&F_2\\ \hline
+ \sigma&O_2&Z_2&Z_D&Z_1&O_3&O_4\\
+ \rho&Z_D&O_4&O_2&O_3&Z_1&Z_2
+\end{array}
+\]
+and
+\[
+\begin{array}{c|cccccc}
+       &O_1&O_2&O_3&O_4&O_5&Z_5\\ \hline
+ \sigma&Z_3&Z_4&Z_5&F_1&E_2&F_2\\
+ \rho&Z_3&Z_4&E_1&F_1&E_2&F_2 .
+\end{array}
+\]
+In the intended sets $C,D$ carry bits, $T$ tests a pair,
+each $O$ is one, and every other role is zero.
+
+Make two families of layers, one per equation of (W).
+Each family has a separate system for each stack.
+Pair stacks $0,1$ and $2,3$ within each family.
+Layers $t=0,\ldots,k+1$ of a system have positions
+\[
+        (g,e,i,l)\in\mathfrak S_{19}\times\mathbb Z/3
+                          \times[k]\times[r],
+\]
+with role $g(s)$ in phase $s$ and residual part $e+t$.
+Use the nonzero binary vectors as indices on both sizes.
+Let $S$ cycle the $k$ nonzero vectors linearly as in
+Section~\ref{sec:role-table}. For $t\ge1$ use the two parents
+\[
+         (\sigma g,e,i,\pi(l)),\qquad(\rho g,e-1,Si,l)
+\]
+in the preceding layer. Here $\pi$ is any permutation
+of $[r]$ chosen separately for every system, $t,g,e,i$.
+Both parent maps are bijective. In each layer $t\ge1$
+pair the even stack's positions with those of its odd
+partner stack, called left and right respectively, by
+sibling edges
+\[
+         (g,e,i,l)\quad\longleftrightarrow\quad
+                    (\eta g,e+1,S^{2-t}i,\pi'(l)).
+\]
+Again $\pi'$ is arbitrary at each $t,g,e,i$ of each
+pair of systems. The two ends have different residual
+parts, and the parents at either end use exactly the
+other two residual parts from that end.
+
+The core prescribes layer zero. As before, for a label
+$\lambda=(s,d_0,e_0)$ with $d_0(s)=C$ and
+$d_0\in\mathfrak S_{19}$ prescribe $C$ at $(d_0,e_0,u,x)$
+by $U_{\lambda,u,x}$. There are $M$ labels in all,
+one per block of each stack. At any position of role $D$
+with indices $(v,y)$ prescribe $V_{v,y}$ independent of
+the permutation and lane. All inputs depend on the
+system and phase. Give $T$ any set of mass $h_0/3$
+in its phase.
+
+In later layers the intended rule complements each carried
+bit and at $T$ takes the NOR of the two parents. Just
+as in Section~\ref{sec:sixinputs}, at $g(s)=T$ this tests
+the two input bits for joint ones at even $t$ and joint
+zeros at odd $t$. Their indices are
+\[
+ \begin{split}
+  \lambda&=(s,\rho^{t-1}\sigma g,e-(t-1)),\\
+        u&=S^{t-1}i,\qquad v=Si=S^{2-t}u,\qquad
+        x=\pi(l),\qquad y=\psi(l).
+ \end{split}                                                   \tag{X}
+\]
+Indeed after the first parent step the row bit follows
+$\rho$ back and the column bit follows $\sigma$ back.
+Thus $\psi$ is a permutation determined entirely by
+earlier layers. On array trials the $V$ bits will ignore
+$y$. For every label the readings $(u,x,v)$ cover the
+whole array exactly once for $1\le t\le k$, and the
+terminal layer repeats one diagonal.
+
+For the siblings the coarse row indices are $u$ on
+the left and $v$ on the right. A key freedom in (X)
+is that within each group at fixed $t,g,e,i$ on the
+left, the $r$ sibling edges can carry \emph{any} four
+permutations of $[r]$ as their four indices
+\[
+                         x_L,y_L,x_R,y_R.
+\]
+Indeed choose the wirings in increasing $t$. The two
+$\psi$'s are already fixed, so use $y_L,y_R$ to determine
+the positions at both ends of each edge, hence $\pi'$.
+Then use $x_L,x_R$ to determine the two $\pi$'s.
+Each position has $T$ in just one phase and $\eta$ fixes
+$T$, so only one phase specifies these permutations.
+
+\subsection{The trial types}\label{sec:fivetypes}
+Within a bundle reserve disjoint types $X,Y$ and six
+auxiliary types per block in its label's phase in sector
+zero, each of mass $\tau$. Together they use at most
+$8/10000$ of mass. Use the remaining phase colors as
+filler. All unspecified inputs on nonfiller trials are
+$U=1,V=0$ throughout, so neither parity of pair test
+accepts. A system's own array inputs are as follows.
+On $X$ of label $\lambda$ at source $(a_1,a_2,a_3)$
+use in the first family
+\[
+            U_{\lambda,u,x}=(H_k)_{u,a_1}(H_r)_{x,a_2},
+                        \qquad V_{v,y}=(H_k)_{v,a_3}.
+\]
+Set all other row labels in this phase to zero.
+On $Y$ use the same rule with identity matrices instead.
+In the second family use orthogonality on $Y$ and
+identities on $X$ at its destination.
+
+Check the reports from each pair of stacks on the
+sibling edges in the other pair, using the first family
+for reports from the even stack and the second family
+for those from the odd stack. Thus each paired system
+has one source stack. On $X$ of a source block activate
+besides its two array systems just the two systems
+checking its digits. In particular the siblings of the
+array tests have inactive pair tests. The six auxiliary
+types will activate just one system each.
+
+\subsection{Packing four symbols on each sibling edge}\label{sec:fivepack}
+Write
+\[
+ R=\left\lfloor(1-1/d)\frac{\sqrt r}{2}\right\rfloor,\qquad
+ w=\left\lfloor d/2-10\log_2 d\right\rfloor,\qquad A_0=2^w .
+\]
+On $X$ report the two local digits for $Q,p$ as in
+Section~\ref{sec:sixdigits}, using the radix $c$, and zero
+on the border. Their combined length is $2\log_2 c$.
+Use four parts of $w$ bits each, leaving a tail of
+$O(\log d)$ bits. Check the tail everywhere directly
+in the core. Also check all four parts directly when
+the middle address exceeds $4R^2$.
+
+For the remaining addresses write the first and last
+coordinates as $u,v$. Index the middle coordinate by
+$(a',b',z)\in[R]^2\times[4]$ in lexicographic order.
+We call $z$ the side of the address. For fixed
+$\lambda,u,v$ there is exactly one group $t,g,e,i$
+on the left yielding these indices in (X) within
+$1\le t\le k$. Make one request for an edge of that
+group for each $(a',b',j)\in[R]^2\times[4]$.
+It checks part $j$ at all four sides of $(a',b')$.
+Assign the sides in order to $x_L,y_L,x_R,y_R$.
+
+First shift each prescribed part by bitwise XOR with
+a fixed $w$-bit word depending on the middle coordinate
+and the part, and use the same shift on the corresponding
+trial report. The words can be chosen so that, within
+each group, at any fixed $a',j$ for either left side
+or $b',j$ for either right side, each shifted value occurs
+at most
+\[
+                       h_1=\left\lceil(1+1/(3d))R/A_0\right\rceil
+\]
+times as the other coordinate varies. Indeed choose the
+words independently and uniformly. Each count is binomial
+of mean $R/A_0=\Theta(d^{10})$ even when all the prescribed
+parts agree. The probability of exceeding the bound is at
+most $\exp(-\Omega(d^8))$ by the Chernoff bound. There
+are only $\exp(O(d))$ counts, so the conclusion holds
+simultaneously. The table of shifts uses $O(rd)$ gates
+and incidences per block by selecting on the middle index.
+
+In each of the four lists of $r$ fine indices, give $h_1$
+indices each tag $(a',j,\text{value})$ on the left or
+$(b',j,\text{value})$ on the right. Use the same tag
+assignment for every group. Call the remaining indices
+dummy. The number of tagged indices per list satisfies
+\[
+            4RA_0h_1\le 4R^2(1+1/(2d))
+                              \le (r+4R^2)/2
+\]
+for large $d$. For each request select distinct indices
+within each list having its correct tag, with the shifted
+value for the corresponding side. This is possible by
+the choice of shifts. There are $4R^2$ requests.
+Complete the four lists to permutations on the $r$ edges
+so every unused edge has a dummy $x_L$ or a dummy $x_R$.
+Indeed each of those lists has at most $(r-4R^2)/2$
+remaining tagged indices. Use the freedom following (X)
+to realize all four lists.
+
+Here is the actual trial circuit for a checked address.
+Calculate $t$ from $u,v$ by $v=S^{2-t}u$, $1\le t\le k$.
+On the left the logical $U$ bits require the row label
+$\lambda$ of the source, coarse index $u$, and a tagged
+fine index with first component $a'$. On the right
+require just coarse index $v$ and a tagged fine index
+with first component $b'$, on all row labels. At the
+side assigned to that $U$, require in addition that
+the shifted report of the part in the tag disagree
+with its value. A logical $V$ bit is one unless the
+trial is on the side assigned to that $V$. On that
+side use the same disagreement test from its fine tag
+alone, taking zero for a dummy. These rules are independent
+of the coarse index at $V$. For odd $t$ complement all
+four logical lists to obtain the actual inputs. Outside
+the checked addresses use the default inputs.
+
+At a sibling edge testing the wrong parity, simultaneous
+acceptance would require all four logical bits zero.
+At least one $V$ is unconditionally one. At the right
+parity simultaneous acceptance requires four logical
+ones. The two $U$ tests then select exactly the given
+label on the left, the two coarse indices and the pair
+$(a',b')$, excluding every unused edge. In particular
+the time of the edge is $t$ within the first $k$ layers.
+For each part there is one such request and the only
+extra condition is disagreement at the current side.
+Thus simultaneous acceptance is absent exactly for
+correct reports. At layer $k+1$ choose arbitrary
+permutations. A match there of both coarse indices
+would have $t=1$, of the opposite parity since $k$ is
+odd. There is never a collision at this last layer.
+
+\subsection{Balancing and diagonal sums}\label{sec:fivebalance}
+Use the three additional copies per endpoint system of
+Section~\ref{sec:sixbalance}, each with one of the three
+nontrivial flips of the two entire actual input lists.
+For the left record take $(u,a',z,t\bmod 2)$ and on
+the right $(v,b',z,t\bmod 2)$. Use a dummy record off
+the checked domain. Compare the joint frequencies with
+each shifted part separately as there. Indeed for a
+fixed row and column index the two inputs before the
+additional flips depend only on this record and at most
+one shifted part, since only one side is being checked
+on a trial. The comparisons cost $O(kRA_0d)$ per block.
+Thus the $X$ type and that system's three auxiliary types
+contribute exactly $\tau$ to each joint cell of any pair
+of inputs to the system. Each auxiliary type activates
+only that system and consequently causes no sibling
+collision at $T$.
+
+At uniform arrays $x=y=z=a\one$ the contributions on
+the system's own $X,Y$ types to the joint table are
+independent of all indices. This follows from the constant
+row sums in the three factors, with joint true mass
+$Aa$ for each reading. The contributions of all nonfiller
+types are therefore integer multiples of $a$ with fixed
+coefficients $O(n)$ independent of the reading.
+On filler give each system a common pair of inputs, and
+prohibit simultaneous $11$ or simultaneous $00$ on the
+two systems joined by sibling edges. Require the filler
+counts plus the uniform-array contributions to have the
+same table as in Section~\ref{sec:sixbalance}, namely
+$h_0/3$ on either diagonal cell and $h_0/6$ on either
+other cell. At $u_0=1/Q$ integer filler exists by the
+same Hall argument, since $Qa=\lfloor Q/(C_* n)\rfloor$,
+$Qh_0$ is divisible by six and $8/10000<h_0/6$ for
+large $Q$.
+
+For general arrays the imposed line sums preserve every
+single input mass $h_0/2$ in its phase. In the table
+for a reading $(u,x,v)$ the two diagonal cells each
+change by $J_{u,x,v}-Aa$, with $J$ the associated left
+side of (W). Thus the baseline at each position is
+\[
+                   (5+1/2+1/2+1/3)h_0+r_0u_0=1 .
+\]
+Layer zero has this mass and in the later layers the
+only change is that of the single reading at $T$.
+
+Require in the core the sums of (W) on every diagonal
+$v=S^j u$ over all $u,x$. The $B$ term is evaluated as
+in (R) of Section~\ref{sec:role-diag} on the two outer
+coordinates with the extra factor $2q-1$ from summing
+over the middle index. The identity term requires
+just the indicated relation between the two outer
+coordinates. This costs $O(kd^2)$ operations per block.
+It follows from (X) that the intended masses sum to
+the order of every layer, including the terminal one.
+
+\subsection{Forcing the sibling choices}\label{sec:fiveforce}
+For a sibling edge let its available colors be the union
+of the two ends' lists after deleting the colors of their
+respective parents. This union must have mass at least
+two since the ends are adjacent. If the preceding layer
+is as intended, then pointwise the number of available
+colors, counted once per sibling edge, is bounded above
+by the sum of its two intended indicators. Indeed the
+table gives the following possibilities.
+\begin{itemize}
+\item At $C,Z_C$ or $D,Z_D$ the second role is blocked
+and the first has exactly its intended availability.
+At $T,T$ both ends have exactly their intended lists,
+which may at this stage overlap.
+\item At $O_i,Z_i$ for $i\le4$ the first is available
+and the second blocked. At $O_5,Z_5$ both are available.
+At $E_j,F_j$ both are blocked.
+\item The residual parts are individually forced by the
+parents and disjoint on each sibling edge.
+\end{itemize}
+The upper bound sums to exactly twice the number of
+edges by the diagonal calculation. Thus all unions have
+mass two, the $T$ lists are disjoint, and each color
+available to either end must be used once. The only
+choice left is which end to use at $O_5,Z_5$.
+
+For any layer through $k$, consider now the following
+layer's unions. Relative to their values with intended
+parents, a change from $O_5$ to $Z_5$ can never enlarge
+a union. In fact removing $O_5$ can help only $Z_1$
+or $Z_2$ by the table, and their siblings $O_1,O_2$
+are available regardless of these changes. Adding $Z_5$
+only deletes colors. Furthermore each such addition
+blocks an $O_3$ by the $\sigma$ edge, and the sibling
+$Z_3$ stays blocked by $O_2$. This loses the color from
+that union. The intended-parent unions in this next
+layer have total mass at most twice its number of
+sibling edges by the preceding calculation. Since the
+actual unions need at least that much, every change has
+mass zero.
+
+Starting with the prescribed layer zero, this proves
+inductively that layers one through $k$ are taken as
+intended, and the $T$ lists are disjoint. Every vertex
+there has mass one by saturation of its sibling edge.
+Hence each reading has $J_{u,x,v}=Aa$, forcing (W).
+The $T$ disjointness proves the report checks.
+Conversely, with (W) and correct reports the intended
+sets throughout, including layer $k+1$, have mass one
+and satisfy all edges.
+
+\subsection{Order and extension}\label{sec:fiveorder}
+Complete the scalar equations as in
+Section~\ref{sec:sixend}. The verified reports give
+$Qu_0=1$ and the prescribed mark $pu_0$. At that
+solution $P/Q\le H_*^{-4}\le a$ in every block for
+large $Q$, so the integral array extension applies.
+The copies, filler, residual parts, prescribed inputs
+and signed carries all extend at fold $Q$. This gives
+price three and the desired exact singleton, with
+divisibility forced by the mark.
+
+Each system has degree at most five outside the core,
+counting two parents, two children and a sibling.
+Split the core to degree four including its contacts
+and the mark joins. Layers $1,\ldots,k$ cost exactly
+$2\sum n$ vertices. The input and terminal layers cost
+$O(rk)$ per block. All line sums, address operations,
+routing, inputs and diagonal tests, including their
+incidences, cost $O(rkd^2)$ per block. Indeed each axis
+has at most $rk$ lines and their indicators are tests
+of two coordinates. Routing uses binary addresses and
+the lexicographic predecessor. Each input is a test
+of fixed indices, orthogonality, equality or the stated
+tag and disagreement, using $O(d^2)$ operations once
+the common fields are computed. The shift tables,
+auxiliary comparisons and scalar operations fit this
+bound since $RA_0=O(r/d^{10})$.
+
+For direct report checking, enumerate the $k^2$ pairs
+of outer indices as rows, and the middle index as column.
+For any $r'$ columns the pattern check in
+Section~\ref{sec:digitedges}, now using groups of
+$\lfloor d/2\rfloor$ rows, costs
+\[
+                 O\big(k^2\sqrt r+r'\lceil k^2/\lfloor d/2\rfloor\rceil\big)
+\]
+per bit including incidences. Use all columns for
+$O(\log d)$ tail bits and just $r-4R^2=O(r/d)$
+columns for the other $O(d)$ bits. The total per block
+is $O(n\log d/d)$. Summing, including the terminal
+quotients, gives order
+\[
+                 2T+O(T\log\log T/\log T)
+\]
+by the geometric estimates of Section~\ref{sec:fivearrays}.
+
+Finally, to obtain the linear error for the forward
+denominator problem set $r_0=0$, omit the digit tasks,
+reports and auxiliary trials, and take $a=1/(C_*n)$
+in each block. Set the terminal scalar to the final
+$a$, keeping $u_0=R_1$ free. Take identity permutations
+for the two free wirings. The array tests, balancing
+and forcing above still apply, since on a system's
+own array trials its sibling's pair tests are inactive.
+This gives $u_0=1/(C_*n_{\rm last}P)$ by the chain,
+and the array extension works since $a$ is nonincreasing.
+Read this compulsory intersection and add one edge as in
+Section~\ref{sec:role-count}, now at price three in
+units of demand one. The first tight fold is at least
+$1/u_0$ and the new price is strictly above three by
+at most $u_0$, so its reduced denominator is also at
+least $1/u_0$.
+
+Here use whole bundles greedily within a budget
+$N-KN/\log N$ for the quantity $2\sum n$, with fixed
+$K$ sufficiently large. The remainder is bounded,
+the multiplicities bounded and the largest $n$ has
+order $N$. The remaining cost is $O(\sum rkd^2)$,
+hence $O(N/\log N)$ by geometric summation, so pad to
+$N$. Since $c=\Theta(n)$ and $n-L=O(n/d^6)$, the same
+sum gives
+\[
+                    \log P=\sum L\log c
+                           =\tfrac12 N\log N-O(N).
+\]
+This proves both assertions of Theorem~\ref{thm:fiveprescribed}.

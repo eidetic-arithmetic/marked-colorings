@@ -1,4 +1,4 @@
-// Unmarked five-sets on twelve points. See Cube-Extension.md.
+// Unmarked five-sets on twelve points. See Cube-Extension.md and Seventeen-On-Cube.md.
 // GNU C++17, with assertions enabled.
 #ifdef NDEBUG
 #error Assertions are part of the proof.
@@ -11,7 +11,7 @@
 #include <vector>
 using namespace std;
 
-constexpr int limit = 16, target = 70;
+constexpr int limit = 17, target = 75;
 int pop(int x) { return __builtin_popcount(x); }
 using Off = bitset<600>;
 using On = bitset<192>;
@@ -46,8 +46,8 @@ constexpr int palette[] = {1, 3, 2, 6, 4, 5, 0, 7};
 int label[64], row[15], pairs[15], triples[10];
 pair<int,int> incident[10][6];
 int cost[1<<18][8], least[1<<18];
-long long odd_count[17], complete[17], empty_count[17], swaps[17], alternate[17];
-long long branches[11], depth_count[17];
+long long odd_count[18], complete[18], empty_count[18], swaps[18], alternate[18];
+long long branches[11], depth_count[18];
 
 void setup() {
     for (int s = 0; s < 4096; ++s)
@@ -152,20 +152,62 @@ void pack_chains(Off left, const Off blocked[3], vector<Off> &pieces) {
     }
 }
 
+// Cache the forced misses and forbidden outside colors contributed by
+// the twelve edges at one antipodal pair of even vertices.
+struct Block {
+    Off blocked[3];
+    On absent;
+    void add(int t) {
+        auto &e = edges[t];
+        int mask = palette[label[e.x]] & palette[label[e.y]];
+        if (!mask) absent.set(t);
+        if (pop(mask) == 1) blocked[__builtin_ctz(mask)] |= e.disjoint;
+    }
+    Block operator+(const Block &other) const {
+        Block b = *this;
+        for (int i = 0; i < 3; ++i) b.blocked[i] |= other.blocked[i];
+        b.absent |= other.absent;
+        return b;
+    }
+};
+int at[64][6];
+Block masks[64][8];
+void table() {
+    for (int v = 0; v < 64; ++v) if (v == 0 || pop(v) == 2) {
+        for (int i = 0; i < 8; ++i) {
+            label[v] = i;
+            label[63-v] = i < 6 ? (i+3)%6 : 13-i;
+            Block &b = masks[v][i];
+            b = {};
+            for (int j = 0; j < 6; ++j) {
+                b.add(at[v][j]);
+                b.add(at[63-v][j]);
+            }
+        }
+    }
+}
+
 On deleted;
-void check(int c) {
+void check(int c, const Block *cache = nullptr) {
     assert(10 <= c && c <= limit);
     ++depth_count[deleted.count()];
     int h = limit-c;
     Off blocked[3]{};
     int forced[192], nf = 0, missing[192], nm = 0;
-    for (int t = 0; t < 192; ++t) {
-        auto &e = edges[t];
-        int m = palette[label[e.x]] & palette[label[e.y]];
-        if (!m || deleted[t]) missing[nm++] = t;
-        else if (pop(m) == 1) {
-            blocked[__builtin_ctz(m)] |= e.disjoint;
-            forced[nf++] = t;
+    if (cache) {
+        assert(deleted.none() && cache->absent.count() == unsigned(c));
+        for (int i = 0; i < 3; ++i) blocked[i] = cache->blocked[i];
+        for (int t = cache->absent._Find_first(); t < 192; t = cache->absent._Find_next(t))
+            missing[nm++] = t;
+    } else {
+        for (int t = 0; t < 192; ++t) {
+            auto &e = edges[t];
+            int m = palette[label[e.x]] & palette[label[e.y]];
+            if (!m || deleted[t]) missing[nm++] = t;
+            else if (pop(m) == 1) {
+                blocked[__builtin_ctz(m)] |= e.disjoint;
+                forced[nf++] = t;
+            }
         }
     }
     assert(nm == c);
@@ -193,8 +235,12 @@ void check(int c) {
     }
     if (k + np + c - 9*h >= target) return;
     int bound = k + np + c;
+    if (cache && h) for (int t = 0; t < 192; ++t) {
+        auto &e = edges[t];
+        if (pop(palette[label[e.x]] & palette[label[e.y]]) == 1) forced[nf++] = t;
+    }
     if (h) {
-        int top[17]{};
+        int top[18]{};
         for (int i = 0; i < nf; ++i)
             retain(top, h, int((edges[forced[i]].disjoint & used).count()) - 1);
         for (int i = 0; i < h; ++i) bound -= top[i];
@@ -239,37 +285,80 @@ void check(int c) {
 
     pack_chains(~used, blocked, pieces);
 
-    // Use only packing pieces wholly outside a second matching.
-    On branch;
+    // Charge each color exclusion equally to all its witnesses in
+    // twelfths. An exclusion with more than h witnesses is permanent.
+    Off all = used;
+    for (const auto &p : pieces) all |= p;
+    int nbr[192][10], rate[192][10], penalty = 0;
+    On candidates;
+    if (h) {
+        unsigned char count[3][600]{};
+        int color[192], top[18]{};
+        for (int i = 0; i < nf; ++i) {
+            int t = forced[i];
+            auto &e = edges[t];
+            color[t] = __builtin_ctz(palette[label[e.x]] & palette[label[e.y]]);
+            int j = 0;
+            for (int a = e.disjoint._Find_first(); a < 600; a = e.disjoint._Find_next(a)) {
+                assert(j < 10);
+                nbr[t][j++] = a;
+                ++count[color[t]][a];
+            }
+            assert(j == 10);
+        }
+        for (int i = 0; i < nf; ++i) {
+            int t = forced[i], total = 0;
+            for (int j = 0; j < 10; ++j) {
+                int a = nbr[t][j], d = count[color[t]][a];
+                assert(1 <= d && d <= 4);
+                rate[t][j] = all[a] && d <= h ? 12/d : 0;
+                total += rate[t][j];
+            }
+            retain(top, h, total-12);
+            if (total > 12) candidates.set(t);
+        }
+        for (int i = 0; i < h; ++i) penalty += top[i];
+    }
+    int base = k+np+c+int(pieces.size());
+    if (12*(base-target+1) > penalty) return;
+
+    // A second matching pays for its entire cube. Keep only pieces
+    // wholly outside that cube. Only positive penalties can matter.
+    On branch, absent;
+    for (int i = 0; i < c; ++i) absent.set(missing[i]);
     branch.set();
     for (const auto &m : matchings) {
-        int v = c;
-        for (int i = 0; i < c; ++i) v += !m.on[missing[i]];
+        int v = c + int((absent & ~m.on).count());
         Off u = isolated & ~m.off;
         v += u.count();
+        if (v+np+int(pieces.size()) < target) continue;
         for (int i = 0; i < np; ++i) if (!m.off[first[i]] && !m.off[second[i]]) {
             u.set(first[i]);
             u.set(second[i]);
             ++v;
         }
-        for (const auto &a : pieces) if ((a & m.off).none()) {
-            u |= a;
+        if (v+int(pieces.size()) < target) continue;
+        for (const auto &p : pieces) if ((p & m.off).none()) {
+            u |= p;
             ++v;
         }
         if (v < target) continue;
-        if (h) {
-            int top[17]{};
-            On current;
-            for (int a = 0; a < nf; ++a) {
-                int t = forced[a];
-                int d = int((edges[t].disjoint & u).count()) - 1 - int(!m.on[t]);
-                if (d*h > v-target) current.set(t);
-                retain(top, h, d);
-            }
-            for (int i = 0; i < h; ++i) v -= top[i];
-            if (current.count() < branch.count()) branch = current;
+        int budget = 12*(v-target+1);
+        if (budget > penalty) return;
+        int top[18]{};
+        On current;
+        for (int t = candidates._Find_first(); t < 192; t = candidates._Find_next(t)) {
+            int d = -12*(1+int(!m.on[t]));
+            for (int j = 0; j < 10; ++j) d += int(u[nbr[t][j]]) * rate[t][j];
+            if (d*h >= budget) current.set(t);
+            retain(top, h, d);
         }
-        if (v >= target) return;
+        for (int i = 0; i < h; ++i) budget -= top[i];
+        if (budget > 0) return;
+        if (h == 1) branch &= current;
+        else if (current.count() < branch.count()) branch = current;
+        if (branch.none()) return;
+        if (branch.count() == 1) break;
     }
 
     // At least one of these one-color cube positions must be missed.
@@ -282,14 +371,40 @@ void check(int c) {
     }
 }
 
-void extend(int n, int c, bool has_empty) {
+// Restore a possible second empty palette after reversing the
+// single-empty reduction. Even vertices need no special role here.
+long long second_empty = 0;
+void extra_empty(int c) {
+    if (c+2 > limit) return;
+    for (int x = 0; x < 64; ++x) {
+        int y = 63-x;
+        if (label[x] >= 6) continue;
+        int a = label[x], b = label[y], d = c;
+        for (int k = 0; k < 6; ++k) {
+            int i = 1<<k;
+            int t = palette[label[x^i]], u = palette[label[y^i]];
+            d += 1 + !u - !(palette[a] & t) - !(palette[b] & u);
+        }
+        if (d > limit) continue;
+        assert(d == 17);
+        label[x] = 6;
+        label[y] = 7;
+        ++second_empty;
+        check(d);
+        label[x] = a;
+        label[y] = b;
+    }
+}
+
+void extend(int n, int c, bool has_empty, const Block &b) {
     if (n == 15) {
         ++complete[c];
         if (has_empty) {
             ++empty_count[c];
             assert(c >= 15);
+            extra_empty(c);
         }
-        check(c);
+        check(c, &b);
         return;
     }
     int p = pairs[n];
@@ -298,7 +413,7 @@ void extend(int n, int c, bool has_empty) {
         if (d > limit) continue;
         label[p] = i;
         label[63-p] = i < 6 ? (i+3)%6 : 13-i;
-        extend(n+1, d, has_empty || i >= 6);
+        extend(n+1, d, has_empty || i >= 6, b + masks[p][i]);
     }
 }
 
@@ -368,13 +483,15 @@ void search(int n, int c) {
         if (each_one) {
             if (!canonical()) return;
             for (auto k : row) if (!least[k]) return;
+            table();
             label[0] = 1;
             label[63] = 4;
             ++odd_count[c];
-            extend(0, c, false);
+            extend(0, c, false, masks[0][1]);
         } else {
             if (!full_canonical()) return;
             ++odd_count[c];
+            table();
             int root = 0;
             for (int j = 0; j < 6; ++j) root += 1 << (3*label[1<<j]);
             assert(least[root] == 0);
@@ -383,7 +500,7 @@ void search(int n, int c) {
                 if (cp > limit) continue;
                 label[0] = i;
                 label[63] = i < 6 ? (i+3)%6 : 13-i;
-                extend(0, cp, i >= 6);
+                extend(0, cp, i >= 6, masks[0][i]);
             }
         }
         return;
@@ -405,7 +522,12 @@ void search(int n, int c) {
 
 int main() {
     setup();
-    // If no local minimum is zero, all sixteen minima must be one.
+    for (int t = 0; t < 192; ++t) {
+        auto &e = edges[t];
+        int i = __builtin_ctz(e.x ^ e.y);
+        at[e.x][i] = at[e.y][i] = t;
+    }
+    // With all minima positive, some actual local cost is one.
     for (bool one : {true,false}) {
         each_one = one;
         int d = one ? 5 : 6;
@@ -431,6 +553,7 @@ int main() {
     for (int c = 10; c <= limit; ++c)
         cout << c << ' ' << odd_count[c] << ' ' << complete[c] << ' '
              << empty_count[c] << ' ' << swaps[c] << ' ' << alternate[c] << '\n';
+    cout << "Two blanks " << second_empty << endl;
     cout << "By depth";
     for (int i = 0; i <= limit-10; ++i) cout << ' ' << depth_count[i];
     cout << endl;

@@ -1,0 +1,239 @@
+\section{The determinant scale with four neighbors}\label{sec:sixroles}
+
+\begin{thm}[Six roles on one palette]\label{thm:sixroles}
+For every sufficiently large $N$ there is a graph $G$ on $N$
+vertices of price $5/2$ with a nonedge $e$ such that
+$\Delta(G+e)\le4$ and
+\[
+              0<\cf(G+e)-5/2
+                 \le\exp(-\tfrac12 N\log N+O(N)).
+\]
+The first tight fold of $G$ and the reduced denominator of
+$\cf(G+e)$ are both at least $\exp(\tfrac12 N\log N-O(N))$.
+Thus even on graphs of maximum degree four the largest reduced
+denominator satisfies $\log D_N^{(4)}=\tfrac12 N\log N+O(N)$.
+\end{thm}
+
+We use only the five-bin compiler of Section~\ref{sec:fivebins}
+and the array calculation of Sections~\ref{sec:tensorarrays}
+and~\ref{sec:tensorforce}. The construction reads a different
+diagonal of a square array in each layer. A vertex that reads a
+pair on one part of the palette also carries single signals on
+other parts. As a result every vertex in the layers contributes
+one equation. We prove that it takes its entire available set
+by counting the admissions on one diagonal at a time.
+
+\subsection{Permuting six roles}\label{sec:role-table}
+In the five units of Section~\ref{sec:fivebins} each vertex
+needs mass two. Partition the palette also into six parts
+called phases, each of mass $5/6$. The phases may cross bin
+boundaries. Use the following six roles. Letters $C,D$ carry
+row and column bits, $T$ reads a pair, $Z_1,Z_2$ are zero
+and $O$ is one. Define permutations $P,Q$ of the roles by
+\[
+\begin{array}{c|cccccc}
+ r    & C&D&T&Z_1&Z_2&O\\ \hline
+ P(r) & Z_1&D&C&O&T&Z_2\\
+ Q(r) & C&Z_2&D&T&O&Z_1
+\end{array}
+\]
+Taking the Boolean NOR of the two parents in the indicated
+roles complements each carried bit, reads the two bits at
+$T$, and preserves the constant roles regardless of the
+value at $T$.
+
+Label the phases by the same six letters. For $q$ a power of
+two at least two put $m=4q-1$, $h=2q-1$, $A=h^2+1$ as before.
+Index the $m$ nonzero binary vectors by themselves. Let $S$
+be an invertible binary linear map cycling them in one orbit,
+for instance multiplication by a primitive element of the
+field of order $4q$. Use two copies of the following graph
+with their inputs in a common core. In each copy the layers
+are $t=0,\ldots,m$, each with positions
+\[
+               (g,i)\in\mathfrak S_6\times
+                       (\mathbb F_2^{\log_2(4q)}\setminus\{0\}).
+\]
+The role of position $(g,i)$ in phase $s$ is $g(s)$.
+For $t\ge1$ give it just two edges to the preceding layer,
+at
+\[
+                         (Pg,i),\qquad (Qg,Si).
+\]
+Thus every position is used just twice in the next layer.
+We will prescribe layer zero in the core. In all later
+layers the intended set consists of all colors avoiding both
+parents.
+
+For phase $s$, let $b$ run over the $120$ permutations with
+$b(s)=C$. At layer zero give its role $C$ at $(b,u)$ a bit
+$U_{b,u}$, and give every role $D$ at index $v$ the same bit
+$V_v$ independently of the permutation. These bits depend
+on the phase and on the copy. Set the constant roles as
+specified. Suppose $g(s)=T$ in layer $t\ge1$. Following the
+two paths of carried bits back to their sources gives
+\[
+     b=Q^{t-1}Pg,\qquad
+     u=S^{t-1}i,\qquad v=Si=S^{2-t}u .
+\]
+Indeed the row bit travels back along $Q$ after the first
+step along $P$, and the column bit does the reverse. The
+intended reading is $U_{b,u}=V_v=1$ at even $t$ and
+$U_{b,u}=V_v=0$ at odd $t$. For each $s,t$ the map from
+$g$ with $g(s)=T$ to $b$ with $b(s)=C$ is a bijection.
+For each $s,b$ we therefore read every pair $(u,v)$ exactly
+once as $t$ and $i$ vary. Each physical position has role
+$T$ in exactly one phase.
+
+\subsection{Setting the input masses}\label{sec:role-input}
+For each $q$ use $720$ consecutive array blocks, one for each
+$(s,b)$, in a single sequence with the $q$'s nondecreasing.
+Use the row-major routing, border and endpoint equations (D)
+of Section~\ref{sec:tensorarrays} with
+\[
+          \tau=1/10000,\qquad a=\tau/m^2,
+                \qquad R_{\rm last\ outgoing}=a_{\rm last}.
+\]
+Require all row and column sums of $x,y,z$ to be $ma$ in
+each block. The two graph copies will force, respectively,
+\[
+                 Bx+y=Aa\one,\qquad By+z=Aa\one .            \tag{P}
+\]
+Here and below $B$ acts by the binary orthogonality matrix
+$H$ on both coordinates.
+
+In phase $s$ place all $240$ trial types $X_b,Y_b$ disjointly,
+each of mass $\tau$. All six phases' trials fit in one
+distinguished bin since $1440\tau<1$. Use the rest of the
+five units as filler. Different occurrences of parameters
+$q$ can use the same palette independently.
+
+In the first copy, on $X_b$ at source $(r,l)$ use
+$U_{b,u}=H_{ur}$ and $V_v=H_{vl}$. On $Y_b$ at $(r,l)$ use
+$U_{b,u}=\mathbf 1_{u=r}$ and $V_v=\mathbf 1_{v=l}$.
+In either case set all row bits for other permutations in
+this phase to zero. The second copy uses the same rules
+with orthogonality on $Y_b$ and equality on $X_b$ at its
+destination. In particular on the nonfiller part of the
+phase the mass of $U_{b,u}=V_v=1$ is the $(u,v)$ entry $J_{uv}$
+of the corresponding left side of (P) in block $(s,b)$.
+
+Choose filler so that in phase $s$ at the uniform arrays
+$x=y=z=a\one$ the joint masses for every pair $U_{b,u},V_v$
+are
+\[
+  \begin{array}{c|cccc}
+       \text{outcome}&00&01&10&11\\ \hline
+       \text{mass}&1/3&1/12&1/12&1/3 .
+  \end{array}
+\]
+Indeed the nonfiller contributions are the same for both
+copies and all pairs. The two individual true masses are
+$(h+1)\tau/m$ and $120(h+1)\tau/m$, and the joint true
+mass is $Aa$. Subtract these trial contributions in the four
+cells, leaving nonnegative filler masses since
+$240\tau<1/12$. On filler of each type use its two bits for
+all rows and columns. The remaining layer-zero choice, for
+role $T$, can be any common bit of mass $1/3$ in this phase.
+For instance designate that much filler. These prescriptions
+split the filler in fixed rational amounts among the five bins,
+using successive intervals and placing the nonfiller trials
+in the distinguished bin. The bit lengths are $O(\log m)$.
+Use the five-bin compiler to impose these frequencies and
+make all the layer-zero vertices take their prescribed sets.
+
+Even for nonuniform arrays both bit marginals are unchanged
+by the imposed line sums. Each carried bit thus has mass
+$5/12$ in its phase, also after complementation. Both diagonal
+cells of the displayed table change by exactly $J_{uv}-Aa$.
+Layer zero consequently has mass two at every vertex, and
+every subsequent intended set has mass
+\[
+          \frac56+2\cdot\frac5{12}+\frac13+(J_{uv}-Aa)
+                          =2+(J_{uv}-Aa),                     \tag{Q}
+\]
+using its unique phase of role $T$ and the corresponding
+block and pair from Section~\ref{sec:role-table}.
+
+\subsection{A diagonal at a time}\label{sec:role-diag}
+Impose in the core the sum of each equation (P) over each
+diagonal $(u,Mu)$, where $M=S^{2-t}$ for $1\le t\le m$.
+For any given $M$ this costs $O(\log^2 m)$ operations per
+block. Indeed for nonzero $r,l$ the number of nonzero $u$
+satisfying
+\[
+                       u\cdot r=(Mu)\cdot l=0
+\]
+is $q-1+q\mathbf 1_{r=M^\top l}$, by counting the solutions
+of one or two independent binary equations. Thus the first
+diagonal sum requirement is
+\[
+       (q-1)\tau
+       +q\,\mathrm{mass}(X_b,\ r=M^\top l)
+       +\mathrm{mass}(Y_b,\ l=Mr)
+                          =mAa .                             \tag{R}
+\]
+The second interchanges $X_b,Y_b$ and uses the destination
+on $X_b$. The two tests on binary addresses use fixed binary
+linear maps. For the scalar operations divide by a sufficient
+power of two of size $O(m)$ before forming the sums, using
+halving and doubling as in Section~\ref{sec:fixedbatch}.
+All numbers then stay in range. The right side and all fixed
+constants have bit length $O(\log m)$.
+
+Now induct on the layers. Once the preceding layer is forced,
+the available sets are exactly the intended NOR sets. Each
+must have mass at least two. For fixed $s,b,t$ the readings
+cover precisely the diagonal $(u,S^{2-t}u)$. By (R) and its
+second version the changes in (Q) sum to zero there. Hence
+each available set has mass exactly two and must be used in
+full. This proves the induction. Since every pair occurs,
+both equations (P) follow entry by entry. Conversely (P)
+gives the diagonal equations and all required masses, so
+the prescribed sets realize every edge between layers.
+
+\subsection{The price and the order}\label{sec:role-count}
+Each occurrence of $q$ uses exactly $2\cdot720m^2$ vertices
+outside the core, all of degree at most four. The core takes
+$O(m\log^2 m)$ vertices including the splitting of high degrees
+by Section~\ref{sec:fivebins}. Indeed there are a constant
+number of blocks per occurrence. As in
+Section~\ref{sec:fixedbatch}, binary addresses, routing,
+marginal tests and all scalar operations apart from the
+diagonals use $O(m\log m)$ gates and incidences. The initial
+layer has $O(m)$ positions with a constant number of tests
+of equality, tags or fixed parities per position, and just
+two contacts each to the next layer. The diagonal constraints
+give the remaining cost.
+
+Write $m_*$ for the last value of $m$. As in
+Section~\ref{sec:tensorforce}, equations (P) imply
+$z-a\one=q^2(x-a\one)$, and the endpoint relations give
+\[
+            R_1=1/Q_*,\qquad
+            Q_*=10000m_*^2\prod_q (q^2)^{720L(q)},
+             \qquad L(q)=(4q-2)(4q-3),
+\]
+with repetitions included. The extension there applies since
+the $a$'s are nonincreasing. It gives the extra marginals as
+well since $B$ preserves zero line sums. The arrays and filler
+assignments therefore give price $5/2$ by the five-bin compiler.
+On a triple containing the distinguished bin take opposite
+exterior readings of its anchor entry and the true test of
+the incoming bit. Their intersection has mass $1/Q_*$ in
+our units. A tight fold $s$ requires $s/(2Q_*)$ tokens there.
+Adding the edge at allotted copies, counted in the core
+degree budget, raises price strictly and by at most $1/(2Q_*)$.
+A rational strictly above $5/2$ at this distance has
+denominator at least $Q_*$.
+
+Expand $\lfloor(N-N^{3/4})/(32\cdot720)\rfloor$ in base four
+as in Section~\ref{sec:tensororder}, dropping the units digit
+and using one occurrence per copy of a power. The total core
+cost is $O(\sqrt N\log^2 N)$, so we can pad to $N$ vertices.
+The geometric sum there gives
+\[
+                \log Q_*\ge\tfrac12 N\log N-O(N).
+\]
+The upper bound from Theorem~\ref{thm:sharpden} finishes
+the proof.

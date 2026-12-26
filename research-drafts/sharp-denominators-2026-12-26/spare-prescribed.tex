@@ -1,0 +1,310 @@
+\section{Lists at every fixed degree}\label{sec:spareprescribed}
+
+\begin{thm}[Using the remaining incidences]\label{thm:spareprescribed}
+Fix $\Delta\ge5$. Uniformly in $s\ge1$ for large $Q$, put
+\[
+  \ell=\begin{cases}s& Q\text{ a power of two},\\
+                    s+1&\text{otherwise},\end{cases}
+        \qquad \beta=\max\{2,\,2\ell/(\Delta-2)\}.
+\]
+Then with the notation of Theorem~\ref{thm:pathlist},
+\[
+         M_\Delta(s,Q)\le
+          \beta T\left(1+O_\Delta\left(
+                    \sqrt{\frac{\log\log T}{\log T}}\right)\right).
+\]
+For $\log(2s)=o(\log T)$ this gives the sharp equivalent
+on powers of two and for almost all $Q$ by
+Section~\ref{sec:listcount}.
+\end{thm}
+
+In the construction of Theorem~\ref{thm:fourprescribed},
+a path site can use each extra incidence to read one
+more digit table with another path site. To permit this
+on nearly all sites we need freedom to make all other
+such edges harmless, even on the bulk of the palette
+used for filler.
+
+\subsection{Matching equal sites}\label{sec:sparelinks}
+Keep $k,m,W,D,r,q$ of Sections~\ref{sec:pathlift}
+and~\ref{sec:pathdigits}. A system here means the
+$r$ copies of the base with the interlayer permutations.
+Among the internal base sites use the $D$ sites indexed
+by $(F,j)$ with $F$ through layer $k-1$ and $j<m$.
+Write $d_*=(\Delta-4)D$.
+
+A collection consists of $H_0$ systems, indexed by
+the vertices of a simple bipartite $d_*$-regular graph
+$\Gamma$ of girth at least six. Give $\Gamma$ one perfect
+matching for each pair of a used base site and an incidence
+in $[\Delta-4]$. An edge of this matching represents
+edges between the two systems at that same site, matching
+their $r$ copies by an arbitrary permutation. The degrees
+are at most $\Delta$ and the permutations are independent.
+We call these the extra edges, counting each matching
+of $r$ copies as one place to check a table.
+
+For instance use two copies of $\mathbb Z/N_0$, with
+matching shifts
+\[
+                       i+2d_* i^2,\qquad 1\le i\le d_* .
+\]
+Take $N_0$ one greater than twice the largest shift,
+so $H_0=2N_0=O_\Delta(D^3)$. The nonzero ordered
+differences are distinct modulo $N_0$. Indeed equality
+gives equality over the integers, then the same difference
+of indices modulo $2d_*$ and hence over the integers.
+Equality of the differences of squares gives the same
+pair. This rules out a four-cycle.
+
+There are two kinds of places to check a table in one
+collection. The original interlayer edges at the used
+sites give $H_0D$ places. The extra edges give $H_0d_*/2$
+more. The total is
+\[
+                           B=H_0D(\Delta-2)/2 .
+\]
+At an extra edge use the orientation correction of
+Section~\ref{sec:pathlift} in each of its two systems.
+Choose the two variable alternations on the two groups
+containing the given site, with the bit there set by
+the sending and receiving lists of Section~\ref{sec:pathdigits}.
+Thus the indicated edge enforces exactly the same
+check. Ignoring it for the capacity bound, both
+alternations are uniquely maximum.
+
+In every nonfiller trial we will ask a collection for at
+most one task. An array test, an original digit check
+or an orientation correction involves one active system.
+A digit check on an extra edge involves two adjacent
+active systems. Choose one background letter uniformly
+across the copies in each remaining system as follows.
+Use the first letter on one side of $\Gamma$ and the
+second on the other. Each neighbor of an active system,
+apart from another active system, has just one edge
+to the active systems, by bipartiteness and simplicity.
+If necessary change its letter to the third one so as
+to be absent at the corresponding base site, regardless
+of the bits used by the active system. This is always
+possible. No two such neighbors are adjacent, since
+an edge between neighbors of two adjacent active systems
+would give a four-cycle. All remaining extra edges
+are therefore satisfied, as different background
+letters are disjoint at the same site.
+
+\subsection{Integer freedom across the collection}\label{sec:sparefiller}
+On filler take one of the controlled three-letter
+assignments of Lemma~\ref{lem:pathlattice} on the
+base. Use that same assignment in all the systems,
+selecting one letter per system by a proper coloring
+of $\Gamma$. All extra edges hold. We need just
+$O(H_0 D)$ choices for the analogue of that lemma,
+with each vertex count now specified per system.
+
+To see this first strengthen the lattice argument
+on the base. Differences of two letter classes
+\emph{within the same assignment}, taken over the
+list of assignments in that proof, already generate
+the whole integer lattice. Equivalently we may use
+the vector of values of a function $\phi$ on the
+letters in each assignment, where $\phi$ assigns the
+values $1,0,-1$ in some order. Compare two assignments
+using the same $\phi$. In the full alternation switch,
+the single pin change and the single input change
+of that proof, give the two interchanged or changed
+letters values differing by one. This gives the
+same integer pivots as before, up to full alternating
+vectors on the other affected paths. In the two
+orientations of $A^j B^{m-j}$ use
+\[
+                 \phi(A)=1,\qquad\phi(B)=0,\qquad\phi(C)=-1 .
+\]
+Their difference on the interior is alternating of
+amplitude one on the prefix and two on the suffix
+with the same alternating signs continued through
+the junction. Modulo a full alternating vector this
+again gives a prefix with coefficient $\pm1$.
+All other changes in that layer are integer multiples
+of full alternating vectors, including their pins.
+The same triangular proof applies also to the last
+layer. By cofactors as before we need coefficients
+at most $\exp(O(D\log(2D)))$ in these within-assignment
+differences.
+
+For a difference on any one system give all systems
+on the opposite side the unused letter. We may change
+between the two specified letters just at this one
+system. Thus differences of allowed filler vectors
+give the desired difference there and zeros everywhere
+else, also zero in the leading coordinate counting total
+mass. Include these choices for every system and each
+of the three possible pairs per assignment. Include
+also the two cyclic shifts of every such coloring of
+$\Gamma$. The resulting triples give constant sum
+$(3,\one)$ on the whole collection including all
+inputs and pins, counting each site once per system.
+As in Lemma~\ref{lem:pathlattice}, use one vector and
+the isolated differences to obtain the leading coordinate,
+distribute $Q$ evenly among triples up to integer rounding
+and correct with signed unit vectors. We obtain integral
+filler for every integer target within $\epsilon Q$ of
+$(3Q,Q\one)$ in maximum norm, with
+$\log(1/\epsilon)=O_\Delta(D\log(2D))$ and $\log Q$
+sufficiently large compared with this bound. Here factors
+polynomial in $H_0D$ in the required corrections are
+absorbed in the bound.
+
+\subsection{Allocating the tables}\label{sec:sparecount}
+In each bundle take two stacks. Each has $B$ arithmetic
+blocks and $J=\max\{\ell,\Delta-2\}$ disjoint collections.
+The two array equations per block use distinct sites
+of systems in its own stack. There are $JH_0D\ge 2B$
+used sites there. List them consecutively by collection,
+then by system and base site. For $1\le b\le B$ assign
+the equations of block $b$ to positions $b$ and $b+B$.
+As $B\ge H_0D$ these belong to different collections.
+Thus the two tasks on a common trial never compete.
+For the reports assign one number
+to each collection of the opposite stack, filling unused
+places with zero tables. These are the $s$ numerators
+and also $Q$ unless it is a power of two, when the
+local digits for $Q$ all vanish by
+Section~\ref{sec:listcopies}. A collection has exactly
+$B$ checking places. Enumerate them identically in all
+collections and use one for each block of the opposite
+stack. The arithmetic allocation and the checking
+allocation are independent since the tasks use different
+trial types. This gives at most one task per collection
+on each type.
+
+Use the construction of Sections~\ref{sec:pathdigits}
+through~\ref{sec:pathinverseorder} with this allocation.
+For clarity, choose shifts separately for each collection,
+so that the union bound involves $O(B)$ tables and
+$\log B=O_\Delta(\log(2D))$. At the extra checking
+places use the identical sending and receiving rules.
+Within one collection count all participations in digit
+checks, original or extra, and use one correction type
+per participating path group as in
+Section~\ref{sec:pathcounts}. The counts and mass
+requirements are identical in every collection of a
+stack. Use the same correction positions throughout
+that stack, with each collection choosing its own
+orientations independently as in Section~\ref{sec:listcopies}.
+Only the one system being corrected is active in
+each collection on the corresponding type. Use the
+background choices of Section~\ref{sec:sparelinks}
+on the inactive systems.
+
+All nonfiller types together have mass $8B\tau$,
+from $4B$ array types and $2B$ participations per
+stack counting just once over its collections.
+The baseline counts still agree across the copies
+in each system. Vertices on the additional background
+choices simply have fixed bits on each type. Take
+$C_*$ sufficiently large with
+$\log C_*=O_\Delta(D\log(2D))$ to apply
+Section~\ref{sec:sparefiller} at fold $Q$ in each
+collection separately.
+
+The forcing by layer uses only the path edges and
+the interlayer matches. It applies system by system
+after ignoring all extra edges, because at every
+group the orientation changes sum to zero internally
+and the array deviations sum to zero over the copies.
+Used sites without an array task have prefix coefficient
+zero in that argument. Both array equations for each
+block are forced, and the uniquely prescribed
+alternations at both ends of the extra checking
+places now enforce the remaining reports. Conversely
+correct reports and the prescribed lists satisfy
+all those edges. The scalar calculations, integral
+extension and the mark joins are as in
+Sections~\ref{sec:pathextend} and~\ref{sec:listcopies}
+for all the numbers, giving the exact list.
+
+For the size calculation replace $2D$ blocks per
+bundle by $2B$ blocks. The geometric sum in
+Section~\ref{sec:pathdigits} gives
+\[
+                 \sum_{\rm bundles} 2Br
+                  =T+O_\Delta(T\log(2D)/\log T).
+\]
+Each bundle uses $2JH_0rkmW=2\beta Br\,kmW/D$
+internal vertices. In any one collection the
+additional background choices are tabulated only
+on the base sites of each system. At each input
+and pin the number of possible shared lists to
+select from is bounded absolutely. There is just
+one number for all checking places of the collection.
+Thus the costs other than internal vertices are
+bounded as in Section~\ref{sec:pathinverseorder} by
+\[
+           O_\Delta\big(J(T/m+T\log\log T/\log T+T^{2/3})\big)
+                        +J T^{o(1)} .
+\]
+Indeed per collection the number of systems, the new
+type tables and the filler equations are polynomial
+in $D$, and the cost per copy of an input or pin remains
+bounded. These estimates include distribution of
+incidences on shared wires. Since $J=\beta(\Delta-2)/2$
+this proves Theorem~\ref{thm:spareprescribed}.
+
+\begin{cor}[All limits at fixed degree]\label{cor:sparevaluation}
+Fix $s\ge1$ and $\Delta\ge5$, and put $a=(\Delta-2)/2$.
+Under the same conditions on $H,v$ and $Q$ as in
+Theorem~\ref{thm:listvaluation}, for all but a vanishing
+fraction of those denominators,
+\[
+             \frac{M_\Delta(s,Q)}{T(Q)}
+                   =\max\left\{2,\frac{s+1-v/H}{a}\right\}+o(1).
+\]
+The upper estimate holds throughout the class. The set
+of subsequential limits is
+\[
+             [\max(2,s/a),\max(2,(s+1)/a)] .
+\]
+\end{cor}
+
+\begin{proof}
+For $s<\Delta-2$ this follows for every denominator
+from Theorems~\ref{thm:spareprescribed} and~\ref{thm:prescribed}.
+Otherwise repeat the two-budget argument of
+Section~\ref{sec:listvaluation} with $2B$ blocks per
+bundle. Use $\ell=s$ on the initial budget and $\ell=s+1$
+after it. Since $\beta=\ell/a$ on both parts, the same
+geometric estimates give the stated upper bound, including
+when one part is empty. For the converse use (Z) at order
+$(s+1-v/H-\delta)T(2^H)/a$ for fixed $0<\delta<1$.
+This gives exactly the exponent
+$(s+1-v/H-\delta)H+o_{s,\Delta}(H)$ in the counting
+proof there. Varying $v/H$ gives all the limits, and
+Section~\ref{sec:listcount} and Theorem~\ref{thm:spareprescribed}
+exclude the others.
+\end{proof}
+
+\paragraph{The least degree for the determinant constant.}
+At price three, for fixed $s\ge1$, the least degree budget
+permitting order $(2+o(1))T$ uniformly over all lists of
+common reduced denominator $Q$ as $Q\to\infty$ is exactly
+$s+3$. If restricted to powers of two it is $\max(4,s+2)$.
+Indeed Theorems~\ref{thm:pathlist} and~\ref{thm:spareprescribed}
+give sufficiency, and Section~\ref{sec:listcount} excludes
+every smaller budget of at least four. At degree at most three
+Brooks' theorem gives an ordinary three-coloring at this
+price, contradicting any nonintegral exact singleton.
+
+More generally, for fixed $\Delta\ge4$, $s\ge\Delta-2$ and
+$0<\alpha<1$, write $a=(\Delta-2)/2$. Then
+\[
+ \log_2\#\left\{2^{H-1}\le Q<2^H:
+             M_\Delta(s,Q)\le\frac{s+\alpha}{a}T(Q)\right\}
+                    =\alpha H+O_{s,\Delta}(H\eta_H).
+\]
+For $\Delta=4$ this is Section~\ref{sec:listvaluation}.
+For larger $\Delta$ the same proof uses (Z) at order
+$(s+\alpha)T(2^H)/a$ for the upper count and the two
+budgets of Corollary~\ref{cor:sparevaluation} for the lower
+count. In the latter construction $\log(2B)=O_\Delta(\log(2D))$,
+so the same geometric estimate gives relative error
+$O_{s,\Delta}(\eta_H)$ uniformly in the valuation.

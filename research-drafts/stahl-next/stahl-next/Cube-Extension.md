@@ -1,5 +1,9 @@
 # A minimum matching forces losses outside itself
 
+The [extended proof](Seventeen-On-Cube.md#theorem) raises
+the unmarked lower bound here to **75**. The argument and
+replay below record the earlier calculation through charge 16.
+
 ## Theorem
 
 Three intersecting families of five-sets on twelve points miss
@@ -207,14 +211,18 @@ supply such a branch.
 
 ## Replay
 
-Run from this folder with GNU C++17.
+For the historical counts below use the [charge-16 checker
+at `dfbc395f5`](https://github.com/Jason1649/Math/blob/dfbc395f5b57473e1fa522b285b84fb99210351e/research/marked-coloring-costs/stahl-next/cube_extension.cpp).
+The [current checker](cube_extension.cpp) runs the
+[charge-17 replay](Seventeen-On-Cube.md#replay).
 
 ```sh
-g++ -O3 -march=native -std=c++17 -Wall -Wextra cube_extension.cpp -o /tmp/cube_extension
+git show dfbc395f5:research/marked-coloring-costs/stahl-next/cube_extension.cpp > /tmp/cube16.cpp
+g++ -O3 -march=native -std=c++17 -Wall -Wextra /tmp/cube16.cpp -o /tmp/cube_extension
 leancap-run /tmp/cube_extension
 ```
 
-The [checker](cube_extension.cpp) uses no external solver.
+The charge-16 checker uses no external solver.
 After the symmetry reductions it checks 14,550,710 complete
 assignments. It tests 2,567 further cases with one witness
 declared missed and 1,106 with two. Each row below counts the

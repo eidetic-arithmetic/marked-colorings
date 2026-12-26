@@ -1,0 +1,223 @@
+\section{The denominator itself as one more entry}\label{sec:pathlist}
+
+For $\Delta\ge4$ let $M_\Delta(s,Q)$ be the worst least order
+of an exact representation at price three and degree budget
+$\Delta$ of an ordered list of $s$ fractions in $[0,1]$ with
+common reduced denominator $Q$. The budget includes each
+single mark join. Write $T=T(Q)$ with $T\log T=\log Q$.
+
+\begin{thm}[Two distinct leading constants]\label{thm:pathlist}
+At degree four, uniformly for $s\ge1$ and large $Q$,
+\[
+ M_4(s,Q)\le bT\left(1+O\left(\sqrt{\frac{\log\log T}{\log T}}\right)\right),
+ \qquad
+ b=\begin{cases}
+       \max(2,s)& Q\text{ a power of two},\\
+       s+1&\text{otherwise}.
+   \end{cases}
+\]
+Suppose $\log(2s)=o(\log T)$.
+For every $Q$ the lower bound is $(1-o(1))\max(2,s)T$.
+For almost all $Q$ it is $(1-o(1))(s+1)T$.
+Both lower bounds allow arbitrary prices and impose the degree
+limit only before the joins.
+\end{thm}
+
+Here and below, for almost all $Q$ means for all but $o(X)$
+integers in $[X/2,X]$ as $X\to\infty$, with $s=s(X)$ fixed
+throughout that interval and obeying the indicated growth
+condition. In particular for fixed $s\ge2$, the lower and
+upper limits of $M_4(s,Q)/T(Q)$ as $Q$ runs through the
+integers are exactly $s$ and $s+1$. The difference already
+occurs for a pair of marks. If $s$ tends to infinity in
+the stated range, the equivalent $sT$ holds for every $Q$.
+
+\subsection{One family per required digit table}\label{sec:listcopies}
+
+Use the construction of Theorem~\ref{thm:fourprescribed}.
+Within a bundle there are two stacks. Each has two families
+of $r$ systems, with one interlayer permutation per base edge.
+They enforce the two array equations on their own stack,
+and each checks one number on the opposite stack. Add $b-2$
+more families to \emph{each} stack, duplicating the second
+family, giving it its own interlayer permutations and using
+the same array tests. Use the $b$ families in each stack for
+the $s$ numerators and, when needed, for $Q$. An unused slot
+can check zero. When $Q$ is a power of two, $P$ is a smaller
+power of two dividing $Q$. All the local digits of $Q$
+are zero. The final quotient $Q/P$ alone is used in the
+scalar calculation for $Q$, with the same bit bound as in
+Section~\ref{sec:pathinverseorder}.
+
+The extra families take no additional palette mass. Each has
+the same list of checks and participating groups as its model,
+with different digit data. It uses the very same correction
+positions as its model, with independent orientation bits.
+Thus the mass $12D\tau$ in Section~\ref{sec:pathcounts} is
+unchanged. On each correction type any number of families
+can place their prescribed numbers of ones on the same set
+of trials. This works independently in each copy, also with
+integer counts. Each family's baseline is unchanged by its
+permutations, including the one-site responses and the balanced
+orientation contributions. Its filler likewise uses the same
+remaining positions as the others. This proves extension at
+scale $Q$ with the same $C_*$ for every $s$.
+
+Conversely the first two families of each stack still force
+the array equations by themselves. The forcing argument on
+each further family imposes its digit checks. Use the common
+source addresses, with separate reports for all numbers
+and with each family free to choose its own shifts by
+Section~\ref{sec:pathdigits}. Thus there is no union bound
+over $s$. The scalar calculations in Section~\ref{sec:digits}
+use those reports to force $u_0=1/Q$ and read all $p_i u_0$.
+The common reduced denominator forces divisibility of any
+integral scale, whether or not any one mark does. The common
+anchor and dedicated output copies give all the single joins.
+
+There are $2brkmW$ internal vertices per bundle in place of
+$4rkmW$. All other costs in Section~\ref{sec:pathinverseorder}
+increase by at most a factor $O(b)$, including distribution
+of incidences on shared wires, direct checks of digit tails,
+shift tables and final quotients. These are lower order with
+the stated error, proving the upper estimate.
+
+\subsection{Counting without vertex labels}\label{sec:listcount}
+
+We give the lower bound for every fixed $\Delta\ge4$.
+Put $a=(\Delta-2)/2$. Up to isomorphism the number of graphs
+of maximum degree at most $\Delta$ and order at most $N$
+with the ordered marks of our problem has base-two logarithm
+at most
+\[
+           aN\log_2 N + O_\Delta(N) + 2(s+1)\log_2 N.       \tag{Z}
+\]
+Indeed encode each connected component of order $v$ by a
+rooted ordered spanning tree with its traversal numbering
+and a set of at most $av+1$ further edges. The tree costs
+$O(v)$ bits by its traversal word. The binomial sum bound
+on the remaining edges costs at most
+$(av+1)\log_2 v+O_\Delta(v)$ bits, also for small $v$.
+Give the ordered component sizes by a composition, concatenate
+the descriptions and give the $s+1$ pairs of indices. Since
+$\sum\log_2 v=O(N)$, this proves (Z). Multiple descriptions
+of the same graph are harmless. Each description determines
+at most one exact singleton vector, as the graph fixes its
+own optimum.
+
+For each $Q$ there are at least $\varphi(Q)Q^{s-1}$ distinct
+vectors by taking the first numerator coprime to $Q$.
+Moreover $\varphi(Q)/Q\ge 1/(1+\log_2 Q)$, since the $i$th
+smallest distinct prime divisor is at least $i+1$ and there
+are at most $\log_2 Q$ of them. For $N=O(sT)$ we have
+$\log N\le (1+o(1))\log T$ and the two error terms of (Z)
+are $o(s\log Q)$. Hence for every $Q$,
+\[
+                  M_\Delta(s,Q)\ge(1-o(1))\max(2,s/a)T,
+\]
+using also the determinant lower bound of
+Theorem~\ref{thm:prescribed}.
+
+To gain one more entry vary the denominator. For fixed
+$0<\delta<1$ consider the $Q$ in $[X/2,X]$ with
+\[
+                M_\Delta(s,Q)<(1-\delta)(s+1)T(Q)/a .
+\]
+The vectors for different $Q$ are disjoint and each such $Q$
+accounts for at least $(X/2)^s/(1+\log_2 X)$ vectors.
+Use (Z) at $N=\lfloor(1-\delta)(s+1)T(X)/a\rfloor$.
+Its right side is at most $(1-\delta/2)(s+1)\log_2 X$
+for large $X$. Dividing the description count by the
+vectors per denominator leaves $o(X)$ exceptions. Letting
+$\delta$ decrease to zero sufficiently slowly, we obtain
+for almost all $Q$
+\[
+                 M_\Delta(s,Q)\ge(1-o(1))\max(2,(s+1)/a)T .
+\]
+Taking $\Delta=4$ finishes Theorem~\ref{thm:pathlist}.
+
+\subsection{The entire interval of constants}\label{sec:listvaluation}
+
+\begin{thm}[Prescribing the two-adic valuation]\label{thm:listvaluation}
+Fix $s\ge2$. Let $H$ tend to infinity and choose \emph{any}
+$v=v(H)$ in $\{0,\ldots,H-1\}$. For all but a vanishing
+fraction of the integers $2^{H-1}\le Q<2^H$ with $\nu_2(Q)=v$,
+\[
+             \frac{M_4(s,Q)}{T(Q)}
+                     =s+1-\frac vH+o(1).
+\]
+The upper estimate holds for all those integers.
+Consequently the set of subsequential limits for fixed $s$
+is exactly $[s,s+1]$.
+\end{thm}
+
+\begin{proof}
+In Section~\ref{sec:pathdigits} put
+$B=\lfloor\log_2 Q-T^{2/3}\rfloor$.
+Make bundles separately in two budgets
+$B_0=\min(v,B)$ and $B_1=B-B_0$, allowing either collection
+to be empty. Put the first collection first, in increasing
+order of $q$ within each collection. The last outgoing value
+at $u_0=1/Q$ is still $P/Q\le 2^{-T^{2/3}}$, below every $a$.
+All earlier outgoing values are at most this, so the single
+change of order at the join causes no difficulty. The final
+quotient still has $O(T^{2/3})$ bits. Indeed each unused
+budget is $O(D\sqrt T\log T)$, even if no bundle fits.
+
+Within either collection we have
+\[
+           \sum 2Dr = \frac{B_i}{\log_2 T}+o(T)
+                     = \frac{B_i}{H}T+o(T).
+\]
+For the first equality use the bounded multiplicity of every
+power of two, $q=O(T/D)$ and the geometric sum
+$\sum 2Dr|\log_2(q/T)|=O(T\log(2D))$. This also covers a
+collection taking a vanishing share of the total size.
+In the first collection all local digits of $Q$ are zero,
+since the first collection uses at most $v$ bits. Use $s$ families per
+stack there and $s+1$ in the second collection. Each bundle
+keeps its own trial types. The outgoing scalar of the first
+collection becomes the incoming scalar of the second. The order
+estimate in Section~\ref{sec:listcopies} now gives
+\[
+        M_4(s,Q)\le (sB_0+(s+1)B_1)T/H+o(T),
+\]
+as required.
+
+For the converse there are at least $2^{H-v-2}$ such
+denominators and at least $2^{sH-O_s(\log H)}$ distinct
+vectors for each, by the coprime numerator count above.
+For fixed $0<\delta<1$, (Z) at order
+$(s+1-v/H-\delta)T(2^H)$ bounds the total number of
+descriptions by
+\[
+               2^{(s+1-v/H-\delta)H+o_s(H)}.
+\]
+The fraction of denominators for which every vector can be
+represented at or below this order therefore tends to zero.
+Since $T(2^H)/T(Q)\to1$ uniformly, this proves the stated
+equivalent. Choosing $v/H$ to tend to any given point of
+$[0,1]$ proves attainability. Theorem~\ref{thm:pathlist}
+excludes all other limits.
+\end{proof}
+
+\paragraph{How many denominators admit a saving?}
+Write $\eta_H=\sqrt{\log\log H/\log H}$ and keep $s\ge2$ fixed.
+For each fixed $0<\alpha<1$,
+\[
+ \log_2\#\{2^{H-1}\le Q<2^H:
+          M_4(s,Q)\le (s+\alpha)T(Q)\}
+                  =\alpha H+O_s(H\eta_H).
+\]
+Indeed (Z) at order $(s+\alpha)T(2^H)$, divided in counts
+by the same lower bound on the number of vectors per $Q$,
+gives at most $\alpha H+O_s(H/\log H)$ bits. In the upper
+construction of Theorem~\ref{thm:listvaluation} the error in
+each collection's size is $O(T\eta_H)$ by its geometric sum,
+since $\log(2D)/\log T=O(\eta_H)$ and the unused bits are
+$O(T^{2/3})$. The remaining costs also have this relative
+bound by Section~\ref{sec:pathinverseorder}. Take
+$v=\lceil(1-\alpha+C_s\eta_H)H\rceil$ for a sufficiently
+large constant $C_s$. All denominators of this valuation
+in the interval meet the desired bound, giving at least
+$H-v-2$ bits.

@@ -1,0 +1,448 @@
+\section{Four neighbors at price three}\label{sec:fourpaths}
+
+\begin{thm}[Two pinned ends]\label{thm:fourpaths}
+For all sufficiently large $N$ there is an $N$-vertex graph
+$G$ of price three with a nonedge $e$ such that
+$\Delta(G+e)\le4$ and
+\[
+         0<\cf(G+e)-3\le
+                      \exp\big(-\tfrac12 N\log N + O(N\sqrt{\log N\log\log N})\big).
+\]
+The first tight fold before insertion and the reduced denominator
+after insertion have logarithms at least
+$\tfrac12 N\log N-O(N\sqrt{\log N\log\log N})$.
+\end{thm}
+
+We first construct a finite graph of paths with inputs and
+endpoints prescribed. On each path the vertices make a maximum
+independent choice for each color. This leaves some ambiguity.
+We arrange the lists on paths of the next layer so that removing
+a blocker cannot improve a maximum and a particular addition
+strictly decreases one. This will make the choices compulsory.
+By moving a single change of letter along a path we get
+independent equations at all but one of its internal vertices.
+
+\subsection{Lists on a path}\label{sec:pathwords}
+Fix an even $m\ge4$. A path has sites $0,\ldots,m+1$.
+The ends will be pinned. A letter is one of three symbols.
+An input word $p$ of length $m$ specifies one forbidden letter
+at each internal site. An output word $y$ on all sites
+has adjacent letters different and $y_i\ne p_i$ at internal
+sites. We use the words for \emph{single} letter tests.
+For each letter $a$, given the pins
+$[y_0=a],[y_{m+1}=a]$, select an independent subset of
+the internal sites avoiding the selected ends and the
+blockers $p_i=a$. We want $\{i:y_i=a\}$ internally to
+be a maximum choice. A monitor for $a$ is a site with
+$y_i\ne a$ where we will detect adding $a$. We specify
+monitors so that any other maximum choice for $a$ uses
+at least one of them. At most one letter is monitored at
+any one site.
+
+Here are elementary rules used below. On a prefix available
+for $a$ ending at an internal site next to a blocker, alternate
+from the pinned end, respecting that end's bit. This gives a
+maximum. If the last site is occupied this maximum is unique.
+If vacant, monitor that site for $a$. Indeed with it vacant
+the remaining path is forced by alternation, as is seen by
+deleting the first site if the pin is selected, and using
+uniqueness of the maximum on a path of odd order. Use the
+reflected rule on a suffix. A fully alternating choice between
+the two pinned ends is uniquely maximum. We will also use
+a full interval alternating up to a gap of two consecutive
+vacancies and alternating thereafter. This is maximum and
+monitoring the two vacancies suffices, by applying the prefix
+and suffix rules. In all these descriptions ignore a monitor
+on an already pinned end, and allow empty intervals.
+
+For constant $p$ use either alternation of the other two
+letters, including the ends. All maxima are unique. Two
+more rules are useful.
+\begin{itemize}
+\item For $p=A^j B^{m-j}$, $1\le j<m$, give $C$,
+the third letter, one of the two parities on the whole path.
+Use $B$ on the remaining sites up to $j$ and $A$ thereafter,
+including the corresponding ends. Both choices work.
+Only one of the available prefix for $B$ and suffix for $A$
+ends in a vacancy at the junction. Use the indicated monitor.
+\item For $p$ constant $A$ except for a single $B$ at $h$,
+put $A$ at $h$ in $y$. Use $C$ on the parity opposite $h$
+and $B$ everywhere else. The available singleton for $A$
+is selected, $C$ alternates, and for $B$ monitor its two
+vacant neighbors of $h$ when internal.
+\end{itemize}
+
+We next give a rule for a path which receives a possible change
+of blocker at one site $h$. Its prescribed blocker is $P$.
+We require that deleting it cannot increase the maximum for
+$P$, and adding a blocker of a specified different letter $M$
+at $h$ strictly decreases the maximum for $M$. Write $C$
+for the remaining letter. We can choose the other input
+letters from \emph{any given pair} of the three letters.
+For clarity we specify all alternations up to the pinned ends.
+\begin{enumerate}
+\item If the allowed pair is $P,M$, take input $P$ through
+$h$ and $M$ thereafter. Alternate $M,C$ through $h$ ending
+in $M$, then $P,C$ starting with $P$ at $h+1$.
+The $M$ prefix and $P$ suffix are forced. For $C$ the gap
+at $h,h+1$ gives the monitors.
+\item If the pair is $P,C$, take input $P$ through $h$
+and $C$ thereafter. Alternate $M,C$ through $h$ ending in
+$M$, then $P,M$ starting with $P$ at $h+1$. Now $M$
+alternates throughout, the $P$ suffix is forced and $C$
+has a monitor at $h$.
+\item If the pair is $M,C$, take input $C$ before $h$,
+$P$ at $h$ and $M$ afterwards. Alternate $M,P$ up to
+$h-1$ ending in $P$, put $M$ at $h$, and alternate $C,P$
+from $h+1$ starting with $C$. The $M$ prefix and the
+$P$ prefix are forced. The suffixes for $C$ and $P$ give
+monitors at $h$ and $h+1$ respectively.
+\end{enumerate}
+In each case $M$ is compulsory at $h$. In the first two
+cases, releasing $h$ for $P$ extends a suffix beginning in
+an occupied site by one vacant site, which keeps it maximum.
+In the third case the release gives a full interval with
+a gap of two vacancies at $h,h+1$, again maximum. These
+statements hold also when $h=1$ or $m$, using the pins.
+When there is no specified addition to detect choose any
+$M\ne P$.
+
+\subsection{A finite system of paths}\label{sec:pathsystem}
+Fix $k\ge2$. Use layers $1,\ldots,k$ of $W$ paths each.
+Give every internal site a parent, in layer one a separate
+input vertex and otherwise an internal site of the preceding
+layer. Between layers the parent edges form a perfect matching
+of internal sites. Call the graph with a vertex for each
+\emph{path} and an edge for each of these interlayer matches
+the incidence graph. We require its girth to exceed $10k+10$.
+
+We take a background assignment with constant input on
+each path and alternating output as above. All input letters
+at a path after the first layer come from paths sharing
+one background input letter, using the same parity of
+output along those paths. Thus by reversing the alternation
+on a supplying path we can choose between the same two
+letters at any one incoming edge of the receiving path.
+
+For existence start with $2^k$ paths per layer with the
+same input letter throughout layer one. Group the paths
+of a layer into classes with the same input letter and
+same alternation. For each class send its odd internal sites
+to fill half as many whole paths in the next layer and its
+even sites to fill as many more, in arbitrary order. Continue
+with these classes halving at each step. Take a finite
+cover of the resulting incidence multigraph with the stated
+girth, keeping the site labels and background words.
+We give a size bound. Put $g=10k+10$ and take
+$R=(2m)^{g+3}$ copies of each path. Replace each base edge
+by a matching between the two corresponding fibers of size
+$R$, retaining all prescribed site labels. The maximum degree
+of the incidence graph is at most $2m$. During the construction
+always keep girth greater than $g$, counting a parallel pair
+as a cycle of length two.
+
+Build one matching at a time. Match a free left vertex $x$
+to a free right vertex at distance greater than $g$ whenever
+possible. Otherwise all the free right vertices are in the
+ball of radius $g$ at $x$. Choose one of them, $y$. There
+is an already matched pair $x'y'$ of this matching with
+both ends outside the balls of radius $g$ about $x,y$.
+Indeed each ball has size at most $2(2m)^g$ and
+$R>6(2m)^g$. Replace $x'y'$ by $xy',x'y$. A short cycle
+using just one new edge is excluded by distance. One using
+both would require either a path between the two balls'
+centers and a path between $x',y'$, or two paths crossing
+from $\{x,y\}$ to $\{x',y'\}$. In the former case every
+remaining path between $x',y'$ has length at least $g$ by
+the girth before deletion. The latter case is excluded
+by distance. This increases the matching size by one.
+Consequently we can take
+\[
+                     W=2^k(2m)^{10k+13}.
+\]
+
+We call a proper three-letter assignment to this system
+controlled if the following properties hold. The input
+letters on a path are its parents' letters.
+\begin{enumerate}
+\item Every letter is individually maximum internally
+on each path with its given pins and blockers.
+\item In each transition between layers a receiving path
+gets at most one edge from a path with any ambiguous
+maximum. On that edge deletion of the prescribed blocker
+cannot improve its letter's maximum and addition of the
+monitored letter, if any, strictly decreases its maximum.
+The monitors on each path detect every alternative maximum
+as in Section~\ref{sec:pathwords}.
+\end{enumerate}
+The second condition imposes nothing on a receiving path
+with no such edge. The background is controlled.
+
+\begin{lem}\label{lem:pathstep}
+For every path in layers $1,\ldots,k-1$ and $1\le j<m$
+there are two controlled assignments agreeing at all
+earlier layers and at the input vertices, with the two
+outputs of the rule for $A^j B^{m-j}$ on that path.
+Elsewhere in its layer the two assignments can differ
+only on paths alternating between two fixed letters.
+\end{lem}
+
+\begin{proof}
+In the first layer prescribe the indicated path input
+directly. In any other layer choose $A,B$ to be the
+two letters available from its background suppliers.
+Reverse their alternations as needed, leaving their
+inputs unchanged. These suppliers are distinct and
+every other path in the specified layer sees at most
+one altered letter, by the girth condition. On each
+such path use the singleton exception rule and on the
+specified path take either of the two outputs. Keep
+all preceding layers identical for these two choices.
+
+Continue as follows. Initially mark the specified path
+and all paths using the singleton exception rule active.
+All other paths in that layer still have their background
+input. At every path in the next
+layer receiving an edge from an active path use the
+three-case rule with that edge's site $h$, its prescribed
+letter $P$ and its monitor if present. Obtain the desired
+letters on the other edges by reversing alternations on
+the other suppliers as necessary. Any remaining path in
+the next layer sees at most one change from the background,
+so apply the singleton exception rule if necessary. This
+gives the next layer. Mark every path using the three-case
+rule active, even if its input happens to be constant, and
+also every path using the singleton exception rule. Repeat
+through layer $k$.
+
+We justify the separation in this description. All
+alterations are in a ball about the specified path in
+the incidence graph. Initially one can go back to a
+supplier and forward to another path in the same layer.
+In each subsequent step go from an active path to a
+receiver, back along a different edge to another supplier
+and forward along a different edge to any path seeing
+a side effect. Use also initial segments of these walks.
+All these walks have length at most $2+3(k-1)$ and
+never immediately reverse an edge, since each new step
+starts by going to the next layer. In this ball such walks
+give a tree by the girth assumption. Thus no receiver
+of an active path receives two such edges or an unintended
+change, no other supplier is already active or asked to
+make two choices, and the remaining paths receive at most
+one side effect. In particular the other suppliers we
+alter have background input. Their two alternations
+give unique maxima and do not affect a condition imposed
+by an earlier active path, since they were not receivers
+of one. This proves the construction and the claimed
+agreement within the specified layer.
+\end{proof}
+
+For each choice in Lemma~\ref{lem:pathstep} use the
+indicator of the letter $B$ in the two assignments, writing
+$I_b^+,I_b^-$ for the two independent sets. The index $b$
+runs over
+\[
+                         D=(k-1)(m-1)W
+\]
+choices of layer, path and $j$. The differences of their
+indicator columns are linearly independent even when
+restricted to internal sites in layers through $k-1$.
+Indeed take the earliest layer with a nonzero coefficient
+in a putative relation. Later pairs have zero difference
+on this layer. On each path quotient by the single full
+alternating vector $(1,-1,1,-1,\ldots)$. Differences from
+other paths vanish in this quotient. Its own $m-1$ pairs
+give, up to sign, the alternating prefixes of lengths
+$1,\ldots,m-1$, which form a basis there.
+
+\subsection{Forcing one letter at a time}\label{sec:pathforce}
+Use any collection of disjoint copies of the system with
+inputs and pins in the core. For each color of the palette
+and each copy designate an intended set given by one letter
+of a controlled assignment, which can vary with the color
+and copy. Prescribe its inputs and pins. Suppose that in
+each layer the sum of intended masses at the internal sites
+over the collection equals the number of those sites.
+Then in any coloring with those inputs, pins and unit demands
+the intended sets are forced on all internal sites through
+layer $k-1$.
+
+Indeed once the preceding layer is fixed, in the current
+layer no color can occupy more than the intended number
+of sites in any path by the maximum property. The assumed
+sum gives equality for every path and color up to null
+sets. In particular every internal site has mass one.
+On a color where there is a different maximum choice,
+a monitor detects an addition. In the next layer, each
+path sees at most one possible change of blocker on this
+color, since the only changes come from paths with
+ambiguous maxima. Deletion does not raise the maximum
+for that color, and an addition cannot raise it. At the
+receiver of the detected addition it decreases strictly.
+The intended total in the next layer already equals
+the total demand, so any such changes occur on a null
+set. This proves the assertion by induction. The last
+layer is used only to bound the choices in its predecessor.
+
+\subsection{One-dimensional arrays}\label{sec:patharrays}
+For one bundle take $r=4q-1$ with $q$ a power of two at
+least four, and write $h=2q-1$, $A=h+1$. Use two families
+of $r$ systems, indexed by the nonzero binary vectors $i$
+of the orthogonality matrix $H$ of order $r$. Each index
+$b$ of the independent differences above gives one block
+of length $r$ with arrays $x,y,z$. Use
+\[
+                 \tau=1/(100D),\qquad a=\tau/r .
+\]
+The two trial types $X_b,Y_b$ have mass $\tau$ each
+and read the vectors $x,y$ of frequencies. In each vector
+take $r-1$ interior positions $w_0,\ldots,w_{r-2}$ and
+one border position. Send $X$ from $w_{j+1}$ to $w_j$.
+Send the remaining $X$ freely to the exit $w_{r-2}$
+or the border. The resulting vector is $z$. Use endpoint
+equations (D) of Section~\ref{sec:tensorarrays}, namely
+\[
+               x_{w_0}+R_{\rm in}=a,\qquad
+                       z_{w_{r-2}}+R_{\rm out}=a .
+\]
+Use one chain through all blocks of all bundles in order
+of nondecreasing $q$, with last outgoing value equal to
+the last $a$.
+
+The $2D$ types are disjoint in sector zero. For a given
+trial in these types and a given system $i$ choose the
+intended set $I_b^+$ on success of the test below, and
+$I_b^-$ otherwise.
+\begin{center}
+\begin{tabular}{c|cc}
+        & first family & second family\\ \hline
+ $X_b$ & $H_{i,\text{source}}=1$ & $i=\text{destination}$\\
+ $Y_b$ & $i=\text{position}$ & $H_{i,\text{position}}=1$
+\end{tabular}
+\end{center}
+In both families the success mass at uniform arrays is
+$Aa$. Use filler for the other two letters of the
+assignment giving $I_b^+$, each on mass $Aa$, and the
+other two letters for $I_b^-$, each on mass $2\tau-Aa$.
+Each filler type is the same across the systems. The
+total used, including the data, is $6D\tau$. Divide the
+remaining mass equally among the three letters of the
+background assignment. These constant frequencies can
+be split between sectors and imposed in the core as
+in Section~\ref{sec:fixedseed}. Different bundles use
+the same palette independently.
+
+At uniform arrays each vertex, including inputs and pins,
+now has intended mass one by the three-letter partitions.
+At general arrays the vector of intended masses in system
+$i$ is
+\[
+             \one+\sum_b (J_{b,i}-Aa)
+                        (\mathbf1_{I_b^+}-\mathbf1_{I_b^-}),
+\]
+where $J_b=Hx+y$ in the first family and $J_b=Hy+z$
+in the second, from block $b$. Each $J_b$ has sum
+$A\tau$ by the column sums of $H$. In particular the
+intended totals over $i$ are exact in every layer.
+Prescribe the inputs and pins as tests of total mass
+one, imposing these mass equations in the core.
+Section~\ref{sec:pathforce} and independence of the
+differences now force
+\[
+                          Hx+y=Aa\one,\qquad Hy+z=Aa\one      \tag{Y}
+\]
+entry by entry. Conversely, these equations make all
+the intended masses one, and the independent sets
+realize every required edge.
+
+Since $H^2=qI+(q-1)\one\one^\top$ and the deviations
+have sum zero, we obtain
+\[
+        z-a\one=q(x-a\one),\qquad
+        x_{w_j}=a-q^jR_{\rm in},\qquad
+        R_{\rm out}=q^{r-1}R_{\rm in}.
+\]
+These relations extend whenever $0\le R_{\rm out}\le a$.
+Take the indicated $x$ on the interior and add the sum
+of the deficits to its border entry above $a$. That sum
+is at most $a/(q-1)$. Take $z$ from the displayed relation
+and $y=a\one-H(x-a\one)$. They are nonnegative, have
+the required totals, and the free routing exists by
+equality of totals. This gives the extension throughout
+the chain. Thus its first incoming value equals
+\[
+                  1/Q_* ,\qquad
+       Q_*=100D r_{\rm last}\prod_{\rm bundles} q^{D(r-1)} .
+\]
+The anchor supplies the lower bound three. Read the
+compulsory first incoming frequency in sector zero and
+add the edge between allotted copies of this bit test and
+the sector-zero anchor as in Section~\ref{sec:tensorread}.
+Every tight integral fold before insertion is divisible by
+$Q_*$. The edge excludes equality at price three. Replacing
+the common mass at one endpoint by fresh colors costs only
+$1/Q_*$, so the new reduced denominator is at least $Q_*$.
+
+\subsection{Cost of the prescribed ends}\label{sec:pathorder}
+There are $2rkmW$ internal vertices per bundle, of degree
+at most four. The core, including all copies and contacts
+to the internal vertices, has cost at most
+\[
+                       C r(k+m)W+O(D^2+D\log(rD))
+\]
+for an absolute $C$. Here is the accounting to make the
+uniformity of $C$ explicit. Use one common position field
+on $X$ and $Y$, a destination field and a block and type
+tag. In the natural binary order the predecessor operation,
+the exit, first position and border tests take $O(\log r)$
+gates. Compute all $r$ equality indicators for a field in
+$O(r)$ gates by decoding successive prefixes in a binary
+tree. Compute all parity indicators in $O(r)$ gates as
+well, by appending a coordinate to each partial parity,
+with and without adding the new bit. These lists are
+shared across blocks. Form the success bit for each
+system by its two tests and the type.
+
+For any input or pinned position of the finite system,
+first tabulate the desired membership for either value
+of the success bit, by selecting on the block tag or
+the filler type. With one decoded bit per tag this
+costs $O(D)$ gates per position and is done once for all
+$i$. Since $(m+2k)W=O(D)$ the total is $O(D^2)$. Combining the
+two bits with the actual success bit costs a bounded
+number of gates and incidences per $i$, with no dependence
+on the number of tags. There are $(m+2k)W$ such positions
+per system. Each mass requirement, prescribed output
+and contact costs absolute constant size as in
+Section~\ref{sec:fixedseed}, including the degree-four
+splitting of the core. There are $O(D)$ further frequency
+and endpoint equations, each of bounded length with
+coefficients of $O(\log(rD))$ bits, using the adjacent
+blocks' own scalars for the transitions. The final constant
+sets just the last outgoing value. In particular no equation
+has coefficient $Q_*$. The signed carries and the common
+address logic cost $O(D\log(rD))$, proving the bound.
+
+Now take $k=m$ even of order $\sqrt{\log N/\log\log N}$,
+with a sufficiently small constant so that
+\[
+       B=2kmW+C(k+m)W\le N^{1/8}.
+\]
+This is possible by the explicit formula for $W$, taking
+$C$ an absolute integer. Use a bundle for each binary digit
+one in $\lfloor (N-\sqrt N)/(4B)\rfloor$, taking $q$ the
+corresponding power of two and dropping powers below four.
+The additional size is $O((D^2+D\log N)\log N)=o(\sqrt N)$
+since $D\le B$. Thus we can pad to $N$. We have
+$\sum 4q=(N-\sqrt N)/B+O(1)$ and
+$\sum q\log(N/(Bq))=O(N/B)$ by geometric summation. Therefore
+\[
+ \begin{aligned}
+      \log Q_*&\ge \sum D(4q-2)\log q\\
+         &\ge \frac{D}{B}N\log N-O(N\log B+N)\\
+         &\ge \tfrac12 N\log N-O(N\sqrt{\log N\log\log N}),
+ \end{aligned}
+\]
+using $D/B=\tfrac12-O(1/m)$ and $\log B=O(m\log m)$.
+This proves Theorem~\ref{thm:fourpaths}.

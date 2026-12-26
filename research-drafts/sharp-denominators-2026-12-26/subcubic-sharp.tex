@@ -1,0 +1,439 @@
+\section{The determinant scale at maximum degree three}\label{sec:cubicsharp}
+
+\begin{thm}[Adjacent pairs]\label{thm:cubicsharp}
+For every sufficiently large $N$ there is a graph $G$ on $N$
+vertices with $\cf(G)=9/4$ and a nonedge $e$ such that
+$\Delta(G+e)\le3$ and
+\[
+           0<\cf(G+e)-9/4\le \exp(-\tfrac12 N\log N+O(N)).
+\]
+The first tight fold of $G$ and the reduced denominator of
+$\cf(G+e)$ are at least $\exp(\tfrac12 N\log N-O(N))$.
+In particular the largest denominator $D_N^{(3)}$ on subcubic
+graphs satisfies
+$\log D_N^{(3)}=\tfrac12 N\log N+O(N)$.
+\end{thm}
+
+Each vertex in the body has just one neighbor in the previous
+layer, one in the next layer and one in its own layer.
+An adjacent pair in the same layer can often choose freely
+where to put a color. The next layer limits the intersections
+between different pairs. We exhaust those limits on colors
+where there is no choice, then use the prohibition of any
+further intersections to force the free choices as well.
+
+\subsection{The subcubic inputs}\label{sec:cubicinputs}
+Use a palette of mass nine with demand four. We first explain
+how to use the trial compiler on a partition of this palette
+into three bins of mass three. All three systems in
+Section~\ref{sec:fixedseed} can be used, with their masses
+multiplied by three. We need to prescribe arbitrary sets of
+mass four by Boolean outputs in these bins, giving each such
+set a vertex with one free incidence. The cost is linear
+including the circuits and frequency constraints. We also
+need to test disjointness of two mass-three signals by one
+more edge.
+
+Use the ladder of \texttt{ladder.md} with parameter one.
+Here are details including the extra contacts. Start with
+the price-three graph of the compiler, splitting vertices
+by Section~\ref{sec:degreebudget} to maximum degree four
+including all requests for contacts. Replace each vertex by
+a ladder of seven rungs, alternately paths of lengths two
+and five starting and ending with length two. Join consecutive
+left ends and consecutive right ends by single edges.
+Use distinct corners for the at most four contacts.
+An old edge is an edge between the allotted corners.
+There is a nine-cycle, giving the price lower bound.
+
+At price $9/4$, the two ends of every short rung have
+intersection of mass at least three. It lies outside both
+ends of any adjacent long rung. Along the long path, two
+vertices at distance two can differ by at most one unit
+in either direction after trimming to mass four. Hence the
+endpoints at distance five intersect in at most two units,
+so the exterior of the two ends has mass at most three.
+The short intersections and long exteriors throughout a
+ladder are therefore all the same set of mass three. It is
+the old vertex signal. In particular every corner contains
+it, and the signals give the original coloring. One can
+trim for this argument, or use exact coverage since every
+rung lies on a nine-cycle.
+
+For a requested set of mass four impose that mass by a
+frequency equation. Cover its complement by two subsets of
+mass three inside the complement, using auxiliary bits and
+inclusions in each bin. These choices always extend since
+one can split the complement into pieces of masses $2,1,2$
+and take consecutive pairs. Both sets are signals by
+Section~\ref{sec:fixedseed}. Join the requested vertex to
+their allotted corners. This forces the whole set and uses
+just two incidences there.
+
+To extend any such assignments, give each corner its signal
+and one extra unit. At an edge between ladders choose extras
+outside both signals. Within each end rung and across each
+contact between ladders choose disjoint extras. These choices
+can be made successively. A corner on a contact between
+ladders has at least three available units and at most two
+earlier extras to avoid. At a contact to a prescribed input
+vertex exclude its four units and the corner's own signal,
+leaving two units with at most one earlier extra to avoid.
+An unused corner has even more room. One reserved contact
+between ladders may also be treated this way when the signals
+intersect, leaving just their intersection on that contact.
+
+For completeness, exchange the two extras on the first end
+rung to the prescribed disjoint extras on the last in three
+steps. Change the first to a temporary extra disjoint from
+the second and from the target second, change the second
+to its target, then change the first to its target. All are
+outside the signal. Across one step the candidate sets for
+the two long ends each have mass at least four, being the
+complements of the unions on their respective sides. They
+together cover the six units outside the signal because
+one extra stays fixed and is disjoint from both versions of
+the other. Choose four units on each side with overlap at
+most two by taking private parts first. The path of length
+five can be filled by exchanging at most two units at the first end to
+reach a four-set disjoint from the second end, using two
+steps of distance two. A single exchange of at most one
+unit allows an intermediate four-set outside the union.
+This fills the short rungs as well. The ladder therefore
+extends with the very signals given, including the stated
+control at the reserved contact.
+
+\subsection{A rule for adjacent pairs}\label{sec:cubicrule}
+In each layer pair its vertices by a matching, called the
+sibling edges. Between consecutive layers put a perfect
+matching. At a pair in the current layer let $a,b$ indicate
+the presence of a color at its respective parents in the
+preceding layer. The parents' intersection has mass at most
+one, since their two children need eight units between them
+and both miss that intersection. At equality the children
+use every color except those with $a=b=1$, exactly once.
+Their two indicators are forced when at least one parent
+is present. Call the case $a=b=0$ free.
+
+Call two current vertices partners if their children are
+siblings. Thus the partners form another matching, and their
+intersections have mass at most one by the same argument.
+A collision means both partners use a color. If a coloring
+rule places collisions only where both partners are already
+forced, and their total mass summed over the matching is
+the number of its edges, all the collision budgets are
+exhausted. No other collisions are possible. We next give a
+rule where this fact forces all free choices.
+
+There are eighteen types of sibling pairs. Call the two
+positions of a type its left and right roles, denoted by
+superscripts $L,R$. The type indices are
+\[
+ A_i,B_i,E_i\ (1\le i\le3),\quad U,W,H_0,\quad
+ F_j\ (1\le j\le6).
+\]
+We specify the parents of all $36$ roles in the next table.
+In each row the two entries in the middle columns are roles
+in the previous layer. The last column gives the desired
+outputs on inputs $(a,b)$. Bars denote Boolean negation.
+\[
+\begin{array}{c|cc|c}
+ \text{type}&\text{left parent}&\text{right parent}
+       &\text{output pair}\\ \hline
+ A_i&A_i^L&B_i^R&(\bar a,a)\\
+ B_i&A_i^R&F_i^R&(\bar a,0)\\
+ U&B_1^L&B_2^L&(\bar a,a\bar b)\\
+ W&U^R&F_4^R&(\bar a,0)\\
+ E_1&U^L&W^R&(0,1)\\
+ E_2&W^L&F_1^L&(0,1)\\
+ E_3&B_3^L&F_2^L&(0,1)\\
+ H_0&F_3^L&F_4^L&(0,1)\\
+ F_j&K_j^R&K_{j+1}^L&(0,1)
+\end{array}                                                     \tag{S}
+\]
+Here $(K_1,\ldots,K_6)=(F_5,E_1,E_2,E_3,H_0,F_6)$
+cyclically. Every role occurs exactly once in the parent
+columns. Let $\alpha$ send each parent role to its child
+role and let $\sigma$ swap siblings.
+
+The partner pairs are the two parent entries in each row.
+Assume the constants in the output column hold in the
+preceding layer. In particular $b=0$ at $A_i,E_i,H_0$,
+$b=1$ at $B_i,W$, $a=0$ at $H_0$ and $(a,b)=(1,0)$ at $F_j$.
+The stated outputs satisfy the sibling rule. The only possible
+collisions in the intended outputs are on the parent pairs
+for $B_i,U,W$. In each such collision both partners are forced.
+Indeed $A_i^R$ and $U^R$ are used only if their left parent
+is present, and $B_i,F_j$ have no free colors.
+
+Once further collisions are prohibited, the table is forced.
+In a free pair $A_i$ or $U$, the right role has a partner
+of type $F_j^R$ using the color, so the left must take it.
+For the cyclic list $K_j$, each $K_j^R$ is partnered with
+$K_{j+1}^L$. Starting at a forced $F_5^R$ and going forward,
+each subsequent left role must be absent, hence its right
+role present. This last argument uses only the succession
+of roles, even if the matching follows a longer cycle in
+the graph.
+
+\subsection{A different role in each phase}\label{sec:cubicpositions}
+Partition the nine units into $36$ phases of mass $1/4$,
+indexed by the roles. They can be taken twelve to each bin.
+Take the same $q,m=4q-1,h=2q-1,A=h^2+1$ and binary linear
+cycle $S$ as in Section~\ref{sec:role-table}.
+For this parameter build two copies with common input circuits.
+In each, use layers $0,\ldots,m+3$. The vertices in a layer
+have positions
+\[
+       (g,\epsilon,i),\qquad g\in\mathfrak S_{36},\
+       \epsilon\in\{0,1\},\quad
+       i\in\mathbb F_2^{\log_2(4q)}\setminus\{0\}.
+\]
+The role in phase $s$ is $g(s)$. The sibling and child
+of a position have respective indices
+\[
+  (\sigma g,1-\epsilon,i),\qquad
+  (\alpha g,\epsilon,S^\epsilon i).
+\]
+Both matchings therefore follow the table in every phase.
+Omit the sibling edges in layer zero, which consists of
+prescribed input vertices. The last layer only imposes
+the intersection caps on its parents, so it needs no table
+of outputs. Use (S) on layers $1,\ldots,m+2$.
+
+For a fixed phase $s$ index the array blocks by labels
+$\lambda=(g_0,\epsilon_0)$ with $g_0(s)=A_1^L$. Give that
+role in layer zero at index $u$ the row bit $X_{\lambda,u}$.
+Give all roles $A_2^L$ at index $v$ a common column bit
+$Y_v$. These bits will depend on the phase and copy.
+There are altogether
+\[
+                     M=36\cdot2\cdot35!=2\cdot36!
+\]
+blocks, the same as the number of positions per index in
+one layer.
+
+Consider a position $(g,\epsilon,i)$ of role $U^R$ in
+layer $t$ with $3\le t\le m+2$. The two inputs to this $U$
+are the $B_1^L,B_2^L$ outputs in the preceding layer. Each
+is the complement of the corresponding $A_j^R$ two layers
+back, hence exactly its sibling $A_j^L$ there. Each $A_j^L$
+itself follows the same role in the preceding layer with
+one complementation. Thus both inputs are the corresponding
+seed bits complemented $t-2$ times. Their indices are
+\[
+  u=S^{-2(1-\epsilon)-(t-2)\epsilon}i,\qquad
+  v=S^{-2\epsilon-(t-2)(1-\epsilon)}i,
+        \qquad v=S^{(2\epsilon-1)(t-4)}u.                    \tag{T}
+\]
+Indeed for either half of $U$, go back two steps preserving
+its side bit, change to the sibling, and then go back $t-2$
+more steps with the other side bit. The row label is
+\[
+  \lambda=(\alpha^{-(t-2)}\sigma\alpha^{-2}\sigma g,\epsilon).
+\]
+At fixed $s,t$ the map from $(g,\epsilon)$ of role $U^R$
+to $\lambda$ is a bijection, being a permutation taking
+precisely that role to $A_1^L$. For each label the side bit
+is fixed. As $t$ runs through $m$ successive layers, (T)
+therefore reads each pair $(u,v)$ exactly once for each
+block.
+
+\subsection{The trial lists}\label{sec:cubictrials}
+Use a nondecreasing list of powers of two $q\ge2$, with one
+group of $M$ successive array blocks per occurrence of $q$.
+The array calculation uses masses normalized to one within
+each phase. Take
+\[
+             \tau=\frac{1}{100M},\qquad a=\frac{\tau}{m^2}.
+\]
+Use the row-major order and routing of
+Section~\ref{sec:tensorarrays}. Require all row and column
+sums of $x,y,z$ in a block to be $ma$, and the endpoint
+equations (D) along the entire sequence with final outgoing
+value the last $a$. The two graph copies will enforce
+\[
+                   Bx+y=Aa\one,\qquad By+z=Aa\one.            \tag{U}
+\]
+In each phase use the trial lists from
+Section~\ref{sec:role-input} with one $X$ and one $Y$ type
+of mass $\tau$ per label $\lambda$. Thus in the first copy
+the row and column bits on an $X$ trial are the respective
+orthogonality tests at the source, and on a $Y$ trial they
+are equality tests. In the second copy use orthogonality on
+$Y$ and equality at the destination on $X$. In both copies
+the row bit for any other label is zero, and the column bit
+uses all labels. Write $J_{uv}$ for the entry on the left
+of the corresponding equation (U), and put
+$\delta_{uv}=J_{uv}-Aa$ for that reading, keeping the
+phase, label and copy implicit.
+
+On filler impose constant frequencies so the two bits
+$X_{\lambda,u},Y_v$ have uniform joint distribution at the
+uniform arrays. Indeed the individual true masses off filler
+are $(h+1)\tau/m$ and $2\cdot35!(h+1)\tau/m$, with joint
+mass $Aa$ at the uniform arrays. The total off filler is
+$4\cdot35!\tau<1/4$. Subtract the four contributions from
+$1/4$ each and assign the remaining masses to the four types
+of filler using their two bits simultaneously for all rows
+and columns. For general arrays the individual marginals
+are unchanged. The joint masses on $00,01,10,11$ in the
+phase are therefore
+\[
+          \tfrac14+\delta_{uv},\
+          \tfrac14-\delta_{uv},\
+          \tfrac14-\delta_{uv},\
+          \tfrac14+\delta_{uv}.                             \tag{V}
+\]
+In the core impose also the diagonal sums of (U) over
+$v=S^j u$ for every $j$ modulo $m$. The calculation (R)
+of Section~\ref{sec:role-diag} uses $O(\log^2 m)$ operations
+per diagonal. These equations ensure that the changes in
+(V) sum to zero for all readings at any fixed layer, by
+(T). All the frequency calculations can use actual masses
+in units of the compiler bins, dividing each phase's
+requirements by twelve. Different groups of blocks can
+share the same palette independently.
+
+For the rest of the input layer, keep the constant roles in
+(S), including the right zeros of $B_i,W$. Choose a pair
+of independent fair bits in each phase by four equal masses.
+Use the first and second respectively for $A_1^R,A_2^R$,
+and again for $B_1^L,B_2^L$. Use a fair bit for
+$A_3^L,A_3^R,B_3^L,U^L$. Give $U^R$ proportion $1/4$
+and $W^L$ proportion $3/4$. No agreement with the array
+bits is required. In layers one and two the two inputs of
+$U$ consequently have uniform joint distribution, first
+using the two $B$ bits and then the complements of the two
+right $A$ bits. Make each input vertex by
+Section~\ref{sec:cubicinputs}. Its total mass is four as
+checked below.
+
+\subsection{Why the free choices are forced}\label{sec:cubicsaturation}
+Compute the intended indicators by (S), initially without
+assuming that they are realized. Apart from the two roles
+$U^R,W^L$, all the following phase proportions are fixed
+by the table and the fair bit marginals. The displayed
+values for the two exceptional roles are their baselines.
+\[
+\begin{array}{c|ccccccc}
+ \text{type}&A_i&B_i&U&W&E_i&H_0&F_j\\ \hline
+ L&1/2&1/2&1/2&3/4&0&0&0\\
+ R&1/2&0&1/4&0&1&1&1
+\end{array}                                                   \tag{W}
+\]
+These baselines sum over all $36$ roles to $16$. A physical
+vertex has each role in exactly one phase, so its baseline
+mass is $16/4=4$. In layers $t=3,\ldots,m+2$, the change at
+$U^R$ is $-\delta_{uv}$ by (V) because $a\bar b$ tests
+one of the two off-diagonal cells even when both bits are
+complemented. In earlier layers this change is zero.
+At $W^L$ the change is the negative of the change at its
+left parent $U^R$ in the preceding layer, with no change at
+layer zero. There are no further changes. In particular
+the desired total over each layer equals four times its
+order, by the diagonal sums just imposed.
+
+The intersection of any two parents of siblings has mass
+at most one. For the intended matching from layer $t$ into
+layer $t+1$, the only collisions are on parent pairs for
+$B_i,U,W$. For each of the three $B_i$ the proportion is
+$1/2$ since $A_i^R$ is fair and $F_i^R$ is one. For $U$
+the proportion is the joint true mass of its inputs, with
+baseline $1/4$ and change $+\delta_{uv}$ at the reading
+in layer $t+1$, or zero change for the two initial layers.
+For $W$ it is the proportion at $U^R$ in layer $t$, with
+baseline $1/4$. Thus for $0\le t\le m+1$ the sum of intended
+collision masses over the matching equals its number of
+edges. Indeed the changes sum to zero as above. Each physical
+sibling edge has each type in two phases with interchanged
+sides, so its baseline incoming intersection is
+\[
+              \frac{2}{4}\big(3\cdot\tfrac12
+                       +\tfrac14+\tfrac14\big)=1.
+\]
+
+The same sum holds for $t=m+2$. The two parents at the
+terminal $U$ still follow (T) with reading index $m+3$.
+This repeats a diagonal for each label, so its aggregate
+change is again zero. This computation uses only the parents.
+
+Now consider an actual coloring of the specified weight.
+The inputs are fixed by their circuits. All incoming
+intersection caps at layer one are equalities by their
+aggregate, since the inputs realize the intended matching.
+Inductively suppose the preceding layer is realized as
+intended and the incoming caps are equalities. Each sibling
+pair now obeys the rule of Section~\ref{sec:cubicrule}.
+The collisions in its layer's intended outgoing matching
+are already compelled by the nonfree choices. Their total
+exhausts the caps as proved above. This forces all free
+choices by (S), and gives equality of every cap entering
+the next layer. Thus every layer through $m+2$ is realized.
+All vertices there have exactly four units since siblings
+together have exactly eight.
+
+In particular the changes from the baselines in (W) must
+vanish in order. If the preceding layer has no changes,
+there is no change at $W^L$. Each vertex has just one phase
+with role $U^R$, so its exact mass forces that change to be
+zero as well. This starts at layer zero, and proves (U)
+entry by entry by the bijection in (T).
+
+Conversely (U) gives all intended masses, including every
+individual intersection cap. Realize the layers by their
+prescribed sets. At the terminal pairs simply choose
+disjoint four-sets outside their respective parents.
+Each available set has mass five and their union has mass
+eight, so this is possible by taking the private parts first.
+
+\subsection{The denominator and the degree}\label{sec:cubiccount}
+The array extension of Section~\ref{sec:tensorforce} applies
+to (U) since $a$ is nonincreasing. It supplies the extra
+line sums, the trial lists and the required routing.
+Equations (D) and (U) give $z-a\one=q^2(x-a\one)$ and
+the first incoming value is $1/Q_*$ with
+\[
+             Q_*=\frac{m_*^2}{\tau}
+                     \prod_q (q^2)^{M L(q)},\qquad
+             L(q)=(4q-2)(4q-3),
+\]
+where $m_*$ is the last $m$ and occurrences are repeated.
+This incoming scalar can be a bit on a full bin with
+frequency $1/Q_*$ by scaling the phase equations by twelve
+where necessary. Its intersection with the bin anchor,
+read on the mass-three signals, has mass $3/Q_*$ in every
+optimum. The graph has price $9/4$ by the ladder lower
+bound and the extension. At a tight fold $s$ the intersection
+of the two signals therefore contains $3s/(4Q_*)$ tokens,
+since the signals themselves are intersections of actual
+vertex lists. This gives the asserted fold lower bound.
+
+Reserve one more contact between the two ladders of these
+signals, at dedicated copies when splitting the core.
+Inserting the contact raises price strictly. By the choice
+of extras in Section~\ref{sec:cubicinputs} the overlap to
+repair is exactly $3/Q_*$, so the price rises by at most
+$3/(4Q_*)$ in the usual normalization. Consequently the
+new denominator is at least $Q_*/3$.
+
+For each occurrence of $q$, the two copies together take
+\[
+                     2M m^2+O(m\log^2 m)
+\]
+vertices including the core. Indeed the label counts are
+absolute constants. The diagonal equations dominate the
+$O(m\log m)$ cost of the routing, marginal tests, initial
+bit computations and incidence counts, as in
+Section~\ref{sec:role-count}. The input construction has
+linear cost in these descriptions. All intermediate vertices
+have degree three, terminal pairs have degree two, and the
+input and ladder vertices have degree at most three including
+the added contact. Finally use the base-four expansion of
+$\lfloor(N-N^{3/4})/(32M)\rfloor$ as in
+Section~\ref{sec:tensororder}, dropping the units digit.
+The total extra cost is $O(\sqrt N\log^2 N)$, so we can pad
+to $N$ vertices. The geometric sum there gives
+$\log Q_*\ge\tfrac12 N\log N-O(N)$.
+Together with Theorem~\ref{thm:sharpden} this proves
+Theorem~\ref{thm:cubicsharp}.

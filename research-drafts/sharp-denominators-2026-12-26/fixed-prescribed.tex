@@ -1,0 +1,371 @@
+\section{Prescribing fractions with a fixed degree bound}\label{sec:fixedprescribed}
+
+\begin{thm}[Writing digits between array tests]\label{thm:fixedprescribed}
+For every fixed $s\ge1$ put $k=2s+3$ and
+\[
+       d_s=20+\lfloor 110 k/32\rfloor+1 .
+\]
+For all sufficiently large $Q$, every list of $s$ fractions
+in $[0,1]$ of common reduced denominator $Q$ has an exact
+representation at price three with degree budget $d_s$ and order
+\[
+          2T+O_s(T/\log T),\qquad T\log_2 T=\log_2 Q .
+\]
+In particular degree $38$ suffices for a single fraction.
+The leading constant is sharp by Theorem~\ref{thm:prescribed}.
+\end{thm}
+
+A digit is stored on an edge between two vertices already
+used for the array equations. Each of these vertices has
+a second task on the trials of a different array. One
+identifies a row and the other tests whether a reported
+digit in a given column is wrong. To distribute the edges
+even when one digit occurs throughout a column, we store
+only the multiplicities of the different digits in the core.
+A finite set of filler choices allows both tasks to work
+simultaneously, including at fold $Q$ for odd $Q$.
+
+\subsection{Three blocks at a time}\label{sec:writeblocks}
+Use the powers in Section~\ref{sec:powerlist} with two
+restrictions. Take $4q=2^{10j}$ for positive integers $j$
+above a sufficiently large fixed cutoff depending only on
+$s$, so $11$ divides $m=4q-1$. Use triples of blocks of the
+same parameter, greedily subtracting their bit counts up
+to the same budget and taking them in nondecreasing order
+afterwards. Consecutive permitted bit counts have bounded
+ratio. Thus the multiplicities are bounded, the unused
+remainder of the budget is bounded, and the same geometric
+sum gives
+\[
+  P/Q\le H_*^{-4},\quad \log_2(Q/P)=O_s(\log H_*),\qquad
+  \sum_j m_j^2=T+O_s(T/\log T)
+\]
+with $H_*=\lfloor\log_2 Q\rfloor$ and $P=\prod_j c_j^{L_j}$
+as there. Indices in the sum and product run over individual
+blocks.
+
+Retain the routing, (D), the initially free terminal scalar
+and $u=R_1$. Require all row and column sums of $x,y,z$ to
+be $ma$. Replace (G) by
+\[
+             C m^2 a + r u=1,\qquad r= Q\bmod (C m^2),
+\]
+where $C$ is a sufficiently large fixed positive integer
+chosen below. All three blocks of a triple use the same $a$.
+Write $\tau=m^2 a$. We will enforce the equations (I) of
+Section~\ref{sec:fixedsign} in all the blocks, as well as
+correct reporting of all digits in the $s+1$ expansions
+of Section~\ref{sec:digits}. We always use the signed integer
+carries in the proof of Theorem~\ref{main} for weighted
+frequency equations, including equalities. This avoids
+requiring divisibility by any auxiliary power of two.
+
+In sector zero use disjoint trial types $X_j,Y_j,Z_j$ for
+the three blocks of one triple, each of mass $\tau$. Here
+$Z_j$ denotes an auxiliary trial type distinct from the
+destination array $z_j$. Different triples may use the
+same sectors independently. On an $X_j$ trial the source
+address is a row and a column. For each address concatenate
+the local base-$c$ digits of all $s+1$ numbers, using zero
+on the border. These strings are fixed data. Split each
+into $k$ parts, padding by zeros to width
+\[
+       w=\lceil \gamma\log_2 m\rceil,\qquad
+       \gamma=\frac{2(s+1)}{k}<1 .
+\]
+This fits since $c=q^2<m^2$. Introduce $k$ trial fields
+of $w$ bits reporting these parts. On $Z_j$ take a column
+and the same number of report fields. For each part separately
+require equality of the frequencies of each (column, reported
+value) between $X_j$ and $Z_j$. This costs
+$O_s(m^{1+\gamma}\log m)$ and extends integrally by copying
+the column and all reports. It does not check the reports.
+
+\subsection{Which array tests can carry an edge?}\label{sec:writeplaces}
+Use the two squares of signed tests per block from
+Section~\ref{sec:fixedsign}, with its groups of five,
+places $1,\ldots,5$ and signs $u_i$. The signs $u_i$
+are the same function of the place in every group,
+including at leftover indices by assigning them a place.
+Use the batches and checkerboard signs of
+Section~\ref{sec:fixedbatch}. A cell is admitted when its
+row and column signs both equal its checkerboard sign.
+It suffices as before that on every trial the row signs in
+each group contain both signs, and likewise the column signs.
+In particular the signs can be given by arbitrary trial
+circuits subject to this condition.
+
+Use all the original edges between batches. Impose the unit
+frequencies for initial cells and the total equations per
+pair of batches as there. By the same induction every cell
+takes exactly its admission set, of mass one. This implication
+still holds on adding any further edges. Conversely, when
+the admission sets all have mass one they satisfy the original
+edges. To implement the totals compute each sign just once
+and feed it into the binary counters wherever needed.
+Including the multiplication of the counts, weighted equations
+on the product bits and the initial cells, this takes
+$O(m^{3/2}\log^2 m)$ operations and incidences in addition
+to the sign circuits. These uses of
+Section~\ref{sec:fixedseed} also extend at integral scales.
+The three systems are repeated on copies of the same list,
+and the spill of size $p_t$ fits in the available integral
+complement in precisely the same way.
+
+Number the blocks of a triple cyclically. For the reports
+of block $j$ use the first square of $j+1$ as left square
+and the second square of $j+2$ as right square. Thus the
+six squares form three disjoint pairs. Extra edges will
+go between the two members of a pair. Use only cells in
+full noninitial batches for which
+\begin{itemize}
+\item the row and column batches have the same parity, so
+the cell tests for two positive signs,
+\item the row place $a_0$ and column place $b_0$ both lie
+in $[4]$.
+\end{itemize}
+Each edge joins two cells of the same class
+$(\text{parity},a_0,b_0)$, giving $32$ classes.
+For each parity there are $m/10+O(\sqrt m)$ groups in
+the available batches of either axis.
+
+\subsection{Loading the digits}\label{sec:writeload}
+Write each address component as a high label in $[m/11]$
+and a low label in $[11]$, by a fixed enumeration of the
+Cartesian product. On $X_j$ the left square tests the
+source row. Its first four row places each test for a high
+row label. Within each group give them distinct labels,
+and cover all high labels at every place and parity.
+For instance use cyclically shifted enumerations.
+Its first four column places each test for a low row
+label. Cycle these labels over the groups of each parity,
+with four different cyclic shifts for the four places.
+Thus each low label occurs $m/110+O(\sqrt m)$ times per
+place and parity and the four labels in a group are distinct.
+A test is positive on success. Set both fifth places positive.
+Both signs occur in every group since at most one of the
+four label tests succeeds.
+
+On the right square use the same high-label arrangement
+to test the high source column. The first four column places
+have the analogous low column labels. Each tests for its
+low label \emph{and} a disagreement of a specified report
+part with a specified value. The part and value may depend
+on the current high column label. Again both fifth places
+are positive. Complete unused indices on both squares by
+the same rules, permitting arbitrary labels at the assigned
+places. For each source address and each part we want one
+edge from a cell testing the row to a cell testing the
+column and disagreement with the correct part. These edges
+on $X_j$ enforce exactly the reports.
+
+Here is the allocation. Each of the $m^2$ addresses
+has one request per part, including the zero reports on the border. Make a bipartite multigraph with
+left vertices the rows and right vertices the triples
+$(\text{column},\text{part},\text{correct value})$.
+Give it one edge per request. Color its edges by the $32$
+classes so at every vertex the class sizes differ by at
+most one. Indeed split each vertex into groups of $32$
+incidences and at most one smaller group. Color the resulting
+graph properly with $32$ colors by completing to a regular
+bipartite multigraph and successively removing perfect
+matchings. Recombining gives the claim.
+
+Put $d=d_s-20>110 k/32$. At the left, for each row and
+class choose a high-label index and use the
+$m/110+O(\sqrt m)$ matching low-label indices. Each resulting
+cell can take $d$ requests, enough for the at most
+$km/32+1$ requests in the class. At the right fix a column,
+parity and column place. For each (part, value) occurring
+$z$ times in that column allocate
+$\lceil z/(32d)\rceil$ matching low-label indices. A single
+index supplies a cell for each row place by using a
+high-label index there. Each such cell takes at most $d$
+requests, enough by the balanced coloring since
+$d\lceil z/(32d)\rceil\ge\lceil z/32\rceil$. The number
+of low-label indices needed is bounded by
+\[
+                  \frac{km}{32d}+k2^w
+                      <m/110-O(\sqrt m)
+\]
+for sufficiently large $m$. The same indices can be used
+for every high column label since they test the specification
+for the currently selected high label. Thus both ends can
+be allocated independently and then joined, dropping any
+duplicate edges.
+
+The allocation on the right has a small circuit. For each
+high label, low label, parity and column place use consecutive
+ranges in a fixed order of (part, value), with an arbitrary
+default for unused indices. Only the range endpoints have
+to be stored. For each low label, parity and place select
+the endpoints by the current high label. There are
+$O_s(m^\gamma)$ endpoints per list and $O(m)$ possible
+high labels. Selecting by disjunctions with the label
+indicators costs $O_s(m^{1+\gamma}\log m)$. For each index
+compare its ordinal with the selected list to determine the
+disagreement test, at the same total cost. This accounts
+for all incidences as well. The assignment of requests to
+individual edges is stored by the edges themselves.
+
+\subsection{Balancing the two uses of a vertex}\label{sec:writebalance}
+Fix the pair of squares checking the reports on $X_j$.
+On $Z_j$ use the same right row signs as on $X_j$ and
+the opposite of the right column signs computed by the same
+rule, including the fifth place. Every group still has
+both signs. Suppress the left square's digit tests by
+using negative signs on its first four row places and
+positive signs on the fifth, with the same fixed pattern
+on its column places. On the $X,Y$ types of either square's
+own block use its original signed Walsh and singleton
+tests from Section~\ref{sec:fixedsign}, and suppress the
+other square. On all remaining types of this triple apart
+from filler suppress both. Thus outside filler and $X_j$
+all the digit edges of this pair are satisfied.
+
+For a square write a positive row or column sign as a one,
+a negative as a zero. Record the masses of the individual
+ones and of the joint ones for every row and column pair.
+Call these the moments. At the uniform arrays $x=y=z=a\one$,
+the contributions on the nine nonfiller types to these
+moments depend only on the places, and are integer multiples
+of $a$ with coefficients $O(m^2)$. Here is the verification.
+\begin{itemize}
+\item On a square's own types the count at the uniform
+arrays depends only on the signs at the two places, by the
+constant sums of $H$ and of the identity.
+\item On $X_j$ the left high and low tests are independent
+under the uniform row marginal, with respective probabilities
+$11/m$ and $1/11$. Every high and low combination occurs.
+\item For each right cell the contributions from $X_j,Z_j$
+to its column moment sum to $\tau$. Their contributions
+to the joint moment sum to the mass of its high-label test
+on $X_j$, namely $11ma$ or $\tau$ for the fifth place.
+Indeed the row test depends only on the source column,
+and given that column the column test uses at most one
+report part. The imposed frequency comparisons therefore
+give exactly the needed cancellation, even before any
+report is checked.
+\end{itemize}
+These counts stay unchanged under all allowed array
+deviations except for the joint moments on a square's own
+types. The change there, just as in (J), is $u_i u_l$
+times the $(i,l)$ deviation in its equation (I). Both
+the joint positive and the joint negative mass change by
+this amount since the individual moments are fixed.
+
+It remains to choose the filler. On each filler trial for
+this pair give each square a row word and a column word
+of five bits each, indexed by place, with all four words
+nonconstant. Write the pair of words for the two squares
+as $x=(a',b')$ and $y=(c',d')$. Permit just those pairs
+$x,y$ for which at no $i,l\in[4]$ are
+\[
+                          a'_i,b'_l,c'_i,d'_l
+\]
+all equal. This symmetric restriction, slightly stronger
+than needed, ensures all digit edges on filler.
+The filler on each of our three pairs can be assigned
+independently on the same positions. By scalar equations
+require that the filler moments plus the uniform-array
+contributions just calculated give joint positive and
+joint negative mass one at every pair of places in either
+square. Use the actual $a$ in these uniform-array formulas.
+The equations have constant length with $O(\log m)$-bit
+coefficients, and the finite words and the permitted pairs
+cost constant size. It follows that the admission masses
+are exactly one plus the changes just computed. Thus the
+batch argument forces (I) and every digit edge has exactly
+its intended effect.
+
+\subsection{Integer filler at every large denominator}\label{sec:writeinteger}
+We prove feasibility of the filler equations at the required
+integral scale. To each permitted pair of words assign the
+integer vector consisting of a leading one and the single
+bits and all row-column products in each square separately.
+There are two useful facts about this fixed collection.
+\begin{enumerate}
+\item It spans the entire integer lattice. To vary one
+square freely, keep the other square's first four row
+bits one and first four column bits zero, and take the
+fifth bits opposite. For given $i,l$ in the varying square
+take four words differing just by the two bits at row
+place $i$ and column place $l$, with the other four bits
+of each word containing both values. The mixed difference
+gives the unit vector at the corresponding product.
+Single differences then give the single-bit coordinates
+and subtraction gives the leading coordinate.
+\item A strictly positive combination of all the vectors,
+of total weight one, has all single-bit moments $1/2$ and
+all product moments $1/3$. First use one square. With
+probability $25/27$ take a uniform common bit and reverse
+it in one random row place and one independently random
+column place. Otherwise take independent uniform nonconstant
+words. Both bits are fair at each pair of places and their
+sign correlation is $(25/27)(1-2/5)^2=1/3$, as required.
+The law has full support and is invariant under simultaneous
+complementation. Couple it to its complement in the other
+square. This gives the right marginals and uses permitted
+pairs only. For any permitted pair $(x,y)$ missing from
+this coupling, move a small equal amount from
+$(x,\bar x),(\bar y,y)$ to $(x,y),(\bar y,\bar x)$.
+The latter two pairs are permitted by the symmetric rule.
+Choose the finitely many amounts sufficiently small to
+retain all original positive entries. This proves the claim.
+\end{enumerate}
+
+Consequently every integer vector within $\varepsilon Q$
+in maximum norm of $3Q$ times this moment vector is a
+nonnegative integer combination, for some absolute
+$\varepsilon>0$ and all sufficiently large $Q$. Indeed
+round down the coefficients of $3Q$ times the positive
+combination. Correct the error in each coordinate with
+fixed signed representations of the unit vectors. The
+corrections have size $O(1+\varepsilon Q)$ per coefficient
+and are absorbed by the positive linear margins.
+
+At $u=1/Q$ we have $Qa=\lfloor Q/(C m^2)\rfloor$.
+In the full $3Q$ positions require every row moment to be
+$\lfloor3Q/2\rfloor$, every column moment to be
+$\lceil3Q/2\rceil$, and every product moment to be $Q$.
+This also makes each joint negative count $Q$. Subtract
+the uniform-array contributions on the nine types,
+including their total count $9\tau Q$ from the leading
+coordinate. The difference is integral and within
+$1+9Q/C$ of the specified center in every coordinate.
+Take $C$ large enough for the preceding paragraph.
+The resulting filler words can be placed on all remaining
+positions, split arbitrarily between sectors. This argument
+uses the prescribed row and column moments only to prove
+extension. The core requires just the two joint masses.
+In particular no evenness condition on $Q$ has been imposed.
+
+\subsection{Completing the arithmetic}\label{sec:writeend}
+With (I) forced, (H) of Section~\ref{sec:powerlist} holds.
+Use the verified reports on source addresses to supply all
+the bit frequencies in Section~\ref{sec:digits}. The same
+scalar calculations impose $Qu=1$ and give the output
+frequencies $p_i u$. They extend at $u=1/Q$ since
+$P/Q\le H_*^{-4}\le a$ in every block for large $Q$.
+The border construction of Section~\ref{sec:tensorforce}
+therefore gives the integral arrays at scale $Q$, with
+all additional line sums. Place the reports, auxiliary
+lists and integer filler as above. Every individual
+admission mass is now one and all the digit edges hold.
+The compiler, including the integer carries, extends on
+the same lists. The usual dedicated copies of the marked
+vertices from Section~\ref{sec:digitedges} give the desired
+singleton. The vector forces divisibility by $Q$ and
+repetition gives all its multiples.
+
+Split the core to maximum degree four including contacts
+to the arrays and the mark joins. The only edges between
+noncore vertices are the batch edges of maximum degree
+twenty and the digit edges of maximum degree $d$. By the
+counts above the order is at most
+\[
+   2\sum_j m_j^2+
+   O_s\left(\sum_j m_j^{1+\gamma}\log^2 m_j\right)
+                      =2T+O_s(T/\log T).
+\]
+This proves Theorem~\ref{thm:fixedprescribed}.

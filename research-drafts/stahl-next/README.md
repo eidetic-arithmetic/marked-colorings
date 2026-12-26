@@ -1,5 +1,19 @@
 # Marked losses and higher uniformity — research draft
 
+**Thirty-ninth edition — 26 December 2026 UTC.** Nick Etz and Jason Gray. Pinned Math source `a4ef9a0ccba50b4703186802d6ab6147781b07ed` (20:41:55 UTC). The [thirty-eighth edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/1c7c8f4ef30614f6974a8282833669d3b487fdeb/research-drafts/stahl-next) is preserved in Git history.
+
+## Marked logarithmic near-diagonal range
+
+The [dyadic-interval comparison](stahl-next/Dyadic-Intervals.md) improves the prior [two-thirds](stahl-next/Two-Thirds-Range.md) and [full logarithmic](stahl-next/Full-Log-Range.md) ranges. It gives the exact price W+2d+2 on KG(2k+2,k) for sufficiently large d≤k, arbitrary nonnegative integer point marks of sum W, if min(k, support size) ≤ c d² log d/(log log d)^(10/3). The binary-complement excess bound is O(sqrt(m/log m)(log log m)^(5/3)), uniform in the exchange allowance parameter s. These are restricted ranges, not an unrestricted higher-uniformity theorem.
+
+## Twelve-point loss and related structural results
+
+[Seventeen misses on a minimum cube](stahl-next/Seventeen-On-Cube.md) proves at least 75 missed five-sets for three intersecting families on twelve points, in the **unweighted** setting; the known construction misses 90. [Cube extension](stahl-next/Cube-Extension.md) gives the checker framework; [balanced neighborhoods](stahl-next/Balanced-Neighborhood.md), [limited rainbows](stahl-next/Limited-Rainbows.md), [minimum profile](stahl-next/Minimum-Profile.md), and [matching 52](stahl-next/Matching-52.md) give further restricted bounds, not a general 90-miss proof. Other owner, palette, and winding comparisons are retained as exact original drafts and checkers.
+
+See [verification](VERIFICATION.md) and [source identities](SOURCE-BLOBS.tsv). Full source-reported computational results are not claimed independently rerun; no new Lean or full analytic proof certification is claimed. Existing earlier formal results remain unchanged.
+
+## Previous edition (historical)
+
 **Thirty-eighth edition — 26 December 2026 UTC.** Pinned Math source `819a4e54b78d9cece8a2a90b58d3def70abfb1c3` (18:41:29 UTC). The [thirty-seventh edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/60a8e19888a12623abf54caf14949b9cafc7fbcb/research-drafts/stahl-next) is preserved in Git history.
 
 ## Near-diagonal and robustness results

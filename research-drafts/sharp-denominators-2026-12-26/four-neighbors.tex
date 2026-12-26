@@ -1,0 +1,287 @@
+\section{Four neighbors and the sharp leading constant}\label{sec:fournor}
+
+\begin{thm}[Two inputs and two uses]\label{thm:fournor}
+For every sufficiently large $N$ there is an $N$-vertex graph $G$
+of price $5/2$ with a nonedge $e$ such that $\Delta(G+e)\le4$ and
+\[
+              0<\cf(G+e)-5/2
+               \le \exp(-\tfrac12 N\log N+O(N\sqrt{\log N})).
+\]
+Its first tight fold and the reduced denominator of $\cf(G+e)$
+are at least $\exp(\tfrac12 N\log N-O(N\sqrt{\log N}))$.
+In particular restricting $D_N$ to maximum degree four preserves
+the leading constant $1/2$.
+\end{thm}
+
+At price three, if a unit is exactly the complement of two
+other units, its indicator is a linear combination of their
+indicators and the constant. We lower the starting price. Each
+vertex can now compute the Boolean NOR of two earlier vertices
+and still supply a new independent equation. A single array
+position will use a whole circuit of these vertices to read
+many copies of the same tensor calculation.
+
+\subsection{Signals on five bins}\label{sec:fivebins}
+In this section measure the palette in five units, each vertex
+requiring coverage two. We describe the core before splitting
+high degrees. All costs in this subsection include incidences.
+We can impose the following requirements in linear size.
+\begin{itemize}
+\item Take a common partition into five unit bins. In each bin
+use Boolean trial circuits and frequency constraints as in
+Lemmas~\ref{transfer} and~\ref{long}, including comparisons
+of frequencies across bins.
+\item Given one Boolean output in each of the five bins, require
+the set they specify to have total mass two and make a vertex
+take exactly that set.
+\end{itemize}
+All assignments satisfying the requirements extend. Only the
+real extension is needed, and we may subdivide atoms throughout.
+
+For the partition take the graph on pairs from five letters with
+edges for disjointness. Every pairwise intersecting family has
+at most four members, with equality only for the four pairs
+through one letter. Indeed a family with no common letter and
+at least two distinct members lies in a triangle of pairs.
+Summing demands forces equality throughout, giving five bins,
+each of mass one since every pair of masses sums to two.
+This also proves the price lower bound. A vertex can be forced
+equal to any pair in such a partition by joining it to the
+three pairs disjoint from that pair. These neighbors together
+occupy all three complementary bins.
+
+On any three of the bins we can implement a graph at price
+three with unit demands and its anchor triangle fixed to the
+three bins. Denote the remaining bins by $P,Q$. At each
+vertex of the graph take another partition as above, with
+its last pair forced to be $P\cup Q$. To distinguish the
+two local exterior bins join the pair of the local $P$ and
+the second local interior bin to the global pair of $Q$
+and the first global interior bin. This fixes the local $P$,
+hence also $Q$. Given any desired first local interior bin
+$C$, one can choose the second disjoint from both $C$ and
+the first global interior bin, since their union has mass at
+most two. Thus both readings $C\cup P,C\cup Q$ are available.
+For an anchor vertex fix the first reading to the appropriate
+global pair. Implement any edge by joining opposite readings.
+This proves the assertion including extension.
+
+On each triple we may therefore use Section~\ref{sec:fixedseed}
+with three separate systems. To copy a bit on one bin to a
+different triple containing that bin, use local pair exclusions
+to forbid the two disagreements. Indeed a literal on the
+common bin has a test spilling into either other bin of its
+triple by Lemma~\ref{transfer}. The lifted reading adds either
+exterior bin. For the two tests one can always choose disjoint
+spill bins. Of the four other bins, choose two meeting each
+triple in exactly one bin and give their complement to the
+other test. Such two bins exist, using one in each part if
+the triples agree or meet only in the tested bin, and using
+the other common bin and the bin outside both if the triples
+share two bins. These comparisons impose exactly the requested
+agreement. Hence any two frequencies can be compared by copying
+the two bits into a triple containing their bins. Trial circuits
+are free to use a designated triple for each bin.
+
+Here are details for an arbitrary output set $C$ of mass two.
+Use auxiliary bits to choose, inside its complement of mass
+three, five sets $D_i$ of mass two. Require $D_i$ to contain
+the whole part of the complement in bin $i$ and to miss a
+specified bin $j\ne i$. This is possible since deleting bin
+$j$ leaves at least two available units. The complement of
+$D_i$ consists of bin $j$ and a set $U$ of mass two on the
+other four bins. Cover $U$ by four sets of mass one inside
+it, each on just three of those four bins. Indeed for each
+bin among the four take its whole part of $U$, omit a different
+bin and fill up to one. All choices are expressible by
+inclusions in individual bins and frequency equations at
+constant cost. By Section~\ref{sec:fixedseed} on the appropriate
+triple each of the four covering sets can be read with bin
+$j$ appended. A vertex adjacent to all four readings must
+therefore take $D_i$. A vertex adjacent to the five resulting
+vertices must take $C$. These choices always extend.
+
+Finally a vertex of large degree can be split at linear cost
+while preserving all tight signals. Use a five-cycle with
+one vertex replaced by three independent copies with the same
+two neighbors. At the lower price all three agree. Indeed a
+five-cycle is the disjointness graph of the five consecutive
+pairs on a cyclic five-set, so its tight colorings are the
+five unit bins of Section~\ref{sec:circle-rows}, and the two
+neighbors cover the complement of the specified pair.
+Conversely any set of mass two extends by partitioning it
+and its complement into units. Chain the gadgets by sharing
+one copy at a time, using distinct overlaps. The two common
+neighbors have degree four, shared copies have degree four
+and every other copy allows two external incidences. This
+reduces the core degree to four including any prescribed
+contacts.
+
+\subsection{Many independent tests from a short list of bits}
+\label{sec:norrank}
+Take $d\ge1$, $w=2^{d+1}$ and $n=(d+1)w$. For a word
+$b\in\{0,1\}^w$ define an $n$-vector $f(b)$ by
+\[
+ f_{0,i}=b_i,\qquad
+ f_{h,i}=(1-f_{h-1,i})(1-f_{h-1,i+2^{h-1}})
+ \quad(1\le h\le d,\quad i\in\Z/w).
+\]
+Each position is used twice in the next layer. There exist
+words $b_1,\ldots,b_n$ such that
+\[
+                f(b_l)-f(0)\quad (1\le l\le n)                 \tag{K}
+\]
+are linearly independent. Indeed each $f_{h,i}$ is multilinear
+with leading monomial the product of all $2^h$ consecutive
+variables starting at $i$, with coefficient one. The two
+parent intervals are disjoint halves. These monomials are
+distinct at any fixed depth since $2^h<w$. Comparing highest
+degrees gives independence together with the constant on the
+Boolean cube, proving (K).
+
+There is also a rational distribution $\pi$ on $O(n)$ words
+giving positive probability to $0,b_1,\ldots,b_n$, with
+\[
+                    \mathbb E_\pi f=\tfrac25\one .
+\]
+For a full-support real distribution first use independent
+bits of mean $\rho=(3-\sqrt5)/2=(1-\rho)^2$. All coordinates
+then have mean $\rho$ by the disjoint halves. The uniform
+mixture of the all-zero and all-one words gives mean $1/2$
+in every coordinate. Mixing the two laws gives $2/5$ strictly
+between the two means. For the rational law maximize a common
+lower bound on the $n+1$ specified probabilities, subtracting
+that variable from them to leave nonnegative residual weights.
+A basic optimum has at most $n+1$ positive variables since
+there are just $n$ mean constraints and the total. Its common
+denominator is $\exp(O(n\log n))$ at most by Cramer's rule,
+since all coefficients after clearing fifths have size $O(n)$.
+Use the resulting distribution and choose $\tau$ a reciprocal
+integer with
+\[
+                  2n\tau<\min_{b:\pi(b)>0}\pi(b),
+                   \qquad \log(1/\tau)=O(n\log n).
+\]
+
+\subsection{Reading a stack of arrays}\label{sec:norstack}
+Choose a nondecreasing list of powers of two $q\ge2$. For
+each $q$ use a stack of $n$ consecutive blocks, all of that
+parameter, in the array calculation of Section~\ref{sec:tensorarrays}.
+Write $l$ for the index in one stack. Use the normalization
+$a=\tau/m^2$, require all row and column sums of $x_l,y_l,z_l$
+to be $ma$ and retain the routing and endpoint equations (D)
+with a single chain through all stacks. Fix the last outgoing
+value at the last $a$. We will force
+\[
+         Bx_l+y_l=Aa\one,\qquad By_l+z_l=Aa\one
+                    \qquad (1\le l\le n),                     \tag{L}
+\]
+where $m=4q-1$, $A=(2q-1)^2+1$ as before. In one distinguished
+bin place the $2n$ trial types $X_l,Y_l$ of this stack on
+disjoint pieces, each of mass $\tau$. The remaining mass
+$5-2n\tau$ is filler. Different stacks can use the same
+palette independently.
+
+For each of the two equations in (L) and each array position
+$u$ use one copy of the circuit of Section~\ref{sec:norrank}.
+Its desired input word on a trial of index $l$ is $b_l$ if
+the trial contributes to that equation at $u$ and zero
+otherwise. Thus the first circuit uses coordinatewise
+orthogonality on $X_l$ and equality to $u$ on $Y_l$.
+The second uses orthogonality on $Y_l$ and equality of the
+destination to $u$ on $X_l$. For either circuit write $t_l(u)$
+for the entry on the left of its equation. It is the mass
+triggering $b_l$ from trials of index $l$.
+
+Use the same word on filler for all circuits of this stack.
+The filler masses for the words are obtained from $5\pi$ by
+subtracting $Aa$ at each $b_l$ and $2n\tau-nAa$ at zero.
+They are nonnegative by the choice of $\tau$ and $A\le m^2$.
+Split them in fixed amounts among the five bins, by using
+successive intervals as in Section~\ref{sec:fixedsign},
+and impose the frequencies. Thus the vector of desired masses
+over all positions of either circuit at $u$ is
+\[
+        2\one+\sum_{l=1}^n(t_l(u)-Aa)(f(b_l)-f(0)).           \tag{M}
+\]
+For each $l$ the sum of $t_l(u)$ over all $u$ is $A\tau$
+by the constant column sum of $B$ and the prescribed totals.
+Consequently for every individual position of the circuit
+the sum of the desired masses over $u$ is exactly $2m^2$,
+before knowing any equation in (L).
+
+Make the input vertices by Section~\ref{sec:fivebins}. In all
+later layers just introduce a vertex adjacent to its two
+parents, with no additional constraints. Induct on the layers.
+If the parents use their prescribed sets, the set available
+at the next vertex is exactly the prescribed NOR. It must
+have mass at least two. Summing over $u$ as just proved
+forces mass two in every case, and forces the entire set to
+be taken. Thus every coordinate in (M) is two, which by (K)
+forces (L). Conversely when (L) holds, (M) gives the required
+masses even at the inputs. Taking all prescribed sets realizes
+all the edges simultaneously.
+
+\subsection{Counting the vertices and the denominator}\label{sec:norcount}
+The order per stack is at most
+\[
+      2m^2 n + O(m^2 w)+O\big((1+n)^C m(1+\log m)^C\big)      \tag{N}
+\]
+with absolute constants. Indeed all noninput layers have one
+vertex per position, of degree at most four. The $O(n)$ word
+choices and the address fields of Section~\ref{sec:fixedbatch}
+use polynomially many operations in $n$ and $\log m$, including
+the arithmetic on rational frequencies. Their bit lengths
+are $O(n\log n+\log m)$ by the common denominator in the
+choice of $\pi$ and the formula for $a$. The marginal
+equations take $O(nm)$ tests and scalar comparisons, each
+of polynomial cost in $n$ and $\log m$. Compute all row
+and column parity and equality tests once from the shared
+addresses at cost $O(m\log m)$. Choosing the trial word and
+the filler word is also shared, with $O(nw)$ operations by
+a direct table. Thus each circuit requires just a constant
+number of gates for its trigger and $O(w)$ operations for
+the input bits including the five-bin readings. Counting
+both ends of every use gives the same bound on incidences
+in the core, including the contacts to the next layer.
+Split only the core by Section~\ref{sec:fivebins}, also
+reserving the final edge. This proves (N).
+
+By Section~\ref{sec:tensorforce} the incoming value at the
+first block is $1/Q$ where, writing $m_*$ for the last $m$
+and summing or multiplying over stacks,
+\[
+                Q=\frac{m_*^2}{\tau}\prod_q (q^2)^{nL(q)},
+             \qquad L(q)=(4q-2)(4q-3).
+\]
+The extension there applies since $a$ is nonincreasing.
+It gives the additional marginals, and each stack has room
+in the distinguished bin by $2n\tau<1$. Hence the price is
+$5/2$. In a triple containing that bin take opposite exterior
+readings of the distinguished anchor entry and the true test
+for the incoming bit as in Section~\ref{sec:fivebins}. Their
+intersection has mass exactly $1/Q$ in our units. At a tight
+fold $s$ this gives $s/(2Q)$ tokens. Adding the edge between
+their allotted copies increases price strictly and by at most
+$1/(2Q)$ in the usual normalization. Any rational strictly
+above $5/2$ at this distance has denominator at least $Q$.
+
+Finally take $d=\lceil\sqrt{\log N}\rceil$. Thus
+$n=\exp(O(\sqrt{\log N}))=N^{o(1)}$. Put
+$S=N(1-C_0/d)$ with a sufficiently large absolute constant
+$C_0$. Expand $\lfloor S/(32n)\rfloor$ in base four as in
+Section~\ref{sec:tensororder}, dropping the units digit and
+using one stack per occurrence. Then
+\[
+        32n\sum_q q^2=S+O(n),\qquad
+        \sum_q m=O(\sqrt{N/n}).
+\]
+The total error terms in (N) are $O(N/d)+N^{1/2+o(1)}$,
+so we can pad to order $N$. The geometric sum in
+Section~\ref{sec:tensororder} gives
+\[
+       \log Q\ge n\sum_q L(q)\log(q^2)
+       \ge \tfrac12 S\log(S/n)-O(N)
+       \ge \tfrac12 N\log N-O(N\sqrt{\log N}),
+\]
+proving Theorem~\ref{thm:fournor}.

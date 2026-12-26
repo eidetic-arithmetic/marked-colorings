@@ -1,4 +1,17 @@
-# Verification — 26 December 2026 UTC
+# Verification — 26 December 2026 UTC, updated edition
+
+22 new or changed exact mathematical originals (including the two transfer-note dependencies) match the pinned Math Git blob identities, byte counts and independently computed SHA-256. The previous TeX inputs and archive are retained; the new main TeX includes the added companion inputs.
+
+Fresh original Python replay in memory with bytecode writing disabled passed:
+
+- check_subcubic.py: all 36 roles pass sibling, collision, baseline and forcing tests; both routes cover every ordered pair and repeat a diagonal at m=7,15,31.
+- check_four_paths.py: 4,620 path assignments.
+- check_four_prescribed.py: prefixes, digit tests, integer pivots and matched responses.
+- check_spare_prescribed.py: sparse links, integer contrasts and slot counts.
+
+These are precise finite tests, not an independent audit of the asymptotic theorems. Other exact checkers are supplied; no new full LaTeX build or Lean check is claimed.
+
+## Previous verification (historical)
 
 Five new/changed originals matched pinned Git identities and independently computed SHA-256, including updated cost.tex, constant-degree.tex and check_constant_degree.py; older originals unchanged. The exact-integer JavaScript translation of the new constant-degree checker passed all 164,328 signed admission comparisons, line-sum perturbation checks and all batch-edge tests; at m=255 its maximum batch degree was 20. This is an independent translation, not the original Python execution or a written-proof audit. No new TeX/PDF build or Lean replay.
 

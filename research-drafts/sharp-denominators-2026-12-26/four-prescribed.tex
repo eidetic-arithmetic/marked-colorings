@@ -1,0 +1,502 @@
+\section{Any prescribed fraction with four neighbors}\label{sec:fourprescribed}
+
+\begin{thm}[The sharp leading constant at degree four]\label{thm:fourprescribed}
+For all sufficiently large $Q$ and every reduced $p/Q$ in
+$[0,1]$, there is an exact representation at price three
+of maximum degree four including the mark joins, and order
+at most
+\[
+         2T+O\left(T\sqrt{\frac{\log\log T}{\log T}}\right),
+                    \qquad T\log T=\log Q .
+\]
+\end{thm}
+
+Together with Theorem~\ref{thm:prescribed} this gives the
+sharp equivalent at both minimum budgets. To store the
+digits we permute the copies of the paths of
+Section~\ref{sec:pathsystem} independently at each
+interlayer edge. We have to avoid computing the resulting
+permutations in the core. On array trials, a test reads
+a prefix of a path. The last site of the prefix controls
+a single site of the following layer through its permuted
+edge, and other contacts carry no change further.
+On digit trials both paths alternate. Their two chosen
+orientations are compatible precisely when a reported
+symbol passes the check.
+
+\subsection{Filling all the vertex counts}\label{sec:pathlattice}
+Keep the notation $k,m,W,D$ of Section~\ref{sec:pathsystem},
+with $D=(k-1)(m-1)W$. Call that single system the base.
+Include its inputs and pins in its $s=O(D)$ vertices.
+We need the following integral form of freedom on filler.
+
+\begin{lem}\label{lem:pathlattice}
+There is a list of $O(D)$ controlled three-letter
+assignments on the base with the following property.
+Use the vectors $(1,\mathbf1_I)$ of all three letter
+classes of all the assignments. For some $\epsilon>0$
+with $\log(1/\epsilon)=O(D\log(2D))$, every integer
+vector within $\epsilon Q$ in maximum norm of
+$(3Q,Q\one)$ is a nonnegative integer combination of
+these vectors, provided $\log Q$ is sufficiently large
+compared with $D\log(2D)$.
+\end{lem}
+
+\begin{proof}
+We show that integer differences of letter indicators
+generate the full vertex lattice. Use the background
+and the pairs from Lemma~\ref{lem:pathstep}, now also
+in the last layer where no later control is needed.
+The prefix differences at a path give all the internal
+coordinates there modulo its full alternating vector,
+up to differences on the pins. The prefixes of lengths
+$1,\ldots,m-1$ and the full alternation are an integer
+basis by triangularity.
+
+For the full alternation on one path reverse the
+background alternation there. This changes no earlier
+layer and forces no change on other paths of the same
+layer. The next layer has at most a singleton exception
+per affected path. Continue as in Lemma~\ref{lem:pathstep}.
+For a pin alone change its background letter to the
+constant input letter of that path. Keep the internal
+word fixed. The old pin letter still has a maximum
+since $m$ is even. It can have other maxima, all detected
+by monitoring the adjacent internal site, which is
+vacant for that letter. The new letter remains blocked
+throughout the interior. Mark the path active and
+continue by the same lemma's construction. The only
+other changes in this layer are full alternation
+reversals. Thus on this layer we first have the full
+alternating differences including the pins, then the
+individual pin differences modulo these, then the
+prefix differences. Finally one input can change letter
+alone, starting a singleton exception in layer one.
+In all cases the construction uses the separated
+neighborhoods in the proof of Lemma~\ref{lem:pathstep}.
+Taking differences in order from the last layer back to
+the inputs proves the lattice claim.
+
+Include all three letters for each assignment just used.
+Their vectors span the full integer lattice also with
+the leading coordinate, by subtraction. There are $O(D)$
+vectors. The preceding construction gives a triangular
+integer basis of differences of determinant $\pm1$,
+using one difference for each coordinate and one vector
+for the leading coordinate. Thus by cofactors the unit
+vectors have signed representations with coefficients
+at most $\exp(O(D\log(2D)))$ in the original list.
+Distribute $Q$ as evenly as possible among the assignments
+in integers, taking all three letters that many times
+for each assignment. This realizes the center exactly.
+Every coefficient has room for the corrections by those
+unit vectors for the stated choice of $\epsilon$.
+\end{proof}
+
+\subsection{Changing a prefix through an arbitrary matching}\label{sec:pathlift}
+For $r=4q-1$ replace the base by $r$ copies. Match the
+copies on each interlayer edge by an arbitrary permutation
+of $[r]$, independently on different edges. Keep all pins
+and inputs separate. We call an individual path of the
+base and its $r$ copies a group. Use any single letter
+of a controlled assignment identically on all copies
+for a filler choice. Such an assignment still obeys
+Section~\ref{sec:pathforce} under all the matchings.
+
+We describe additional choices on one palette color.
+Use bits indicating membership. An input one blocks
+a site. A path with all inputs zero can have either
+full alternation with its ends pinned accordingly, and
+this makes it uniquely maximum. With all inputs one
+take zeros throughout. We use the bits of the background
+for a chosen letter, so that a whole group has constant
+input and the groups supplying it have a common background
+input. In particular if this common input is zero,
+reversing a supplying group's alternation makes either
+bit available at the specified incoming site.
+
+Here are details of how we prescribe the neighborhoods
+below. We work first on the base, with specified variable
+paths replicated over the copies. Whenever a path receives
+one possibly varying bit at site $h$ and all its other
+inputs are zero, give it the alternation vacant at $h$.
+This is uniquely maximum whether or not $h$ is blocked,
+since it is already uniquely maximum without this blocker.
+With all other inputs one and both pins zero, the only
+possible internal occupation is at $h$ and its maximum
+indicator there is the complement of that input.
+These two rules handle any path with one changed bit
+relative to a constant background input. In the first
+rule the output is independent of the changed bit.
+
+At a path receiving an edge from a specified group we
+may require the \emph{other} inputs to be all zero.
+Indeed the other suppliers have the specified group's
+background input. If it is one they already output zero.
+If it is zero reverse their alternations as necessary.
+In the latter case we may equally require all ones.
+Make the same flips throughout each supplying group.
+All side effects, starting with the other paths seeing
+a flipped supplier, are handled successively by the
+two rules of the preceding paragraph. This prescription
+is legitimate by the same tree argument as in
+Lemma~\ref{lem:pathstep}. In one step from an affected
+path we go to a receiver, possibly back to another
+supplier and forward along a different edge. A side
+effect travels only forward afterwards. In particular
+a receiver has just one incident edge from the affected
+groups and none of its other suppliers are already
+affected. At the level of copies a site sees just one
+bit through its matching. Operations outside the
+specified variable paths can therefore be made alike
+on every copy once any varying bits have been absorbed
+by the first rule.
+
+Use the following three prescriptions.
+\begin{enumerate}
+\item \emph{Array test.}
+Take a group $F$ through layer $k-1$ and $1\le j<m$.
+Choose a background letter giving input zero at $F$,
+and such that its suppliers can give either bit.
+This is possible by taking the other output letter
+of its background suppliers, or simply prescribing
+the inputs directly in layer one. Arrange input zero
+on $1,\ldots,j$ and one thereafter in $F$, using
+supplier flips. On copy $i$ take an alternating prefix
+through $j$ with last bit $b_i$ chosen freely, including
+the corresponding alternation at the left pin, and
+zeros thereafter including the right pin. The internal
+choice is maximum. It is unique if $b_i=1$, and if
+$b_i=0$ every alternative maximum adds site $j$.
+
+At the receiver of site $j$ require all other inputs
+one. This is possible since the background input at
+$F$ is zero. Thus in the copy matched to $i$ the sole
+possible selected site is the receiving site $h$, with
+intended bit $1-b_i$. For every other outgoing edge
+of $F$ require all other inputs of its receiver zero
+and use the alternation vacant at the receiving site.
+If there is another layer, absorb the varying bit
+from $h$ by the same zero-input rule there.
+Only the prefix, its left pin and the single receiving
+site vary across the copies. No pin after $F$ depends
+on the permutations.
+
+In particular any alternative maximum in $F$ costs
+one site at its receiver in the next layer. It cannot
+help at the other receivers, whose maxima are already
+attained without their exceptional blocker. Deletion
+of a blocker at the edge from $j$ itself is impossible
+in an alternative maximum when $b_i=1$. This explains
+why it is legitimate here for the maximum at $h$ to
+depend on the bit.
+\item \emph{Digit check.}
+For an edge from site $j$ of $F$ to site $h$ of $F'$
+choose background input zero at $F$. Take full
+alternations in both groups with arbitrary bits
+$b_i$ at $j$ and $b'_l$ at $h$. Give $F'$ all other
+inputs zero. At the other receivers of $F$ and at
+all receivers of $F'$ arrange all other inputs zero
+and absorb the possibly varying bits by alternations
+vacant at the corresponding sites. The intended
+alternations in $F,F'$ are uniquely maximum ignoring
+the specified edge. With its permutation $\pi$ they
+are feasible exactly when
+\[
+                          b_i b'_{\pi(i)}=0
+                              \qquad(i\in[r]).
+\]
+A violation strictly decreases the maximum at the
+receiving copy with the pins fixed.
+\item \emph{Orientation correction.}
+Use an arbitrary full alternation separately at each
+copy of one group, with background input zero there,
+absorbing all its outgoing bits as in the digit check.
+\end{enumerate}
+The pins of a variable alternation always follow its
+orientation. Elsewhere on each prescription every input,
+pin and internal site has a fixed bit on all copies
+except for the single-site response explicitly described
+in the array test.
+
+Consequently the forcing proof of Section~\ref{sec:pathforce}
+holds with these choices as well, if the intended totals
+are as there. In computing the upper bounds for a digit
+check, ignore the checked edge. Its sending and receiving
+paths are uniquely maximum even before enforcing this
+edge, so it must be satisfied. This applies also at the
+last layer, where only filler choices can have unresolved
+ambiguities among maximum sets.
+
+\subsection{Bundles and digits}\label{sec:pathdigits}
+Choose $k=m$ even of order $\sqrt{\log T/\log\log T}$.
+By the formula for $W$ in Section~\ref{sec:pathsystem},
+\[
+                    \log D=O(\sqrt{\log T\log\log T}),
+                       \qquad D=T^{o(1)} .
+\]
+A bundle of parameter $q$ consists of two stacks,
+each with $D$ blocks as in Section~\ref{sec:patharrays}
+and its own two families of $r$ systems as in
+Section~\ref{sec:pathlift}. Use $q$ a power of two with
+$r=4q-1\ge\sqrt T$. Greedily use whole bundles with
+bit counts $2D(r-1)\log_2 q$ up to the budget
+\[
+                         \lfloor\log_2 Q-T^{2/3}\rfloor .
+\]
+This leaves at most $O(D\sqrt T\log T)$ unused bits
+of the budget, and the multiplicities are bounded.
+Write $P=\prod q^{r-1}$ over individual blocks.
+Then
+\[
+    T^{2/3}\le\log_2(Q/P)=O(T^{2/3}),\qquad
+    \sum_{\rm bundles} 2Dr
+                    = T+O\left(T\frac{\log(2D)}{\log T}\right).
+\]
+Indeed the largest $r$ has order $T/D$, and geometric
+summation gives $\sum 2Dr|\log(q/T)|=O(T\log(2D))$.
+Use the resulting blocks in nondecreasing order of $q$.
+
+In each block keep the routing and endpoint equations
+of Section~\ref{sec:patharrays}, initially with the final
+outgoing scalar free. Put $u_0=R_1$ on this common chain.
+Replace the rule for $a,\tau$ there by
+\[
+    C_* r a+(Q\bmod (C_*r))u_0=1,\qquad \tau=ra ,
+\]
+where $C_*$ is a sufficiently large integer depending
+only on the base with $\log C_*=O(D\log(2D))$.
+We force (Y) as before, now by the array prescription
+in Section~\ref{sec:pathlift}, taking $b_i$ to be
+the indicated test result from Section~\ref{sec:patharrays}.
+Thus a block is indexed by $(F,j)$ with $F$ through
+layer $k-1$ and $j<m$. In either family the true mass
+at $j$ in copy $i$ on this block's types is $J_{b,i}$.
+This notation uses $b$ for the block index.
+The uniform value is $Aa$ with $A=2q$ and
+$\sum_i J_{b,i}=rAa$.
+
+For the reports on one stack use the digit checks
+of the other stack, first family for $Q$, second for
+$p$. Use the mixed radix expansions of
+Section~\ref{sec:digits} with $q$ repeated $r-1$
+times per block. On $X_b$ at each source position
+report the two digits there, zero at the border.
+For either number the block $(F,j)$ uses exactly
+the edge from $j$ of $F$ in the checking family.
+All those edges are distinct at the base level.
+We show how to use a permutation of $[r]$ there to
+check nearly all of one digit table.
+
+Let $d=\log_2(r+1)$, $w=\lfloor d-10\log_2 d\rfloor$,
+$L=2^w$ and $n=\lfloor(1-1/d)r\rfloor$. For positions
+$1,\ldots,n$ check the first $w$ bits of the digit
+on the edge. Check the remaining $O(\log d)$ bits
+everywhere and the other bits at positions $n+1,\ldots,r$
+directly in the core. Give the $r$ receiving indices
+tags in $[L]$ as evenly as possible, identifying the
+tags with $w$-bit words. Use the same tags on every
+edge. There are fixed $w$-bit shifts $s_i$ for
+$i\le n$, common to all blocks and both numbers of
+the bundle, such that in each table the initial
+words after bitwise XOR with $s_i$ occur at most
+$\lfloor r/L\rfloor$ times each. Indeed use independent
+uniform shifts. For each word and table the count is
+binomial of mean $n/L=\Theta(d^{10})$. The probability
+of exceeding the bound is at most $\exp(-\Omega(d^8))$
+by the Chernoff bound. There are $4DL$ counts and
+$\log D=o(d)$, so the shifts exist.
+
+For this table use any permutation $\pi$ sending each
+$i\le n$ to an index tagged with its prescribed shifted
+word. Complete it arbitrarily on the remaining indices.
+On a checked trial at position $i$ the sending bits are
+the indicators of this position, and the receiving
+bits are the disagreements of the corresponding tags
+with the reported initial word shifted by $s_i$.
+The digit check enforces exactly the required word.
+On an unchecked position take the sending and receiving
+bits all zero. Choose any permutations on edges
+not used for reports. This finishes the wiring.
+
+\subsection{The frequency equations}\label{sec:pathcounts}
+Use all $X,Y$ types of a bundle disjointly in sector
+zero, each of mass $\tau$. On its own data each family
+uses the array prescription, and on the other stack's
+$X$ types the digit prescription just given. Whenever
+a family has no task on a type, give it a fixed letter
+of the background.
+
+The two groups of a digit check have full alternating
+words, with orientations that may have unknown masses
+in the individual copies. Count a participation for
+each of these two groups in its family. In each family
+for each group $F$ of $a_F>0$ participations use a
+separate correction type of mass $a_F\tau$ in sector
+zero, with the orientation correction of
+Section~\ref{sec:pathlift} in just this family.
+Its orientations are free trial bits, one per copy.
+The total nonfiller mass in the bundle is
+\[
+                       (4D+8D)\tau\le 12D/C_* .
+\]
+For the baseline calculation assign to each site
+of $F$, including its pins, mass $a_F\tau$ from its
+participations and own correction type together.
+Indeed, whatever the orientations on the participations,
+in each copy we can choose the orientation on the
+correction type to give both parities exactly this
+total. This extends at integral scales by taking the
+complementary counts. We only use this choice to show
+existence. In any assignment the change from this
+total at these sites is a multiple of the full alternating
+vector and sums to zero internally since $m$ is even.
+
+In the nonfiller baseline also take uniform arrays
+$x=y=z=a\one$. Thus for each vertex of the base the
+prescribed baseline contribution is independent of its
+copy and is an integer multiple of $a$ with coefficient
+$O(Dr)$. Indeed array tests use $Aa$ and its complement
+within mass $2\tau$, the single-site response uses
+the opposite bit and all remaining sites outside the
+orientation calculation are fixed on each type.
+On the rest of the palette use filler choices from
+Lemma~\ref{lem:pathlattice} separately in each family,
+identically across the copies of that family. Impose
+by scalar equations that each vertex's filler contribution
+plus its nonfiller baseline be one. As always impose
+the actual mass one for all inputs and pins prescribed
+by the core.
+
+At $u_0=1/Q$ we have $Qa=\lfloor Q/(C_*r)\rfloor$.
+For each family the desired filler vector, including
+its total count, is integral at scale $Q$ and within
+$12DQ/C_*$ of $(3Q,Q\one)$ in maximum norm. Choose
+$C_*\ge 24D/\epsilon$ as allowed above. The lemma gives
+the integer list, since $D=T^{o(1)}$. Place the lists
+independently on the same remaining positions, split
+among sectors as needed.
+
+Consider now any coloring of weight three. In a given
+layer the intended total equals the number of internal
+vertices. Indeed this holds at the imposed baseline.
+The orientation changes sum to zero on each such path.
+The array changes sum to zero over the copies at every
+position, including the single-site response through
+a permutation, since $\sum_i(J_{b,i}-Aa)=0$.
+Section~\ref{sec:pathlift} thus proves the digit checks
+and forces the internal masses to be one in layers
+through $k-1$.
+
+In order of layers we obtain (Y) entry by entry.
+In a given copy of a path the deviations from one
+internally are a full alternating vector times a scalar,
+the contributions of the $m-1$ prefixes on that path,
+and any single-site responses from the previous layer.
+These last deviations vanish by induction. The coefficient
+on the prefix of length $j$, written alternating with
+last entry one, is exactly $J_{b,i}-Aa$ for that block
+in this family and copy. The prefix basis therefore
+forces all these coefficients to be zero. This argument
+uses no agreement of the permutations in the two
+families.
+
+\subsection{Extension at the prescribed denominator}\label{sec:pathextend}
+Each interior $a-x_{w_j}$ now equals $u_0$ times its
+place value, and the final outgoing scalar is $Pu_0$
+by Section~\ref{sec:patharrays}. Use the verified
+reports to obtain the bit frequencies of
+Section~\ref{sec:digits} and perform the same scalar
+calculations for $Q,p$. Impose $Qu_0=1$ and read
+$pu_0$ at the mark. Since $\log(C_*r)=T^{o(1)}$,
+at this solution
+\[
+                     P/Q\le 2^{-T^{2/3}}\le a
+\]
+throughout for large $Q$. The extension in
+Section~\ref{sec:patharrays} works integrally at
+scale $Q$. Use the correct reports, the complementary
+orientations and the integer filler just constructed.
+All the intended vertex masses are then one and the
+edges hold. The compiler of Section~\ref{sec:fixedseed}
+and the signed carries of Theorem~\ref{main} extend
+on these lists as in Section~\ref{sec:writeplaces}.
+This proves price three and exactness, since the mark
+forces divisibility by $Q$ and repetition gives every
+multiple.
+
+\subsection{Counting the circuits}\label{sec:pathinverseorder}
+The $4rkmW$ internal vertices per bundle have degree
+at most four. Use the degree-four splitting for the
+core with all contacts and with dedicated copies for
+the mark joins as in Section~\ref{sec:digitedges}.
+We give the bounds including all incidences.
+
+For each stack use a common address field on the array
+types with the source or $Y$ position and the destination
+as in Section~\ref{sec:pathorder}. Form once the lists of
+all equalities and all parities in $O(r)$ operations.
+This gives the two array success lists. Also form once
+the sending and receiving lists for each digit family.
+For the latter, decode the shifted report as a list
+of $L$ equality indicators and use the prescribed tags.
+The common shift table, which has $O(rd)$ bits, can
+be read with $O(r)$ operations. More generally a table
+of $s'$ positions and $w'$ bits per position costs
+\[
+                   O\big(s'+s'w'/\log s'\big)
+\]
+for $s'\ge2$. Indeed, pad to a binary rectangle of
+both sides $O(\sqrt{s'})$ by splitting the position
+bits in half. Group its columns in groups of
+$\max(1,\lfloor(\log_2 s')/3\rfloor)$ columns and
+prepare for each group every union of the indicators
+of its columns. This costs $O(s')$ by direct enumeration.
+For each output bit take the disjunction over rows
+and groups of that row indicator conjoined with the
+specified union. This proves the bound including
+incidences. The same calculation on the last $r-n$
+positions at full width costs $O(r/d)$ per block,
+using the offset in this interval. For the tail on
+the full table the first term $O(r)$ in the construction
+can be shared over all blocks, so the extra per block
+is $O(r\log d/d)$. Compare the direct answers to the
+corresponding reports on their types.
+
+For each input and pin of the base the choice is now
+one of a constant number of bits or their complements.
+It may be a fixed value, the array success at this
+index, one of the digit sending or receiving bits, or
+the orientation on the correction type of this path.
+In particular the single-site response of the array
+test needs no pin depending on a permuted index.
+Tabulate the selection once by type including the
+filler tags, then use constant cost in each copy.
+The free correction bits themselves cost $O(rkW)$.
+As in Section~\ref{sec:pathorder} the inputs, pins and
+contacts therefore cost
+\[
+                          O(r(k+m)W+D^2).
+\]
+The remaining type logic, filler equations, endpoint
+equations and scalar arithmetic within a bundle cost
+a polynomial in $D$ and $\log r$. Indeed there are
+$O(D)$ types per family, the counts for each baseline
+use $O(D)$ terms per base vertex, and even the
+coefficients involving $C_*$ have $O(D\log(2D)+\log r)$
+bits. The bit frequencies from the shared reports
+are selected by block tags. The two final quotients
+cost $O(T^{2/3})$ operations altogether.
+
+There are $O(\log T)$ bundles, so all the polynomial
+costs above sum to $T^{o(1)}$. Using
+$\log r=\Theta(\log T)$ throughout, the direct checks
+cost $O(T\log\log T/\log T)$ apart from their shared
+tables. The inputs, pins and the other linear costs
+sum to $O(T/m)+T^{o(1)}$. Finally,
+\[
+             \sum_{\rm bundles}4rkmW
+                 =2T+O\left(\frac{T}{m}
+                              +T\frac{\log(2D)}{\log T}\right).
+\]
+This proves Theorem~\ref{thm:fourprescribed}.

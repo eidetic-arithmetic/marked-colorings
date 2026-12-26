@@ -1,4 +1,8 @@
-# Verification — thirty-eighth edition, 26 December 2026 UTC
+# Verification — thirty-ninth edition, 26 December 2026 UTC
+
+49 new or changed exact mathematical originals match pinned source Git blob identities, byte counts and independently computed SHA-256 values. All direct relative Markdown file links resolve in the combined public source inventory. The original 17-charge enumeration and exact C++ checker are included; the source reports all assertions passed, including 85,014,496 depth-zero checks. No fresh replay of that large enumeration or full written proof audit is claimed here. The logarithmic asymptotic bounds require independent mathematical review.
+
+## Previous verification (historical)
 
 55 new/changed original mathematical files matched pinned Git blob identities and independently computed SHA-256 values. A fresh exact integer translation of matching48.py confirms all three layer retention and omission counts, 600 sites, 16 orbits, and ratio 12/5 on every orbit. Fresh exact rational translation of thirteen_signs.py confirms all 169 central comparisons and maximum 28505/56628, with final strict inequality. These are targeted translations, not new exhaustive C++ replays. Source-reported 2,615,062 lists in the rank-twelve proof and 2,556,550 in the thirteen-sign replay remain source-reported. Source reports the centered comparison's finite steps, 200,704 elementary step pairs and 27,783 square bounds; the asymptotic proof itself was not independently audited. No new full written, Lean, SAT, or C++ audit. See exact original checkers in the package.
 
