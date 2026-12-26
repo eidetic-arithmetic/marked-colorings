@@ -25,7 +25,10 @@ following conditions suffice to force **at least $l-8+W$ names**.
 4. Choose one name on each allowed ordinary site. Write $O$ for
    all chosen names and $P(A)$ for those chosen at sites disjoint
    from the ordinary set $A$. The choice can be made with
-   $|O|\le p+3$ and $|P(\{x\})|\le p+2$ for every ordinary $x$.
+   $|O|\le p+3$. Require $|P(\{x\})|\le p+2$ at each point
+   outside all four rows. For distinct ordinary points $x,y$
+   belonging to exactly the same **nonempty** list of rows,
+   require $\min(|P(\{x\})|,|P(\{y\})|)\le p+2$.
 
 The upper bound uses the ordinary Kneser coloring and stars.
 The main issue in the lower bound is that four row symbols and
@@ -149,8 +152,13 @@ simplex now has only the remainder. With $p+2$ names and $*$
 this forces $s=6$ by dimension. Both sides must have size at
 most four for $*$ to occur. The negative side then has at
 least two points and palette of size at most $p+1$. With
-$p+3$ names and $*$ this forces $s=5$, again with a nonempty
-negative side, contradicting the singleton bound in condition 4.
+$p+3$ names and $*$ this forces $s=5$. Again the negative side
+is nonempty, and size at least two would give the same bound.
+For a negative singleton the positive side has size four and
+its list has at most $p+1$ names. Thus in the case at issue
+the ordinary lists differ. Our preference for an ordinary cone
+would require an incoming term with $p+2$ positive names and
+$*$ in the remainder, already excluded at size six.
 
 ## Two singletons outside the rows
 
@@ -192,9 +200,11 @@ For two points on the same side, each row has one sign. For
 opposite singletons with no such cone the two points belong
 to exactly the same rows. We have treated the case when this
 list is empty. Otherwise those rows lose both signs, so at most
-three row symbols remain. Each ordinary list has size at most
-$p+2$. Cone if some other symbol has just one sign. In the
-equal case there are at most $p+2+1+3=p+6=d$ symbols. At
+three row symbols remain. At least one ordinary list has size
+at most $p+2$ by condition 4. Cone to an ordinary name first
+if the lists differ, then to $*$ if it has just one sign.
+In the equal case with no cone there are at most
+$p+2+1+3=p+6=d$ symbols. At
 equality the incoming cycle could only be zero or the full
 sphere. The latter would contain a facet with $p+2$ positive
 names and $*$ in its remainder, impossible. Thus take zero
@@ -224,9 +234,11 @@ Read a facet with all ordinary names positive. It has to use
 $*$ and all four rows. If the singleton belongs to a row,
 the final row cone would need all $p+3$ positive names and
 $*$ in the preceding remainder. This is impossible for a
-row cone at size two by the forbidden remainders, and for
-two opposite points with the same nonempty row list by the
-singleton bound. If the singleton is outside the rows, its
+row cone at size two by the forbidden remainders. For two
+opposite points with the same nonempty row list, equal
+ordinary lists have size at most $p+2$. Unequal lists would
+use an ordinary cone, requiring $p+2$ positive names and $*$
+in a size-three remainder, also impossible. If the singleton is outside the rows, its
 two ordinary lists differ by condition 4. Its ordinary cone
 would need $p+2$ positive names and $*$ in the preceding
 remainder, also impossible. Thus this facet is missing at

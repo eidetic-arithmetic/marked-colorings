@@ -2,6 +2,11 @@
 
 How much can a single edge change a fractional chromatic number? Which assignments of colors at marked vertices extend to a whole graph, and what do they cost?
 
+
+## Latest Stahl milestone — 26 December 2026
+
+The [thirty-fourth Stahl research draft](research-drafts/stahl-next/stahl-next/Stahl-Five.md) presents the full size-five theorem: all orders \(n\ge10\), all folds, arbitrary nonnegative integer point weights. [Finite replay guide](research-drafts/stahl-next/stahl-next/Rank-Five-Replay.md) · [Research-draft index and verification scope](research-drafts/stahl-next/README.md). The seven previously open sufficient tests are claimed closed in this computer-assisted proof; the general conjecture for higher uniformities and independent review remain open. Earlier status paragraphs below are historical.
+
 ## Paper I — Superexponential denominators of fractional chromatic numbers
 
 Nick Etz and Jason Gray

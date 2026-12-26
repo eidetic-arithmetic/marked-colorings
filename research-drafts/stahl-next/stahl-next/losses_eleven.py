@@ -50,6 +50,7 @@ def verify():
                     assert g == r == 56 and u == 0
         assert peak+R < 21
         peaks.append(peak)
+    assert peaks == [9, 8, 7, 4, 1, 0, 0, 0]
     assert [g for g in range(12, 28) if K(g, 5, 4)-g <= 14] == [21]
     force_points(21, 14, 0, 3, 10, SLOPES)
     print('eleven, triangle outliers by size 189 through 196', peaks)

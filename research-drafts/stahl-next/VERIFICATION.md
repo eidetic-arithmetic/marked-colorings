@@ -1,3 +1,9 @@
+# Verification record — thirty-fourth edition, 26 December 2026 UTC
+
+42 changed/new mathematical source files were fetched from the pinned Math checkpoint, checked against the private Git blob SHA-1, and re-created with identical public Git object identities and SHA-256 values. The new proof's fifteen-profile partition and direct file links were checked against the public file inventory, including the existing rank-four dependencies. The source [replay guide](stahl-next/Rank-Five-Replay.md) records 225 refutations, 91,636 reverse-unit-propagation additions, ten selections and ten cycle schedules. These are source-reported results; the transfer did not rerun the complete arithmetic, SAT, or C++ suite and is not an independent mathematical audit or a Lean certification. The two last-profile routes share the preceding structural reductions, which require independent review.
+
+## Earlier verification records (historical)
+
 # Verification record — thirty-third edition, 26 December 2026 UTC
 
 74 exact changed/new Math originals, SHA identities and SHA-256 recorded. Fresh Python assertions reproduced ordered parity (3,372 cases), row cones, 5,525 marked partitions with 44 middle cases followed by the complete all-cover test eliminating every partition, 9,132 matching certificates at order thirteen, 699 matching certificates and 19 payment configurations at fourteen, and the 10,690 residual patterns with 212 remaining. The last three are targeted tests of the source functions on the explicit manuscript profile lists. This is not a fresh complete replay of the proof-generating reductions, full SAT checks, full written-proof audit or Lean certification. See [replay](REPLAY-THIRTY-THIRD.txt). The exact written research proofs settle every fold and arbitrary integer point weights at 16, 17, 18; seven joint sufficient tests at orders 19–25 remain open.

@@ -96,7 +96,9 @@ $T$ and the other disjoint from it.
 * After two positive additions $+R$ requires an added point
   $i\in R$. After two negative additions both new points avoid
   $R$, so take one as $j$. In either case $+R$ has a single
-  sign. The size-six term must come from a size-seven term
+  sign. A cone to $S$ could supply no such term, since it
+  would insert $S$. The symbol $T$ is already absent.
+  Thus the size-six term must come from a size-seven term
   with $b-1$ ordinary names alone, by a cone to $+R$.
   If the size-seven face extends both original pairs,
   its palettes give the desired exclusions.

@@ -1,5 +1,9 @@
 # A loss bound at eleven points
 
+The [sharp marked result](Eleven-Sharp.md#theorem) gives 100.
+See also the [sharp two-color bound](Opposite-Shifts.md#theorem)
+and the [reduction for arbitrary weights](Eleven-Structure.md#reduction).
+
 ## Theorem
 
 On eleven points give each five-set $A$ demand $1+e(A)$ for

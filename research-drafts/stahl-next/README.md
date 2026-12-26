@@ -1,5 +1,25 @@
 # Marked losses and higher uniformity — research draft
 
+**Thirty-fourth edition — 26 December 2026 UTC: full five-subset case.** Source checkpoint `e9044416e336a1a576397e2cd1d148ff0ab98a89` (11:59:26 UTC); the theorem was first committed at `bd0d880079caa6811a15360b682cfcdbb78b1783` (10:53:57 UTC). The [thirty-third edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/1ce2770dff3272b962fea5f731d2f3e272ebc3a2/research-drafts/stahl-next) remains in Git history.
+
+## Main result
+
+[Stahl's conjecture for five-subsets](stahl-next/Stahl-Five.md#theorem) presents a computer-assisted research proof for every order \(n\ge10\), every fold \(b\ge1\), and arbitrary nonnegative integer point weights. With \(b=5q-r\), \(q\ge1\), \(0\le r\le4\), the minimum price is \(qn-2r+W\), where \(W\) is the total weight. Equivalently, the unmarked price is \(2b+(n-10)\lceil b/5\rceil\).
+
+The proof reduces the minimum first failure to fifteen profiles. The [two-unit](stahl-next/Upper-25-Paying-Rows.md#result), [two-short-row](stahl-next/Upper-25-Two-Short.md#theorem), [five-row](stahl-next/Upper-25-Five-Rows.md#theorem), and [last-profile](stahl-next/Upper-25-Last-Profile.md#theorem) exclusions exhaust the list; the last also has a [second shorter-cycle argument](stahl-next/Six-Names.md#theorem). The previous seven fold-eleven tests at orders 19–25 are thus claimed closed. This settles one entire uniformity in the written draft, **not** the general Stahl conjecture (higher uniformities remain open).
+
+[Theorem and proof](stahl-next/Stahl-Five.md) · [Replay guide](stahl-next/Rank-Five-Replay.md) · [Replay script](stahl-next/replay-rank-five.sh) · [Verification](VERIFICATION.md) · [Source provenance](SOURCE-BLOBS.tsv) · [Checksums](SHA256SUMS)
+
+The source reports a checked 236-line arithmetic replay and 225 finite refutations with 91,636 reverse-unit-propagation additions. The public transfer verifies exact identities of the changed mathematical sources, not the full computational replay or an independent audit of the mathematical reductions. No completed Lean verification or peer review is claimed. Earlier guides below are historical.
+
+## Other new mathematical notes in this snapshot
+
+The [square-root matching bound](stahl-next/Square-Root-Threshold.md), [fractional parity obstruction](stahl-next/Fractional-Parity.md), [seven weighted units](stahl-next/Three-Anchors-Five.md), [three-column restrictions](stahl-next/Three-Columns-Extreme.md), and [two-extra-color loss theorem](stahl-next/Two-Extra.md) are also preserved as research drafts, with their scope as stated in the originals. No higher-uniformity resolution is asserted.
+
+## Historical editions
+
+# Marked losses and higher uniformity — research draft
+
 Public research-draft snapshot, 23–26 December 2026, thirty-third edition. **Current source checkpoint:** `7d33ba0673d4e027c8ffe1d0657c0d049c215332`, 26 December 2026 10:42:08 UTC. The prior [thirty-second edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/fbc8d081dc05d452eca6bd568d40019cc4bd9bed/research-drafts/stahl-next) is retained intact in Git history.
 
 ## Thirty-third edition (26 December UTC): rank five through order eighteen
