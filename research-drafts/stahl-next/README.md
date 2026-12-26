@@ -1,5 +1,18 @@
 # Marked losses and higher uniformity — research draft
 
+Public research-draft snapshot, 23–26 December 2026, thirty-second edition. **Current source checkpoint:** `15439caa3ce46c05b8aee2bb0624b360ee34bfad`, 26 December 2026 08:41:33 UTC. This edition's Stahl proof changes were committed between 08:03 and 08:36 UTC on 26 December. The prior [thirty-first edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/e7f4640273bd5ec89264553a187f69a8b7798e44/research-drafts/stahl-next) is preserved intact in Git history.
+
+## Thirty-second edition (26 December UTC): only five unit marks at sixteen
+
+- [Joint center selection](stahl-next/Distinct-Leaf-Centers.md#result) and [the three-pencil exclusion](stahl-next/Three-Pencils.md#theorem) together exclude **six units at sixteen**, under the minimum-mass first-failure hypotheses (source `5278d8d7ef`). With the earlier seven-unit exclusion, the sole remaining marked test at order 16 is whether twelve intersecting families can supply (1+|S\cap T|) on every five-set, with (|T|=5); the desired price is thirteen. The selection's reported 7,886 systems at four unpaid marks are source-reported, not freshly replayed.
+- [Shorter transversal traces](stahl-next/Upper-25-Cores.md#theorem) force at least 126 distinct deficient four-sets at every remaining order 16–25. [Four extensions at every deficiency](stahl-next/Upper-25-Deficient.md#theorem) and [five-mark exclusion at order 25](stahl-next/Upper-25-Rainbow.md#theorem) add joint restrictions. The [all-rank exterior rank bound](stahl-next/Upper-25-Exterior.md#the-rank-bound) and [class-size tradeoff](stahl-next/Upper-25-Tradeoff.md#theorem) control conflicting extension records. [Restricted links](stahl-next/Exterior-Links.md#theorem) carry the original conflict cost through restrictions.
+- [Spectral recursion](stahl-next/Exterior-Spectrum.md#theorem) forces **at least fifteen distinct deficient four-sets with the remaining eleven-point overlap** at order 16 (source `8378d09b2c`). The [five-lift](stahl-next/Five-Lift.md#theorem), [matched projection](stahl-next/Five-Lift-Eleven.md#theorem), and [singleton witnesses](stahl-next/Five-Lift-Witness.md#theorem) constrain this profile. A fresh independent JS translation of the exact integer recurrence in `exterior_spectrum.py` with its helper formulas reproduced the maximum of 111 deletions, less than the required 126, and the one-pair size cascade. It checks the finite arithmetic recurrence, not the complete combinatorial reductions or SAT certificates. Excluding the remaining profile would close sixteen; it is still OPEN.
+- Ten sufficient tests remain in the joint reduction: **price 24 at fold 6 on order 16**, and **price 3n−8 at fold 11 on orders 17–25**. The result is progress on rank-five residue four, not a proof of the whole Stahl conjecture. The separate size-four audit is unchanged.
+
+[Original proof index](stahl-next/README.md) · [Working guide](stahl-next/HANDOFF.md) · [Latest verification](VERIFICATION.md) · [Replay receipt](REPLAY-THIRTY-SECOND.txt) · [Exact source manifest](SOURCE-BLOBS.tsv) · [Checksums](SHA256SUMS)
+
+## Earlier edition records (historical)
+
 Public research-draft snapshot, 23–26 December 2026, thirty-first edition. **Current source checkpoint:** `1c17c31dc86d8bd8aa60877ddbe7d28ecd139631`, 26 December 2026 04:41:04 UTC. Proof updates were originally committed 26 December 2026 between 02:41 and 03:28 UTC; public release date 26 December UTC. Earlier edition guides below are historical.
 
 ## Thirty-first edition (26 December UTC): ten sufficient tests remain

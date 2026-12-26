@@ -9,7 +9,8 @@ center have four common marked leaves, by the
 Together with [seven units](Lower-Seven.md#theorem) and
 [the five-mark exclusion of four leaves](three-omissions.md#no-four-transversal-pairs-at-a-unit-mark),
 this rules out a marked HM class throughout the remaining range.
-It leaves both five and six units open.
+The [joint deletion argument](Distinct-Leaf-Centers.md#result) and
+[three-pencil theorem](Three-Pencils.md#theorem) finish six units.
 
 Assume there is such a class at $x$ in the set $B$ of six marks.
 There are ten ordinary points $V$. As in

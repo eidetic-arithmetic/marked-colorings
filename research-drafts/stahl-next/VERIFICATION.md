@@ -1,3 +1,9 @@
+# Verification record — thirty-second edition, 26 December 2026 UTC
+
+Thirty exact original files and source identity checks. A fresh independent integer JavaScript translation of the spectral recurrence and budget optimization in `exterior_spectrum.py` reproduces the deletion ceiling 111; it also checks the size cascade and monotonicity bounds in the underlying arithmetic functions. This is not a replay of the original Python/SAT harness, nor a check of the combinatorial reduction or its hypotheses. The 7,886 source-reported systems, longer SAT checks and full Lean audit were not rerun. See [replay receipt](REPLAY-THIRTY-SECOND.txt). Six unit marks at sixteen are now excluded under the stated minimum first-failure hypotheses, leaving five units and the eleven-point overlap profile; ten sufficient tests remain.
+
+## Earlier verification records (historical)
+
 # Verification record — thirty-first edition, 26 December 2026 UTC
 
 Exact source identities and SHA-256 hashes checked against the pinned source. A fresh independent integer/BigInt coverage replay of the 4,880 row order-26 fixture finds no missing rectangles (102,671 necessary edge/excess pairs, 1,603 edge+profile combinations); it does not replay the price optimization. The source's integrated 961-profile run and 1,069,520/10^7 smallest margin are reported as such. The original finite trace-audit logs and checkers are preserved without rerunning their complete searches. No fresh Lean, full C++/SAT or full written-proof audit. The earlier greedy trace-selection implication is INVALID; the new independent audit and uniform matching completion are the repair, as described in the guide. Only the ten sufficient tests listed in the guide remain open.

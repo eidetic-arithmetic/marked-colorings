@@ -1,6 +1,137 @@
 # Marked losses and higher uniformity
 
-[Research handoff](HANDOFF.md) covers the common formulation, proof strategy, limitations and next experiments.
+**[At least fifteen copies of the last overlap are compulsory](Exterior-Spectrum.md#theorem).**
+All five-extension records plus the four-extension records
+of classes larger than 936 cost [at most 111 deletions](Exterior-Spectrum.md#the-joint-computation),
+below the rank-four requirement of 126. Thus **excluding the
+eleven-point profile with three small row classes finishes sixteen**.
+The [singleton witnesses](Five-Lift-Witness.md#theorem) there use
+four points of the support and one point of the deficient four-set.
+Apply these constraints simultaneously. Replays after `6783a7995`
+are `python3 -B exterior_spectrum.py` and the capped python-sat test
+`Five-Lift-Witness.py`. The [almost transversal pair bound](Upper-25-Thin.md#theorem)
+and [five-debt selection](Five-Unit-Selection.md#result) give further
+independent exclusions. Run `python3 -B five_unit_selection.py`.
+
+**[Every class at sixteen has size at least 547](Exterior-Links.md#a-lower-bound-from-all-projections)**
+in the sole five-unit case left after `5278d8d7e`. With only
+five-extension choices the [costly class](Exterior-Links.md#what-a-single-repair-must-cost)
+has **no transversal pair**, by [two simultaneous size bounds](Upper-25-Tradeoff.md#theorem).
+In arbitrary rank the [original conflict cost bounds every restricted link](Exterior-Links.md#a-link-bound-in-arbitrary-rank).
+Price these maxima jointly and look for the additional obstruction in
+the absence of a transversal pair. Run `python3 -B upper25_tradeoff.py`
+and `python3 -B exterior_links.py`.
+
+**At sixteen only five unit marks remain.** After `2e274b2c2`,
+the [last selection test](Distinct-Leaf-Centers.md#matching-two-further-excesses)
+checks 7,886 systems at four unpaid marks. Thus [three distinct
+marked centers](Distinct-Leaf-Centers.md#result) are forced at six
+units and [forbidden](Three-Pencils.md#theorem). Combined with
+[the seven-unit theorem](Lower-Seven.md#theorem), the sole remaining
+test here is whether **twelve** intersecting families can supply
+$1+|S\cap T|$ for every five-set $S$ with $|T|=5$. The desired price
+is thirteen. Run `distinct_leaf_centers.py --selection 7 8 9` under
+the shared cap. At five units try the extension conflict cost for
+families without transversal pairs and the remaining eleven-point
+overlap.
+
+**[Exterior rank bounds the vertex cover number](Upper-25-Exterior.md#the-rank-bound)** in every rank $k$ for conflicts among $(k-1)$-sets
+having all extensions or exactly $k$ extensions. It suffices to use
+the products *off any specified point*. The matrix estimate uses
+scaling and absence of four-cycles. The next test is to use these
+independent products to bound the size of the same family on every
+restriction. Since `305c5c3b3` the [projection rule](Five-Lift-Eleven.md#theorem)
+also survives **arbitrary independent trimming**. The relaxed
+[three-name replay](Five-Lift.md#the-finite-test) checks 169,021 additions.
+
+After `437fb503a`, at five units the [joint projections](Distinct-Leaf-Centers.md#five-units-with-three-excesses-and-one-ordinary-assignment)
+exclude seven small classes with three excesses and
+[several placements with two ordinary excesses](Distinct-Leaf-Centers.md#five-units-with-two-ordinary-excesses).
+Replay `python3 -B distinct_leaf_centers.py --five`. In the last
+eleven-point overlap [each matched projection keeping the doubled point uses
+all four empty-core names](Five-Lift-Eleven.md#theorem). Test these
+projections jointly. For the five-extension alternative, use the unique
+disjoint witnesses to bound the size of a class with many conflicting
+repairs.
+
+**[Three distinct four-leaf centers are impossible](Three-Pencils.md#theorem)**
+with six unit marks at every order $n\ge16$. A repair need only
+remove one copy of a repeated loss. In the final parity step
+[a surviving cycle would realize every pattern in the bases](Three-Pencils.md#why-a-missing-sign-pattern-suffices).
+This forces exactly the overlap that permits the repair. At sixteen
+[the joint deletion bills](Distinct-Leaf-Centers.md#result) force
+three such centers throughout the range of five to nine small classes. The
+[all-marked leaf case](ordinary-paths.md#a-choice-at-six-marks)
+is excluded by [the marked HM theorem](Lower-Six-Block.md#theorem).
+The last five placements fall to the [seven choices at four unpaid marks](Distinct-Leaf-Centers.md#matching-two-further-excesses). Run `python3 -B three_pencils.py` and
+`python3 -B distinct_leaf_centers.py`. The longer selection replays
+are in the latter note.
+
+After `0c56f8e7b`, [four or five extensions](Upper-25-Deficient.md#theorem)
+are forced at **each** deficient four-set throughout orders 16–25.
+The [cycle test](Upper-25-Deficient.md#cycle-tests-above-twelve)
+handles compulsory pairs with repetitions. Test whether a single
+four-row can survive. Run `upper25_deficient.py` under the shared cap.
+
+**[At least 126 distinct deficient four-sets at every remaining order](Upper-25-Cores.md#theorem).**
+Starting from `b50c88628`, the [two successive deletions](Upper-25-Cores.md#the-first-deletion)
+give $c(X)\ge |X|+e(X)-4$ for every $|X|\le5$ in a minimum-mass
+first failure at orders 16–25. At 25 [five marks with a double](Upper-25-Rainbow.md#theorem)
+are excluded as well, leaving at least six marked points. At sixteen,
+if a deficient four-set has no five-extension repair,
+[the opposite palettes on a five-cube](Five-Lift.md#theorem) leave
+only three four-rows with **one overlap** on eleven points.
+Test this overlap and then force consistency among the five-extension
+repairs. Run `python3 -B upper25_cores.py` and, with python-sat
+1.9.dev27 under the shared cap, `upper25_double.py` and `Five-Lift.py`.
+
+[Read the 26 December handoff essay](Common-Realization-Handoff.md) for the current frontier,
+the critique of separate local counts and the [failed weighted parity
+identity](Common-Realization-Handoff.md#the-first-failed-parity-identity).
+The [working guide](HANDOFF.md) gives the proof history and replays.
+
+[Wild bets for a breakthrough](Common-Realization-Handoff.md#wild-bets-for-a-breakthrough)
+includes the [uniform completion audit](Trace-Completion.md#results-and-scope)
+at `5039283ec` and the first reductions at `e8c049163`. The companion proves [one integer
+test for all folds](Star-Quotient.md#one-optimization-for-every-fold-in-a-residue),
+[reconstruction from pairs or a modular relation](Star-Quotient.md#a-pair-record-either-identifies-the-palette-or-leaves-a-modular-relation)
+and [local descent on every small ground](Star-Quotient.md#a-local-descent-in-every-rank).
+At sixteen try to reconcile the [27 losses per ordinary pair](Star-Quotient.md#the-first-failure-of-agreement-at-sixteen)
+with one set of names across neighboring ten-sets. Only five
+units remain open at sixteen. For the unmarked second saving, the [support
+threshold](Star-Quotient.md#a-support-threshold-for-the-second-saving)
+gives 252 through fourteen and 243 thereafter when the total size
+of the supporting rules is at most the ground size. Run `python3 -B support_loss.py`.
+
+The [six-trace counterexample](Common-Realization-Handoff.md#six-traces-that-defeat-the-direct-transfer)
+passes aggregate capacity and defeats the direct paired-defect
+inequality. Run `python3 -B defect_example.py`. The [denominator
+target](Common-Realization-Handoff.md#aim-for-the-sharp-leading-constant-in-denominator-growth)
+asks how close the Walsh construction can come to one vertex
+per count. The restricted loss and rank bounds are at `36d1a6205`.
+
+**[At most four names common to the six facets](Lower-Six-Columns.md#theorem).**
+Six units require at least three marked four-leaf assignments and
+at least nine colors on one-mark sites. Even with slack, five
+colors on three columns leave [at least 54 missing incidences](Lower-Six-Columns.md#three-columns-against-five-colors).
+Run `python3 -B lower16_six_columns.py`.
+
+**[No marked Hilton–Milner center at sixteen](Lower-Six-Block.md#theorem).**
+With six units a diagonal on four mark columns forces nearly all
+eligible exterior classes to have an ordinary center available.
+[Selection with one possible debt per triangle](Lower-Six-Block.md#selection-with-only-one-possible-debt-per-triangle)
+excludes the entire marked HM branch. Run `python3 -B lower16_six_block.py`.
+Both five and six units remain open. At six there is now no
+marked four-leaf class with all four leaves marked either.
+
+**[Only five or six units at sixteen](Lower-Seven.md#theorem).**
+After the [fold-six reduction](Lower-Units.md#theorem), the
+[repeated-point argument](Lower-Seven.md#two-columns-with-a-repeated-point)
+preserves the six common names in the presence of a seventh mark.
+This excludes all seven-unit profiles by [three columns on ten points](Lower-Seven.md#three-columns-on-ten-points).
+Run `python3 -B lower16_unit_profiles.py` and `python3 -B lower16_block.py`.
+At five units every large class reserved at a mark has at most three
+common points in its exceptions.
 
 This continuation keeps the new proofs separate from the audit of the earlier [size-four manuscript](../stahl-four/README.md).
 
@@ -57,8 +188,19 @@ works even when the dimensions tie. [Deleting points and classes](Second-Five.md
 bounds the number of surviving short lists without an intersection
 hypothesis.
 
-The [joint reduction](five.md#theorems) leaves **fold 11 at orders
-16–26**. All eleven tests are open. [Order 27 cannot be the first
+The [joint reduction](five.md#theorems) leaves **fold 6 at sixteen** by
+[the unit reduction](Lower-Units.md#theorem) and **fold 11 at
+17–25**. All ten tests are open. [Order 26 cannot be the first
+failure](Upper-26.md#statement-and-notation). Share the triangle
+count as well as the degree bounds across all the restrictions,
+and keep [the cost of an edge lost on restriction](Upper-26.md#the-cost-of-exposed-endpoints).
+The [opposite-ground argument](Upper-26.md#at-most-eight-lists)
+leaves at most eight lists after restoring lost classes, for any
+first failure from 22 with at most ten marks. All 4,880
+[integer prices](Upper-26.md#replay) pass. Run
+`leancap-run bash replay-order26.sh`.
+
+[Order 27 cannot be the first
 failure](Upper-Layers.md#result-and-hypotheses). Keeping the same
 degree tails and star centers across all marks and pairs accounts
 for the [extra payments at exposed endpoints](Upper-Layers.md#counting-exposed-endpoints).
@@ -85,8 +227,12 @@ traces](Upper-Erasure.md#a-damaged-trace-mixing-slots-and-outside-points)
 omit an outside point chosen according to the damage.
 Run the three scripts at the end of the proof.
 
-At sixteen the remaining mass
-is at most eight by the [ten-unit](Sixteen-Triangles.md) and
+At sixteen [mass eight is excluded](Lower-Mass-Eight.md#theorem),
+so only **five through seven** remain. The [last budget](Lower-Mass-Eight.md#the-last-budget)
+leaves room for 26 extra incidences, less than the 27 needed to lengthen
+one large list. Use the [trace audit](trace-audit/README.md) for
+the projection and simultaneous selection checks. The earlier
+bound of eight follows from the [ten-unit](Sixteen-Triangles.md) and
 [mass-nine](Opposite-Repairs.md#mass-nine-is-impossible-at-sixteen)
 exclusions. The latter uses [a joint choice of centers](Opposite-Repairs.md#choosing-the-traces-together)
 before invoking the disjoint-pair matching tables. Choosing the
@@ -125,7 +271,15 @@ four-extension choices](Lower-Options.md#theorem). Without a five
 least ten positive entries and three empty cores, possibly four
 for $444$. The [assignment of incidences](Lower-Active.md#assigning-just-the-necessary-incidences)
 trims the three rows to total size $8+z$ and gives a direct matching
-proof whenever the positive support is small. Also [at least two nonempty restrictions have empty
+proof whenever the positive support is small. [Signed faces with one
+symbol for each forbidden row](Lower-High.md#theorem) exclude
+disjoint trimmed rows of sizes 344 and 444, even with arbitrary
+weights. Hence in the absence of a five the positive support is
+ten, or eleven with one double entry and four empty cores.
+The [shorter traces](Lower-High.md#recovering-shorter-traces)
+need their own activity witnesses.
+
+Also [at least two nonempty restrictions have empty
 core](Lower-Surplus.md#theorem), even without maximality or
 weight bounds. The [three-block matching](Lower-Three-Blocks.md#theorem)
 and [a submodular count](Lower-Single-Empty.md#theorem) reduce
@@ -135,12 +289,23 @@ five](Lower-Three-Five.md#theorem) exclude eight positive entries
 by shifting colors from neighboring sites. The [four-cube
 test](Lower-Surplus.md#the-four-cube-check) excludes nine.
 Run `leancap-run python3 -B lower16_surplus.py`.
+With two larger cores [at least nine entries are positive](Lower-Two-Eight.md#theorem)
+for all weights. A [negative entry](Lower-Negative.md#disjoint-cores)
+is impossible under the first-failure weight bounds. On free triples,
+odd walks propagate complementary palettes to exclude one choice of
+labels. Other choices reduce to the weighted four-column test. Run
+`leancap-run python3 -B lower16_negative.py` with python-sat 1.9.dev27.
 With three larger and two empty cores, [four columns on the
 sign changes](Lower-Split.md#theorem) force at most nine positive
 entries. The sign test works for weights bounded by $2,1,1,1$ in
 some order without witnesses at the missing pairs. Run
 `leancap-run python3 -B lower16_split.py` with python-sat 1.9.dev27.
-Run `python3 -B lower16_cores.py`.
+[Four weighted points outside a path](Lower-Path.md#theorem) also
+force the full price on twelve points after discarding every site
+using adjacent points of the eight-point path. This requires
+the [maximal triples](Lower-Path.md#using-the-path) as well as
+five four-point traces. Run `leancap-run python3 -B lower16_path.py`
+with the same dependency and `python3 -B lower16_cores.py`.
 [Four lists on the complementary twelve](Lower-Four-Lists.md#theorem)
 cannot all be short, concentrate on a triple up to two exceptions, or
 lie on prescribed disjoint pairs avoiding the triples. [Any four

@@ -1,0 +1,7 @@
+26 December 2026 UTC — thirty-second edition
+Pinned Math source 15439caa3ce46c05b8aee2bb0624b360ee34bfad
+Thirty changed/new exact source files, Git blob identities and SHA-256 checked; unchanged arithmetic imports five.py, lower16_split.py, large_thirteen.py, rainbow_double26.py, rainbow_joint25.py and four other lower-bound checks matched pinned source blobs.
+Independent JS translation: binomial-extension monotonicity and through-point link monotonicity (exact integer arithmetic; BigInt for variance); the spectral recursion and joint cost-vector budget search from exterior_spectrum.py, large_thirteen.py, exterior_links.py, upper25_tradeoff.py.
+{"checked":2396,"pair":[[16,728],[19,644],[22,560],[26,476]],"spectralStates":426,"shadowStates":2404,"distinctCostVectors":39,"rows":{"5":[109,111,109,83],"6":[94,101,100,94],"7":[84,91,92,54],"8":[72,77,77,26],"9":[64,67,68,null],"10":[53,52,54],"11":[34,45],"12":[27]},"max":111}
+The one-pair bound sequence 728,644,560,476 and maximum 111 agree with the source; 2,396 monotonicity values and 426 spectral states checked. The source-reported selection and python-sat tests, including the longer 7,886 systems and capped Five-Lift tests, were not freshly replayed.
+Not a full independent proof review or Lean check. All ten sufficient tests remain open; at sixteen only five unit marks remain.
