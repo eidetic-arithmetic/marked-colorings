@@ -2,6 +2,18 @@
 
 The [rank-five theorem](Stahl-Five.md#theorem) uses exact arithmetic, finite enumerations and SAT refutations. Run [replay-rank-five.sh](replay-rank-five.sh) to repeat the checks below from the sources and certificate tables in this checkout. The written reductions establish the hypotheses of the programs.
 
+## Checked run
+
+At `26b933bea` the arithmetic transcript again compared byte for
+byte with all 236 lines of `five.txt`. The six remaining stages
+ran together with the script from `e9044416e` and exited successfully.
+For the two final palette programs the five addition totals were
+25,865, 15,120, 18,274, 16,902 and 15,475. There were 235 lines
+for shapes and variants, 225 nonempty refutations and **91,636**
+checked additions. The combined run also completed the alternative
+six-name argument. See [scope](#scope) for the reductions outside
+this replay.
+
 ## Running the replay
 
 Use Bash and Python 3.12 with assertions enabled. The `arithmetic` stage uses NumPy. Stages `upper`, `sixteen`, `cores`, `profiles` and `final` use `python-sat==1.9.dev27` with Glucose 4 and Minisat 2.2. Stage `sixteen` also needs a C++17 compiler, `g++` by default. Set `CXX` to use another compiler with compatible builtins. Existing Python environments can supply both packages. To set up a fresh one when starting in this directory, run these commands.

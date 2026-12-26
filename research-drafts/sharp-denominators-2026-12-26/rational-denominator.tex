@@ -1,0 +1,328 @@
+\section{The sharp exponent at every rational price above two}
+\label{sec:rational-den}
+
+Let $p,k$ be relatively prime positive integers with $p>2k$.
+At price $p/k$ every tight integral fold is a multiple of $k$.
+We use the circle construction of \texttt{rings.md} and the
+intermediate readings of \texttt{intervals.md}. We give the details
+needed to keep the leading constant. In particular the bulk of
+the vertices will cost just one vertex each after the change of price.
+
+\begin{thm}[A full unit at stake]\label{thm:rational-den}
+For fixed $p,k$ as above and every sufficiently large $N$ there
+is a graph $G$ on $N$ vertices with $\cf(G)=p/k$, already tight
+at fold $k$, and a nonedge $e$ such that every optimum covers
+its two ends together with mass one and
+\[
+       0<\cf(G+e)-p/k\le\exp(-\tfrac12 N\log N+O_{p,k}(N)).
+\]
+The reduced denominator after insertion is at least
+$\exp(\tfrac12 N\log N-O_{p,k}(N))$. Another graph of price
+$p/k$ on $N$ vertices has first tight fold at least this large.
+All three exponents are sharp up to the linear error.
+
+With maximum degree at most $D$, including the insertion, the
+same statements hold with error $O_{p,k}(N+N\log N/D)$ for all
+sufficiently large $D$. Without a degree limit one can instead
+let $p$ grow. For $p\le c\sqrt N$ with a sufficiently small
+absolute $c>0$, the error is $O(N+p\sqrt N\log N)$ with an
+absolute constant.
+\end{thm}
+
+In particular, the first graph may have price $2+1/k$ with
+$k=\lfloor\sqrt N/\log N\rfloor$ and retain the linear error.
+Even after the insertion every odd cycle has length at least
+$2k+1$, since a cycle of length $2h+1$ requires price at
+least $2+1/h$.
+
+\subsection{Keeping one vertex per inequality}\label{sec:circle-rows}
+Suppose the input at price three consists of a core $F$ and
+independent extra vertices, each with at least one neighbor,
+called rows. For clarity use $pt$ symbols at fold $kt$ in
+the output. The argument also works with real sets of the
+indicated measures, taking $t=1/k$. Sets of symbols in a
+fractional coloring can be modeled as subsets of an interval
+by putting the supported independent sets on disjoint pieces.
+Take exact coverage by trimming as needed.
+
+On the cyclic group of order $p$ take the $p$ intervals
+$[i,i+k)$ as vertices, joined when disjoint. Any independent
+set has size at most $k$. Relative to a member starting at zero
+there is at most one start at $j$ or $j-k$ for $1\le j<k$,
+and no other possibilities. At equality the positive choices
+are initial, since a negative choice followed by a positive
+one gives difference $k+1$. Thus the members are all intervals
+through a fixed position. Saturation gives the lower price
+$p/k$, exact coverage, and a partition into $p$ bins of $t$
+symbols each, with each vertex taking its indicated bins.
+Indeed equal interval sizes and coprimality give equal bin
+sizes. An outside vertex can be made equal to any interval
+by joining it to every interval disjoint from that one. These
+neighbors cover the complement. This is how equalities are
+imposed below.
+
+At each core vertex $v$ take two circles $A_v,A'_v$ with
+positions $0,1,2$ active. Require agreement on corresponding
+intervals wholly in the exterior $3,\ldots,p-1$, both between
+the two circles and between the first circles along a path
+through all core vertices. The path need not use edges of $F$.
+Those intervals cover the exterior, since $p-3\ge k$ unless
+$p=3,k=1$ when it is empty. There is a common exterior $O$
+and a common active palette of size $3t$.
+
+Call the intervals ending at position 0 inclusive and beginning
+at 2 the left and right readings. In $A_v$ denote them by
+$X_v,Y'_v$, and in $A'_v$ by $X'_v,Y_v$. Join $X'_v$ to $Y'_v$.
+In a third circle require $X_v,Y_v$ to equal the intervals
+starting at $0,k-1$ respectively. Thus they meet in $t$ symbols.
+Also join $X'_v$ to $Y_w$ when $w$ precedes $v$ on the path.
+For each core edge $vw$ in either one chosen orientation add
+the conflict $X_vY_w$.
+
+The left exterior $L$ is common, as is the right exterior $R$,
+and they are disjoint. For $p\ge 2k+2$ the complement in $O$
+of either end is a string of $p-k-2\ge k$ positions covered
+by the common exterior intervals. For $p=2k+1$ the two ends
+each occupy half the exterior. The extra conflict within a
+vertex forces the two left ends to agree there, and the path
+conflicts propagate agreement. The right ends are their
+complements. This includes the empty exterior.
+
+Consequently $X_v,Y_v$ have the very same active part $C_v$,
+of size $t$, giving an input coloring of $F$. Conversely put
+any such lists in the active palette. At vertex $v$ divide
+the rest of the active palette into $D_v,E_v$ of size $t$,
+choosing $D_v$ disjoint from $C_w$ for the predecessor, possible
+since at least $t$ symbols avoid $C_v\cup C_w$. Use the active
+bins $C_v,D_v,E_v$ and $D_v,E_v,C_v$ respectively in the two
+circles, with the same exterior bins everywhere. The third
+circle can use $L,C_v,R$ in its first $2k-1$ positions,
+dividing the ends into bins in any orders.
+
+For each row put in just one vertex. Join it to $Y_v$ for
+each old neighbor $v$. When $p\ge2k+2$, at just one such
+neighbor also join it to all whole intervals inside $O\setminus L$
+in that circle. This covers $O\setminus L$ completely. For
+$p=2k+1$ that set is already $R$. The row can use at most
+the $(k-1)t$ symbols in $L$ and the active symbols allowed
+by its input neighbors. Thus it is feasible exactly when its
+input row can receive $t$ symbols. Conversely give it the
+old row list and $L$. This works simultaneously on every row.
+The core readings are saturated even before any trimming of
+the rows.
+
+The order is $3p|F|$ plus the number of rows. If input degrees
+including row contacts are at most $D'$, the maximum degree
+is $O(p+D')$. Each vertex has only a bounded number of adjacent
+circles for the equality rules, and each contact with a row
+costs at most one incidence at any given core reading. For
+fixed $p,k$ the cost of the further product below is constant.
+
+\subsection{A product that multiplies an exchange distance}\label{sec:circle-square}
+Take the categorical square of the interval graph, with cells
+$(i,j)$ joined when both coordinates are adjacent. As in the
+projection argument of \texttt{products.md}, restriction to
+each translated diagonal gives a sharp bound. Here the equality
+case can be read from the movement of one interval.
+
+Every independent set contains at most $k$ cells of each
+diagonal $(i,i+a)$, so has size at most $pk$. At equality write
+its first indices there as $[s_a,s_a+k)$. From a selected
+index $i$ on diagonal $a$, indices at forward differences
+$k,\ldots,p-k-1$ are forbidden on diagonal $a+1$. Taking their
+union over the interval leaves $[s_a-1,s_a+k)$ available.
+Thus $s_{a+1}$ is $s_a$ or $s_a-1$. The total number of decreases
+is a multiple of $p$, hence either zero or $p$. The entire set
+therefore consists of $k$ consecutive first indices or $k$
+consecutive second indices.
+
+At the tight budget every symbol has one of these forms and
+every cell has exact coverage. In each of the two types the
+multiplicities of all starts agree, by comparing consecutive
+rows or columns and using coprimality. Write them as $a,b$,
+where $a+b=t$. For lists of equal size write
+$\rho(U,V)=|U\setminus V|$. Then
+\[
+ \rho((0,0),(0,1))=b,\qquad
+ \rho((1,0),(1,k))=kb,
+\]
+where each cell stands for its list. Conversely every pair of
+input lists of size $kt$ at distance $b\le t$ extends. Take
+the indicated multiplicities and permute symbols to match
+the lists. In particular a common input forces equal outputs,
+while distance $t$ forces disjoint outputs.
+
+\subsection{Switching the arrays off at the tight price}\label{sec:circle-switch}
+Use the sparse three-contact realization of
+Section~\ref{sec:threecontacts} at price three. Its core consists
+of the compiler vertices and its rows are the two tests per
+array entry. Introduce a bit of frequency $\beta$ and replace
+$16\delta=1$ by $16\delta=\beta$. Keep $A_j a_j=\delta$
+and $R_{b+1}=a_b$ in the notation of Section~\ref{sec:tensorarrays}.
+The tightness calculation is homogeneous and forces
+\[
+                            R_1=\beta/Q .
+\]
+The case $\beta=1$ has the old realization at scale
+$M=\operatorname{lcm}(Q,16A_1,\ldots,16A_b)$. At $\beta=0$
+there is a realization at scale one. All arrays and thresholds
+vanish, every trial takes filler, the arithmetic uses zeros
+and the three-contact rows can take sector one. All input
+wires and selectors extend by the same compiler rules.
+
+Use core vertices $a,u,v$ for the sector-zero anchor, the true
+reading of the bit of frequency $R_1$, and the false reading of
+the bit of frequency $\beta$. Their lists in the input satisfy
+\[
+  |C_a\cap C_u|=t\beta/Q,\qquad
+  |C_a\cap C_v|=t(1-\beta).
+\]
+Use dedicated copies if needed. Pass to the circles and add
+the edge $X_aY_u$. This forces $\beta=0$ at the tight price.
+Attach the product of Section~\ref{sec:circle-square} by identifying
+its two inputs with $X_a,X_v$, respectively. The outputs are
+the ends of $e$. At the tight price the inputs agree, so the
+outputs agree. The construction with $\beta=0$ realizes this
+at fold $k$. These conclusions hold for every real optimum as
+well, since the terminal readings are saturated.
+
+With $\beta=1$ at $t=M$, omit the edge $X_aY_u$ temporarily.
+The inputs now have distance $M$, so the outputs are disjoint.
+We can impose $e$. Restore $X_aY_u$ by replacing just their
+$M/Q$ common symbols at $Y_u$ with fresh ones. Thus the rise
+is positive and at most $1/(kQ)$. If the new denominator is $q'$,
+the rise is at least $1/(kq')$, whence $q'\ge Q$.
+For the first tight fold assertion simply use the original
+arrays with $\beta=1$, without the product or either new edge.
+The feasible folds are exactly the multiples of $kM$ by
+Section~\ref{sec:tensorforce} and the row correspondence.
+
+\subsection{Order and degree}\label{sec:circle-budget}
+Use the base-four calculation of Section~\ref{sec:tensororder}
+with an integer parameter $S$ in place of $N$, expanding
+$\lfloor S/32\rfloor$ and discarding the units digit. It gives
+at most $S$ rows, $O(\sqrt S)$ core vertices and core edges, and
+$\log Q\ge\tfrac12 S\log S-O(S)$. The circle construction
+and the product use at most
+\[
+                      S+O(p\sqrt S)+p^2
+\]
+vertices. For $p\le c\sqrt N$ take $S$ to be $N$ less a
+sufficiently large constant times $p\sqrt N+p^2$, rounded
+down, so $S\ge N/2$. Pad by isolates to obtain the uniform
+claim.
+
+At fixed $p,k$ use the copy groups of Section~\ref{sec:degreebudget}
+on the input core, including the row contacts. With input degree
+budget $D'$ this gives a core of order $O(\sqrt S+S/D')$
+and preserves its colorings on representatives at every tight
+scale. The row vertices still have three contacts each.
+Choose $D'$ a sufficiently small constant multiple of $D$.
+For $D$ above a constant depending on $p,k$, the total degree
+bound, including the product and both new edges, is at most
+$D$. Taking $S=N-O_{p,k}(\sqrt N+N/D)$ suffices. This gives
+the claimed lower estimates on the logarithms. For the reverse
+estimates use the determinant bound for the two graphs and
+the first tight scale, and the factor $k$ in the rational
+separation bound for the increase. This proves
+Theorem~\ref{thm:rational-den}.
+
+\subsection{Aligned intermediate readings}\label{sec:circle-intermediate}
+We also give the cost of prescribing fractions at this price.
+For each vertex $v$ use the interval $Z_{v,j}$ starting at
+$k-1-j$ in its third circle, $0\le j<k$. Thus the two ends are
+$Y_v,X_v$ up to the imposed equalities. Every $Z_{v,j}$ contains
+$C_v$ and has exactly $jt$ symbols in $L$ and $(k-1-j)t$ in $R$.
+Indeed the two end intervals intersect at the central position,
+and the intermediate interval lies in their union.
+
+For a single signal this gives the interpolation in
+\texttt{intervals.md}. To take unions of two signals the
+exterior portions on the left must agree. Let $a$ be the
+sector-zero anchor in the input and let $z$ be its sector-two
+vertex. Each output signal $v$ can use the triangle entry of
+index one in the positive or negative row of its bit. Thus
+$C_v$ avoids $C_z$, since in sector two both rows take values
+in $\{2,0\}$. Impose
+\[
+                        Z_{v,j}\sim Z_{z,k-1-j}
+\]
+as an edge for every needed signal and index. Now the two
+parts in $L$ have complementary sizes and are disjoint, so
+all signals with a given $j$ use exactly the same part of $L$.
+The same holds in $R$. This extends every input. In the lift
+use the same orders of the exterior bins in all output check
+circles, reversing the orders within $L$ and within $R$ for
+the reference check circle at $z$. The exterior portions on
+each required edge are complementary. Consequently
+\[
+ |X_a\cap(Z_{v,j}\cup Z_{w,j})|
+                       =jt+|C_a\cap(C_v\cup C_w)| .           \tag{P}
+\]
+The assertions include integral lifts at every tight scale.
+
+To distribute the reference contacts at bounded degree, take
+a path of copies of its interval graph starting at the reference
+circle, matching all corresponding intervals by equality between
+successive copies. Use one further copy per contact. The new
+vertices have degree $O(p)$, and the cost is $O(p)$ vertices
+per contact. Identical copies of a single reading for marks can
+also be supplied by the interval equality rule. Only a bounded
+number of copies per distinct reading are needed, no matter how
+many marks share it. All these equalities hold for every
+optimum. At fixed $p,k$ the number of extra vertices is linear
+in the number of distinct input signals.
+
+\begin{thm}[Prescribed fractions at a rational price]\label{thm:circle-prescribed}
+Fix $p/k>2$ in lowest terms. For $s$ prescribed fractions
+$x_i\in[0,1]$ of common reduced denominator $Q$, require at
+price $p/k$ the given event vector in every optimum and tight
+integral folds exactly at the multiples of $\operatorname{lcm}(Q,k)$.
+For $k\mid Q$ this is an exact singleton in the original sense.
+For $Q$ sufficiently large the following hold.
+\begin{itemize}
+\item For fixed $s$ the minimum order is $(2+o(1))T$, uniformly
+in the numerators, with any degree bound tending to infinity.
+\item For all $s\ge1$ and degree budgets $D\ge D_{p,k}$ the
+worst minimum order is $\Theta_{p,k}(n)$ with $n$ given by
+\textup{(I)}.
+\end{itemize}
+The degree budgets include the joins.
+\end{thm}
+
+Write $kx_i=j_i+y_i$ with $0\le j_i<k$ integral and
+$0\le y_i\le1$, using $j_i=k-1$ at the right endpoint.
+The common denominator of the $y_i$ is $Q'=Q/\gcd(k,Q)$.
+Use the price-three construction for this vector. Formula
+(P) with two copies of $X_a$ as the first mark gives precisely
+$x_i$ at the output, since the fold is $kt$. Restriction and
+extension give all and only multiples of $kQ'$ as tight folds.
+The lower bounds on order in Sections~\ref{sec:prescribed}
+and~\ref{sec:table-count} needed only the forced vector at
+real optima.
+
+For fixed $s$ use Section~\ref{sec:digitedges}. Since $k$ is
+fixed, $w(\log_2 Q')\sim T$. Before distributing incidences,
+the core uses $O_s(T^{3/4}\log T)$ vertices and $O_s(T)$
+incidences including row contacts. Split its large degrees
+with budget a sufficiently small constant times $D$. The core
+then costs $o(T)$ while the $2T+o(T)$ rows stay independent.
+Use Section~\ref{sec:circle-rows} with these rows, so the circles
+still cost $o(T)$. The extra reference contacts cost $O_{s,p,k}(1)$
+and fit the degree limit for large $Q$.
+
+For general lists use Theorem~\ref{thm:degree-table} at $Q'$
+with input degree limit $\lfloor D/C\rfloor$, for a sufficiently
+large constant $C$ and $D\ge D_{p,k}$. The least integer in
+(I) for the new data is $O_C(n)$, since decreasing $Q$ can
+only help and multiplying $n$ by $2C$ offsets the reduction
+in degree budget. Take this entire graph for the core. Its
+mark readings can be taken from the original triangle signals,
+using representatives after splitting. Indeed every mark
+in that construction is a union of one or two such signals on
+a common sector, including the marks for the residual list.
+There are $O_C(n)$ distinct signals. Each needs at most $k$
+intermediate readings and a bounded number of copies per
+reading. The aligned construction therefore costs $O_{p,k}(n)$,
+with degree at most $D$ even on adding any one mark join.
+This proves Theorem~\ref{thm:circle-prescribed}.

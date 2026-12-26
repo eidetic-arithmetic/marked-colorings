@@ -1,3 +1,18 @@
+# Sharp denominators and prescribed fractions — research draft, 26 December 2026 UTC
+
+Nick Etz and Jason Gray. Exact research companion [The cost of a marked coloring](cost.tex), source checkpoint `18732d6e387aba63164cdbca12144ac2569bd4f2` (14:41:37 UTC). This source-only continuation preserves the [earlier price-three edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/0c0839a2e6cf22daa026ed36c69f98562dff7b0a/research-drafts/sharp-denominators-2026-12-26); Paper I and its certified archive are unchanged.
+
+## New results
+
+- [Theorem 20](rational-denominator.tex): at every fixed reduced rational price p/k>2, a graph already tight at fold k has a nonedge whose ends share mass one in every optimum and whose insertion strictly raises the fractional chromatic number by at most exp(−N log N/2 + O_{p,k}(N)). The new denominator and largest first tight fold have the corresponding sharp logarithmic scale. The construction keeps O(N) error even at price 2+1/floor(sqrt(N)/log N). With constrained degree or growing numerator use the stated error terms.
+- [Theorems 22–23](higher-tensor.tex), [binary address version](binary-core.tex): high-order tensor and compressed-address constructions approach the odd-cycle limit. [Theorems 24–26](bipartite-den.tex) supply determinant bounds after conditioning across bipartite pieces.
+- [Theorem 27](repeated-blocks.tex): for every odd 3 ≤ g ≤ c₀N, with sufficiently small absolute c₀, the largest logarithm of a reduced fractional chromatic denominator and, separately, of a first tight fold among N-vertex graphs of odd girth at least g is Θ(min(N log N, N²/g)). The lower examples have odd girth exactly g. A separate construction at starting price 2+1/k, g=2k+1, gives the same logarithmic scale for a strictly positive one-edge rise; the precise theorem uses p≤c₀N and edge mass 1/k. The transition in scale is g≈N/log N, not an assertion of coefficient 1/2 under the constrained range. The range does not extend to g=N: for odd N the only nonbipartite graph with odd girth N is the cycle C_N, since any chord creates a shorter odd cycle. Its reduced denominator is (N−1)/2.
+- Contrast at exactly two: a graph of fractional chromatic number two is bipartite. A positive one-edge rise requires an odd cycle, yielding minimum positive rise 1/floor((N−1)/2) for N≥3; closing a path on that many odd-order vertices and padding realizes the bound. This is an elementary observation, not a priority claim.
+
+[Verification and reproduction](VERIFICATION.md) · [Source manifest](SOURCE-BLOBS.tsv) · [Checksums](SHA256SUMS). The complete companion and all eleven TeX inputs are present. The original supplementary transfer notes [rings](rings.md) and [intervals](intervals.md) retain their historical links; the needed circle and product proofs appear in the companion itself. The written proofs are research drafts. The source reports an independent review through Theorem 26 and finite checks for 27; that is not independent review of Theorem 27 or formal certification.
+
+## Earlier edition (historical)
+
 # Sharp denominators and prescribed fractions — research draft
 
 26 December 2026 UTC. Exact source from Math checkpoint `5c4d7833eec64c3614aa95c1365febabb65be841` (12:41:31 UTC). The companion *The cost of a marked coloring* is by Nick Etz and Jason Gray; the original author statement is retained in [cost.tex](cost.tex). This is a source-only research draft, not a replacement for Paper I or a new Lean certification.

@@ -1,0 +1,170 @@
+\section{Matching the odd girth bound}\label{sec:repeat-den}
+The preceding upper bound continues to have the right order
+when the logarithm is much smaller than $N\log N$.
+
+\begin{thm}[The full range up to a linear odd girth]\label{thm:repeat-den}
+There are absolute constants $c_0,c_1>0$ such that for every
+sufficiently large $N$ and every odd $3\le g\le c_0N$, the
+largest logarithm of a reduced denominator at odd girth at
+least $g$ is
+\[
+                      \Theta\big(\min(N\log N,N^2/g)\big).
+\]
+The same holds for the largest logarithm of a first tight fold.
+Both lower bounds hold with odd girth exactly $g$.
+
+More precisely, for coprime $p,k$ with $2k<p\le c_0N$, put
+$F=\min(N\log N,N^2/p)$. At price $p/k$ on $N$ vertices there
+is a graph of first tight fold at least $\exp(c_1 F)$ and
+another graph already tight at fold $k$ with a nonedge of
+mass $1/k$ in every optimum. Inserting that edge increases
+the price strictly by at most $k^{-1}\exp(-c_1 F)$ and gives
+reduced denominator at least $\exp(c_1 F)$.
+\end{thm}
+
+The upper bounds follow from Theorems~\ref{thm:sharpden}
+and~\ref{thm:girth-upper}. For the odd girth examples set
+$p=g=2k+1$. The embedded circle and the price bound give
+the asserted girth even after insertion. We give the
+construction for general $p,k$.
+
+\subsection{One variable list for a whole block}\label{sec:repeat-list}
+Fix a power of two $q\ge2$ and an arbitrary number $s\ge1$
+of blocks. Write
+\[
+           m=4q-1,\qquad h=2q-1,\qquad B=32q,\qquad
+           a=\beta/(2B),\qquad T=2ma ,
+\]
+with $\beta$ again the frequency of the switch bit. All
+frequencies in the proof are relative to one active sector,
+of size $t$ at fold $kt$ as in Section~\ref{sec:circle-rows}.
+Use a core of $O(\log q)$ vertices before the circles.
+Besides scalar bits, use $\log_2 B$ address bits. In sector
+zero the event $\beta$ true is partitioned by their patterns
+into $B$ bins. The bit of frequency $2a$ is computed by
+successive halvings.
+
+Give each bin both a left and a right reading by the partition
+test of Section~\ref{sec:binary-read}, interchanging left and
+right as needed. Use the left readings with spill into sector
+one and the right readings with spill into sector two.
+Indeed for a prescribed spill sector, exclude the third sector
+by its anchor, test the address and switch in sector zero and
+test the threshold bit in the spill sector, always leaking into
+the excluded sector. Thus every bin has size $2a$ in our units.
+This costs $2B$ vertices beyond the circles. At $\beta=1$
+use the uniform address list, and at $\beta=0$ all bins vanish.
+
+Reserve disjoint collections of $2m+1$ bins for even and odd
+blocks. The same bins can be reused at every block of a given
+parity. Add one left vertex per block. Restrict it to the left
+exterior $L$ and the active palette by the rule of
+Section~\ref{sec:binary-read}. Allow only the bins of its parity
+in sector zero, a portion of size $1-T$ in sector one, and
+nothing in sector two. For this, exclude sector two, exclude
+the switch being false in sector zero and a bit of frequency
+$T$ being true in sector one by tests spilling into sector two,
+and exclude all other bins by the right readings. The vertex
+must use at least $T$ units in its bins.
+
+We can impose an upper bound $b$ on the total used in an
+arbitrary subset $D$ of the block's bins for the cost of one
+right vertex, provided the core has a bit of frequency
+$\theta=2a|D|-b\in[0,1]$. We can equally test the sum for
+two consecutive blocks using one subset of their disjoint bin
+collections. Restrict to the right exterior $R$ and the active
+palette, and join to the one or two variable vertices. Allow
+only $D$ in sector zero, nothing in sector one and $1-\theta$
+in sector two, by the reversed rule using the left bin readings.
+If $w$ is the total being tested, the available active mass is
+\[
+                       2a|D|-w+1-\theta=1+b-w.
+\]
+The two variable lists have disjoint bin supports in a joint
+test, and their sector-one portions are already excluded.
+Thus the test is exact. Given the bin counts and compatible
+variable lists the right vertices extend independently. As
+before all prescribed exterior restrictions can use a core
+neighbor even when $p=2k+1$, since an anchor is always excluded.
+
+\subsection{The same tests at every block}\label{sec:repeat-test}
+On each parity call the bins $X_0,\ldots,X_{m-2},U,V$
+and $Y_0,\ldots,Y_{m-1}$. In a block denote their used amounts
+by $x_0,\ldots,x_{m-2},u,v$ and $y_0,\ldots,y_{m-1}$.
+Use the two partitions of Section~\ref{sec:sharpgraph}
+\[
+ x_{m-1}=u+v,\qquad z_i=x_{i+1}\ (0\le i<m-2),\qquad
+ z_{m-2}=u,\qquad z_{m-1}=x_0+v .
+\]
+For the binary orthogonality matrix $H$ of order $m$ impose
+\[
+                 Hx+y\le(h+1)a\one,\qquad
+                 Hy+z\le(h+1)a\one .
+\]
+These are $2m$ tests with $|D|=h+1$ or $h+2$. The sum of
+the left sides equals $h+1$ times the total bin usage, which
+is at least $T$. Thus every inequality is tight, the total
+is $T$ and $\sum x=\sum y=ma$ by the two separate sums.
+
+Index the blocks from $1$ to $s$. Impose
+$u_j=x_{j+1,0}$ for $j<s$ by the two tests
+\[
+          (T-u_j)+x_{j+1,0}\le T,\qquad
+          u_j+(T-x_{j+1,0})\le T .
+\]
+Each uses $2m+1$ bins. Forbid $U$ in the last block by its
+right bin reading. Just as in Section~\ref{sec:sharpmass},
+$H^2=qI+(q-1)\one\one^\top$ gives $z-a\one=q(x-a\one)$.
+Hence, putting $d_j=a-x_{j,0}$, we have
+\[
+  x_{j,i}=a-q^i d_j\ (0\le i\le m-2),\qquad
+  a-u_j=q^{m-1}d_j,\qquad
+  d_1=\beta/Q,\qquad Q=2Bq^{(m-1)s}.
+\]
+
+For the extension at $\beta=1$, solve backwards from $u_s=0$.
+Within one block let $D_0=\sum_{i=0}^{m-2}q^i d_j$.
+Then $D_0\le a/(q-1)$ and we set $x_{m-1}=a+D_0$ and
+$v=x_{m-1}-u$. All the $X,U,V$ bin usages lie in $[0,2a]$.
+Take $y=a\one-H(x-a\one)$. Each entry differs from $a$ by
+at most $D_0$ since the positive and negative parts of the
+centered input both have mass $D_0$. The required relation
+for $z_{m-1}$ follows by equality of totals. Every count is
+integral at scale $Q$. Choose the indicated amount in each
+bin independently for each block, using all its allowed
+sector-one portion. This extends to all test vertices.
+Conversely $d_1$ is a difference of counts, so fixing $\beta=1$
+gives first tight fold exactly $kQ$. At $\beta=0$ one trial
+again suffices, using sector one for the variable vertices
+and sector two for the inequality vertices.
+
+\subsection{The last test and the edge}\label{sec:repeat-edge}
+For the edge example include a final right vertex testing
+\[
+                        T-x_{1,0}\le T-a
+\]
+on all but the first $X$ bin of block one. All thresholds used
+are nonnegative integer multiples of $a$ with multiplier at
+most $2m+2$. There are only constantly many different multipliers,
+so the core computes them with $O(\log q)$ operations including
+the halvings for $a$. The final test forces $\beta=0$ at the
+tight price. As in Section~\ref{sec:higher-order}, take the
+new edge from the left sector-zero anchor to the right false
+reading of $\beta$. Its ends meet with mass $1/k$ in every
+optimum, and the optimum is attained at fold $k$. At $\beta=1$
+the edge is satisfied and exactly one symbol is missing at the
+final test vertex at $t=Q$. Give it one fresh symbol. This proves
+a positive rise at most $1/(kQ)$ and hence a denominator at
+least $Q$ after insertion.
+
+The number of vertices is at most
+\[
+                     C_0(p\log q+q+s q)
+\]
+for an absolute $C_0$. Take $q$ the largest power of two
+at most $\exp(\alpha\min(\log N,N/p))$ with a sufficiently small
+absolute $\alpha>0$, so $q\le\sqrt N$. By taking $c_0$ small,
+$q\ge2$ and $\log q\ge(\alpha/2)\min(\log N,N/p)$.
+We can take $s=\lfloor N/(3C_0q)\rfloor$ and pad with isolates.
+Since $\log Q\ge (4q-2)s\log q$, this proves
+Theorem~\ref{thm:repeat-den}.

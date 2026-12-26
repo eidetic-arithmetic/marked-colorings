@@ -328,6 +328,10 @@ of $I$, the other indices can still use the other color on both
 triples. Thus the earlier summation of the single-layer inequality
 in [ternary.cpp](ternary.cpp) was invalid.
 
+The [projection onto three colorings](Four-Roles.md#a-projection-when-all-four-positions-are-required)
+proves the replacement test by Hilton–Milner alone. It also has
+an independent finite replay.
+
 **Application to ten points.** Instead keep a fourth special
 point. When green has three transversal pairs through a center,
 let $I$ be the three leaves. If fewer than four green members

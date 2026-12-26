@@ -1,0 +1,167 @@
+\section{A logarithmic number of circles}\label{sec:binary-den}
+
+\begin{thm}[Almost linear odd girth]\label{thm:binary-den}
+For $N$ sufficiently large and all coprime $p,k$ with
+$2k<p\le cN/\log N$ the conclusions of
+Theorem~\ref{thm:higher-den} hold with
+\[
+                   E=N+p(\log N)^2
+\]
+and absolute constants. Here $c>0$ is sufficiently small.
+In particular we have the sharp logarithm up to a linear
+error for odd girth of order $N/(\log N)^2$, and the leading
+constant $1/2$ for every $p=o(N/\log N)$.
+\end{thm}
+
+We use the square arrays of Section~\ref{sec:higher-rows}
+with $d=2$. We will keep binary digits on the circles.
+A single new vertex can recover a whole label from the digits
+because we know its required marginal frequency. The recovered
+labels serve as neighbors of the main row vertices.
+
+\subsection{Reading many labels from a few bits}\label{sec:binary-read}
+Use the three-circle construction of Section~\ref{sec:circle-rows}
+on a price-three core with its compiler bits and anchor.
+Recall that $X_v=L\cup C_v$, $Y_v=R\cup C_v$, where $C_v$
+is a list of size $t$ on the $3t$ active symbols. The active
+symbols are partitioned by the anchor into sectors of size $t$.
+
+We may add a vertex on the right by joining it to left readings
+$X_v$ and requiring it to use only the exterior part $R$ and
+the active palette. For $p\ge 2k+2$ the latter restriction
+uses edges to all whole intervals in the complement of $R$
+within the exterior in a single core circle. For $p=2k+1$
+one left neighbor already excludes the entire unwanted part.
+The reversed rule works for vertices on the left.
+
+Suppose the core specifies an event $F$ in sector zero and its
+partition into $m$ labels $F_i$, each expressible as a conjunction
+of literals there. Suppose the frequency of $F$ is $m\gamma$,
+with $\gamma$ the frequency of a core bit $g$. Give each $F_i$
+one right vertex. Exclude sector one with its anchor, and
+exclude every violation of the conjunction by the tests in
+sector zero spilling only into sector one, using left readings.
+Also exclude $g$ true in sector two by its test spilling only
+into sector one. By Lemma~\ref{transfer} the available active
+symbols are precisely
+\[
+                  F_i\ \text{in sector zero},\qquad
+                  \neg g\ \text{in sector two}.
+\]
+Thus each $F_i$ has frequency at least $\gamma$. They partition
+$F$, so all have equality. Each new vertex must take all the
+available symbols, including $R$. It is now a right reading
+of its label with spill only into sector two. This conclusion
+for the new vertices holds before trimming, since the available
+lists have exactly the required size. Conversely if the frequencies
+are as prescribed all these choices extend simultaneously.
+
+Left row vertices can now test a rectangle of these labels in
+sector zero by excluding the unwanted ones, blocking sector two
+and testing a threshold in sector one with spill into sector two,
+as in Section~\ref{sec:tensorread}. Additional literal constraints
+in sector zero can use core right readings with the same spill.
+Each such row costs one vertex. Nothing in this argument requires
+the labels used in different partitions to be independent.
+
+\subsection{One shared address for all blocks}\label{sec:binary-address}
+From a parameter $S$ take the powers of two in
+Section~\ref{sec:higher-order} with $d=2$, in nondecreasing
+order. Thus $32\sum_j q_j^2=S+O(1)$, $b=O(\log S)$ and
+$\sum_j q_j=O(\sqrt S)$. Keep $m=4q-1$, $A=(2q-1)^2+1$,
+$c=q^2$, $L_j=(m_j-2)^2$ and the routing of that construction.
+We change the normalization. For $\beta$ the frequency of the
+switch bit take
+\[
+ \xi=\frac{\beta}{64 b},\qquad
+ u_j=\frac{\xi}{q_j},\qquad a_j=\frac{\xi}{q_j^2},\qquad
+ \gamma_j=m_j a_j,\qquad \delta_j=A_j a_j,\qquad
+ \tau_j=m_j^2 a_j.
+\]
+The total sizes allow all blocks to use disjoint trial positions
+since $2\sum_j\tau_j\le 32 b\xi\le1/2$.
+All these numbers together cost $O(\log S)$ scalar operations.
+Use one chain of halvings of $\xi$ up to exponent $2\log_2 q_b$,
+and the identities
+\[
+     \gamma_j+a_j=4u_j,\quad
+     \delta_j+4u_j=4\xi+2a_j,\quad
+     \tau_j+8u_j=16\xi+a_j .
+\]
+These equations use only small multiples and sums in $[0,1]$.
+The initial equation $64 b\xi=\beta$ uses binary multiplication.
+
+Each trial chooses one of the $2b$ tags $X_j,Y_j$ or filler.
+Use Boolean indicators of these tags, imposing a sum of one.
+A trial carries four shared binary fields, two for the source
+and two for the destination, of width $\lceil\log_2(m_b+1)\rceil$.
+At $Y_j$ use the source fields for the position of $y$.
+Set unused fields to zero. At $X_j$ check the routing rule of
+Section~\ref{sec:higher-rows}. The whole circuit, including
+the tags and tests for valid ranges, costs $O(\log S)$ gates.
+Indeed for $q_j=2^i$ the bound $m_j$ consists of $i+2$ ones.
+Group the tag indicators by $i$, then form suffix disjunctions
+to supply all digits of this bound. Computing $m_j-2$, comparing
+fields, subtracting one with borrow and choosing among a fixed
+number of cases all take a linear number of gates in the width.
+First-source and exit-destination tests are shared and each
+is conjoined with the individual $X_j$ tags.
+
+Set the frequency of each of $X_j,Y_j$ equal to $\tau_j$.
+Use the first and exit readings for the equations involving
+$R_j,R_{j+1}$ in Section~\ref{sec:higher-rows}, including
+$R_{b+1}=a_b$. This finishes the core of order $O(\log S)$
+before applying the circles.
+
+\subsection{Closing the count}\label{sec:binary-count}
+At each block, recover the $m$ labels in each of the two
+coordinates of $x,y,z$ by Section~\ref{sec:binary-read}.
+Each label is a tag and a digit pattern. Its whole parent tag
+has frequency $\tau=m\gamma$. For $x,z$ the tag is $X_j$,
+using source and destination fields respectively. For $y$
+it is $Y_j$. The $6m$ right vertices give the required marginals
+of frequency $\gamma$ in every coordinate, hence every row
+and column sum. Use $2m^2$ left vertices for the inequalities
+\[
+            Bx+y\ge\delta_j\one,\qquad By+z\ge\delta_j\one .
+\]
+Specify the block by one core bit $X_j\lor Y_j$. At each target
+position in the first inequality, exclude all offending labels
+of $x$ for the two orthogonality tests and all labels of $y$
+disagreeing with the target in either coordinate. For the second
+use orthogonality on $y$ and equality on $z$. This implements
+exactly the indicated events even though $x,z$ share a tag,
+since each row tests just one of those two arrays.
+
+The argument of Section~\ref{sec:higher-extension} applies
+block by block with this normalization, giving
+\[
+ R_1=\beta/Q,\qquad Q=64 b q_b^2\prod_j c_j^{L_j}.
+\]
+Indeed $R_{b+1}=\xi/q_b^2$ and the same recurrence holds.
+The extension at $\beta=1$ gives all the extra marginals of
+$y,z$ required here. For $z$ this follows from $z-a\one=c(x-a\one)$.
+For $y$ use that applying $H$ in both directions preserves
+zero line sums. All masses, including the halving chain, are
+integral at scale $Q$. Assign the tag counts on disjoint portions
+of that trial list. Inside each $X_j$ the free destinations can
+again be filled by equality of totals. The scalar bit counts
+use the same trial positions independently of the address fields,
+except for the stated event readings and frequency equations.
+The extension clauses of Lemmas~\ref{transfer} and~\ref{long}
+therefore apply. At $\beta=0$ the trial list of size one uses
+only filler and the label readings have only their sector-two
+part in the active palette.
+
+Use the same two edges and the same second graph as in
+Section~\ref{sec:higher-order}. The forced price increase is
+at most $1/(kQ)$ and the second graph has first tight fold $kQ$.
+The order and the logarithm now satisfy
+\[
+  |V(G)|\le 2\sum_j m_j^2+O(\sqrt S+p\log S)
+          \le S+O(\sqrt S+p\log S),\qquad
+  \log Q\ge \tfrac12 S\log S-O(S).
+\]
+Choosing $S$ to be $N$ less a sufficiently large constant times
+$\sqrt N+p\log N$, rounded down, gives $S\ge N/2$ for the stated
+range. This proves Theorem~\ref{thm:binary-den}.

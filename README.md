@@ -3,6 +3,12 @@
 How much can a single edge change a fractional chromatic number? Which assignments of colors at marked vertices extend to a whole graph, and what do they cost?
 
 
+## Latest denominator and Stahl continuations — 26 December 2026
+
+[Sharp denominator companion](research-drafts/sharp-denominators-2026-12-26/README.md), Nick Etz and Jason Gray, now extends determinant-scale one-edge jumps to every fixed rational price >2 and prices tending to two. The new odd-girth law is Θ(min(N log N, N²/g)) for the logarithm of the largest denominator and separately first tight fold, for odd 3≤g≤c₀N with small absolute c₀, lower examples of exact odd girth g. A matching positive edge-jump construction at 2+1/k is included. This is a research draft, with source-reported independent review through Theorem 26 and 23,758 freshly translated exact arithmetic checks for 27, not a full independent proof or formal audit.
+
+[Stahl edition 36](research-drafts/stahl-next/README.md) gives an asymptotic first-failure order bound (1+O(1/log k))k², the four-mark theorem at quadratic order and further restricted losses. All seven size-five script groups have source-reported successful replays; the written proof audit and higher uniformities remain open. Earlier status summaries below are historical.
+
 ## New sharp denominator scale — 26 December 2026
 
 [The cost of a marked coloring — sharp denominator research draft](research-drafts/sharp-denominators-2026-12-26/README.md), by Nick Etz and Jason Gray: the largest reduced fractional chromatic denominator has logarithm **N log N / 2 + O(N)**, with the same sharp scale for one edge added at fractional chromatic number exactly three and for the largest first tight fold. Every degree bound tending to infinity retains the constant; degree ceil(log N) admits girth of order log N/log log N. A prescribed reduced fraction p/Q takes asymptotically 2 log Q/log log Q vertices. The source-only research companion and exact finite regressions are provided; no independent full proof or new Lean certification is claimed.

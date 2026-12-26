@@ -142,12 +142,14 @@ struct Small {
 
     // Check the unmarked problem on nine, then one mark. The last
     // color may be any intersecting subfamily of the residual support.
+    // At one mark exclude equality too for nonstars (Nine-Inverse.md).
     void check_nine(bool marked) {
+        const int loss = marked ? 30 : 29;
         Family all;
         all.set();
         Demand start{all, marked ? star[0] : Family{}, {}};
         States rows;
-        int need = (mass(start) - 29 + (marked ? 2 : 1)) / (marked ? 3 : 2);
+        int need = (mass(start) - loss + (marked ? 2 : 1)) / (marked ? 3 : 2);
         assert(need >= cutoff);
         for (int n = maximum; n >= need; --n)
             for (const auto &f : families[n]) rows.insert(relabel(pay(start, f)));
@@ -155,16 +157,16 @@ struct Small {
         for (const auto &d : rows) {
             if (!marked) {
                 ++last;
-                assert(!can_delete(d[0], 29));
+                assert(!can_delete(d[0], loss));
                 continue;
             }
-            int k = (mass(d) - 29 + 1) / 2;
+            int k = (mass(d) - loss + 1) / 2;
             assert(k >= cutoff);
             for (int n = maximum; n >= k; --n) for (const auto &f : families[n]) {
                 if (int((d[0] & f).count()) < k) continue;
                 auto r = pay(d, f);
                 ++last;
-                assert(!can_delete(r[0], 29 - int(r[1].count())));
+                assert(!can_delete(r[0], loss - int(r[1].count())));
             }
         }
         cout << "Weight " << marked << ", rows " << rows.size()

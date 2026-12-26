@@ -7,7 +7,9 @@ python3 dominant.py
 python3 nine_orbits.py > "$work/reps"
 for n in nine_flow ten four-roles two_pairs one_pair; do
     g++ -O3 -march=native -std=c++17 -Wall -Wextra "$n.cpp" -o "$work/$n"
-    if [ "$n" != one_pair ]; then
+    if [ "$n" = four-roles ]; then
+        "$work/$n" 4
+    elif [ "$n" != one_pair ]; then
         "$work/$n" < "$work/reps"
     fi
 done

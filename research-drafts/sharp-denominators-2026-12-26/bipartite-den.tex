@@ -1,0 +1,276 @@
+\section{Limits near price two}\label{sec:near-limits}
+
+For an $N$-vertex graph write $T(G)$ for its first tight fold.
+In particular the reduced denominator of its price divides
+$T(G)$. An odd cycle transversal is a set of vertices whose
+removal makes the graph bipartite. Denote its minimum size by
+$\tau(G)$.
+
+\begin{thm}[Conditioning outside a bipartite graph]\label{thm:bipden}
+Let $X$ be any odd cycle transversal. If in some optimal
+fractional coloring with exact coverage the supported
+independent sets have just $s$ distinct intersections with $X$,
+then
+\[
+               T(G)\le (s+1)^{(N+1)/2}
+                    \le \big(2^{|X|}+1\big)^{(N+1)/2}.
+\]
+In particular the second bound applies with $|X|=\tau(G)$.
+If $G$ has finite odd girth $g\ge5$ and $r=\lfloor(g-1)/4\rfloor$,
+then
+\[
+          \tau(G)\le N\left(1-\left(\frac{2r+1}{N}\right)^{1/r}\right)
+              \le \frac Nr\log\frac{N}{2r+1}.
+\]
+\end{thm}
+
+\begin{proof}
+Fix a bipartition $U,V$ of $G-X$. Use only the intersections
+$I\subseteq X$ in the given coloring and let $\mu_I$ be the
+total mass belonging to $I$. Within this mass let $y_{I,u}$
+be the mass taking $u\in U$ and $y_{I,v}$ the mass \emph{omitting}
+$v\in V$. The local constraints are
+\[
+    0\le y_{I,w}\le\mu_I,\qquad
+    y_{I,u}\le y_{I,v}\quad(uv\text{ an edge},\ u\in U,\ v\in V).
+\]
+Require $\mu_I\ge0$, and at a neighbor of $I$ set
+$y_{I,u}=0$ or $y_{I,v}=\mu_I$ as appropriate.
+These conditions suffice. In an interval of length $\mu_I$
+always take $I$, use the initial segment of length $y_{I,u}$
+for $u$ and the complement of the initial segment of length
+$y_{I,v}$ for $v$. This works over the reals and in integer
+units.
+
+Writing $P$ for the price, the remaining equations are
+\[
+  \sum_I\mu_I=P,\qquad \sum_{I\ni x}\mu_I=1\ (x\in X),\qquad
+  \sum_I y_{I,u}=1\ (u\in U),\qquad
+  \sum_I y_{I,v}=P-1\ (v\in V).
+\]
+Minimize $P$. The given optimum is feasible and every solution
+extends, so the minimum is unchanged. Take a vertex of this
+bounded optimal face. Every tight local constraint merely sets
+a variable to zero or identifies two variables within one $I$.
+After making all these substitutions the remaining $N+1$
+equations must have full column rank, since a null direction
+would allow small perturbations in both directions and contradict
+extremality. Each row has at most $s+1$ nonzero entries, all
+$\pm1$, since it used at most one variable per $I$ and possibly
+$P$. Hadamard's bound for a nonsingular square subsystem and
+integral extension give the first claim.
+
+For the second claim, while the remaining graph has an odd cycle,
+take a vertex on a shortest one. Let $B_i$ be its ball of radius
+$i$ in that graph. Then $|B_r|\ge2r+1$ from the cycle.
+Every ball of radius at most $2r-1$ is bipartite, by parity of
+distance. An edge between vertices of equal parity would give
+a closed odd walk of length at most $4r-1<g$. Among
+$r\le i<2r$ there is a ratio
+\[
+             |B_{i+1}|/|B_i|\le (N/(2r+1))^{1/r},
+\]
+by taking the product. Put $B_{i+1}\setminus B_i$ into the
+transversal and set aside the bipartite interior $B_i$, which
+now has no contact with the remaining graph. At each step the
+fraction charged in the removed ball is at most the first
+parenthesis in the theorem. The second inequality uses
+$1-e^{-x}\le x$.
+\end{proof}
+
+The two estimates together would allow $g$ of order
+$N\log\log N/\log N$ for $\log T(G)$ of order $N\log N$.
+We will remove the $\log\log N$ by conditioning on a different
+part of the transversal in each region.
+
+\begin{thm}[Cost of approaching two]\label{thm:missed-edges}
+For $\cf(G)=P>2$ put $h=P/(P-2)$. Then $h\le N$ and
+\[
+          T(G)\le \sqrt N\,(N+1)^{(N-h)/2}
+                         (2+(N-1)/h)^{h/2}.
+\]
+In particular
+\[
+            \log T(G)\le\tfrac12 N\log N-\tfrac12 h\log h
+                                    +O(h+\log N).
+\]
+\end{thm}
+
+\begin{proof}
+We may connect the components in a tree by arbitrary bridges.
+At any feasible price at least two, a permutation of symbols
+on a new component makes its incident list disjoint from the
+old one. This works at every integral fold, and hence for the
+optimal price by rational attainment. We can thus assume $G$
+connected.
+
+Take a basic optimum with exact coverage. Its positive
+independent-set columns are linearly independent. Complete
+them to a nonsingular zero-one matrix $A$ of order $N$ by
+adding unit columns at weight zero. Write $\lambda_j$ for the
+weights. Then $A\lambda=\one$, $\sum_j\lambda_j=P$, and
+$T(G)\le|\det A|$.
+Every column misses both ends of at least one edge, since
+otherwise it gives a bipartition. The mass missing each edge
+is $P-2$. Consequently
+\[
+                 0\le w_j=\lambda_j/(P-2)\le1,\qquad
+                 \sum_j w_j=h\le N.
+\]
+
+Choose a rooted spanning tree and let $c_j$ count its edges
+missed by column $j$. Then $\sum_j w_j c_j=N-1$. Append a
+zero column to $A$ and a final row of ones, including the
+new corner. In order from leaves to root, replace each
+nonroot row by the last row minus itself and its parent.
+These operations preserve absolute determinant. The new
+last column has norm $\sqrt N$ and column $j$ has squared
+norm at most $2+c_j\le N+1$. Split its contribution to
+Hadamard's bound with weights $1-w_j,w_j$. The first portions
+give at most $(N+1)^{(N-h)/2}$, while the second give at most
+$(2+(N-1)/h)^{h/2}$ by weighted arithmetic-geometric mean.
+This proves the result.
+\end{proof}
+
+Thus retaining $\tfrac12 N\log N$ up to a linear error
+requires $h=O(N/\log N)$. With a starting price $2+1/k$ the
+necessary bound $k=O(N/\log N)$ also holds for such a small
+positive edge increment by applying the result after insertion.
+The construction in Theorem~\ref{thm:binary-den} leaves one
+factor of order $\log N$ between these bounds.
+
+
+\subsection{The sharp order of odd girth for a positive exponent}\label{sec:girth-upper}
+
+\begin{thm}[Odd girth and the first tight fold]\label{thm:girth-upper}
+There is an absolute constant $C$ such that any graph of order
+$N$ and finite odd girth $g$ satisfies
+\[
+                          \log T(G)\le C N^2/g.
+\]
+In particular, if its price is $2+\eta$ then
+$\log T(G)\le C\eta N^2/2$.
+\end{thm}
+
+This puts the transition for growth of order $N\log N$ at
+$g$ of order $N/\log N$. By Theorem~\ref{thm:binary-den} a
+sufficiently small constant times this odd girth is possible
+even for the reduced denominator. For a single edge added at
+price $2+1/k$, a positive rise bounded by $\exp(-cN\log N)$
+with fixed $c>0$ is possible up to $k$ of order $N/\log N$
+and requires $k=O_c(N/\log N)$. Indeed at the starting price
+$2k+1\le N$ by the shortest odd cycle, and a positive rise
+$\Delta$ forces denominator at least $1/(k\Delta)$ at the new
+price. Apply the theorem to the new graph with $\eta=1/k+\Delta$.
+
+\paragraph{Local conditioning.}
+Suppose that outside a set $K$ the graph splits into mutually
+nonadjacent bipartite pieces $A_i$ with neighborhoods
+$S_i\subseteq K$. Write $a_i=|A_i|$ and $s_i=|S_i|$. There is
+a bound
+\[
+ \log T(G)\le
+     \tfrac12\sum_i a_i\log(2^{s_i}+1)
+       + \tfrac12\left(1+|K|+\sum_i 2^{s_i}\right)\log B,\qquad
+ B=1+N+\sum_i 2^{s_i}.                                      \tag{R}
+\]
+To prove it use a mass variable for every independent set
+in $K$, with the total and the coverage equations on $K$.
+For each piece introduce separate masses for each possible
+intersection $I$ with $S_i$, equated to the sum of core masses
+restricting to $I$. Use the local constraints and coverage
+equations in Theorem~\ref{thm:bipden} for that piece, conditioning
+just on $I$. This is exact. One can order the symbols in each
+local part indexed by $I$ separately for each piece. The local
+extension uses only these ordered symbols, and different pieces
+have no conflicts. Integer extension also holds.
+
+At a vertex optimum make the same local substitutions as in
+Theorem~\ref{thm:bipden}, setting also every tight zero core
+mass to zero. The remaining system has full column rank and
+at most $B$ equations. For a piece row the squared norm is at
+most $2^{s_i}+1$. There are at most $1+|K|+\sum_i2^{s_i}$
+other rows, with entries still in $\{0,1,-1\}$ since the local
+identifications never join distinct masses in the core.
+Bound their squared norms by the number of surviving variables,
+at most $B$. Hadamard's inequality gives (R).
+
+\paragraph{A partition with small average boundary.}
+It suffices to consider large $N$ and $g\ge N/\log N$, by the
+general determinant bound. Make the graph connected by the
+bridge argument in Theorem~\ref{thm:missed-edges}, which does
+not affect $g$. We construct a set $X$ and mutually nonadjacent
+bipartite pieces $A_i$ on its complement. For the neighborhoods
+$S_i$ in $X$ we shall have
+\[
+       |X|+\#\{i\}=(\log N)^{O(1)},\qquad
+       \sum_i |A_i|\,|S_i|=O(N^2/g).                         \tag{S}
+\]
+
+Let $L_0$ be the largest power of 16 at most $g/8$, and put
+$M=N/L_0=O(\log N)$. Use the scales
+\[
+       L_j=L_0/16^j,\qquad m_j=N/32^j .
+\]
+Stop at the first $J$ with $m_J<L_J$, so $2^J\le 2M$.
+All radii $L_j$ through $J$ are positive integers for large
+$N$, since $L_J\ge L_0/(2M)^4$. At the start of phase $j$
+every radius-$L_j$ ball of the remaining graph has size at most
+$m_j$. This holds initially. For $0\le j<J$, as long as some
+ball of radius $L_j/16$ contains at least $m_j/32$ vertices,
+take its center $z$. All balls here are in the current graph.
+Choose an integer
+\[
+      L_j/16\le r<L_j/8,\qquad
+      |B_{r+1}(z)\setminus B_r(z)|\le 16m_j/L_j
+\]
+by summing these disjoint layers. Record $B_r(z)$ as a piece
+and put the layer $B_{r+1}(z)\setminus B_r(z)$ into $X$.
+Remove both. The interior is bipartite by the odd girth bound
+and has no contact with later pieces. Deletions cannot enlarge
+a ball, and the stopping rule gives the invariant for the
+next phase. There are at most $32^{j+1}$ cuts in phase $j$.
+Their number and the size of $X$ are polynomial in $M$.
+
+At termination every remaining component has fewer than $L_J$
+vertices. Otherwise a radius-$L_J$ ball in it would contradict
+the invariant. Each component is bipartite and has a neighbor
+in some removed layer, by connectivity and the absence of edges
+back to any earlier interior. There was at least one cut by
+$N>L_J$ and connectivity. Group these components according
+to the \emph{last} cut whose layer touches them, forming at
+most one extra piece per cut. This keeps the number of pieces
+polynomial in $M$.
+
+Fix $x$ in the layer of a cut with center $z$ in phase $j$.
+All final pieces touching $x$ were still present just before
+this cut. Each is contained in the ball of radius $L_j$ about
+$z$ at that time. Indeed $x$ was at distance at most $L_j/8$,
+and an interior removed at this or a later cut has diameter
+at most $L_j/4$ in that graph. For a grouped piece, the cut
+used to group it was this cut or a later one. All its components
+lay within $L_j/8+1+L_J$ of that cut's center in the graph just
+before the cut at $z$. Hence even between different components
+of the group the distance then was at most
+$2(L_j/8+1+L_J)\le L_j/2$ for large $N$. This proves the
+containment also for groups. The total size of the pieces
+touching $x$ is therefore at most $m_j$.
+
+Consequently this cut's layer contributes at most
+$16m_j^2/L_j$ to the weighted boundary sum. Its own interior
+has size at least $m_j/32$, so the charge per vertex of that
+interior is at most $512m_j/L_j\le512M$. Summing over disjoint
+interiors proves (S).
+
+\paragraph{Using the partition.}
+Move to $K$ all of $X$ and every piece with
+$|S_i|>\tfrac12\log_2 N$. By (S),
+\[
+          |K|\le (\log N)^{O(1)}+O(N^2/(g\log N)).
+\]
+The remaining pieces keep their original neighborhoods and
+$\sum_i2^{s_i}\le\sqrt N(\log N)^{O(1)}$. Using (R) and
+$\log(2^{s_i}+1)\le(s_i+1)\log 2$ gives
+$\log T(G)=O(N^2/g)$, since $g\le N$. Finally
+$g\ge1+2/\eta$ by restriction to a shortest odd cycle.
+This proves Theorem~\ref{thm:girth-upper}.

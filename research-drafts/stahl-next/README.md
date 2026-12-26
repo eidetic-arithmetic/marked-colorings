@@ -1,5 +1,20 @@
 # Marked losses and higher uniformity — research draft
 
+**Thirty-sixth edition — 26 December 2026 UTC.** Pinned Math source `18732d6e387aba63164cdbca12144ac2569bd4f2` (14:41:37 UTC). The [thirty-fifth edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/0c0839a2e6cf22daa026ed36c69f98562dff7b0a/research-drafts/stahl-next) remains accessible in Git history.
+
+## Current scope
+
+- [Backward Pairs](stahl-next/Backward-Pairs.md#a-smaller-quadratic-bound): for sufficiently large rank k, if a first Stahl failure exists, its ground-set order is at most (1+O(1/log k))k². Written argument using the minimum-order restrictions, simultaneous choice of witnesses and reverse sampling; not a practical rank-six bound and not a proof of the conjecture. The [weighted nonstar comparison](stahl-next/Weighted-Nonstars.md) is also preserved.
+- [Four marked points](stahl-next/Four-Columns-Strong.md#theorem): for k≥5, n≥(k−1)² and arbitrary nonnegative integral weights supported on four designated points, base-one marked price is n−2k+2+W. [Three marks](stahl-next/Three-Columns-Density.md#theorem) reaches order O(k²/log k) for sufficiently large rank; [Hadamard collisions](stahl-next/Hadamard-Collisions.md#theorem) gives a threshold for few weighted matching directions. These do not close rank six generally.
+- [Unmarked twelve-point problem](stahl-next/Cube-Extension.md#theorem): three intersecting families of five-sets miss at least 70 sites, leaving general sharp price target 90 open. [Two hitting triples](stahl-next/Overlapping-Triples.md#theorem), under the specific one-extension hypotheses, give lower loss 90, 100, 105, 126 at overlap 0,1,2,3 respectively. Source-reported finite checks, not new full replay. Other accompanying notes track the distinct-center, parity and layer-loss mechanisms with their stated restrictions.
+- [Full size-five theorem](stahl-next/Stahl-Five.md#theorem) remains unchanged. The [new replay guide](stahl-next/Rank-Five-Replay.md#checked-run) records all seven groups passing together. The source's 13:16 UTC map record 8839afc2e8 reports all seven at d6f2d128e, 236 arithmetic comparison lines, 91,636 reverse-unit-propagation additions in two final programs and alternative incidence bound 9,761 versus 9,768. No full independent mathematical audit of written reductions or Lean certification is implied.
+
+[Verification](VERIFICATION.md) · [Source manifest](SOURCE-BLOBS.tsv) · [Checksums](SHA256SUMS).
+
+## Historical editions
+
+# Marked losses and higher uniformity — research draft
+
 **Thirty-fifth edition — 26 December 2026 UTC.** Source checkpoint `5c4d7833eec64c3614aa95c1365febabb65be841` (12:41:31 UTC). The preceding [complete rank-five edition 34](https://github.com/eidetic-arithmetic/marked-colorings/tree/00114547af80ba1f325855998f22db3bcad6e5eb/research-drafts/stahl-next) is preserved in Git history and its [theorem source](stahl-next/Stahl-Five.md#theorem) and [replay guide](stahl-next/Rank-Five-Replay.md) are unchanged.
 
 ## Corrected ten-point loss proof

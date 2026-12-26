@@ -1,0 +1,176 @@
+\section{Orders close to the odd cycle bound}\label{sec:higher-den}
+A different use of the one-vertex tests lets the numerator of
+the starting price approach the order of the graph on a logarithmic
+scale.
+
+\begin{thm}[Growing odd girth]\label{thm:higher-den}
+Fix an integer $d\ge2$. For $N$ sufficiently large, let $p,k$
+be coprime with $2k<p\le c_d N^{1-1/d}$, where $c_d>0$ is
+sufficiently small. Put
+\[
+                  E=N+pN^{1/d}\log N .
+\]
+There exists an $N$-vertex graph $G$ of price $p/k$ tight at
+fold $k$ with a nonedge $e$ of intersection mass exactly $1/k$
+in every optimum. It satisfies
+\[
+    0<\cf(G+e)-p/k
+        \le k^{-1}\exp(-\tfrac12 N\log N+O_d(E)).
+\]
+The reduced denominator of $\cf(G+e)$ is at least
+$\exp(\tfrac12 N\log N-O_d(E))$. A second graph at price $p/k$
+on $N$ vertices has first tight fold at least this large.
+\end{thm}
+
+In particular, for any fixed $0<\epsilon<1$ we have a linear
+error uniformly up to $p=N^{1-\epsilon}$, by taking $d>1/\epsilon$.
+For $p=2k+1$ the odd girth is exactly $2k+1$ before and after
+insertion. The original circle supplies such a cycle, and any
+shorter odd cycle would raise the price to at least $2+1/(k-1)$
+when $k>1$. This applies throughout the stated range by taking
+$c_d$ small enough. Theorem~\ref{thm:rational-den} forces a
+larger overlap before insertion when $k>1$.
+
+\subsection{Testing the line sums}\label{sec:higher-rows}
+Use the price-three compiler of Section~\ref{sec:tensorread},
+with a free bit of frequency $\beta$. Set $D=4^{d+1}$ and
+$D\delta=\beta$. Take a nonempty nondecreasing sequence of
+powers of two $q_j\ge2$. For one block write
+\[
+ q=q_j,\quad m=4q-1,\quad v=2q-1,\quad
+ B=H^{\otimes d},\quad c=q^d,\quad A=v^d+1,\quad Aa=\delta ,
+\]
+using the matrix $H$ in Section~\ref{sec:tensorarrays}.
+Every row and column sum of $B$ is $A-1$. On arrays on $[m]^d$
+with every coordinate line sum zero we have $B^2=cI$, by
+applying $H^2=qI+(q-1)\one\one^\top$ in each coordinate.
+
+Use trial types $X,Y$ and filler, and arrays $x,y,z$ as
+in Section~\ref{sec:tensorarrays}. Now the interior consists
+of $[m-2]^d$ in lexicographic order $w_0,\ldots,w_{L-1}$,
+where $L=(m-2)^d$. All other positions form the border.
+Each $X$ trial has a source and a destination. The sources
+$w_{i+1}$ go to $w_i$ for $0\le i<L-1$. Sources on the border
+or at $w_0$ go freely to the border or the exit $w_{L-1}$.
+Their source and destination frequencies give $x,z$ respectively.
+Impose the following requirements in block $j$
+\begin{align*}
+  &\sum x=\sum y=m^d a,\qquad
+     \sum_{w\in\ell} x_w\ge ma\quad\text{for every coordinate line }\ell,\\
+  &x_{w_0}+R_j=z_{w_{L-1}}+R_{j+1}=a,\qquad
+     Bx+y\ge\delta\one,\qquad By+z\ge\delta\one .
+\end{align*}
+Take $R_{b+1}=a_b$ for $b$ blocks. There are just two totals to
+set per block, since $z$ automatically has the same total as $x$.
+The line inequalities are tight by summing along each direction.
+Summing all entries also makes both array inequalities tight.
+
+Use one label per coordinate value in each of $d$ source fields
+and $d$ destination fields, recording the common type as part
+of the label. Use the source fields also for the position of
+a $Y$ trial, and dummy labels where a field is unused.
+There are $O_d(m)$ core vertices per block. To see this for
+the routing rule, compute the tests for the border, first and
+last positions by Boolean gates. In the interior other than
+$w_0$, the last coordinate exceeding one decreases by one, all
+subsequent coordinates become $m-2$, and earlier ones stay put.
+These cases are detected by suffix tests for coordinates equal
+to one. Comparing the individual label indicators in these cases
+costs $O_d(m)$ gates. In the free case check just that the destination
+is on the border or at the exit. The totals and the two
+distinguished frequencies are readings of events in this circuit.
+Integer multiplications for the scalars use $O_d(1+\log m)$
+operations. They stay in range since $m/v\le7/3$ and
+$2m^da\le 2(7/3)^d/D<1$.
+
+Each line lower bound takes one independent row vertex. Use
+the test of Section~\ref{sec:tensorread} with threshold $ma$,
+type $X$ and the $d-1$ fixed source coordinates. Each entry of
+$Bx+y$ uses one row with threshold $\delta$, accepting the
+coordinatewise orthogonality tests at type $X$ and the individual
+target coordinates at type $Y$. For $By+z$ use orthogonality
+at type $Y$ and the target destination at type $X$. Since the
+type is shared, each condition is a rectangle and rejects filler.
+The row count per block is therefore
+\[
+                         2m^d+d m^{d-1}.
+\]
+In particular the line constraints require no separate circle
+for any individual line.
+
+\subsection{Two spare labels in each coordinate}\label{sec:higher-extension}
+As in Section~\ref{sec:tensorforce}, subtracting the constant
+arrays gives
+\[
+ y-a\one=-B(x-a\one),\qquad z-a\one=c(x-a\one).
+\]
+The routing and endpoint requirements give
+\[
+ x_{w_i}=a-c^iR_j,\qquad R_{j+1}=c^L R_j,\qquad
+ R_1=\beta/Q,\qquad Q=D A_b\prod_j c_j^{L_j}.
+\]
+At $\beta=0$ use filler throughout, all scalar quantities zero,
+and rows in sector one. This works at scale one.
+
+At $\beta=1$ solve backwards. We have $R_{j+1}\le a_j$ by
+monotonicity. Write $u_i=c^i R_j$, and put $s_i=m-1$ for
+$i<L-1$ and $s_{L-1}=m$. In this block use
+\[
+ x-a\one=-\sum_{i=0}^{L-1}u_i
+        \bigotimes_{\nu=1}^d(e_{w_i(\nu)}-e_{s_i}),
+\]
+where $e_l$ are the unit coordinate vectors. This gives every
+line sum and the required values on the interior. Crucially
+the last tensor is supported away from every earlier tensor.
+Any common position would have to use ordinary indices in
+every coordinate because the spare labels differ, and the
+interior positions are distinct. The last coefficient is at
+most $a/c$ and the earlier ones sum to at most $a/(c(c-1))$.
+Thus $x$ and $z$ are nonnegative. The entries in each
+$B$-transformed tensor have absolute value at most one,
+since each factor is a difference of two binary columns.
+So $|y_w-a|\le \sum_i u_i\le a/(c-1)<a$.
+The required totals follow from the line sums and the
+constant column sum of $B$.
+
+All masses are integral at scale
+$M=\operatorname{lcm}(Q,DA_1,\ldots,DA_b)$. The determined
+destinations have their required counts, and equality of totals
+fills all free destinations. The block trials and the scalar
+bits extend at this scale just as in Section~\ref{sec:tensorforce}.
+The exact scale divisors when $\beta$ is fixed at one also
+follow there, since $R_1$ and all $a_j$ occur as bit frequencies.
+
+\subsection{An edge in one active bin}\label{sec:higher-order}
+Use Section~\ref{sec:circle-rows}. As in
+Section~\ref{sec:circle-switch} take $a_0$ for the sector-zero
+anchor, $u$ for the true reading of $R_1$ and $v_0$ for the false
+reading of $\beta$. Use separate vertices. Add $X_{a_0}Y_u$,
+forcing $\beta=0$ at the tight price. Take
+$e=X_{a_0}Y_{v_0}$. Its ends meet exactly on the active part
+of $X_{a_0}$, of mass $1/k$, in every optimum. At $\beta=1$
+the ends are disjoint, and $X_{a_0}Y_u$ can be repaired at
+$t=M$ with $M/Q$ fresh symbols. Thus the price rises strictly
+by at most $1/(kQ)$ and its new denominator is at least $Q$.
+For the other graph fix $\beta=1$ and omit both edges.
+Its first tight fold is $kM$.
+
+Expand $\lfloor S/(2\cdot 4^d)\rfloor$ in base $2^d$,
+discarding the units digit, and give a digit at $2^{id}$
+that many copies of $q=2^i$. Then
+\[
+   2\cdot4^d\sum_j q_j^d=S+O_d(1),\qquad
+   \sum_j q_j^r=O_d(S^{r/d})\quad(r=1,d-1).
+\]
+As in Section~\ref{sec:tensororder}, summing the geometric
+tail with a linear factor gives
+$\sum_j q_j^d\log(S/q_j^d)=O_d(S)$.
+Since $L_j=(4q_j)^d-O_d(q_j^{d-1})$, this yields
+\[
+ \log Q\ge\tfrac12 S\log S-O_d(S),\qquad
+ |V(G)|\le S+O_d(S^{1-1/d}+pS^{1/d}).
+\]
+Take $S$ to be $N$ less a sufficiently large constant depending
+on $d$ times $N^{1-1/d}+pN^{1/d}$, rounded down.
+We can keep $S\ge N/2$ by the choice of $c_d$. Padding by
+isolated vertices proves Theorem~\ref{thm:higher-den}.

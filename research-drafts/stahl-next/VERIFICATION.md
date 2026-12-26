@@ -1,3 +1,9 @@
+# Verification — thirty-sixth edition, 26 December 2026 UTC
+
+Forty changed/new exact mathematical originals verified with pinned Git blob identity and computed SHA-256. The source replay record at 8839afc2e8440f0edb03029679138f9fe4bb59cc reports all seven entries in the rank-five wrapper passed at d6f2d128e45cd6d4a1cb854dee69989aa07df851, 236 lines of arithmetic, 225 nonempty refutations and 91,636 checked additions, plus alternative bound 9,761 against 9,768. The exact updated Rank-Five-Replay.md source records a subsequent checked run at 26b933bea with all stages passed. These are source-reported replays, not fresh full replay or independent mathematical review. Later source reports 14,550,710 assignments and 3,673 further branches in Cube-Extension and 19,308 block tests/106 types in Overlapping-Triples; no new C++ replay claimed. The structural first-failure proof and additional rank estimates remain written arguments. No rank-six closure or fresh Lean audit.
+
+## Earlier verification records (historical)
+
 # Verification — thirty-fifth edition, 26 December 2026 UTC
 
 22 exact original mathematical notes and source checkers, Git SHA-1 and SHA-256 verified. Fresh exact assertion-enabled `six_three_growth.py` replay: four growth thresholds (b=7,6,5,4); the exceptional thirteen-point screen contains 422 profiles before overlap, leaving exactly (1,2,0,0,0,0,8). The revised four-role and whole-complement programs, prior finite suite, and full mathematical deductions were not freshly replayed or independently audited; see the preceding guide and exact replay entry points. The private source reports 21 representative whole complements, ten direct exclusions, and 30,176,089 recursive calls on eleven exact bipartiteness tests. These numerical checks do not verify the written structural reductions. 

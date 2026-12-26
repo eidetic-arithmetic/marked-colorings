@@ -3,6 +3,7 @@
 #include <array>
 #include <cassert>
 #include <iostream>
+#include <string>
 #include <vector>
 using namespace std;
 #ifdef NDEBUG
@@ -104,7 +105,7 @@ void verify() {
     array<int,vars> side{};
     for (int weight : {2,1,16}) {
         if (split && weight!=1) continue;
-        int budget = split ? 26 : 89*(weight-1)+104;
+        int budget = split ? (n==20 ? 26 : 89) : 89*(weight-1)+104;
         int baseline = n*(3*weight+1);
         if (flow(weight) > 2*(baseline+budget)) return;
 
@@ -193,18 +194,21 @@ void build(int k) {
             imply(var(red,0,l),opposite(var(blue,1,l)),1);
     }
 }
-void run(int k) {
+void run(int k, bool ordered_pairs) {
     arcs.clear();
     forced.clear();
     nodes=0;
-    split=(k==4);
+    split=ordered_pairs;
     build(k);
     verify();
-    cout << "rank " << k << ", " << nodes << " nodes" << endl;
+    cout << "rank " << k << (split ? ", pairs, " : ", leaves, ") << nodes << " nodes" << endl;
 }
 } // namespace
 
-int main() {
-    run(4);
-    run(5);
+int main(int argc, char **argv) {
+    assert(argc==1 || (argc==2 && string(argv[1])=="4"));
+    run(4,true);
+    if (argc==2) return 0;
+    run(5,false);
+    run(5,true);
 }

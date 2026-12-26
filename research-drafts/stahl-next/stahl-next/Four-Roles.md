@@ -6,18 +6,20 @@ Take three intersecting families of $k$-sets on $2k+2$ points with
 no marks. Call the families green, red and blue.
 
 * For $k=5$, if green admits three distinct pairwise intersecting
-  transversal pairs, at
-  least **90** sites are missed. This includes three pairs through
+  transversal pairs, at least **90** sites are missed. This includes three pairs through
   one center as well as the triangle. The disjoint majorities of
-  sizes three, three and five attain 90.
+  sizes three, three and five attain 90. A second criterion
+  uses [two common points of the double extensions](#a-pair-inside-the-doubles-at-twelve-points).
 * For $k=4$, at least **27** sites are missed in each of the two
   cases below. This supplies both uses at ten points of the old
   three-layer argument. The claim about the 105 sites by themselves
   is false.
 
-Only the last two colors will be shifted. The proof uses an integer
-flow calculation on their single-point extensions. The [checker](four-roles.cpp)
-has no solver dependencies.
+[Projecting onto three copies](#a-projection-when-all-four-positions-are-required)
+proves both cases at ten without computation. The three-pair case
+at twelve uses a separate integer flow calculation. Only the last
+two colors are shifted. The [checker](four-roles.cpp) has no
+solver dependencies.
 
 ## The two cases at ten points
 
@@ -29,7 +31,8 @@ remaining points $x,y,a,b$.
    every triple with **both** its $a$ and $b$ extensions green
    contains $x,y$, and there are at least four such triples.
 
-In either case, assuming fewer than 27 misses, every site in $U$ and every site extending a triple
+In either case, assuming fewer than 27 misses, every site in $U$
+and every site extending a triple
 of $U$ by **any of the four** remaining points can be required of
 red and blue. For each pair $e$ in $U$ we can additionally require
 one site of each of the following three kinds, writing $+$ for
@@ -92,6 +95,39 @@ $$
 $$
 The placement of $H$ will no longer be needed.
 
+## A pair inside the doubles at twelve points
+
+Suppose $a,b$ meet every green member. On the ten remaining
+points $V$ let $D$ be the four-sets $A$ for which $a+A$ and $b+A$
+are both green. Suppose all members of $D$ contain $x,y$ and
+every four-set used with at least one of $a,b$ meets $x,y$.
+Then the loss is at least **90**.
+
+In fact, take $U=V\setminus\{x,y\}$. As at ten points red and
+blue are required on all bare five-sets in $U$ and all extensions
+of four-sets by one of the special points. For each triple $e$
+of $U$ we can again require the three positions $e+x+y$, $e+x+i$,
+$e+y+j$ for some $i,j\in\{a,b\}$. The first avoids $a,b$ and
+neither $e+x$ nor $e+y$ can be a double. The bound holds on
+these positions alone.
+
+Here are useful bounds on $D$ without the single-extension
+hypothesis. Suppose the loss is at most 89. Then $|D|\ge11$.
+Indeed keep the red and blue families on $V$ and add one fresh
+point. Extend any four-set by this point in a color for which
+there is no disjoint member on $V$, whenever possible. The old
+misses and the four-sets admitting neither color total at least
+100 by the [eleven-point theorem](Eleven-Sharp.md#theorem).
+Each of the latter costs at least one miss in the original problem
+unless it is a double.
+
+If all doubles contain $x,y$, write $H$ for their remaining pairs
+on $U$. A single-extension trace avoiding $x,y$ must meet every
+edge of $H$, so its complementary four-set spans a clique in the
+complement of $H$. There are at most 15 such traces by the same
+shadow calculation as above. In particular when $|D|\ge23$ there
+are none, since fewer than six edges remain in the complement.
+
 ## Testing the red-blue positions
 
 In both ranks retain a single color at each red-blue covered
@@ -99,25 +135,26 @@ position. Write $Q$ for the positions consisting of an ordinary
 $(k-1)$-set $A$ in $U$ and one of the four special points. The
 other tested positions form blocks indexed by $(k-2)$-sets $e$
 of $U$. A block has the bare $k$-set $U\setminus e$ and three
-extensions of $e$ by two special points. At rank four take the
-three extensions above. At rank five take the three pairs in $T$.
+extensions of $e$ by two special points. Use the two groups of size two for both
+double-extension tests, including the rank-four center test. For
+the rank-five center test take the three pairs in $T$.
 
 For one color, collect the special points used by that color at
-some $A$ disjoint from $e$. At rank four let $t,u$ count these in
-$\{x,y\}$ and $\{a,b\}$ respectively. At rank five use $T$ and
+some $A$ disjoint from $e$. In the two-pair test let $t,u$ count these in
+$\{x,y\}$ and $\{a,b\}$ respectively. In the leaf test use $T$ and
 $\{b\}$ respectively. The following number $p(t,u)$ counts a
 lower bound on how many of the three extensions cannot have this
 color.
 $$
 \begin{array}{c|ccc}
  & u=0 & u=1 & u=2\\ \hline
- k=4 & t & t+1 & 3\\
- k=5 & t & 3 & -
+ \text{two pairs} & t & t+1 & 3\\
+ \text{three leaves} & t & 3 & -
 \end{array}
 $$
-For rank four each of $x,y$ used rules out the extension using
+For two pairs each of $x,y$ used rules out the extension using
 the other point and an index in $\{a,b\}$. Either index rules out
-$e+x+y$, and both together rule out every extension. At rank five
+$e+x+y$, and both together rule out every extension. For three leaves
 each leaf used rules out the opposite pair, and $b$ rules out all.
 
 If the two color prices are $p,q$, the block loses at least
@@ -125,8 +162,55 @@ $\min(p,q)$ positions. Using only one color on the three extensions
 gives this immediately. Using both loses the bare position and at
 least $\max(0,p+q-3)$ extensions, which also suffices for
 $p,q\in\{0,1,2,3\}$. Count the actual losses on $Q$ and just this
-lower bound on every block. At rank five the block prices contribute
+lower bound on every block. For three leaves the block prices contribute
 to $f$.
+
+## A projection when all four positions are required
+
+Here is a short proof of the two-pair test in any rank $k\ge3$.
+The loss is at least three times the minimum for two intersecting
+$(k-1)$-families on $2k-1$ points. At rank four this gives
+$3\cdot9=27$. Indeed on seven points a star-contained triple
+family leaves the second color alone on ten complementary pairs.
+Otherwise two nonstars have at most 13 members each by
+Hilton–Milner, leaving at least $35-26=9$. At rank five use the
+[nine-point theorem](marked-nine.md) to get $3\cdot30=90$.
+
+Add a fresh point $z$ to $U$ and prepare three red-blue colorings
+of the $(k-1)$-sets there. At each $A$ in $U$ we will give the
+first $r(A)$ colorings to red and the last $s(A)$ to blue, with
+$r(A)+s(A)\le3$. Each number must be at most its color's number
+of appearances on the four extensions of $A$. If $j$ of those
+extensions are covered, we can achieve $r(A)+s(A)\ge j-1$ while
+using neither color on both $A$ and its complement.
+
+Indeed a color appearing at least twice cannot occur on the
+complement at all. If any such colors occur, retain only these
+appearances, trimming the total to three if needed. This discards
+at most one. Else the only case requiring a choice is a single
+appearance of each color. Keep one of them. Neither color can
+appear twice opposite, and if the opposite side also needs a
+choice use opposite colors. In all other cases without repeated
+colors take zero. Complementary pairs are the only disjoint
+pairs on this ordinary layer.
+
+Now $z+e$ can be served in every coloring except those with
+both a red and a blue ordinary set disjoint from $e$. Since the
+red indices are initial segments, at most $p$ colorings have
+any such red set. Indeed $p(t,u)\ge\min(3,t+u)$, and each
+individual red count is bounded by both three and $t+u$.
+The blue indices are final segments with the same bound using
+$q$. Thus at most $\min(p,q)$ colorings lose $z+e$. Choices
+through $z$ never conflict with each other. On $A$ the three
+colorings together lost at most $3-(j-1)=4-j$. Summation proves
+the assertion.
+
+This proof needs no symmetry of the pair choices $i,j$ and
+poses no restriction on their dependence on $e$. The flow
+argument below is needed when some of the four positions can
+be paid by the third color, as in (1). For the two-pair test
+the same flow calculation also gives independent checks at
+both ranks.
 
 ## Shifting the single-point extensions
 
@@ -168,7 +252,7 @@ For the last bound use the smaller-vector block for each color,
 which are opposite blocks. The minimum of these three bounds is at
 most $\min(p_1,q_1)+\min(p_2,q_2)$, as required. Shifting within
 $U$ to completion therefore preserves any strict improvement in
-the relaxed problem. At rank five it leaves $h$ unchanged.
+the relaxed problem. For three leaves it leaves $h$ unchanged.
 
 For a fixed $e$ the largest counts in the red order now occur
 together at the first $k-1$ points of $U\setminus e$. For blue
@@ -184,12 +268,14 @@ g++ -O3 -std=c++17 -Wall -Wextra four-roles.cpp -o /tmp/four-roles
 leancap-run /tmp/four-roles
 ```
 
+Pass argument `4` for just the ten-point check.
+
 At each $A$ use four Boolean membership variables per color in
 positions 0 through 3, in that color's preferred order within each
 group. Impose the initial segments, all ordinary adjacent shifts,
 and exclusion of the opposite color at the same position. For
 complementary $A,A'$ forbid same-color memberships at different
-special points. At rank five it suffices to forbid the second
+special points. For three leaves it suffices to forbid the second
 leaf or the center against the first leaf on the opposite side,
 in both directions, by the initial segments. If $A$ is coordinatewise
 below its complement, using two indices of one group in red on
@@ -202,12 +288,13 @@ Membership at index 3 forces all three. Set the rest false.
 The number set is then exactly $p(t,u)$ for the counts at $A$.
 For each block charge one for every indicator true at both of
 its specified red and blue sets. This counts at most the smaller
-price. The indicators need not be initial segments at rank four.
+price. The indicators need not be initial segments for two pairs.
 
 Let $w$ be a positive integer. A missing position costs $w$ except
-that the special center position at rank five costs one. Use
-weight $w$ also on each charged indicator pair. At rank four take
-$w=1$ and budget 26. At rank five take $w=2,1,16$ in turn with
+that the special center position for three leaves costs one. Use
+weight $w$ also on each charged indicator pair. For two pairs take
+$w=1$ and budget 26 or 89 at ranks four or five respectively.
+For three leaves take $w=2,1,16$ in turn with
 respective budgets $89(w-1)+104$, since the tested cost is at
 most $wf+h$ for the original coloring in (1).
 
@@ -230,7 +317,8 @@ larger than twice the budget plus twice this baseline excludes
 every assignment on the branch. Otherwise use the residual graph
 to select a literal and check both truth values. The selection
 rule does not affect validity. Only the flow inequality closes a
-leaf. The two checks use 133 and 2,265 nodes respectively.
+leaf. The two-pair checks use 133 and 9,523 nodes respectively. The
+three-leaf check uses 2,265 nodes.
 
 ## Why the fourth point matters
 

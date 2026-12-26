@@ -1,0 +1,279 @@
+\section{All numbers of marks at every degree}\label{sec:degree-table}
+
+Set $H=\log_2 Q$, $T\log_2 T=H$ with $T\ge1$, $t=\min(s,Q)$ and
+\[
+            K=t\log_2(1+Q/t),\qquad \log_+ x=\max(0,\log_2 x).
+\]
+The indices of the two vertices chosen for each mark are free.
+This matters even with a fixed degree bound.
+
+\begin{thm}[The cost with a degree limit]\label{thm:degree-table}
+For $Q$ sufficiently large, $s\ge1$ and integer $D\ge4$, let $n$
+be the least positive integer satisfying the following three tests,
+where $d=\min(D,n)$.
+\[
+ n\ge T,\qquad n^2\ge K,\qquad
+              s\log_+(Q/n^2)\le nd\log_2(2+n/d).                 \tag{I}
+\]
+The worst minimum order for exact representations of $s$ fractions
+in $[0,1]$ with common reduced denominator $Q$ and degree budget $D$
+is $\Theta(n)$, with absolute constants. The upper bound has price
+three and includes each single mark join. The lower bound allows
+arbitrary prices and only bounds the degree before the joins.
+\end{thm}
+
+For example, at any fixed degree budget, $s=\lfloor\sqrt Q\rfloor$
+costs $\Theta(\sqrt Q\,\log\log Q/\log Q)$ and
+$s\ge\sqrt Q\log_2 Q$ costs $\Theta(\sqrt Q)$. Substitute a
+sufficiently small and a sufficiently large constant multiple
+in (I) to obtain these estimates. With no degree limit the last
+test follows from the second.
+
+\subsection{What the graph itself must store}\label{sec:table-count}
+Let $N$ be the worst minimum order. The first two tests up to
+constants follow from Theorems~\ref{thm:prescribed} and
+\ref{thm:jointden}. Put $d'=\min(D,N)$. Counting neighbor lists of
+size at most $d'$ gives $O(Nd'\log_2(2+N/d'))$ bits for the graph
+and the first mark $A$. Indeed there are at most $(eN/d')^{d'}$
+lists per vertex by the binomial sum bound. For $s\ge2$ fix
+the first numerator to be one and vary all others independently.
+The remaining $s-1$ pairs of indices contribute at most
+$2(s-1)\log_2 N$ bits, and the first pair costs $O(\log N)$.
+Each description can specify at most one singleton. Thus
+\[
+       (s-1)\log_+(Q/N^2)=O(Nd'\log_2(2+N/d')) .
+\]
+For $s=1$ the determinant bound alone suffices, since
+$d'\log_2(2+N/d')\ge\log_2 N$. Increasing $N$ by an absolute
+factor gives all three tests. This proves the lower bound.
+
+\subsection{Compressing arbitrary pair exclusions}\label{sec:table-compression}
+We give the upper bound using the compiler of Lemmas~\ref{transfer}
+and~\ref{long}. It suffices to use $O(n)$ vertices and $O(nd)$
+edges before distributing incidences. Indeed Section~\ref{sec:degreebudget}
+then costs $O(n)$ vertices. Reserve two copies for the anchor and
+dedicated terminals for the distinct output signals as in
+Section~\ref{sec:digitedges}. The same terminal can be used in
+any number of marks since only one join is tested at a time.
+In particular $B_i$ can read the union of two signals on sector zero.
+
+Write $m=n/d$. The following easier range will also be used on
+a residual list. Whenever
+\[
+                   K=O(nd\log_2(2+m)),                         \tag{J}
+\]
+the order bound holds. To see this, use the construction of
+Theorem~\ref{thm:jointden}. Its only potentially dense exclusions
+lie between two lists of $O(\sqrt K)$ signals. In
+Section~\ref{sec:jointaddress} these are the row-answer labels
+and column indicators, with $O(\sqrt{sH})$ signals on each side.
+Agreement with a row is imposed by equating the row bit to the
+OR of the two matching labels. Use the three-neighbor tests of
+Section~\ref{sec:threecontacts} for the arrays. In the longer
+lists the two sides are output signals and cells, by
+Sections~\ref{sec:jointmarks} and~\ref{sec:jointdense}.
+All other gates and incidences together cost $O(T+\sqrt K)$.
+
+Split one list into groups of length at most
+$l=\max(1,\lfloor\frac14\log_2 m\rfloor)$. For each group
+form the OR for every subset of its literals, using at most
+$2^l$ gates by adjoining one literal at a time. For each
+literal of the other list, one pair exclusion per group now
+suffices. The numbers of gates and exclusions are respectively
+\[
+    O((1+\sqrt K/l)2^l)=O(n),\qquad
+    O(\sqrt K+K/l)=O(nd)
+\]
+by (J). The equivalence holds trial by trial. This proves the
+claim. For a shorter list of $s'$ targets one may first add
+$1/Q$ as another target and omit its output mark. The resulting
+increase in $K$ is at most $\log_2(1+Q)$, absorbed since $nd\log_2(2+m)\ge n\log_2 n\ge H$.
+All such constructions
+may share the same anchor, by using separate wires and
+distributing their trials on the same $Q$ positions in each
+sector. The same argument works for real masses by splitting trials.
+
+\subsection{Which targets still need tables?}\label{sec:table-range}
+Use the forced unit $1/Q$ from Theorem~\ref{singleton}. Work
+in tokens of this size, with $Q$ tokens on sector zero. Every
+integer multiple up to $Q$ tokens can be supplied at bounded
+cost per request after $O(Q^{1/3}+\log Q)$ operations, by
+precomputing multiples of the three place values in base
+$\lceil Q^{1/3}\rceil$. Stop each list at $Q$ tokens. All
+frequencies imposed this way are integral at scale $Q$.
+
+For later use, if $2\le M\le Q/4$, all numerators at most $M$
+or at least $Q-M$ can be read with $O(\sqrt M)$ operations
+after this preparation. Use disjoint lists of $\lceil\sqrt M\rceil$
+cells of size $\lceil\sqrt M\rceil$ and as many of size one.
+The union of two prefixes gives any small numerator by quotient
+and remainder. To get its complement, enlarge each prefix by
+the whole other list and use the two negative signals. Their
+union misses exactly the two original prefixes. The conditions
+on all these cells use disjointness by successive partial sums
+as in Section~\ref{sec:jointmarks}. If $n\ge\sqrt Q$, split
+the entire list of $Q$ tokens into $\lfloor Q/\lceil\sqrt Q\rceil\rfloor$
+equal cells of size $\lceil\sqrt Q\rceil$ and a remainder of
+unit cells. To allow every remainder, split one full cell too
+and use the two prefixes up to the resulting maximum. This
+reads every numerator with $O(\sqrt Q)$ operations.
+
+Henceforth $n<\sqrt Q$, so $s<Q$ and $R=Q/n^2>1$.
+We may suppose $m$ exceeds a sufficiently large absolute constant,
+since otherwise $K\le n^2$ gives (J). We may also suppose
+\[
+                         R\le m^{1/4096}.
+\]
+Indeed otherwise (I) gives $s=O(nd)$ and
+\[
+ K\le s\log_2 R+s\log_2(1+n^2/s)=O(nd\log_2(2+m))
+\]
+by monotonicity of the second term. Under the displayed bound
+on $R$ the preparation above costs $O(n)$. Also any residual
+list of $O(nd)$ targets costs $O(n)$ vertices by (J), since
+$Q/(nd)=mR$. Thus it is enough to serve all but $O(nd)$ targets.
+
+Put
+\[
+ \alpha=1/128,\quad \lambda=\log_2(1024R),\quad
+ q=\left\lfloor\frac{\alpha\log_2 m}{\lambda}\right\rfloor,\quad
+ L=\lceil Q/n\rceil,\quad b=\lceil\sqrt m\rceil,\quad
+ P=\lceil m^{1/4}\rceil .
+\]
+Here $q\ge1$ for large $m$. We have $s=O(ndq)$. This follows
+from (I) for $R\ge2$. For $1<R<2$ the third test alone would
+give no such bound. In this range $n>\sqrt{Q/2}$ and the
+two-prefix construction already suffices, so we take $R\ge2$.
+
+\subsection{One table can hit many prescribed sums}\label{sec:table-hits}
+A table consists of two lists of $b$ integers, the first chosen
+independently and uniformly from $[0,L)$ and the second from
+$[0,2L)$. It supplies all $b^2$ sums, one entry from each
+list. Consider \emph{any} $a$ distinct target sums in $[L,2L)$,
+where $d<a\le dq$. Put
+\[
+ j=\lfloor\log_2(dq/a)\rfloor,\qquad
+ h=\min\left(a,\left\lfloor\frac{\alpha\log_2 m}{\lambda+j+1}
+                                         \right\rfloor\right).
+\]
+Then the probability of supplying at least $h$ distinct targets
+is at least $m^{-1/16}$. In particular the bound is uniform
+over the spacings between targets. The unfloored ratio is at
+least two for large $m$, since $j\le\log_2 q$.
+
+To prove this, subtract each first-list entry from each target.
+All $ab$ results lie in the second range. The expected number
+of occurrences involved in a coincidence is at most $(ab)^2/L$,
+by counting ordered pairs. Results with the same list index
+and different targets are automatically different. All others
+at different indices coincide with probability at most $1/L$.
+As $ab/L=O(q/\sqrt m)$, with probability at least one half
+at least $a/2$ targets each retain $\lfloor b/2\rfloor$ distinct
+answers that occur nowhere else in the array. If $a<2q$ we
+can require this for all targets, since in this case
+$(ab)^2/L=o(b)$ uniformly in $d$. In both cases keep exactly
+$\lfloor b/2\rfloor$ such answers for each of $u\ge a/2$
+targets with $u\ge h$.
+
+Require one second-list draw in each of $h$ of the retained
+answer sets and no other draws in any retained set. With
+$z=\lfloor b/2\rfloor$ and $(b)_h=b(b-1)\cdots(b-h+1)$
+the unconditional success probability is at least
+\[
+ \tfrac12\binom uh (b)_h \left(\frac{z}{2L}\right)^h
+          \left(1-\frac{uz}{2L}\right)^{b-h}
+ \ \ge\ \tfrac12 e^{-4q}\left(\frac{a}{64hdR}\right)^h
+ \ \ge\ m^{-1/16}.
+\]
+Indeed $(b)_h\ge(b/2)^h$, $\binom uh\ge(u/h)^h$ and
+$uz/(2L)=o(1)$ with $ubz/L\le4q$. Use $b^2\ge m$,
+$L\le2dmR$ and $z\ge b/4$. Finally $h\le q$ and
+$a>dq/2^{j+1}$, so the power costs at most
+$h(\lambda+j+1)\le\alpha\log_2 m$ bits.
+
+\subsection{Selecting a table in each slot}\label{sec:table-slots}
+Make $16d$ slots, each containing $P$ independent tables,
+all slots independent. Set
+\[
+                         M=16dP\cdot 3L.
+\]
+Then $M/Q=O(m^{-3/4})$ and $M/n^2=O(Rm^{-3/4})$.
+Use the two-prefix method for $p<M$ and for $p>Q-M$.
+Group the remaining distinct numerators into intervals
+$[vL,(v+1)L)$. In each interval split them into rows of
+at most $dq$ entries. There are $O(n+s/(dq))=O(n)$ rows.
+On such a row set $B=(v-1)L$ and use $p-B\in[L,2L)$
+as the target sums.
+
+For a fixed row run through the slots in order, choosing one
+table in each. While $a>d$ targets remain, call a slot
+successful if some table supplies at least $h$ of them, using
+the current $a,j,h$ above. Choose the first such table in a fixed order and remove its
+hits. Otherwise leave the list unchanged. The choices may
+differ between rows. In any failure or unused slot take any
+table for the eventual representation.
+
+Fewer than $8d$ successes suffice to leave at most $d$ targets.
+Indeed, apart from at most one last success with $h=a$, the
+number at a given $j$ is at most
+\[
+        \frac{dq}{2^j}\frac{2(\lambda+j+1)}{\alpha\log_2 m}.
+\]
+The list shrinks and the floor retains at least half the ratio.
+Summing these bounds gives at most $4d+8d/\lambda$.
+Conditional on all previous slots, the chance of a failure
+while more than $d$ targets remain is at most
+$\exp(-m^{3/16})$ by Section~\ref{sec:table-hits}. Thus the
+chance one row ends with more than $d$ uncovered targets is
+at most $2^{16d}\exp(-8d m^{3/16})$. The union bound over
+$O(n)$ rows is less than one for sufficiently large $m$,
+uniformly in $d$ since $n=dm$. Fix tables working for all rows.
+Send the at most $O(nd)$ remaining entries to (J).
+
+\subsection{Reading all the choices on one population}\label{sec:table-tokens}
+Allocate disjoint regions of $3L$ tokens per table, with parts of
+sizes $L$ and $2L$. The rest is a bank of $Q-M$ tokens. For a
+table use prefixes in its two parts of the lengths in the two lists.
+They cost $O(b)$ operations per table after the preparation above.
+Indeed sort each set of lengths, allocate disjoint cells of the
+successive differences and take their partial unions. These
+signal counts can be imposed by one partition of the list of
+$Q$ tokens. Include the successive differences for every part,
+the final unused space of each part, the bank cells of size
+$L$ and one bank remainder. Require exactly one cell per trial
+and its prescribed frequency for each cell. All the regions
+and prefixes are partial ORs. The total work is
+$O(dPb)=O(dm^{3/4})=O(n)$. The bank needs only $O(n)$ successive
+prefixes in steps of $L$.
+
+Give each row a signal containing the entire region of every
+\emph{unselected} table and none of the selected ones, and a
+prefix of the bank of size
+\[
+                        B-(M-16d\cdot3L).
+\]
+This is a multiple of $L$ in $[0,Q-M]$, since
+$M\le p\le Q-M$ and $L\le p-B<2L$. Only $O(1)$ gates and
+$O(d)$ edges per row are needed. Indeed take a bit contained
+in the union of the table regions, impose count $M-16d\cdot3L$
+in tokens and forbid its occurrence in each selected table by
+one pair exclusion. The count forces the entire allowed region.
+Take the OR with the specified bank prefix.
+
+For a slot and two indices $i,j$ make a column signal taking
+in every table of this slot the two prefixes with indices $i,j$,
+and nothing outside it. First form the union across the $P$
+tables separately for each of the $2b$ indices. Then take the
+$b^2$ pairwise unions. This costs $O(d(Pb+b^2))=O(n)$ gates
+and incidences. The union of a row and column has size precisely
+$B$ plus the indicated sum in the selected table of that slot.
+All other contributions of the column lie in the row already.
+This is the required two-vertex mark.
+
+Only the choice of output pairs uses the individual hits. The
+same counts are forced in every optimum, since all computations
+use exact inclusions, disjoint unions and frequency equations.
+The construction on $Q$ tokens extends at price three and scale
+$Q$, hence at every multiple. Conversely the common reduced
+denominator forces every integral tight scale to be a multiple
+of $Q$. This proves Theorem~\ref{thm:degree-table}.
