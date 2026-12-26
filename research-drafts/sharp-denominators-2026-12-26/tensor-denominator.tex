@@ -1,0 +1,217 @@
+\section{The determinant scale at price three}\label{sec:tensorden}
+
+Use natural logarithms. We keep the base price at three and recover the term
+$\tfrac12N\log\log N$ lost in Theorem~\ref{thm:sharpden}.
+Let $T_{N,3}$ restrict $T_N$ to graphs of price three and
+let $J_{N,3}$ restrict $J_N$ to changes starting at three.
+
+\begin{thm}[Fixed price]\label{thm:tensorden}
+For all sufficiently large $N$ there is an $N$-vertex graph $G$
+with $\cf(G)=3$ and a nonedge $e$ such that
+\[
+       0<\cf(G+e)-3\le \exp\big(-\tfrac12N\log N+O(N)\big).
+\]
+The least tight integral scale of $G$ is at least
+$\exp(\tfrac12N\log N-O(N))$. In particular, for each of
+$B_N=D_N,T_N,J_N,T_{N,3},J_{N,3}$,
+\[
+                      \log B_N=\tfrac12N\log N+O(N).
+\]
+\end{thm}
+
+The price-three compiler supplies a way to read a large
+rectangular set of labels with one more vertex. Indexing the
+variables by pairs of labels then makes the cost of the labels
+negligible. A difficulty is that squaring the resulting tensor
+operator multiplies by the desired scalar only on the subspace
+with zero row and column sums. We reserve a border of the array
+to maintain these sums and use its remaining mass a second time
+to pass a small quantity to the next array.
+
+\subsection{Rectangles at one vertex each}\label{sec:tensorread}
+Use Lemma~\ref{transfer} before degree reduction, with price three.
+A field takes one of finitely many labels in each trial. Make
+a bit per label and require their sum to be one in each trial
+by successive partial sums. A forbidden pair of labels uses
+one edge between the two sector-zero tests with different
+spill sectors from the proof of that lemma. Thus even an
+arbitrary list of pair exclusions costs no additional vertices.
+We count vertices throughout and allow unbounded degree.
+
+Use a bit $u$ of frequency $\delta=1/16$. The requirement
+that a rectangle (a specified subset of labels in each field)
+have frequency at least $\delta$ costs just one new vertex.
+Join it to the anchor entry for sector two, to the true test for
+each excluded label in sector zero spilling only into sector
+two, and to the true test for $u$ in sector one spilling only
+into sector two. Its available mass is exactly the frequency
+of the rectangle plus $1-\delta$. Here the frequency of $u$
+is the same in sectors zero and one by bit balance. Distinct
+new vertices are independent, so all these tests extend
+simultaneously, also at every integral scale where the counts
+are integral.
+
+Other scalars in $[0,1]$ are bit frequencies. The operation
+$x+y=z$ on frequencies costs constant size by Lemma~\ref{long},
+including repeated inputs. This enforces $16\delta=1$ at
+constant cost. For an integer $D\ge1$, computing $Dx\le1$
+takes $O(1+\log D)$ steps by binary doubling and addition,
+with intermediate values bounded by the result. All these
+uses have the extension property in both lemmas. A given
+event on a bounded number of bits can be read into another
+bit using a bounded circuit. In particular its frequency
+can participate in the scalar equations.
+
+\subsection{A sequence of arrays}\label{sec:tensorarrays}
+Choose any nonempty nondecreasing sequence of powers of two
+$q_1,\ldots,q_b$, all at least two. Within block $j$ abbreviate
+\[
+ q=q_j,\quad m=4q-1,\quad h=2q-1,\quad c=q^2,\quad
+ A=h^2+1,\quad a=\delta/A,\quad L=(m-1)(m-2).
+\]
+Subscripts on these parameters restore the block index.
+Let $H$ be the orthogonality matrix of Section~\ref{sec:sharpgraph}
+on the $m$ nonzero binary vectors in dimension $\log_2(4q)$.
+For $m$ by $m$ arrays define $B X=H X H$. Then $B$ has row
+and column sums $h^2$ as a matrix on $m^2$ coordinates, and
+\[
+ B^2 X=cX\quad\text{if every row and column sum of $X$ is zero},
+\]
+by $H^2=qI+(q-1)\one\one^\top$.
+
+In one trial each block has either a position of type $X$,
+a position of type $Y$, or a filler. Write $x,y$ for the
+two arrays of frequencies. Reclassify just the $X$ trials
+into another array $z$ as follows. List the positions in
+the first $m-1$ rows and first $m-2$ columns in any order
+$w_0,\ldots,w_{L-1}$. Call these the interior, the rest
+the border. Send each $w_{i+1}$ to $w_i$, so
+\[
+                    z_{w_i}=x_{w_{i+1}}\quad(0\le i<L-1).
+\]
+All trials from $w_0$ and the border can be freely reassigned
+to the border and $w_{L-1}$, which we call the exit.
+
+Take scalar bits of frequencies $R_1,\ldots,R_{b+1}$ and impose
+$R_{b+1}=a_b$. In block $j$ impose
+\begin{align}
+  &\text{every row and column of $x$ and every row of $y$
+           has sum $ma$},                                      \tag{C}\\
+  &x_{w_0}+R_j=a,\qquad z_{w_{L-1}}+R_{j+1}=a,                 \tag{D}\\
+  & Bx+y\ge\delta\one,\qquad By+z\ge\delta\one .                \tag{E}
+\end{align}
+Here $\one$ in an array formula is the constant one array.
+The constants are fixed by $Aa=\delta$ and formation of $ma$.
+There is no joint restriction between trials in different
+blocks other than the displayed frequency requirements.
+
+\paragraph{The graph size.}
+Use three fields per block, each carrying a common tag enforced by
+pair exclusions. The tags are $X$ at $w_0$, $X$ in the rest
+of the interior, $X$ on the border, $Y$, and filler.
+The first two fields carry the row and column within the tag,
+with trivial indices for filler. Forbid pairs outside the
+indicated region. On the first and third tags the last field
+also carries a destination among the $3m-2$ border positions
+and the exit, with no further constraints. It is trivial
+on the other tags. This uses $O(m)$ labels. Each frequency
+in (C) and (D) before adding scalar terms is a union of a
+bounded number of labels of a single field. This includes the
+exit frequency, read from the last field. Hence these constraints
+and all scalar calculations cost $O(m)$ vertices per block.
+
+Each entry of (E) is one rectangle. In the first inequality
+at position $(i,l)$ allow on the $X$ tags just the rows $r$
+with $H_{ir}=1$ and columns $s$ with $H_{sl}=1$. On the $Y$
+tag allow just $(i,l)$. For the second inequality take the
+same orthogonality tests on $Y$. If the target is $w_i$ with
+$i<L-1$, allow on $X$ just the source $w_{i+1}$. Otherwise
+allow on the two freely reassigned tags just the required
+destination in the last field. In both cases omit all
+unmentioned tags and leave untested indices unrestricted.
+The common tag makes these prescriptions products on the
+three fields, and each accepted trial contributes once.
+Consequently the graph has
+\[
+                 2\sum_j m_j^2+O\left(\sum_j m_j\right)
+                 \quad\text{vertices}.                       \tag{F}
+\]
+
+\subsection{Forcing and extending}\label{sec:tensorforce}
+The three totals of $x,y,z$ all equal $m^2a$. Thus summation
+makes every inequality of (E) tight. Subtract the constant
+solution and use (C) to get
+\[
+        y-a\one=-B(x-a\one),\qquad z-a\one=c(x-a\one).
+\]
+Reading along the interior gives
+\[
+ x_{w_i}=a-c^iR_j,\qquad R_{j+1}=c^LR_j.
+\]
+In particular
+\[
+ R_1=1/Q,\qquad Q=16A_b\prod_{j=1}^b c_j^{L_j}.
+\]
+It is the intersection mass of the sector-zero anchor
+and the sector-zero true test for the first scalar. Those
+vertices are nonadjacent.
+
+To realize the equations, solve for the $R_j$ backwards.
+The ordering of the $q_j$ gives $R_{j+1}\le a_j$ in every
+block. Put $b_i=c^iR_j$ and $S=\sum_{i=0}^{L-1}b_i$.
+Then $S\le a/(c-1)$. Starting from $x=a\one$, for each
+$w_i=(r,s)$ subtract $b_i$ at $(r,s)$ and $(m,t)$ and
+add it at $(r,t)$ and $(m,s)$, where
+\[
+                t=m\text{ if }i=L-1,\qquad t=m-1\text{ otherwise}.
+\]
+This preserves every row and column sum. Every negative
+deviation is at most $a/c$ in absolute value. Indeed the
+last term is at most $a/c$, and all preceding terms together
+are at most $a/(c(c-1))$. Thus $z=a\one+c(x-a\one)$ and
+$x$ are nonnegative. Define $y=a\one-B(x-a\one)$. It has
+the prescribed row sums and every entry is at least
+$a-2S>0$ since $c\ge4$. These arrays satisfy (C)--(E).
+They obey the interior assignment, and the remaining $X$
+trials can fill all remaining $z$ entries by equality of
+totals. The filler has nonnegative mass since
+$2m^2a<1$ (use $m=2h+1$ and $h\ge3$).
+
+Put $M=\operatorname{lcm}(Q,16A_1,\ldots,16A_b)$. Every mass
+just used is a multiple of $1/M$, including the scalar
+intermediates. At scale $M$ distribute the free destinations
+one token at a time. Use the same $M$ trial positions for
+each block, choosing each block's assignment independently.
+Place the scalar bits with their prescribed counts on these
+positions. Lemmas~\ref{long} and~\ref{transfer} extend the
+assignment, and Section~\ref{sec:tensorread} supplies all
+row vertices. This proves $\cf(G)=3$ by the anchor triangle.
+Conversely the compulsory intersection and the bits of
+frequencies $a_j$ force every tight integral scale to be
+divisible by $M$. Hence the first such scale is exactly $M$.
+
+Add the edge $e$ at the compulsory intersection. Equality at
+price three becomes impossible, while replacing the $M/Q$
+common tokens at one endpoint by fresh ones proves
+$\cf(G+e)\le3+1/Q$. In particular its reduced denominator
+is at least $Q$.
+
+\subsection{Using every order}\label{sec:tensororder}
+Expand $\lfloor(N-N^{3/4})/32\rfloor$ in base four, discarding
+the units digit. A digit $d$ at $4^i$, $i\ge1$, gives $d$
+copies of $q=2^i$. Use them in nondecreasing order. Then
+\[
+ 32\sum_j q_j^2=N-N^{3/4}+O(1),\qquad
+ \sum_j q_j=O(\sqrt N),\qquad
+ \sum_j q_j^2\log(N/q_j^2)=O(N).
+\]
+For the last estimate, grouping by distance $l$ below the
+highest digit gives a convergent series in $(l+1)4^{-l}$.
+By (F) there is room to pad the graph to order $N$ with
+isolated vertices. Since $L_j=16q_j^2-O(q_j)$,
+\[
+ \log Q\ \ge\ \sum_j L_j\log(q_j^2)
+     \ \ge\ \tfrac12N\log N-O(N).
+\]
+The determinant upper bound in Theorem~\ref{thm:sharpden}
+finishes the proof of Theorem~\ref{thm:tensorden}.

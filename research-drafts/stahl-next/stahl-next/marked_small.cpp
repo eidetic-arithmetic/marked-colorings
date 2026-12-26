@@ -1,5 +1,5 @@
-// The short nine-point proof and the marked ten-point calculation.
-// See marked-nine.md, marked-ten.md and nonstar-ten.md. GNU C++17.
+// The short nine-point proof and the unmarked and marked ten-point calculations.
+// See marked-nine.md, six.md, marked-ten.md and nonstar-ten.md. GNU C++17.
 #ifdef NDEBUG
 #error "The assertions are part of the proof."
 #endif
@@ -270,6 +270,48 @@ struct Small {
         two_calls += solver.calls;
     }
 
+    // Test the entire complement of one large maximal family. The other
+    // two colors are unrestricted. No inequality on deleted layers is used.
+    void unmarked_ten() {
+        static_assert(N == 10);
+        States rows;
+        for (int n = maximum; n >= cutoff; --n)
+            for (const auto &f : families[n]) rows.insert(relabel({~f, {}, {}}));
+        assert(rows.size() == 42);
+        two_calls = 0;
+        int tests = 0, projections = 0;
+        while (!rows.empty()) {
+            // Discard only rows obtained from this one by actual point swaps.
+            vector<Demand> orbit{*rows.begin()};
+            rows.erase(rows.begin());
+            for (size_t z = 0; z < orbit.size(); ++z) {
+                const Family a = orbit[z][0];
+                for (int i = 0; i < N; ++i) for (int j = 0; j < i; ++j) {
+                    const int both = (1 << i) | (1 << j);
+                    Family b;
+                    for (auto h = a._Find_first(); h < vertices; h = a._Find_next(h)) {
+                        int v = vertex[h];
+                        if (count_bits(v & both) == 1) v ^= both;
+                        b.set(index_of[v]);
+                    }
+                    Demand r{b, {}, {}};
+                    if (rows.erase(r)) orbit.push_back(r);
+                }
+            }
+            const Demand &d = orbit.front();
+            if (any_of(star.begin(), star.end(), [&](const Family &s) {
+                return (~d[0] & ~s).count() < 4;
+            })) {
+                ++projections;  // The two other colors miss at least 30 on nine.
+            } else {
+                ++tests;
+                check_two(d, 26);
+            }
+        }
+        cout << "Unmarked ten: 42 rows, " << projections << " projections, "
+             << tests << " two-color tests (" << two_calls << " calls)" << endl;
+    }
+
     void check_ten(int colors, States rows, int loss, int top) {
         cout << colors << " colors left, loss " << loss << ", rows " << rows.size();
         for (int j = colors; j > 2; --j) {
@@ -354,6 +396,12 @@ struct Small {
 };
 
 int main(int argc, char **argv) {
+    if (argc == 2 && string(argv[1]) == "unmarked") {
+        Small<10> c;
+        c.generate();
+        c.unmarked_ten();
+        return 0;
+    }
     assert(argc == 1 || (argc == 2 && string(argv[1]) == "boundary"));
     if (argc == 1) Small<9>().run();
     Small<10>().run(argc == 2);

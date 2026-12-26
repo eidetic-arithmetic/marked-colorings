@@ -1,3 +1,9 @@
+# Verification — thirty-fifth edition, 26 December 2026 UTC
+
+22 exact original mathematical notes and source checkers, Git SHA-1 and SHA-256 verified. Fresh exact assertion-enabled `six_three_growth.py` replay: four growth thresholds (b=7,6,5,4); the exceptional thirteen-point screen contains 422 profiles before overlap, leaving exactly (1,2,0,0,0,0,8). The revised four-role and whole-complement programs, prior finite suite, and full mathematical deductions were not freshly replayed or independently audited; see the preceding guide and exact replay entry points. The private source reports 21 representative whole complements, ten direct exclusions, and 30,176,089 recursive calls on eleven exact bipartiteness tests. These numerical checks do not verify the written structural reductions. 
+
+## Earlier verification records (historical)
+
 # Verification record — thirty-fourth edition, 26 December 2026 UTC
 
 42 changed/new mathematical source files were fetched from the pinned Math checkpoint, checked against the private Git blob SHA-1, and re-created with identical public Git object identities and SHA-256 values. The new proof's fifteen-profile partition and direct file links were checked against the public file inventory, including the existing rank-four dependencies. The source [replay guide](stahl-next/Rank-Five-Replay.md) records 225 refutations, 91,636 reverse-unit-propagation additions, ten selections and ten cycle schedules. These are source-reported results; the transfer did not rerun the complete arithmetic, SAT, or C++ suite and is not an independent mathematical audit or a Lean certification. The two last-profile routes share the preceding structural reductions, which require independent review.

@@ -1,0 +1,244 @@
+\section{The sharp constant for growing denominators}\label{sec:sharpden}
+Let $D_N$ be the largest reduced denominator of a fractional
+chromatic number on $N$ vertices. Let $T_N$ be the largest, over
+the same graphs, of the least positive integral scale at which
+the optimal face contains an integral coloring. Let $J_N$ be the
+largest reciprocal of a positive change in fractional chromatic
+number on adding one edge to a graph on $N$ vertices whose
+fractional chromatic number is an integer.
+
+\begin{thm}[The leading constant]\label{thm:sharpden}
+For each of $B_N=D_N,T_N,J_N$,
+\[
+ \frac N2(\log N-\log\log N)-O(N)
+     \ \le\ \log B_N\ \le\ \frac N2\log N .
+\]
+In particular $\lim_{N\to\infty} \log D_N/(N\log N)=1/2$.
+\end{thm}
+
+The upper bound follows from the extreme-point argument in
+Theorem~\ref{singleton}. Scaling by the absolute determinant gives
+an integral coloring at that scale. In fact $J_N\le D_N\le T_N$.
+A positive increment from an integer is at least the reciprocal
+of the new denominator, and the denominator divides every integral
+scale attaining the optimum.
+
+For the lower bound we let the palette grow. Two cliques partition
+the same color space in two ways. Their intersections carry
+many groups of variables, and consecutive groups use disjoint sets
+of labels. Nonconsecutive groups can reuse the labels. Each dense
+equation below costs just one vertex. This vertex can impose
+only a lower bound. We arrange that summing all the bounds
+forces every one to be tight.
+
+\subsection{A graph with one compulsory intersection}\label{sec:sharpgraph}
+Take a power of two $q\ge 2$ and an integer $1\le s\le q$. Put
+\[
+ r=4q-1,\qquad h=2q-1,\qquad K=4r+4=16q,\qquad
+ Q=2q^{1+s(r-1)} .
+\]
+We will construct a graph $G$ on
+\[
+                  N(q,s)=(8q+7)s+44q-1
+\]
+vertices with $\cf(G)=K$. Two specified nonadjacent vertices
+will have common color mass exactly $1/Q$ at every optimum.
+The least tight integral scale will be $Q$.
+
+Use two disjoint cliques of order $K$, called the clock and the
+selector. At weight $K$ each partitions the color space into $K$
+sets of unit mass. We identify colors with points of an interval
+of length $K$, using measurable sets of mass one for vertices
+and disjoint sets for adjacent vertices. This is equivalent to
+fractional coloring by partitioning according to the vertices
+present, trimming any excess coverage. Both cliques are tight
+even before trimming. At integral scale $t$ we can use unit
+tokens, multiplying all prescribed masses by $t$.
+
+A clock label and a selector label determine a cell of this
+partition. Forbid a cell by an edge between the two labels.
+To allow a new vertex only on a product of a set of clock labels
+and a set of selector labels, join it to every label outside
+the specified sets in the respective cliques. Thus the product
+has to have mass at least one. For a new clique of $b$ vertices
+all with the same allowed product, the condition is mass at
+least $b$. These conditions suffice for extension when there
+are no further conflicts, since we can allocate disjoint unit
+pieces within the product. We specify all edges below.
+
+\paragraph{The groups.}
+Set aside $s+1$ groups of four clock labels each, indexed by
+$j=0,\ldots,s$, and two further disjoint triples of clock labels,
+one for each parity. All other clock labels are idle.
+Split the selector into two equal parts, also indexed by parity.
+Each part has labels
+\[
+     X_0,\ldots,X_{r-2},\quad U,V,\quad
+     Y_0,\ldots,Y_{r-1},\quad D .
+\]
+A group allows only selectors of its parity. A selector $D$
+can occur only in the groups of its parity and in the triple
+of the same parity. Forbid $U$ in group $s$. In group zero
+allow $V$ only on its first clock label. Here and below a
+label used within a group refers to that group's parity.
+
+\paragraph{The total mass left to the equations.}
+For each parity, let $b$ count its groups. On $p=2q+b$
+new vertices around a circle, join any two at cyclic distance
+at least $q$. Join all these vertices to $D$ of this parity
+and to every clock label outside its triple. An independent
+set has size at most $q$. After moving one member to position
+zero, all other possibilities pair up as $t,t-q$ modulo $p$
+for $1\le t<q$, with each pair adjacent. Thus the graph needs
+mass at least $p/q$. It can use exactly this mass by giving
+mass $1/q$ to each of the $p$ intervals of $q$ consecutive
+vertices. The triple can therefore carry at most $3-p/q=1-b/q$
+of its $D$. The groups of this parity must carry at least
+$b/q$ of that label altogether.
+
+\paragraph{The dense equations.}
+Index the nonzero binary vectors in dimension $\log_2(4q)$ by
+$0,\ldots,r-1$, in any order. Use the symmetric zero-one
+matrix $H$ indicating pairs of vectors with zero dot product
+over $\mathbb F_2$. Its row sums are $h$, and
+\[
+                  H^2=qI+(q-1)\one\one^\top.
+\]
+Indeed one orthogonality condition leaves $2q-1$ nonzero
+vectors, and two distinct ones leave $q-1$.
+
+Within group $j$ write $u_j,v_j$ for the masses on $U,V$.
+We temporarily omit $j$ from other local variables. Take
+$y_i$ to be the mass on $Y_i$. In groups $1,\ldots,s$ put
+\[
+ \begin{aligned}
+ x_i&=\text{mass on }X_i &&(0\le i<r-1),& x_{r-1}&=u_j+v_j,\\
+ z_i&=x_{i+1} &&(0\le i<r-2),& z_{r-2}&=u_j,\qquad
+ z_{r-1}=x_0+v_j .
+ \end{aligned}
+\]
+In group zero instead set $x_0=u_0+v_0$, let $x_i$ be the mass
+on $X_{i-1}$ for $1\le i<r$, and put $z=x$. In every group,
+both $x$ and $z$ partition the same selector labels into $r$
+parts, all disjoint from those for $y$.
+
+In each group add $2r$ vertices, one per row of
+\[
+                     Hx+y\ge\one,\qquad Hy+z\ge\one .        \tag{A}
+\]
+Each vertex is allowed on the four clock labels of its group
+and precisely the selector labels appearing in the row. Since
+each label there occurs with coefficient one, these are exactly
+the product constraints above. The sum of the left sides is
+$(h+1)(\sum_i x_i+\sum_i y_i)$. The non-$D$ mass must thus
+be at least $2r/(h+1)=4-1/q$. Each group carries at most $1/q$
+of $D$, and the bound from the triples forces equality in
+every group. Consequently \emph{every row of (A) is tight}.
+
+\paragraph{Passing a mass between groups.}
+Restore the group index on $x$. For each $0\le j<s$ add two
+new cliques of order four, each allowed only on the eight
+clock labels of groups $j,j+1$. For the first, allow every
+selector of the parity of $j$ except $U$, including $D$, and
+only $X_0$ of the opposite parity. For the second take the
+complementary selector set. Their available masses are
+$4-u_j+x_{j+1,0}$ and $4+u_j-x_{j+1,0}$. Both must be at
+least four. Thus the new cliques impose precisely
+\[
+                         u_j=x_{j+1,0}.                       \tag{B}
+\]
+There are no other edges. Counting the two large cliques,
+the two circular graphs, the vertices in (A), and the cliques
+in (B) gives
+\[
+         2K+(4q+s+1)+2r(s+1)+8s=(8q+7)s+44q-1.
+\]
+
+\subsection{The forced mass and its realization}\label{sec:sharpmass}
+In a single group the two sums in (A) and $\sum_i z_i=\sum_i x_i$
+give $\sum_i x_i=\sum_i y_i=r/(h+1)$. Set $a=1/(h+1)=1/(2q)$.
+Subtract the constant solution $a\one$ for all three vectors
+and use the square of $H$ on vectors of sum zero to get
+\[
+        y-a\one=-H(x-a\one),\qquad z-a\one=q(x-a\one).
+\]
+For group zero this forces $x=y=a\one$. In the other groups
+put $t_j=a-x_{j,0}$. The first $r-1$ coordinates of the
+second identity give
+\[
+       x_{j,i}=a-q^i t_j\quad(0\le i\le r-2),\qquad
+       a-u_j=q^{r-1}t_j .
+\]
+The last identity for $z$ follows from the sums. Starting with
+$u_s=0$ and using (B) backwards gives
+\[
+             t_j=a q^{-(s-j+1)(r-1)},\qquad
+             v_0=a-u_0=t_1=\frac1Q .
+\]
+Since $V$ of group zero is confined there to the first clock
+label, the intersection of those two vertices has mass $1/Q$.
+
+\paragraph{Existence at the first possible scale.}
+Use the displayed values, defining the final coordinate of
+each group $j\ge1$ by
+\[
+     x_{j,r-1}=a+t_j(1+q+\cdots+q^{r-2}),\qquad
+     v_j=x_{j,r-1}-u_j .
+\]
+All $x$ entries and both split parts are nonnegative. The
+positive and negative deviations of $x$ from $a\one$ each
+have total absolute mass at most $a/(q-1)$. Consequently every
+$y$ entry lies in $[a-a/(q-1),a+a/(q-1)]$. Each selector has
+mass at most $2a=1/q$ in a group, including the $D$ assigned
+mass $1/q$. There are at most $\lceil(s+1)/2\rceil\le q$
+groups of each parity, so every selector has enough mass.
+
+Distribute the four units of each group among its clock labels,
+placing $v_0$ first in its designated label. All remaining
+assignments within the group are unrestricted. Put the
+remaining mass of each $D$ in its triple. Assign the remaining
+non-$D$ masses to the remaining parts of the triples and the
+idle clock labels. This last allocation is unrestricted and
+the totals agree, since each large clique has order $K$.
+Use the circular interval colorings on the portions of the
+triples left free of $D$. Assign each row vertex its available
+unit and split each available four units among the vertices
+of its clique in (B). Different new cliques and row vertices
+do not conflict with each other.
+
+All prescribed masses are multiples of $1/Q$, including the
+interval weights $1/q$. Unrestricted allocations with these
+margins can be made one token at a time at scale $Q$. This
+proves existence, hence $\cf(G)=K$. Conversely an integral
+coloring of weight $Kt$ at scale $t$ must have $t/Q$ tokens in
+the specified intersection. Thus the tight scales are exactly
+the positive multiples of $Q$.
+
+\subsection{Adding one edge}\label{sec:sharpedge}
+Join the first clock label of group zero to the selector $V$
+of its parity. The new graph $G^+$ cannot attain weight $K$,
+since that would remove the compulsory intersection. At scale
+$Q$ the two vertices share just one token. Remove it from one
+endpoint and supply that endpoint with a fresh token. Hence
+\[
+                     K<\cf(G^+)\le K+1/Q .
+\]
+In particular the new reduced denominator is at least $Q$.
+
+For every sufficiently large $N$, take $q$ to be the largest
+power of two at most $N/\log N$ and set
+\[
+             s=\left\lfloor\frac{N-44q+1}{8q+7}\right\rfloor .
+\]
+Then $s=\Theta(\log N)$, so $1\le s\le q$, and
+$N(q,s)=N-O(q)$. Pad with isolated vertices to order $N$.
+Since $s(r-1)=N/2-O(N/\log N)$ and
+$\log q=\log N-\log\log N+O(1)$, we have
+\[
+            \log J_N\ \ge\ \log Q
+            \ \ge\ \frac N2(\log N-\log\log N)-O(N).
+\]
+This proves Theorem~\ref{thm:sharpden}. The argument uses a
+growing integer base and unbounded degree. The fixed-palette
+and bounded-degree constructions serve different quantitative
+purposes.

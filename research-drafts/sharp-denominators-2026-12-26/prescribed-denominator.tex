@@ -1,0 +1,176 @@
+\section{The sharp cost of a prescribed denominator}\label{sec:prescribed}
+
+Write $w(x)$ for the positive inverse of $t\mapsto t\log_2 t$
+on $t\ge1$. Thus $w(x)\sim x/\log_2 x$. A vector
+$(p_i/Q)_{i=1}^s$ has common reduced denominator $Q$ when
+$\gcd(Q,p_1,\ldots,p_s)=1$.
+
+\begin{thm}[Reading arbitrary digits]\label{thm:prescribed}
+Let $0\le p_i\le Q$ be integers, with common reduced denominator
+$Q$. Put $T=w(\log_2 Q)$. The least order of an exact
+representation of the singleton vector is at least $2T$.
+At price three, for all sufficiently large $Q$, there are
+exact representations of order at most
+\[
+       2T+O\left(\frac{T}{\log T}+s\sqrt T\log T\right).
+\]
+For each fixed $s$, one can also impose any degree bound
+$D=D(Q)\to\infty$ including the mark joins, with order
+\[
+                  2T+O_s(T/\log T+T/D).
+\]
+Thus the minimum is $(2+o(1))\log Q/\log\log Q$ uniformly
+for single numerators, even with arbitrarily slowly growing
+degree. Without a degree bound the same equivalent holds
+simultaneously for $s=o(\sqrt T/\log T)$.
+\end{thm}
+
+\noindent
+The lower bound needs care at the second order. For a square
+zero-one matrix of order $n$, bordering with a row and column
+of ones and changing the lower block $C$ to
+$\one\one^\top-2C$ gives
+\[
+                    |\det C|\le (n+1)^{(n+1)/2}/2^n.
+\]
+For $n\ge4$ this is at most $(n/2)^{n/2}$
+since $(1+1/n)^n(n+1)\le 2^n$. At smaller orders the
+determinant is at most two. Apply the extremal argument of
+Theorem~\ref{singleton}. All entries of the event vector
+have the same determinant as a common denominator, and
+every graph carrying the two disjoint marks has order at
+least four. This proves the lower bound.
+
+\subsection{One list of powers}\label{sec:powerlist}
+Let $H_*=\lfloor\log_2 Q\rfloor$. Use the blocks of
+Section~\ref{sec:tensorarrays}. A block of parameter $q$
+writes $s(q)=L\log_2 c$ bits, where
+$L=(4q-2)(4q-3)$ and $c=q^2$. Greedily subtract the largest
+such block fitting into
+\[
+                     H_*-4\lceil\log_2 H_*\rceil
+\]
+and continue on the remainder until fewer than $s(2)=60$
+bits remain. Use the resulting blocks in increasing order,
+with repeats. Write $P=\prod_j c_j^{L_j}$. Thus
+$P/Q\le H_*^{-4}$ and $\log_2(Q/P)=O(\log H_*)$.
+
+For precision, $s(2q)/s(q)$ is bounded, so the multiplicities
+are absolutely bounded. For the largest $q_*$ we have
+$q_*^2\log_2(q_*^2)=\Theta(H_*)$, hence $q_*^2=\Theta(T)$.
+By geometric summation,
+\[
+ \sum_j m_j=O(\sqrt T),\quad
+ \sum_j L_j\left|\log_2(c_j/T)\right|=O(T),\qquad
+ \sum_j m_j^2=T+O(T/\log T).
+\]
+Indeed the second sum is bounded using
+$\sum_{l\ge0}(l+1)4^{-l}<\infty$ as before, and then
+$\sum L_j\log_2 c_j=\log_2 P=T\log_2 T-O(\log T)$
+gives the last estimate since $m_j^2-L_j=O(m_j)$.
+
+Retain (C)--(E) and allow the terminal $R_{b+1}$ to vary.
+Use a block-dependent threshold $\delta_j=A_ja_j$, also
+variable, in both tests of (E). Put $u=R_1$ and let $r_j$
+be the remainder of $Q$ modulo $16A_j$. Impose
+\[
+                          16A_j a_j+r_j u=1 .                \tag{G}
+\]
+These small multipliers cost $O(\log m_j)$ per block.
+Each threshold in the graph is supplied by the corresponding
+bit. The proof of tightness and the array calculation continue
+to hold, including the case of a zero threshold. Consequently
+\[
+    a_j-x_{w_i}=\left(\prod_{l<j} c_l^{L_l}\right)c_j^i u,
+      \qquad R_{b+1}=P u.                                    \tag{H}
+\]
+The coefficients of $u$ in order are precisely the successive
+place values with radices $c_1$ repeated $L_1$ times, then
+$c_2$ repeated $L_2$ times, and so on.
+
+\subsection{Reading a numerator}\label{sec:digits}
+For each $K=Q,p_1,\ldots,p_s$, expand $K$ in these radices
+with final quotient $\lfloor K/P\rfloor$. Within block $j$ let
+$I$ be the interior positions at which a specified binary bit
+of the local digit is one. Obtain the frequency $v_I$ of
+an $X$ trial in $I$. Then impose the scalar equation
+\[
+                          v_I+t_I=|I|a_j .
+\]
+Thus $t_I$ is precisely the sum of the corresponding entries
+of (H). The right side is at most $m_j^2a_j<1$ by (G).
+Using the binary weights of these bits and adding
+$\lfloor K/P\rfloor R_{b+1}$ yields $Ku$.
+Within one block the sum of the binary multiples of the
+$t_I$ can be formed from the top bit down by doubling and
+adding. All nonnegative intermediate values are at most the
+answer at the intended solution. Forming the right sides and
+the scalar arithmetic costs $O((1+\log m_j)^2)$ per block
+and per number, plus $O(\log T)$ for its final quotient.
+Require the answer for $Q$ to be one, and use the other
+answers as the marked counts. Thus $u=1/Q$ at any optimum
+of weight three.
+
+Here is how to obtain each $v_I$ with only $O(m_j)$ additional
+vertices. Make a field of pairs $(r,\epsilon)$ with $r$ the
+current row, including a dummy for filler, and
+$\epsilon\in\{0,1\}$. Require agreement with the row by pair
+exclusions. Between this field and the column field exclude
+the wrong $\epsilon$ for each row, column and tag. Its required
+value is exactly the indicator of an $X$ position in $I$.
+Taking the union of labels with $\epsilon=1$ uses a linear
+number of gates. Every old trial extends uniquely on this field.
+This construction encodes the table by edges. Its cost in
+vertices for all digits is $O(s\sqrt T\log T)$.
+
+At $u=1/Q$ the constants
+$a_j=\lfloor Q/(16A_j)\rfloor/Q$ are integral at scale $Q$
+and satisfy $a_j\ge1/(32A_j)$ for large $Q$. Every outgoing
+$R_{j+1}$ is at most $P/Q\le H_*^{-4}\le a_j$, since
+$A_j=O(T)$. The border construction of
+Section~\ref{sec:tensorforce} now applies exactly. It gives
+integral arrays at scale $Q$, and (G), all digit fields and
+all scalar operations extend on the same list. Output marks
+of size two are obtained by duplicating each designated vertex
+next to a common adjacent pair as in Lemma~\ref{transfer}.
+The construction has the required order. At other scales
+the vector itself forces divisibility by $Q$, and repetition
+suffices at every multiple. This proves exactness.
+
+\subsection{Storing the table with fewer edges}\label{sec:digitedges}
+For fixed $s$ use Section~\ref{sec:threecontacts} for the
+array tests. The threshold used in that argument is now the
+bit $u_j'$ of frequency $\delta_j$ in block $j$, distinct
+from the bit of frequency $u=R_1$. We describe a
+different implementation of the digit fields with $O_s(T)$
+total edges and $o(T/\log T)$ additional vertices.
+
+For one bit table of side $m=m_j$, take an answer bit $v$.
+Partition the columns into groups of at most
+$t=\lfloor(\log_2 m)/2\rfloor$ consecutive columns.
+For every group and every binary pattern on it, form a bit
+true when the column belongs to this group and the pattern
+there disagrees with $v$. More explicitly, take the OR over
+the group's columns of their indicators conjoined with the
+corresponding wrong value of $v$. This costs $O(t)$ gates
+per pattern. For every row and every group take the pattern
+actually prescribed there. By one pair exclusion in sector
+zero forbid that row on $X$ together with this disagreement
+bit. Require $v=0$ outside $X$. Then $v$ is forced on every
+trial and its frequency is $v_I$. This costs $O(m^{3/2})$
+vertices and $O(m^{3/2}+m^2/\log m)$ edges per bit.
+Across all blocks and bits these bounds give
+$O_s(T^{3/4}\log T)$ vertices and $O_s(T)$ edges.
+
+Apply the copy construction of Section~\ref{sec:degreebudget},
+reserving the mark vertices for the joins. More explicitly,
+give each output and the sector-zero anchor two designated
+copies next to its own adjacent pair together with the
+original vertex. Leave those copies and pairs unsplit, with
+at most two extra neighbors per designated copy at any one
+join. Include the incidences to the pairs when splitting
+the original vertices. For vertices of degree above $D$
+the cost bound there is $O(d/D+1)$ per vertex of degree $d$,
+hence $O_s(T/D)$ in total. At price three every marked
+copy still reads exactly its intended bit, also at integral
+scales. This proves Theorem~\ref{thm:prescribed}.

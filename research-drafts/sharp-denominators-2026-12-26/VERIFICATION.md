@@ -1,0 +1,5 @@
+# Verification — 26 December 2026 UTC
+
+Eight exact Math originals are listed in SOURCE-BLOBS.tsv; their Git blob SHA-1 and SHA-256 values were independently computed from the fetched bytes, and public blob identities match. All five LaTeX inputs and 19 distinct internal references resolve; 40 labels were found. A PDF build was not performed on the read-only replay environment.
+
+Fresh assertion-enabled Python runs of the exact check_sharp_denominator.py and check_tensor_denominator.py completed without changes to source. The former checks eight palette and edge-switch examples (110 to 919 vertices, through 167,441 edges); the latter checks six block lists (98,450,1922,646,2020,2470 rectangle vertices), exact fold ratios 1,1,1,1,5,25, and 68 to 6020 bits of Q, plus spills. These are finite regression checks of the constructions, not a full proof audit of the asymptotic estimates, degree/girth theorem, or all prescribed/joint numerators. No Lean replay or new certified theorem is claimed.

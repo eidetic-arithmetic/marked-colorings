@@ -1,21 +1,21 @@
 # The cost of sharing a triple
 
-**Three arbitrary intersecting families on ten points miss at least 27 four-sets.** This is sharp. At nine points two families miss at least 30, also sharply. The later proofs give [30 at nine](marked-nine.md#theorem) and [27 at ten](marked-ten.md#theorem) for arbitrary marks. The unrestricted minimum over orders and marks remains open.
+**Three arbitrary intersecting families on ten points miss at least 27 four-sets.** This is sharp. At nine points two families miss at least 30, also sharply. The later proofs give [30 at nine](marked-nine.md#theorem) and [27 at ten](marked-ten.md#theorem) for arbitrary marks. The [full result](distance.md#theorem) gives 27 at every order from ten onwards and every weighting.
 
 Run `bash replay27.sh` in this directory for the computer-assisted nine- and ten-point proofs. This uses Python 3.10 or later and GNU C++17 with assertions. The script checks the finite statements. The reductions and external extremal results are mathematical inputs.
 
 ### Proof guide
 
 1. [One majority and the two equality geometries](#one-majority-two-unrestricted-families-and-a-second-equality-pattern) gives the dominant-triple argument. [Nine points](#nine-points-without-any-class-restriction) adds paths of incompatible color requirements. [Three color mergers](#no-marked-improvement-at-nine-points) treats point marks.
-2. [Seven exceptions to a majority](#seven-exceptions-to-a-majority-with-the-other-two-classes-arbitrary), [three layers](#a-105-vertex-obstruction-from-three-layers) and [two transversal pairs](#two-transversal-pairs-and-the-simultaneous-trace-test) constrain one class while leaving the other two unrestricted.
-3. [The single-pair argument and capacity bound](#one-transversal-pair-and-the-unrestricted-ten-point-theorem) finish ten points. [Higher orders](#what-remains-at-higher-orders) gives the residual problem.
+2. [Seven exceptions to a majority](#seven-exceptions-to-a-majority-with-the-other-two-classes-arbitrary), [four special points](#why-three-layers-do-not-suffice) and [two transversal pairs](#two-transversal-pairs-and-the-simultaneous-trace-test) constrain one class while leaving the other two unrestricted.
+3. [Testing 21 whole complements](#direct-proof-by-testing-whole-complements) gives a short independent proof. [The single-pair argument and capacity bound](#one-transversal-pair-and-the-unrestricted-ten-point-theorem) finish ten points. [Higher orders](#what-remains-at-higher-orders) gives the residual problem.
 
 The earlier arguments below apply at all orders under additional hypotheses.
 
 * [Eight exceptions](#eight-exceptions-and-a-second-count-of-profit) permits a mixture of triple majorities and classes of diversity at most eight.
 * [Common triples](#three-mutually-intersecting-transversal-pairs-suffice-with-no-diversity-cap) permits arbitrarily many exceptions sharing a triple in each centered class, mixed with majorities.
 
-These hypotheses cannot simply be mixed across theorems. In particular, after maximal enlargement a strict unmarked improvement needs both a nonmajority class of diversity at least nine and a class with at most two transversal pairs. They could be different classes. The [marked search](#search-for-a-strict-improvement) is exploratory. The unrestricted minimum remains between 6 and 27.
+These hypotheses cannot simply be mixed across theorems. In particular, after maximal enlargement a strict unmarked improvement needs both a nonmajority class of diversity at least nine and a class with at most two transversal pairs. They could be different classes. The [marked search](#search-for-a-strict-improvement) is exploratory. The later unrestricted proof uses [a different reduction](distance.md#lower-bound).
 
 ## Six exceptions
 
@@ -317,18 +317,35 @@ In the first case select $e_i+2$ classes at that center and complete it to a fou
 In the second case select $e_i+1,e_j+1$ classes at the two centers. Ignore exceptions already met. Choose two more points avoiding all other marks. For two selected classes one point each suffices. For three, the remaining exceptions if all three are needed have size at least three on six available points, so two intersect. For four, no marks remain to avoid and the remaining four-sets on seven points intersect pairwise, so group them into pairs. In all cases the constructed set gets more than its demand. This contradicts zero excess and finishes the reduction.
 
 
-## A 105-vertex obstruction from three layers
+## Why three layers do not suffice
 
-On nine points partitioned into a triple $I$ and a six-set $F$, keep just the four-sets meeting $I$ in one or two points. **Any two colors miss at least 27 of these 105 vertices.** This is sharp by using the majorities of two disjoint triples partitioning $F$.
+**Correction.** On nine points partitioned into a triple $I$ and
+a six-set $U$, keep the 105 four-sets meeting $I$ once or twice.
+Two stars at different points of $I$ miss just $\binom63=20$
+of these sites. There is even a [pair missing only 19](Four-Roles.md#why-the-fourth-point-matters).
+If the same color occupies complementary triples at one index
+of $I$, the other indices can still use the other color on both
+triples. Thus the earlier summation of the single-layer inequality
+in [ternary.cpp](ternary.cpp) was invalid.
 
-Use layer $i\in I$ for the sets $\{i\}\cup T$ with $T$ a triple of $F$, and $(I\setminus\{i\})\cup e$ with $e$ a pair of $F$. Choose one color on covered sets. Let $m$ count uncolored triples, $s$ complementary pairs of triples with both positions the same color, and $u$ complementary pairs with both positions empty. Let $b$ count pairs $e$ disjoint from a red and a blue triple of the layer. All these $b$ pair positions must be missed. The single-layer inequality is
-$$2(m+b+s)-u\ge18.$$
-For $m\ge12$ use $u\le m/2$. Otherwise [ternary.cpp](ternary.cpp) takes every occupied mask $X$ on twenty triples and each red submask containing its last bit, with blue the rest. The complementary triple reverses the six-point lexicographic list. The intersection of the two masks of avoided pairs counts $b$. Subtracting opposite-color splits from all fully occupied splits gives $s$. Compile with optimization and assertions enabled. The 1,720,774,656 tests give minimum 18.
+**Application to ten points.** Instead keep a fourth special
+point. When green has three transversal pairs through a center,
+let $I$ be the three leaves. If fewer than four green members
+avoid the center, deleting it gives at least $30-3=27$ misses
+by the nine-point theorem. Otherwise there are at least four
+distinct extensions of $I$ in green. No extension of a triple
+of $U$ by the center can meet all four. Apply
+[case 1 of the four-point test](Four-Roles.md#the-two-cases-at-ten-points)
+to all four single-point extensions, all four-sets of $U$ and
+the extensions of pairs of $U$ by two leaves. It gives 27 misses.
 
-A same-color split in one layer forces the corresponding split empty in both others by disjointness. Hence $\sum u\ge2\sum s$, and summing proves the bound.
-
-**Application to ten points.** If a class has three transversal pairs through a center, take the three leaves for $I$ and delete the center. Every member of this class surviving deletion contains all of $I$, so the other two classes face the full obstruction. Together with the majority theorem this excludes even one class with three or more transversal pairs after maximal enlargement. A strict improvement would have at most two pairs in **every** class, independently of diversity.
-
+In a maximal intersecting family any two transversal pairs meet,
+since all their extensions belong to the family. Three distinct
+pairs therefore share a center or form a triangle. In the triangle
+case the class lies in the corresponding majority. Together with
+the [majority bound](#one-majority-two-unrestricted-families-and-a-second-equality-pattern)
+this shows that a strict improvement has at most two pairs in
+**every** maximal class, independently of diversity.
 
 ## Two transversal pairs and the simultaneous trace test
 
@@ -353,6 +370,45 @@ For our green class the retained positions are available by construction, taking
 
 **Theorem.** Three arbitrary intersecting families of four-sets on ten points miss at least 27. Equality is attained by the two patterns above. We do not claim that those patterns exhaust unrestricted equality.
 
+### Direct proof by testing whole complements
+
+Suppose at most 26 sites are missed. Enlarge all three families
+to maximal intersecting families. A star would leave at least
+[30 misses on nine points](marked-nine.md#zero-or-one-mark-unit)
+off its center. Some remaining family has size at least
+$\lceil(210-26)/3\rceil=62$, so has a transversal pair by
+[Frankl–Wang](#the-capacity-coincidence). Take all such maximal
+nonstars by [closing the two links](marked-ten.md#generating-the-large-families).
+Only the generation is used here. It makes no assumption about
+the ten-point minimum.
+
+On the **whole complement** of each such family join disjoint
+sites. Two further intersecting classes can cover all but 26 sites
+exactly when deletion of at most 26 vertices leaves a bipartite
+graph. Assign a single serving color to each covered site for
+one direction and take the two independent parts for the converse.
+
+The function `unmarked_ten` in [marked_small.cpp](marked_small.cpp)
+sorts the points by their degrees in the complement and discards
+identical relabeled graphs. It then takes one representative from
+each connected component of the 42 resulting masks under individual
+point swaps. Edges of this auxiliary graph certify actual
+isomorphisms. It need not identify all isomorphic copies.
+
+Of the 21 representatives, ten have a point avoided by at most
+three members of the chosen family. They give at least $30-3=27$
+misses by deletion of that point. The other eleven all fail the
+[exact bipartiteness test](eleven.md#finishing-with-two-unrestricted-colors)
+at budget 26, in 30,176,089 recursive calls in the recorded run.
+The test branches on keeping or deleting a vertex, using disjoint
+paths with incompatible endpoint colors for a lower bound. It uses
+no assertion about eleven points. This proves the theorem.
+
+Run the executable from [the replay instructions](marked-ten.md#replay)
+with argument `unmarked`. The following second proof works with
+smaller configurations and gives reusable restrictions on the
+colors.
+
 ### Double occupancy
 
 Suppose there is a strict improvement and green has a transversal pair $\{a,b\}$. On the other eight points $V$, let $D$ consist of triples $T$ with **both** $a+T,b+T$ green. Write $F$ for all triples meeting every member of $D$. Then $D$ is intersecting and any triple with even one green copy belongs to $F$.
@@ -365,13 +421,15 @@ Suppose all contain $x$. On $U=V\setminus\{x\}$ let $H$ be the graph of pairs re
 
 If $H$ has no common point, close it by adding all pairs meeting every covering triple. This leaves the covering triples unchanged. The simultaneous trace test applies: all complements on $U$ are nongreen, the $x$ copy is always nongreen and both other copies survive outside the covering triples. At every pair outside the closure at least one of its extensions by $\{x,a\},\{x,b\}$ is nongreen by the definition of $D$. This gives the contradiction.
 
-If $H$ has common point $y$, the doubles contain $x,y$ and at least four distinct third points. Thus every green triple trace on $V$ meets $\{x,y\}$. Put $W=V\setminus\{x,y\}$. All extensions of triples of $W$ by one of $x,y,a$ are nongreen. For each pair $e$ of $W$ use three distinct nongreen positions:
-
-* for layer $a$, use $e+\{x,y\}$;
-* for layer $x$, use $e+y$ extended by whichever of $a,b$ is nongreen;
-* for layer $y$, use $e+x$ extended by whichever of $a,b$ is nongreen.
-
-Both choices exist since the underlying triples are not doubles. Each position avoids its own layer index, which is all the three-layer proof requires in addition to distinctness. It gives 27 misses again.
+If $H$ has common point $y$, the doubles contain $x,y$ and at
+least four distinct third points. This is precisely
+[case 2 of the four-point test](Four-Roles.md#the-two-cases-at-ten-points).
+For $W=V\setminus\{x,y\}$ keep all four-sets of $W$ and all
+extensions of triples of $W$ by any of $x,y,a,b$. Each pair $e$
+of $W$ also gives a nongreen site $e+x+y$ and one nongreen site
+of each form $e+x+i,e+y+j$ with $i,j\in\{a,b\}$, since neither
+$e+x$ nor $e+y$ is a double. The test gives 27 misses on these
+sites alone.
 
 ### The nonstar doubles
 

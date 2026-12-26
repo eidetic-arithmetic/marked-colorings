@@ -3,6 +3,12 @@
 How much can a single edge change a fractional chromatic number? Which assignments of colors at marked vertices extend to a whole graph, and what do they cost?
 
 
+## New sharp denominator scale — 26 December 2026
+
+[The cost of a marked coloring — sharp denominator research draft](research-drafts/sharp-denominators-2026-12-26/README.md), by Nick Etz and Jason Gray: the largest reduced fractional chromatic denominator has logarithm **N log N / 2 + O(N)**, with the same sharp scale for one edge added at fractional chromatic number exactly three and for the largest first tight fold. Every degree bound tending to infinity retains the constant; degree ceil(log N) admits girth of order log N/log log N. A prescribed reduced fraction p/Q takes asymptotically 2 log Q/log log Q vertices. The source-only research companion and exact finite regressions are provided; no independent full proof or new Lean certification is claimed.
+
+[Stahl continuation, edition 35](research-drafts/stahl-next/README.md): repairs the false three-layer ten-point rank-four loss step, with the sharp 27-loss conclusion retained and a second unmarked route. Establishes a rank-six draft theorem for arbitrary weights supported on at most three points (not full rank six). The all-fold rank-five theorem source remains unchanged.
+
 ## Latest Stahl milestone — 26 December 2026
 
 The [thirty-fourth Stahl research draft](research-drafts/stahl-next/stahl-next/Stahl-Five.md) presents the full size-five theorem: all orders \(n\ge10\), all folds, arbitrary nonnegative integer point weights. [Finite replay guide](research-drafts/stahl-next/stahl-next/Rank-Five-Replay.md) · [Research-draft index and verification scope](research-drafts/stahl-next/README.md). The seven previously open sufficient tests are claimed closed in this computer-assisted proof; the general conjecture for higher uniformities and independent review remain open. Earlier status paragraphs below are historical.

@@ -154,10 +154,13 @@ assertions enabled.
 
 ```bash
 g++ -std=c++17 -O3 -march=native -Wall -Wextra marked_small.cpp -o /tmp/marked_small
+/tmp/marked_small unmarked
 /tmp/marked_small
 ```
 
-The calculation uses no solver. Its extremal inputs and the reductions
+The first call gives the [direct unmarked proof](six.md#direct-proof-by-testing-whole-complements).
+The second does nine and the marked calculations at ten.
+The calculation uses no external solver. Its extremal inputs and the reductions
 above are written proofs. The [eleven-point proof](eleven.md#theorem)
 extends the generation to transversal triples and finishes with
 two unrestricted colors. Run `/tmp/marked_small boundary` for the

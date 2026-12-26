@@ -4,7 +4,9 @@
 mass undercounted forced supply. [The corrected reduction](radius-core.md#residue-three)
 uses [three savings](Multiple-Loss.md#theorem), then [two](two-savings.md#theorem).
 The [marked profile audit](Marked-Radius-Audit.md#original-and-retained-orders)
-handles the extended order ranges. The sharp numbers below are unchanged.
+handles the extended order ranges. At ten the [four-point test](Four-Roles.md#the-two-cases-at-ten-points)
+repairs both uses of the [false three-layer bound](six.md#why-three-layers-do-not-suffice).
+The sharp numbers below are unchanged.
 
 ## Theorem
 

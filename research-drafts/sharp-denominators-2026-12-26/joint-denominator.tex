@@ -1,0 +1,243 @@
+\section{Many numerators without a degree bound}\label{sec:jointden}
+
+\begin{thm}[A table shared by the marks]\label{thm:jointden}
+Use the notation of Theorem~\ref{thm:prescribed}, with $s\ge1$,
+$Q$ sufficiently large. Put $H=\log_2 Q$, $t=\min(s,Q)$ and
+$L_*=\log_2(1+Q/t)$. At price three every such vector has
+an exact representation of order at most
+\[
+              2T+O\left(T/\log T+\sqrt{tL_*}\right).
+\]
+In particular the sharp equivalent $2T$ holds throughout
+$s=o(T/\log T)$. For every $s\ge1$ the worst minimum order is
+\[
+                         \Theta(T+\sqrt{tL_*}),
+\]
+even allowing arbitrary graphs for the lower bound.
+\end{thm}
+
+By Theorem~\ref{thm:prescribed} the lower bound $2T$ always
+holds. Consider unordered sets of $t$ different numerators
+including one, with repetitions to reach $s$ if needed. Each
+has common reduced denominator $Q$. For a graph of order at
+most $n$ choose the first mark and an arbitrary \emph{set}
+of second marks. There are at most $2^{O(n^2)}$ descriptions,
+including the graph. Each such description can give at most
+one set of forced values, since every event used must be
+constant on the optimal face. Thus for $t\ge2$
+\[
+                    n^2=\Omega\left(\log_2\binom Q{t-1}\right)
+                         =\Omega\big(t\log_2(Q/t)\big)
+\]
+in the worst case. Also $\binom n2\ge t$ just to distinguish
+the values. These bounds give the claimed lower estimate.
+
+\subsection{A common baseline}\label{sec:jointbase}
+Suppose first $s\le H$. Use the greedy array construction of
+Section~\ref{sec:powerlist}, with the following option of a cap
+on the allowed block sizes. If $s\le T/\log_2 T$, do not cap
+them. Otherwise let $l$ be the least even integer at least
+$\sqrt{H/s}$ and permit only $\log_2 c\le l$.
+Set $B=\sum_j m_j^2$ and $b_*=\max_j\log_2 c_j$.
+In the uncapped case $B=T+O(T/\log T)$,
+$b_*=O(\log T)$. In the capped case
+\[
+              B=O(H/l)=O(\sqrt{sH}),\qquad b_*\le l .
+\]
+Indeed the repeated largest permitted blocks cost $O(H/l)$
+in total, since $m^2=O(L)$. All smaller blocks have bounded
+multiplicity and cost $O(2^l)=O(H/l)$, since
+$l\le\log_2 T+2$. The sum $\sum_j m_j$ is $O(\sqrt T)$
+without a cap and $O(B)$ with it.
+
+Require at most one block to be active (tag $X$ or $Y$) in
+each trial, by partial sums. Use one common baseline $a$,
+with threshold $A_j a$ in block $j$, replacing (G) by
+\[
+                          16 B a+(Q\bmod 16 B)u=1 .
+\]
+The calculation (H) is unchanged. The last count is still
+$P/Q\le\lfloor H\rfloor^{-4}$ when $u=1/Q$, hence smaller
+than $a=\lfloor Q/(16B)\rfloor/Q$. At that solution all
+blocks together use mass $2Ba\le1/8$. They can therefore
+be placed disjointly, with all other blocks taking their
+filler on each active trial. This works with integer tokens
+at scale $Q$.
+
+\subsection{One address for every bit table}\label{sec:jointaddress}
+Index all $X$ positions by disjoint binary addresses in a range
+of length $O(B)$, assigning a dummy address to other trials.
+One implementation groups equal block sizes. Allocate a segment
+of length $(4q)^2$ per block of size parameter $q$. Within
+each group compute the binary index of the active block, and
+its row and column, by the prefix trees of
+Section~\ref{sec:threecontacts}, setting all digits to zero
+when the group is inactive. Concatenation and addition of the
+fixed group offset give the address. Mask by group activity
+before combining the addresses. This costs
+$O(\sum m_j+(\log H)^2)$ gates, since there are $O(\log H)$
+groups.
+
+Expand $Q$ and all numerators in the same radices. Pad each
+local digit with leading zeros to $b_*$ bits. For each number
+and each bit we now want just one subset $I$ of the global
+addresses, those interior positions where the bit is one.
+As before its frequency $v_I$ gives
+$t_I=|I|a-v_I$. The binary sum of the $t_I$, together with
+the multiple of $R_{b+1}$ for the final quotient, gives $Ku$.
+Read all $M=(s+1)b_*$ tables as follows.
+
+Arrange the address range in rows and columns with
+$r$ rows, a power of two within a factor of two of
+$\max(1,\sqrt{B/M})$, and $O(1+B/r)$ columns. Decode
+the two parts of the binary address into indicators by
+prefix trees. For each table use a new field of $2r$ labels
+(row, answer), requiring row agreement. Exclude the wrong
+answer for each row and column by edges to the shared column
+indicators. The answer frequency is $v_I$. These operations
+cost
+\[
+                    O(B/r+Mr)=O(\sqrt{BM}+M)
+\]
+vertices. This is $O(\sqrt{sH})$ in both cases, since
+$BM=O(sH)$ and $M=O(\sqrt{sH})$.
+
+Each $|I|a$ and each final quotient times $R_{b+1}$ costs
+only a bounded number of additions after $O(\sqrt H)$
+preparations. The coefficients are at most $B$ and $Q/P$,
+respectively, both polynomial in $H$. In base $\lceil\sqrt H\rceil$
+precompute the multiples for each single digit position by
+successive additions, stopping at the indicated coefficient
+bounds. Every desired product uses a bounded number of
+these multiples and no required intermediate exceeds one at
+the intended solution. Zero coefficients use the zero bit.
+Consequently all scalar sums and outputs cost $O(M+\sqrt H)$.
+With $2B$ dense tests this proves the upper bound for $s\le H$.
+
+\subsection{Many marks on the same cells}\label{sec:jointmarks}
+Let $H<s<Q^{2/3}$, so $L_*=\Theta(H)$.
+We give a second construction that uses both
+vertices of each mark. Let $r=\lceil\sqrt{s/H}\rceil$.
+Use a forced unit $u=1/Q$, supplied by the bit construction
+of Theorem~\ref{singleton}, and work with the $Q$ tokens of
+sector zero. A partition into $O(rH)$ cells of prescribed
+integer sizes in these units will suffice. The cell lists
+below have binary sizes or are assembled by addition.
+Use one indicator per cell, require exactly one at each trial,
+and set its count by comparison with the indicated multiple
+of $u$. The powers of two times $u$ cost $O(H)$ in total.
+A bit for \emph{any} union of cells costs a constant number of
+vertices, using one pair exclusion per cell to force its value
+there. Thus one new signal can read any subset of the table.
+
+Use two copies of the sector-zero anchor as mark $A$.
+Any two signal vertices detecting truth on sector zero can
+serve as a mark $B_i$, reading the size of their union on
+that sector. We can also take both negative signals, reading
+the complement of the intersection of their two true sets.
+Copies at constant cost permit any repeated choices. A
+single signal can be read using two copies.
+
+Put aside a bank of $\lfloor Q/2\rfloor$ tokens partitioned
+into $O(H)$ cells so that every size from zero to the bank
+size is a union of cells. Take successive powers of two
+while they fit and the final remainder, if any. The remainder
+is no larger than one plus the sum of its predecessors.
+There is also room for $r$ pairs of slots $U_i,V_i$,
+disjoint from one another and from the bank. In each slot
+put cells of sizes $1,2,4,\ldots$ up through the largest
+power whose inclusion leaves the slot size at most $Q/(8r)$.
+An extra cell takes all unused tokens. These partitions cost
+$O(rH)$ operations including the one final subtraction.
+
+For a target numerator $p$ consider $y=\min(p,Q-p)$, working
+separately with $p=y$ and $p=Q-y$. Group the positive $y$'s
+in intervals $[z,2z)$ for powers of two $z$. For $z<8r$, and
+also for zero, realize each distinct value separately from
+the bank or its complement, costing $O(r)$ signals altogether.
+For each remaining group let $D$ be the largest power of two
+at most $z/(8r)$. In each slot the cells of sizes below $D$
+are available, with total size $D-1$. Call these the active
+cells. Split $[z,2z)$ into intervals $[b,b+D)$, fewer than
+$16r$ of them.
+
+If the group has $n_z$ targets, put $h_z=\lceil n_z/r\rceil$.
+Divide each interval's targets into rows of length at most
+$h_z$. There are at most $17r$ rows by summing the ceilings.
+Use at most 17 tables with $r$ rows and $h_z$ columns each.
+In row $i$ write the targets as $b_i+d_{ij}$, with
+$0\le d_{ij}<D$, filling unused places with zero digits.
+Unused rows need no output.
+
+For $p=y$ let the row signal contain $b_i-r(D-1)$ tokens
+from the bank and the active cells in $U_i$. The subtraction
+is allowed since $rD\le z/8$. The column signal chooses
+one of each pair of active cells in every row, taking the
+cell in $V_i$ for a one bit of $d_{ij}$ and in $U_i$ for
+a zero. Its size is $r(D-1)$. Its intersection with the
+row signal has size $D-1-d_{ij}$. The union therefore has
+size $b_i+d_{ij}$.
+
+For $p=Q-y$ give the row signal $b_i$ tokens from the bank
+and the active cells in $U_i$. Give the column signal the
+whole bank and this time choose $U_i$ for a one and $V_i$
+for a zero. Their intersection has size $b_i+d_{ij}$.
+Use the negative signals for the mark.
+
+All choices are unions of the \emph{same} cells. The total
+number of signals is $O(rH+\sum h_z)=O(rH+s/r)=O(\sqrt{sH})$.
+This allows repetitions of a mark, as in the definition.
+The $Q$ tokens give an integral realization, and the common
+reduced denominator forces the only possible tight scales
+to be its multiples.
+
+\subsection{A row of successive increments}\label{sec:jointdense}
+Finally suppose $s\ge Q^{2/3}$. Work with distinct numerators,
+so at most $t+1$ targets remain. Put
+\[
+      c=\left\lceil\sqrt{t/L_*}\right\rceil,\quad
+      D=\lceil Q/t\rceil,\quad M=2cD.
+\]
+Here $M=O(Q/\sqrt{tL_*})=O(t)$ and $M=o(Q)$ uniformly.
+In the same token model allocate $2c$ blocks of size $D$
+and a bank of size $Q-M$. Partition each into cells realizing
+every intermediate size by unions as before. This costs
+$O(c\log_2(1+D)+H)=O(\sqrt{tL_*})$ cells. The powers of
+two are shared counts. The final remainder of a block is
+computed once for all blocks. Even computing the two different
+remainders from scratch by binary addition costs $O(H)$.
+Give column $j$, for $0\le j\le 2c$, the union of the
+first $j$ blocks.
+
+Split $[M,Q]$ into successive intervals of length $cD$ with
+the last one possibly shorter, taking them half open except
+at the right endpoint. Sort within each interval and split
+into rows of at most $c$ targets. This uses
+$O(1+Q/(cD)+t/c)=O(\sqrt{tL_*})$ rows. For one such row
+with smallest and largest targets $b,e$ replace each positive
+gap $g$ between consecutive targets by $\lceil g/D\rceil$
+successive integer increments of sizes at most $D$ summing
+to $g$. There is room, since the total number needed is
+at most $(c-1)+(e-b)/D\le2c-1$. Append zeros to get
+$\delta_1,\ldots,\delta_{2c}$.
+
+Give the row signal $e-M$ tokens in the bank and
+$D-\delta_j$ tokens in block $j$, using unions of cells.
+This is possible since $M\le e\le Q$. Its size is
+$e-\sum_j\delta_j=b$. The union with column $j$ has size
+\[
+                        b+\sum_{i=1}^j\delta_i .
+\]
+Every requested target in the row occurs at a column.
+The entire fine structure of the gaps is encoded on the
+edges between the row signal and the fixed cell indicators.
+
+For $p<M$ use a separate partition of the same $Q$ tokens.
+Put $a=\lceil\sqrt M\rceil$. Take $\lfloor M/a\rfloor$ cells
+of size $a$ and $a$ more of unit size, filling the remainder
+arbitrarily. This fits for large $Q$ since $M=o(Q)$.
+Two prefixes of these disjoint lists read $p$ by quotient
+and remainder modulo $a$. The extra cost is $O(\sqrt M+H)$.
+Both partitions can plainly be made on the same list.
+Repeating marks as needed completes the integral realization
+and the proof of Theorem~\ref{thm:jointden}.

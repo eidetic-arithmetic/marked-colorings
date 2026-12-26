@@ -1,0 +1,364 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,mathtools,xcolor,hyperref}
+\definecolor{ink}{HTML}{153F52}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,pdftitle={The cost of a marked coloring},pdfauthor={Nick Etz and Jason Gray}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\cf}{\chi_f}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\F}{\mathcal F}
+\setlength{\emergencystretch}{2em}
+\title{\textbf{The cost of a marked coloring}\\[3pt]\large Three colors, four neighbors and the arithmetic of lifts}
+\author{Nick Etz\footnotemark[1] \and Jason Gray\thanks{Research directed by Nick Etz and Jason Gray. Mathematical investigation, proofs, formal verification, and manuscript drafted by Astra (OpenAI) and Claude (Anthropic).}}
+\date{Research companion to \emph{Superexponential Denominators of Fractional Chromatic Numbers}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every rational polytope in the unit cube has a marked optimal coloring representation at fractional chromatic number three and maximum degree four, including any one prescribed mark join. Both constants are best possible. The same graph works over the reals and at every integral scale. A rational number of reduced denominator $q$ costs $\Theta(\log q/\log\log q)$ vertices, uniformly in its numerator. We give matching worst-case estimates for simultaneous numerators with and without a degree bound, and for independent pair constraints. A cube with $m\ge19$ coordinates costs exactly $m+4$ vertices at the sharp degree and palette. Requiring the integral lifts to respect addition changes the least palette for the ordinary cube to $m+1$ for $m\ge2$. Recording the complementary coordinates as well makes addition impossible for $m>2$, at any palette. We determine the order of the least possible exponent of growth of the largest fibers in this last family. We also transfer the lattice-point theorem to finite-index arithmetic repairs. A fixed system realizes the entire graded monoid by marked subgroup orders. For a singleton of denominator $q$ the least rank at one binary index step per scale is exactly $q$. Finally, the largest reduced denominator $D_N$ of a fractional chromatic number on $N$ vertices satisfies $\log D_N=\tfrac12N\log N+O(N)$. Already one edge added to a graph of fractional chromatic number three attains this scale. We use a tensor of two incidence matrices and implement each dense inequality with one vertex. Every degree bound growing to infinity retains the leading constant. In this regime the least order representing any prescribed reduced fraction is asymptotic to $2\log q/\log\log q$.
+\end{abstract}
+
+\section{One graph at all scales}
+Use the convention of Etz and Gray, \emph{Superexponential Denominators of Fractional Chromatic Numbers} (Paper I, Theorem C). A coloring of weight $bs$ at scale $s$ is a vector $\lambda$ of nonnegative weights on independent sets $I$ of a finite simple graph $G$, with
+\[
+ \sum_I\lambda_I=bs,\qquad \sum_{I\ni v}\lambda_I\ge s\quad(v\in V(G)).
+\]
+The minimum weight at scale one is $\cf(G)$, and $F(G)$ is the face of minimizers. Integral means integer weights, so permutations of a list of colors are counted once. Write $E_i(\lambda)$ for the total weight of the sets meeting both $A$ and $B_i$. All marks have size two and $A\cap B_i=\varnothing$. The $B_i$ may overlap.
+
+Call a representation of a nonempty rational $P\subseteq[0,1]^m$ \emph{exact} if $\cf(G)=b$, $E(F(G))=P$ and
+\[
+  E\big(sF(G)\cap\Z^{\mathcal I(G)}\big)=sP\cap\Z^m
+  \qquad(s=1,2,\ldots).
+\]
+A degree budget includes $G$ and every graph obtained by joining $A$ completely to a single $B_i$. The joined graphs are tests, with no promise of unchanged optimum.
+
+\begin{thm}[Sharp universal budgets]\label{main}
+For every integer $b\ge3$ there are exact representations with degree budget $2b-2$. For fixed $b$ the number of vertices is
+\[
+ O_b\left(1+m+\sum_\rho (1+k_\rho)L_\rho\right),
+\]
+where $Kx\le c$ describes $P$ inside the cube, $k_\rho$ counts nonzeros in row $\rho$ and $L_\rho$ is the binary length of $|c_\rho|+\sum_i|K_{\rho i}|$, at least one. In particular $(b,\Delta)=(3,4)$ works, as does $(6,10)$. No smaller universal palette or smaller universal degree exists, even allowing arbitrary graphs and dropping the join test.
+\end{thm}
+
+Theorem~\ref{thm:sharpden} can be read independently, using only the determinant bound in the proof of Theorem~\ref{singleton}. Theorem~\ref{thm:tensorden} combines its mechanism with the next two lemmas to reach the determinant scale up to a factor exponential in $N$, both for the largest first tight fold and for the reciprocal of the smallest positive increase from three on adding an edge.
+
+The proof of Theorem~\ref{main} replaces the half quotas of Paper I by equality of the counts of two signals. An equality can hold while the signals are disjoint. This freedom matters already for two bits of complementary truth values and equal counts. A second saving replaces the quadratic transportation arrays for a long sum by a circuit checking equal numbers of ones in individual trials.
+
+\subsection*{The lower bounds}
+A universal fixed $b$ must be integral by the scale-one condition for $\{0\}$. At $b\le2$ a realizing graph is bipartite, since an odd cycle of length $2h+1$ needs weight at least $(2h+1)/h$ by summing its coverages. It therefore admits a coloring at scale one (at $b=1$ it is edgeless), impossible for $\{1/2\}$. At $b\ge3$ and $\Delta\le b$, a clique of order $b+1$ is excluded by weight, and Brooks' theorem gives a proper $b$-coloring, the same contradiction. The version used here is proved in Paper I's \texttt{FracDenom.Brooks.brooks}. For the degree lower bound with variable palettes use $[1/3,2/3]$ instead. Integral colorings exist at scales two and three, forcing $2b,3b$ integral, yet there is none at scale one.
+
+\section{The compiler}
+A trial is an assignment of Boolean wires. It obeys a list of constraints saying that exactly one of three specified literals is true. A separate list equates counts of pairs of wires in the population of trials. Wires and literals can repeat. We allow a finite population with nonnegative real masses of sum $s$ or a list of $s$ unit trials.
+
+\begin{lem}[Transfer of counts]\label{transfer}
+For fixed $b\ge3$ a system of this form compiles in linear size (wires, constraints, equalities and outputs) into a graph with the degree and mark promises of Theorem~\ref{main}. At weight $bs$, the event vectors are exactly the output counts of feasible populations, both for real masses and for integral multiplicities. A feasible population of positive mass implies $\cf=b$.
+\end{lem}
+\begin{proof}
+First work at $b=3$. In any triangle a supported independent set chooses exactly one vertex, and each vertex has mass $s$, by summing the coverages. We speak of the chosen index of a triangle as its value. Between two triangles one edge forbids one pair of values. Take an anchor triangle whose value $r\in\Z/3$ divides the population into three sectors of mass $s$.
+
+For a bit $x$ use two triangles with values $p,n$. Forbid $r+2$ in each by edges from the anchor, and forbid $p=n$ by three edges. Thus
+\[
+                 (p,n)=(r+x,r+1-x).
+\]
+Writing $x_j$ for the true mass in sector $j$, the mass at $p=j$ is $s-x_j+x_{j-1}$. Consequently $x_0=x_1=x_2$, and that condition balances both triangles. The marked count will be the intersection of $r=0$ with $p=1$.
+
+\emph{Testing one sector.} To test $x=a$ on sector $t$, use the entry of index $t$ in the row whose value is $r+(x\mathbin{\mathrm{xor}} a)$. It can occur outside $t$ only at $t-1$. Alternatively use index $t+1$ in the opposite row. That entry leaks only to $t+1$. An edge between the first test for one literal and the second for another therefore forbids exactly their conjunction in sector $t$. This also works for repeated bits, using the built-in exclusion of distinct entries in one row if necessary. The two indices are different.
+
+\emph{Requiring exactly one.} Impose the three pair exclusions in sector zero. For the literals $\ell_0,\ell_1,\ell_2$, add a selector triangle $Q$. Connect its entry $j$ to the first test for $\ell_j$ false in sector zero. The chosen index must certify truth there. Conversely repeat the given trial in all three sectors, and when its unique true index is $j$, take $Q=j+r$. This balances $Q$. At $r=2$ the edge now prohibits the true index, which the rotation avoids, and at $r=1$ it imposes nothing.
+
+\emph{Equating counts.} Use a fresh bit $h$ agreeing with $x$ on sector one and with $y$ on sector two. Each agreement uses two forbidden pairs. Balance gives $x_0=h_1=h_2=y_0$. Conversely, when the two counts agree, use $x$ for $h$ on sectors zero and one, and $y$ on sector two. All these choices work on the very same repeated list, without division or randomization. The triples and output readings use only the original wires. This proves both directions before degree reduction, by restriction to sector zero and by repetition.
+
+For $b>3$ add a clique of $b-3$ vertices joined to all the old vertices. Each old triangle completes to a $b$-clique. The extra vertices occupy separate classes of mass $s$, leaving exactly the three sectors on the remaining support.
+
+\emph{Distribution of edges.} Give each old vertex a root. For each incidence of an old edge, and for each requested copy of a mark, supply a fresh terminal by the following step. Take the current root, a new terminal and a new root, all joined to the same fresh $(b-1)$-clique. Advance to the new root. Retain each old edge only between its two assigned terminals. All old vertices have incidences. On any supported set the three vertices next to a common clique occur together or are all absent, by saturation of each $b$-clique. Thus every occurrence of an old vertex has the same indicator. Conversely for each step, on the complement of that indicator of mass $(b-1)s$, assign the $b-1$ clique vertices mass $s$ each. Split real atoms as needed, or partition list positions in the integral case. The choices at successive steps place no further conditions on one another.
+
+Interior roots have degree $2b-2$, clique vertices $b+1$, and edge terminals $b$. Take two dedicated terminals of the anchor entry and two of each indicated output entry. Each has degree $b-1$ before the join and at most $b+1$ afterwards. A $b$-clique supplies the weight lower bound. The operation uses $|V|+(b+1)(2|E|+2+2m)$ vertices for the unsplit graph with $m$ outputs. This proves the lemma.
+\end{proof}
+
+The trial language implements ordinary fan-in two circuits at constant cost per gate. For clarity, force a zero bit $f$ by $(f,f,\neg f)$. A bounded sum of bits $a+c=d$ uses $(a,c,\neg d)$. For a binary gate introduce four indicators for the input pairs, require their sum to be one through partial sums, and equate each input and the output to the sum of the indicators on which it is true. Thus no truth-table assumption is hidden in the compiler.
+
+
+\begin{lem}[Long sums in linear size]\label{long}
+For counts in $[0,s]$, an equality between lists of lengths $p,q$ costs $O(1+p+q)$ gates and count equalities. Every solution extends, over the reals and over the integers.
+\end{lem}
+\begin{proof}
+Use a fresh trial bit for each occurrence and equate its count to the original. Check on each trial that both sides contain equally many ones. To count a list, repeatedly replace three bits of the same binary weight by a sum bit and a carry of twice that weight. This reduces the number of bits by one each time and leaves at most two per position. Add the two binary words and compare, including leading zeros. This takes linear size.
+
+For completeness concatenate intervals of the specified lengths along each side, starting at zero. Wrap them modulo $s$. No individual interval wraps over itself, and at each trial position the number of covering intervals depends only on the common total length. Use half-open intervals and integer positions for integer counts. For real masses, partition at all endpoints of all lists and of the original bits, which may each be initial intervals. The resulting finitely many atoms work simultaneously. The case $s=0$ is empty.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+Use a bit for every count, including the constant $s$. For one row omit zero coefficients, put $k=k_\rho$, $L=L_\rho$, and use signed binary digits $a_{ij},d_j$ of its coefficients and right side. Introduce $L$ slack counts $v_j$ and signed carries $C_j$, each a difference of two sums of $k+2$ counts. Impose
+\[
+ C_0=C_L=0,\qquad C_j+\sum_i a_{ij}x_i-d_js+v_j=2C_{j+1}.
+\]
+Lemma~\ref{long} gives the stated size. Summing with weights $2^j$ proves soundness. Conversely the row slack lies in $[0,(2^L-1)s]$. For integral data split it into $s$ integers between zero and $2^L-1$ and count their bits. For real data take each $v_j$ equal to the slack divided by $2^L-1$. Solve backwards from $C_L=0$, giving integral carries for integral data and $C_0=0$ by telescoping. Forward induction gives $|C_j|\le(k+2)s$, so splitting the carries is legitimate. Apply Lemma~\ref{transfer}. Nonemptiness supplies a real optimum.
+\end{proof}
+
+\section{What a denominator costs}
+Write $D(q)=1+\log(q+1)/\log(2+\log(q+1))$. All logarithms in order estimates may be taken to base two.
+
+\begin{thm}[Uniform singleton price]\label{singleton}
+For every reduced $p/q\in[0,1]$, the least order realizing $\{p/q\}$ is $\Theta(D(q))$. The lower bound allows arbitrary graphs and the upper bound holds at every fixed $b\ge3$ with degree budget $2b-2$. The integral lift exists already at $s=q$.
+\end{thm}
+\begin{proof}
+At an extreme optimal fractional coloring of an $n$-vertex graph, the positive columns restricted to tight vertex rows have full column rank. Otherwise a small perturbation in both directions is feasible, hence has zero change in weight by optimality, contradicting extremality. A nonsingular square submatrix of order at most $n$ therefore solves for the weights with right side all ones. All event denominators divide the same absolute determinant, at most $n^{n/2}$ by Hadamard. This also bounds the least common denominator of a forced vector. Inversion gives the lower bound.
+
+For the converse suppose $q\ge2$. Choose the least power of two $r\ge2$ with $q<r^r$. Then $r=O(D(q))$, since for $r\ge4$ we have $\log q\ge(r/2)\log(r/2)$. We will impose
+\[
+                     qu=s,\qquad pu=x
+\]
+on counts. Precompute $du$ for $0\le d\le\min(q,r-1)$ by additions. For $k=p,q$ separately, read the base-$r$ digits of $k$ from the left, using
+\[
+              h_0=0,\quad h_j=rh_{j-1}+d_j u,\qquad j=1,\ldots,l,\quad l\le r.
+\]
+All prefixes times $u$ lie in $[0,s]$ at the desired solution. The difficulty is multiplying by $r$ at every step without spending $\log r$ gates per digit.
+
+Use the Walsh identity from Paper I, with $W_{ij}=(-1)^{i\cdot j}$ on binary addresses and $W^2=rI$ by cancellation of every nontrivial character. Put the inputs $h_{j-1}$ for $1\le j<l$ in distinct coordinates of a vector $X$ of length $r$, padding with zeros. Omit the last multiplication. For these earlier inputs
+\[
+ \|X\|_1\le s\sum_{a=2}^{l} r^{-a}\le \frac{s}{r(r-1)},
+ \qquad \|WX\|_1\le r\|X\|_1\le s .
+\]
+Thus the inputs fit as the counts of mutually exclusive addresses of one trial register. The signed outputs $Y=WX$ fit as the differences of counts of positive and negative addresses of a \emph{separate} register. Allow an unused symbol in each. The bound holds even for $r=2$. At scale $q$, these counts can be integers, by using the positive and negative parts of $Y$. Each register can be filled independently on the same list of $s$ positions.
+
+For precision, decode all address indicators and all binary dot products with the address in $O(r)$ gates per register. Prefix decoding branches twice per node. For the parities, double the previous list at each new bit, keeping the old entries and appending their exclusive-or with the new bit. Mask out the unused symbol. Equate each $X$ count to its prescribed input. Each row of $WX$ now costs two counts, according to the parity, and each row of $WY$ costs two counts, according to parity combined with sign. Use Lemma~\ref{long} on constant-length lists to impose $Y=WX$ and
+\[
+              h_j=(WY)_{j-1}+d_j u\quad(1\le j<l)
+\]
+with addresses numbered from zero in prefix order. The unused coordinates of $X$ are forced to vanish. These constraints force the indicated recurrence even when the two signs of $Y$ are both used. The last multiplication costs just $\log_2 r$ doublings, followed by addition of the last digit. Zero needs no chain. This proves the upper bound, with no divisibility loss at any multiple of $q$. For $q=1$ use constants.
+\end{proof}
+
+\begin{cor}[One edge at the sharp budgets]\label{edge}
+For arbitrarily large orders $n$ there is a graph of fractional chromatic number three with a nonedge $e$ such that
+\[
+    \Delta(G+e)\le4,\qquad
+    0<\cf(G+e)-3\le \exp(-\Omega(n\log n)).
+\]
+The reduced denominator after addition is $\exp(\Omega(n\log n))$. Three is the least integer base for a rise this small. At base three the least degree budget after addition is four.
+\end{cor}
+\begin{proof}
+Use $1/q$ in Theorem~\ref{singleton}. One edge between the dedicated copies already forbids the full event at the old optimum, since copies agree there. Compactness gives strict increase. Splitting each offending independent set into one endpoint and its remainder gives the upper bound $1/q$ as in the veto lemma of Paper I. A rational strictly above three at distance at most $1/q$ has denominator at least $q$. At base two a rise creates an odd cycle and so costs at least $2/n$. At base one the rise is one. At base three Brooks' theorem excludes a rise into $(3,4)$ at degree three. This does not decide the one-edge problem at nonintegral bases between two and three.
+\end{proof}
+
+
+\section{Simultaneous data and independent constraints}
+
+\begin{thm}[Two worst-case prices]\label{entropy}
+Fix $b\ge3$ and the degree budget $2b-2$. For fixed $0<\epsilon<1/2$ and $1\le m\le q^{1/2-\epsilon}$, the largest minimum order for a singleton with $m$ entries from $\{0,1/q,\ldots,1\}$ is
+\[
+                 \Theta_{b,\epsilon}\left(\frac{mL}{\log(2+mL)}\right),
+              \qquad L=\lceil\log_2(q+1)\rceil .
+\]
+For $m$ variables with any subset of the inequalities $x_i+x_j\le1$ for $i<j$ in the cube, the largest minimum order is $\Theta_b(m^2/\log(2+m))$. Both lower bounds allow every graph of fixed bounded degree.
+\end{thm}
+\begin{proof}
+The determinant alone sees just $q$ in the first problem. Instead count descriptions. Labeled graphs on at most $n$ vertices of degree at most a fixed $D$, with the specified marks, give at most
+\[
+                       2^{O_D((n+m+1)\log(2+n))}
+\]
+descriptions by neighbor lists and mark indices. There are $(q+1)^m$ distinct first targets.
+Keep the mark term precise: there are at most $2^{C_D n\log(2+n)}n^{2m}$ descriptions including the choice of $A$. If $n\le mL$ then $2\log n\le(1-2\epsilon)\log q+2\log L$. For large $q$ at least $\epsilon m\log q$ bits must therefore come from the graph term. This gives the claimed lower bound. In the second problem the vector $e_i+e_j$ tests the absence of one constraint. All $2^{\binom m2}$ choices are distinct, so the same estimate gives the second lower bound. In both cases larger $n$ than the claimed bound is harmless.
+
+For the first upper bound reduce the \emph{common} denominator first. If it becomes $q'$, then the allowable scales are precisely multiples of $q'$, by taking the least common multiple of the individual reduced denominators. For $m\le L$ use the prefix construction separately for each numerator, sharing $q'u=s$. Do not require divisibility by the unreduced $q$. The order is $O_b(mL/\log(2+L))$. For $m>L$ use ordinary doubling on $u$ up to the largest power times $u$ at most $s$. Split the binary positions into blocks of length $h=\lfloor\log_2 m\rfloor$. In each block starting at $j$ tabulate all multiples of $2^ju$ with multiplier less than $2^h$ and product coefficient at most $q'$, by successive addition. Compute $q'u$ and every numerator by one lookup per block and bounded partial sums. The cost is $O_b(m\lceil L/h\rceil)$, of the required order. Every count used for completeness lies in $[0,s]$.
+
+For the pair constraints partition the coordinates into blocks of $h=\max(1,\lfloor\log_2 m\rfloor)$. In each block use one auxiliary count $y_S$ per subset. Take $y_\varnothing=0$ and for one chosen $i\in S$ impose
+\[
+                 y_S\ge x_i,\qquad y_S\ge y_{S\setminus\{i\}}.
+\]
+For each vertex $j$ and block impose $x_j+y_S\le s$ for its set $S$ of neighbors there. Soundness follows by induction, and actual maxima give real and integral extensions. All these inequalities cost constant size using slack counts. The cost is $O_b(\lceil m/h\rceil(2^h+m))$.
+\end{proof}
+
+\section{A minimum graph remembers a star}
+
+\begin{thm}[Cube cost]\label{star}
+Suppose the scale-one image contains the $m$ coordinate unit vectors. Each marked pair $B_i$ has a vertex belonging to no other $B_j$. The pairs form a star forest and there are at least $m+3$ vertices for $m\ge1$. At $b=3$ with degree budget four the exact minimum for $[0,1]^m$ is $m+4$ for $m\ge19$.
+\end{thm}
+\begin{proof}
+A set contributing to the $i$th event over $e_i$ meets $A$ and meets no other pair. Thus every edge of the simple graph of pairs has a leaf endpoint. This gives the forest assertion including the count, since $A$ uses two more vertices. The same test identifies a private endpoint from any supported class witnessing the answer, even with real weights.
+
+Suppose equality $m+3$ holds. Write $c$ for the center of the single star, $v_i$ for its leaves. We claim no leaves can be adjacent in $G$. If $v_i,v_j$ are adjacent, choose another leaf $w$ outside the neighborhoods of both vertices of $A$ and both endpoints. There are at most $16+2$ forbidden leaves. Lift the corner that selects just $i,j$ and the index of $w$. In the three independent sets the center and every unselected leaf avoid every class meeting $A$. If $A$ meets only one class, the adjacent leaves must both lie there. Otherwise $w$ has no neighbor in any class meeting $A$, since all its possible neighbors are unselected leaves or the center. Add $w$ to every such class. This retains coverage and produces an event larger than one, a contradiction.
+
+With independent leaves, some leaf is isolated, since $A$ and $c$ have at most twelve neighbors together. Every leaf misses at least one adjacency to $A$ by its singleton test. Give the two vertices of $A$ distinct colors and give $c$ a third. Each leaf can be assigned a color of a nonneighbor in $A$. The isolated leaf can now be added to both classes meeting $A$, again impossible.
+
+For the upper bound use two adjacent vertices $c,d$, both joined to both vertices of an independent pair $A$, and $m$ isolated leaves. Mark $B_i=\{c,v_i\}$. The two triangles synchronize $A$ and give its class mass $s$. In this class choose the leaves on initial intervals of their prescribed lengths. Include every leaf throughout the class of $d$ for coverage. This works over both coefficient systems. A join adds at most one neighbor per vertex of $A$ and two to the leaf. The graph has $m+4$ vertices.
+\end{proof}
+
+The star conclusion needs no size promise. At minimum size in the last assertion there are at most two components of pairs, since the number of vertices used by a star forest is its edge count plus its component count. The zero costs of the unselected marks in a singleton test are what expose the incidence structure.
+
+\section{Addition, uniqueness and multiplicity}
+
+Give the integral colorings their scale as first coordinate and add independent-set weights componentwise. Exactness gives a surjection onto the Ehrhart monoid
+$M(P)=\{(s,z):s\in\N_0,\ z\in sP\cap\Z^m\}$.
+Here $\N_0$ includes zero. For a choice $\sigma$ of lifts define its signed discrepancy
+\[
+ C(x,y)=\sigma(x)+\sigma(y)-\sigma(x+y).
+\]
+It lies in the group kernel of the readout and satisfies
+$C(x,y)+C(x+y,z)=C(y,z)+C(x,y+z)$ by cancellation. A change of lifts adds the corresponding coboundary. The nonnegativity and coverage conditions on the new lifts remain essential.
+
+\begin{prop}[Uniqueness and the fiber exponent]\label{fib}
+For an exact graph the following are equivalent: uniqueness at all positive integral scales, injectivity on rational points of $F(G)$, and real injectivity. If $d=\dim F(G)-\dim P$, all scale-$s$ fibers have size $O_G((1+s)^d)$ and some have size $\Omega_G(s^d)$ along multiples of one positive integer.
+\end{prop}
+\begin{proof}
+A rational collision clears to an integral collision at the same scale, and conversely. A real collision gives a nonzero real kernel on the translation space of the face. Both spaces are rational. Perturb a rational relative interior point in a rational kernel direction. For the bound, $d$ coordinates separate points along the kernel and each lies in $[0,bs]$. For the converse take $d$ independent integral kernel directions in the translation space and a rational relative interior point. At scales clearing its denominator, perturb the scaled point by all integer combinations with coefficients of absolute value at most $\delta s$ for a sufficiently small fixed $\delta>0$. These remain feasible and distinct with one readout.
+\end{proof}
+
+At each scale, writing $T$ for the number of colorings, $N$ for the number of targets and $B$ for the number of ordered same-output pairs, $B-2T+N$ is the sum of the squared deviations of fiber sizes from one. Addition strengthens this test: a collision $f,g$ gives the distinct lifts $jf+(k-j)g$ for $0\le j\le k$. Even uniformly bounded fibers force uniqueness.
+
+\begin{thm}[Exact palette cost of coherence]\label{carry}
+An additive section for the ordinary $m$-cube requires $m<b$ for any graph. Even an affine real section requires this. For $m\ge2$ the minimum integral palette with an additive section is $m+1$, attained with degree budget $2b-2$. For $m\ge b$, any choice of integral lifts has discrepancies growing at least linearly in scale on some pairs.
+\end{thm}
+\begin{proof}
+At scale $s>0$ denote the lifts over zero, the all-one corner, the axes and the complementary axes by $z,u,a_i,d_i$, respectively, scaling all corners by $s$. Addition or affinity gives
+\[
+               \sum_i a_i=u+(m-1)z,\qquad
+               \sum_i d_i=z+(m-1)u.                       \tag{1}
+\]
+Let $H$ count the mass meeting $A$ and at least one $B_i$, and $D$ the mass missing $A$. Then $H(z)=0$, $H(a_i)\ge s$, $H(u)+D(u)\le bs$. Thus $ms\le H(u)$. If $m\ge b$ then $m=b$ and $D(u)=0$. Each $d_i$ covers a vertex of $B_i$ entirely outside $A$-meeting sets, so $D(d_i)\ge s$. But $D(z)\le(b-1)s$ by covering a vertex of $A$, contradicting the second relation.
+
+More quantitatively if both residuals in (1) have $\ell^1$ norm at most $R$, then $D(u)\le(b-m)s+R$ and $ms\le(b-1)s+(m-1)D(u)+R$. Thus $R\ge s/m$ for $m\ge b$. Each residual is a difference of two sums of $m-1$ binary discrepancies by telescoping, so one discrepancy has norm at least $s/(2m(m-1))$ for $m\ge2$, on inputs of total scale at most $ms$.
+
+For attainability start with a $b$-clique. For each of its first $m$ vertices join that vertex and two new terminals to a fresh $(b-1)$-clique. Use the two terminals as $B_i$. They always agree with the original vertex. Give the auxiliary clique vertices, in fixed order, the other $b-1$ original colors. Two isolated vertices form $A$. Keep both in the last class of mass $s$. In class $i$ keep both on mass $x_i$ and neither on mass $s-x_i$. These weights are additive. Every optimum has events in $[0,s]$ by clique saturation. The degree check is the same as in Lemma~\ref{transfer}.
+\end{proof}
+
+\begin{thm}[What complementary coordinates cost]\label{comp}
+Write $P_m^\pm=\{(x,\one-x):0\le x_i\le1\}$. For $m>2$ it admits no integral additive section at any palette. Even for the ordinary cube unique integral lifts at every scale require $m\le2$ and $2m\le b$. Both bounds for uniqueness are attained together for $m=1,2$ at $b=2m$ without a degree constraint.
+
+Over all exact representations of $P_m^\pm$, the least exponent $d$ in Proposition~\ref{fib} is $\Theta(2^{m/2})$ as $m$ tends to infinity. The lower bound allows arbitrary palettes. The upper bound works at four colors, without a degree constraint.
+\end{thm}
+\begin{proof}
+First suppose an integral additive section is given. On the scale-one corners each weight is an affine function of the bits. Indeed, disjoint unions of supports give the corresponding sum of corners after adding zero to the union. Each nonnegative integer-valued affine weight on this cube is a nonnegative integer constant plus nonnegative integer multiples of literals $x_i,1-x_i$: take its minimum and use the signs of its slopes. Since the total is constant, the occurrences of positive and negative literals for each bit can be paired. We have $b$ slots, each a fixed independent set or a choice between two sets depending on a single bit.
+
+
+Trim to exact coverage as follows. For each vertex keep one constant occurrence if available. Otherwise choose one bit for which the vertex occurs on both signs and retain one occurrence of each sign for that vertex. Such a bit exists, since otherwise an assignment avoiding the vertex could be chosen bit by bit. Erase all other occurrences of that vertex. This choice is made independently for each vertex before pairing the literal lists. It preserves independence and the resulting weights remain affine. In the complementary case no mark can decrease, because trimming only decreases marks and each complementary pair must still sum to one. At most two bits can now affect the events: each of the two vertices of $A$ was assigned to a constant or to one bit, and every term contributing to an event contains one of those vertices. Hence $m\le2$.
+
+In the ordinary cube case uniqueness implies additivity. At zero any slack could be trimmed without changing the output. At $e_i$ a slack vertex can be removed from either of two classes. Each deletion must change the output, hence both must give the unique lift of zero. This is impossible: no two classes in a scale-one optimum coincide, since one could then be dropped, and deleting from different classes yields distinct multisets. Thus all coverages are tight at zero and the axes, hence everywhere by affinity. The preceding trimming leaves everything unchanged, proving $m\le2$. Moreover each bit needs at least two positive and two negative occurrences. With just one on each side, exact coverage makes their two sets identical. Hence $2m\le b$.
+
+For the fiber lower bound take one integral coloring per corner of $P_m^\pm$ and trim to a partition. As above this preserves every event. The $2^m$ resulting vectors are supported on independent sets of which at most two per vector meet $A$. Restrict the vectors to these $A$-meeting coordinates. If their linear rank is $r$, a basis chosen among them uses at most $2r$ coordinates, covering the support of every restricted vector. Each restricted vector has at most two ones and determines its corner. Thus
+\[
+             2^m\le1+2r+\binom{2r}{2},\qquad
+             \dim F(G)\ge r-1.
+\]
+Subtracting $m$ proves the lower bound. This is an obstruction on the actual face, independent of the number of vertices.
+
+Here is a block for $k$ bits. Take a distinguished edge and $k$ further disjoint edges. Duplicate each endpoint of a bit edge by an extra leaf adjacent to the opposite original endpoint. At weight two all edges are saturated, so the copies agree. Use one endpoint of the distinguished edge as the local anchor. Each bit is read by its original endpoint and duplicate, its complement by the opposite endpoint and duplicate. In each of the two anchor classes a coloring is precisely an arbitrary nonnegative table on $\{0,1\}^k$ of total mass $s$. The first table has the requested one-bit margins, the second has complementary margins, by edge coverage. Both tables exist over the reals and at every integral scale by initial intervals.
+
+For $m\ge2$ completely join two such blocks of sizes $\lfloor m/2\rfloor,\lceil m/2\rceil$, using both local anchors for $A$. Every nonempty independent set stays in one block and each block needs mass $2s$. The two table pairs are independent, giving dimension at most $2(2^{\lfloor m/2\rfloor}+2^{\lceil m/2\rceil})$. A one-bit block has unique tables, proving the $m=2$ claim after dropping the complementary marks. For $m=1$ take just one block and duplicate the local anchor in the same manner as a bit endpoint. This gives two vertices for $A$.
+\end{proof}
+
+The tables also give exact counts. Put $t^v=\prod_i t_i^{v_i}$ and
+\[
+ T_k(s,z)=[u^st^z]\prod_{v\in\{0,1\}^k}(1-ut^v)^{-1}.
+\]
+One block contributes $T_k(s,z)^2$, because reversing all bits bijects the two margin problems. Multiply over the blocks. For two bits $T_2=1+\min(z_1,z_2)-\max(0,z_1+z_2-s)$ by choosing the common cell. In particular repeating the initial-interval rule independently in both tables gives a deterministic lift. On a region of fixed coordinate order the table entries are successive differences of ordered margins and endpoints, so addition within that region has zero discrepancy. Across regions the discrepancy is the signed difference between these explicit tables. For two bits the common cell alone has discrepancy $-s$ when adding margins $(s,0)$ and $(0,s)$.
+
+
+\subsection*{A count recoverable from the marked graph}
+Here is a regime in which a minimum equals an entire combinatorial count. Require the supported sets meeting $A$ to have total weight one at every optimum, as happens for the two synchronized terminals of Lemma~\ref{transfer}. Count the distinct vectors
+\[
+       (\one_{I\cap B_i\ne\varnothing})_i
+\]
+on independent sets meeting $A$ that occur with positive weight in some optimum. For the edge inequalities of Theorem~\ref{entropy} on a bipartite graph $H$, the minimum of this number is exactly the number of independent sets of $H$, including the empty set. Every minimizer recovers the entire labeled independent-set family. Indeed each binary point is a convex average of those patterns, so every pattern in that average equals the point. The binary points are precisely the independent sets.
+
+For the matching construction put the edge exclusions directly on the trial bits in sector zero. At scale $s$ use initial intervals of lengths $x_i$ on one shore of $H$ and final intervals on the other. They are disjoint along edges exactly when the inequalities hold, for both real and integral counts. Repeat across the sectors as in Lemma~\ref{transfer}. Every supported pattern satisfies the exclusions. This proves the assertion at palette three and degree four. The resource here counts visible patterns, not vertices. Testing whether a given pair occurs together in any such pattern reconstructs the complementary adjacency relation, and restricting the list to patterns avoiding any specified coordinates counts the independent sets of the corresponding induced subgraph.
+
+\section{From colorings to arithmetic repairs}
+We use the shared repair model of \emph{Observation, Realization, and Arithmetic}, SRG1 and SRG6--7. We give the argument explicitly because a minimum price by itself cannot establish a marked readout.
+
+For a graph $J$ put $Q=\Z^{V(J)}$. Orient each edge $(u,v)$, set $w=e_u-e_v$, $\phi=e_u^*$, and give that edge the act on $\Z\oplus Q$
+\[
+       T=\begin{pmatrix}0&\phi\\0&D\end{pmatrix},\qquad D=2w\phi .
+\]
+Thus $T^2=2T$. A common repair consists of a finite-index sublattice $L$ stable under every $D$ and, for each edge, a rational row $X$ with $XD=\phi$ and $X(L)\subseteq\Z$. Equivalently $X(w)=1/2$ together with integrality on $L$ and stability. Count distinct lattices, not choices of these rows.
+
+\begin{thm}[The exact-budget graph bridge]\label{bridge}
+Take Paper I's graph with $b=6$, or the graph of Theorem~\ref{main} with $b=3$. At scale $s\ge1$ blow up each vertex to a clique of size $s$ with complete joins along edges. Join the resulting graph to a clique of $q-bs$ additional vertices, where $q=2^k$ is the least power of two at least $bs$. Apply the preceding devices. Over all repairs of index at most $q$, count distinct quotient labels shared by the copies of $A$ and of $B_i$ for each $i$. The answer set is precisely $sP\cap\Z^m$. Every successful lattice in this budget has index exactly $q$ and elementary abelian quotient.
+
+For each $z$ in this set the number of successful lattices over $z$ is
+\[
+ \boxed{\displaystyle
+ \frac{q!\,(s!)^{|V(G)|}}{|\mathrm{GL}(k,2)|}
+ \sum_{\substack{\lambda\in s F(G)\ \mathrm{integral}\\ E(\lambda)=z}}
+       \frac{1}{\prod_I\lambda_I!}.}                    \tag{2}
+\]
+\end{thm}
+\begin{proof}
+Every original vertex belongs to a $b$-clique, including every terminal and every root of the new construction. Every vertex of $J$ therefore belongs to a $q$-clique. Write $H=Q/L$. Adjacent labels $e_u+L,e_v+L$ are distinct, since $X(w)=1/2$ is impossible on $L$. Hence $|H|\ge q$, with equality under budget, and every $q$-clique uses every label.
+
+The sparse choice of $\phi$ does extra work. Write the tail label as $a$. Choose $x\notin\{0,a\}$ and set $y=a-x$. Both $x$ and $y$ differ from $a$, so choose vertices $v_1,v_2$ with these labels, neither equal to $u$. The vector $l=e_u-e_{v_1}-e_{v_2}$ lies in $L$ and $\phi(l)=1$. Stability gives $2w=Dl\in L$. Thus every edge difference has order two. Already one $q$-clique contains every label and zero, so $H$ has exponent two.
+
+Conversely a proper coloring by $\mathbb F_2^k$ gives a surjective homomorphism on $Q$. Its kernel contains $2Q$, proving stability. For each edge choose a binary functional separating the endpoints, lift its values on the basis to zeros and ones and divide by two. This is integral on the kernel, and changing sign if necessary makes $X(w)=1/2$. This explicitly supplies all needed sections.
+
+The reserved clique leaves $bs$ colors, all used. For each remaining color take the independent set of original vertices with a copy of that color. This has total weight $bs$ and covers each vertex exactly $s$ times. Conversely every integral optimum has this exact coverage by clique saturation, and its colors can be assigned bijectively to the copies at each vertex. There is no empty color by optimality. Intersections of sets of labels give precisely the marked counts. This proves the assertion even when the target is empty.
+
+For fixed $\lambda$ distribute the $q$ distinct labels among the individually named reserved vertices and the independent-set types with multiplicities $\lambda_I$. Then assign the $s$ labels at each original vertex to its copies. Each kernel occurs exactly $|\mathrm{GL}(k,2)|$ times because two surjections with the same kernel differ by a unique linear automorphism of the target. There is no further division by translations. This proves (2).
+\end{proof}
+
+\section{One arithmetic system for all scales}
+There are two different questions here. If a fixed readout is taken on \emph{all} repairs of index at most a growing budget, its answer sets are nested. Already $\{1\}$ has non-nested answers $\{s\}$. With finitely many fixed marked basis labels, even exact indices cannot give unbounded intersection counts. Every nonzero rational polytope has unbounded counts along multiples of a denominator of a nonzero point. Thus the literal fixed graph proposal is impossible.
+
+We now retain the actual index spent and read the orders of marked subgroup images. These are intrinsic quotient data. We allow general integral boundary acts $D$ with $D^2=2D$, still with a rank-one upper component per device, $T^2=2T$, and the same stability and section requirements. The device list is fixed. These are more general acts than the sparse graph devices.
+
+\begin{thm}[A single graded system]\label{fixed}
+Every $P$ has a fixed system of rank $R$ with fixed marked sublattices $M_i$. For a successful lattice put
+\[
+   h(L)=v_2[Q:L],\qquad z_i(L)=v_2 |(M_i+L)/L|.
+\]
+All successes have $h(L)=R+2t$ for a nonnegative integer $t$. Under index budget $2^{R+2s}$ the exact set of reports $((h-R)/2,z)$ is
+\[
+            \coprod_{0\le t\le s}\{t\}\times(tP\cap\Z^m).
+\]
+At index \emph{equal} to the budget the answers are exactly the top slice, possibly empty. There is no search over scales in the definition of a device. At exact index the number of lattices over a report is the number of its factorizations in a chosen finite generating set of $M(P)$.
+\end{thm}
+\begin{proof}
+Take nonzero generators $(d_j,u_j)$ of $M(P)$. To see finiteness directly, choose integral ray generators of the cone over $P$ by clearing vertex denominators. Subtract the integer parts of coefficients in a nonnegative real ray expression. The integral remainder lies in the bounded sum of the half-open ray segments, which supplies only finitely many further generators. Remove redundant elements if desired. In particular $d_j\ge1$ and $0\le u_{ji}\le d_j$.
+
+Take one block $Q_j=\Z^{2d_j}$ per generator and let $Q$ be their direct sum of rank $R$. For distinct indices $a,c$ in the same block include boundary acts
+\[
+                   2E_{aa},\qquad 2E_{aa}+E_{ac},
+\]
+where $E_{ac}$ is a matrix unit extended by zero. Give these acts zero upper row, so the zero section suffices. Each squares to twice itself. Stability under both implies stability under their difference $E_{ac}$, and then under $E_{aa}=E_{ac}E_{ca}$. Thus $L$ splits coordinatewise and the coordinate ideals within each block agree. Conversely every $\bigoplus_j n_j Q_j$ is stable.
+
+In each block impose one additional act with $D=2E_{11}$ in local indices and upper row $e_1^*$. This is a nonsplit integral device on the original boundary: $XD=e_1^*$ forces $X(e_1)=1/2$. It requires precisely $2\mid n_j$, as the half-coordinate section then suffices. Write $n_j=2^{1+a_j}o_j$ with $o_j$ odd. Set $M_i$ equal to the sum, in each block, of twice the first $u_{ji}$ coordinate lines. Direct calculation gives
+\[
+ h=R+2\sum_jd_j a_j,\qquad z_i=\sum_j u_{ji}a_j.
+\]
+All $a_j\ge0$ occur by taking the odd parts one. At a power-of-two index all odd parts are necessarily one. The diagonal ideals uniquely determine the lattice, proving the count assertion.
+\end{proof}
+
+Thus on the exact shells the entire counting series in variables $t,y_1,\ldots,y_m$ is
+$\prod_j(1-t^{d_j}y^{u_j})^{-1}$. Taking the indecomposable generators also identifies the obstruction to coherent choice of these factorizations: a monoid section into the exponent vectors must send each indecomposable to its unique unit vector. It exists exactly when the monoid is free on those generators. For the square the two diagonals already give incompatible sums. Composition here adds the excess exponents, equivalently multiplying the even block moduli and dividing each product by two. It is not intersection of sublattices.
+
+\begin{prop}[The rank paid for a fixed system]\label{rank}
+Suppose a fixed rank-$R$ system of the above stability-and-section kind realizes the singleton $\{p/q\}$ in lowest terms by existence at indices $2^{C+s}$ exactly for $q\mid s$, for all positive $s$. Then $q\mid R$. The least positive rank is $q$. With spacing $2^{C+as}$ the corresponding necessary condition is $q\mid R/\gcd(R,a)$.
+\end{prop}
+\begin{proof}
+If $L$ succeeds, then $2^kL$ succeeds using the very same sections. Its log index increases by $kR$. The first positive such shift divisible by $a$ advances the scale by $R/\gcd(R,a)$, which must preserve permitted scales. For unit spacing use a single rank-$q$ block as above with the same mandatory evenness and mark twice the first $p$ lines. For $q=1$ the one evenness device alone suffices. At index $2^{q+s}$ a success therefore exists just for $q\mid s$ and gives the count $ps/q$.
+\end{proof}
+
+\paragraph{A point forced by the boundary alone.}
+There is a geometric version of the rank obstruction. Suppose exact indices $2^{C+as}$ give precisely $sP\cap\Z^m$ by unnormalized marked image lengths $v_2| (M_i+L)/L|$, for a fixed system with at least one success on these shells. Put $r_i=\operatorname{rank} M_i$. Necessarily
+\[
+                         (a r_i/R)_{i=1}^m\in P.
+\]
+Indeed, follow one successful $L$ along $2^kL$ for multiples $k$ of $a$. The scale grows by $kR/a$. To compute the marked lengths let $U_i=Q\cap\operatorname{span}_{\mathbb Q}M_i$. Then $U_i\cap 2^kL=2^k(U_i\cap L)$, by saturation, so the image length for $U_i$ increases by exactly $kr_i$. Replacing $U_i$ by $M_i$ changes that length by at most $v_2[U_i:M_i]$. Divide by scale and use closedness. In particular at unit spacing $RP$ must contain an integral point with the actual ranks of the marks, regardless of how the devices were chosen.
+
+For saturated marks and unit spacing, every fiber at $(s,z)$ injects into the fiber at $(s+R,z+r)$ by $L\mapsto 2L$, counting lattices. For nonsaturated marks the change in each coordinate differs from $r_i$ by at most $v_2[U_i:M_i]$. The construction above uses twice coordinate sublattices, but all successful block moduli are even, so translation is exact there as well, with the scale adjusted for spacing two.
+
+The fixed construction uses generators of the entire monoid. It makes no polynomial-size claim in the inequality description. Indeed the last proposition contrasts the exact linear rank $q$ with the order $\Theta(D(q))$ of a graph for the same singleton. For comparison the scale-dependent graph bridge uses $s|V(G)|+q-bs$ boundary coordinates, with $q$ there denoting the rounded palette. Its labels have a different readout and it needs no list of monoid generators.
+
+\input{sharp-denominator}
+\input{tensor-denominator}
+\input{sparse-denominator}
+\input{prescribed-denominator}
+\input{joint-denominator}
+\end{document}

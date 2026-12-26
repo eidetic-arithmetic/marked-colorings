@@ -1,0 +1,208 @@
+\section{How slowly can the degree grow?}\label{sec:sparseden}
+
+\begin{thm}[Degree and girth]\label{thm:sparseden}
+Let $D\ge4$ be an integer, possibly depending on $N$, and set
+\[
+                      F_D=1+\frac{3D}{D^2-4D+2}.
+\]
+For all sufficiently large $N$ there is a graph $G$ on $N$
+vertices with $\cf(G)=3$ and a nonedge $e$ with
+$\Delta(G+e)\le D$ such that
+\[
+ 0<\cf(G+e)-3\le 1/Q,\qquad
+ \log Q\ge\frac{N}{2F_D}\log N-O(N).
+\]
+The first tight fold of $G$ and the reduced denominator of
+$\cf(G+e)$ are both at least $Q$. The error bound is uniform.
+In particular every degree bound tending to infinity gives
+the sharp leading constant, and $D=4$ gives at least $1/14$.
+
+There is also an absolute $D_0$ such that for $D>D_0$ and any
+integer $g\ge3$ with $(D+1)^g\le N^{1/4}$ one can require
+girth at least $g$ in $G+e$, replacing $F_D$ by
+$1+9/(D-D_0)$.
+\end{thm}
+
+Thus for example a degree bound $\lceil\log N\rceil$ permits
+the full $\tfrac12 N\log N-O(N)$ lower bound even with girth
+of order $\log N/\log\log N$.
+
+\subsection{Three neighbors per dense inequality}\label{sec:threecontacts}
+We first implement Section~\ref{sec:tensorarrays} with a core
+of $O(\sum_j m_j)$ vertices and edges. All other vertices are
+independent, each with just three neighbors in the core.
+We detail the savings since an unrestricted list of forbidden
+pairs could itself have quadratic size.
+
+Use row-major order on the interior. Take bits for the tags,
+the row, the column and the free destination, with exactly one
+choice in each list, using dummy indices where appropriate.
+Tag consistency, the border and interior tests, the special
+position $w_0$ and the valid range of destinations use linear
+size by comparisons with fixed indices. Given a list of $m$
+index indicators, form the binary digits of the selected index
+in $O(m)$ gates. Indeed, take the OR on every node of the binary
+prefix tree and then OR the right children at each depth.
+One parity per mask on this binary address also costs $O(m)$
+gates in total, by doubling the list of parities at each bit.
+
+The first rectangle in (E) now has the form $P_i\land S_l$,
+with $P_i$ testing orthogonality of the row on $X$ and equality
+to $i$ on $Y$, and $S_l$ testing the corresponding column
+conditions. Both reject filler. For the second rectangle at an
+interior nonexit target $(i,l)$, test orthogonality on $Y$
+and the successor on $X$. Its successor row is $i$ or $i+1$
+and its successor column is $l+1$ or $1$, so only $O(m)$
+different row and column tests occur in the entire block.
+For a border or exit target test orthogonality on $Y$ and
+the prescribed free destination on $X$, rejecting other $X$
+trials. Here we can form the conjunction separately at each
+of the $O(m)$ targets and use it as both factors. This gives
+$O(m)$ gates overall. The rest of the compiler uses bounded
+size and incidences per operation, including the partial sums
+and frequency comparisons. The core is a disjoint collection
+of triangles with additional edges between them.
+
+Introduce a fresh bit for each distinct factor, with separate
+bits for the first and second roles. Make it agree with that
+factor in sector zero and require it true whenever $u$ is true
+in sector two, by the local pair exclusions of Lemma~\ref{transfer}.
+This extends every feasible trial list. Each factor has frequency
+at least $\delta$ since some required intersection containing
+it has that frequency or more. In sector two place its true set
+over the true set of $u$, with the remaining positions arbitrary,
+keeping its frequency. Sector one is free with the same count.
+These fresh bits are outside the selector constraints.
+
+For the two fresh factor bits $v,w$ and threshold bit $u$
+give a row vertex exactly the following three neighbors,
+using the triangle $p=r+x$ of each bit $x$:
+\[
+                      p_v=0,\qquad p_w=0,\qquad p_u=2 .
+\]
+In sector zero the available event is $v\land w$, in sector
+one it is $\neg u$, and in sector two it is empty. Indeed
+$u=0$ there blocks the vertex, and $u=1$ forces $v=w=1$,
+also blocking it. The same one-vertex test therefore works.
+At the first integral scale of Section~\ref{sec:tensorforce}
+all the new choices are integral. Conversely every feasible
+coloring of weight three gives the previous equations.
+In particular, with $R=2\sum_j m_j^2$ and $U=\sum_j m_j$, the
+$R$ independent vertices all have degree three and there is
+a vertex cover of size $O(U)$.
+
+\subsection{Keeping the degree budget}\label{sec:degreebudget}
+Count all incidences including the eventual edge $e$. For a
+core vertex of degree $d>D$ use $t$ groups of $D-1$ copies
+each, arranged in a chain with consecutive groups sharing
+one copy and all overlap copies distinct. Join every group
+to its own adjacent pair. Each copy now has a triangle
+requiring it to agree with all others in that group at price
+three. There are $1+t(D-2)$ copies. The available external
+degree over all copies is
+\[
+                D+t(D^2-4D+2).
+\]
+Indeed the internal incidences at copies total $2t(D-1)$,
+and even at an overlap the degree is at most four before
+adding external edges. Use the smallest positive $t$ giving
+capacity at least $d$. If $D$ is large, avoid paying for
+unneeded copies by shortening the last group. More precisely,
+take $t=\lceil(d-D)/(D^2-4D+2)\rceil$. Each new group shares
+one copy with what came before (start with one copy), and
+adjoining $k$ new copies costs $k+2$ vertices for a gain of
+$k(D-2)-2$ external incidences. Use $k=D-2$ except in the
+last group. With remaining demand $a$ beyond current capacity
+take $k=\lceil(a+2)/(D-2)\rceil\le D-2$. Distribute all old
+incidences within the degree bound. The added vertices per
+old vertex are at most
+\[
+                       \frac{D}{D^2-4D+2}d+4 .
+\]
+For the last group use $k+2\le a/(D-2)+4$ and
+$1/(D-2)\le D/(D^2-4D+2)$.
+
+Equality at price three recovers the old signals, and all
+old signals extend by assigning the two complementary units
+to each adjacent pair. This works integrally by splitting the
+complement into equal lists. The designated edge is added only
+at its allotted copies, which still have the compulsory overlap.
+The graph before adding it has price at least three by a
+triangle. Since the sum of the old core degrees is $3R+O(U)$,
+this uses at most $F_D R+O(U)$ vertices.
+
+\subsection{Keeping long cycles}\label{sec:girthbudget}
+We include the special case of the sparse lift in the companion
+note \emph{Preserving optimal colorings at arbitrarily large girth}
+(\texttt{girth.md}, Lemma 2). There is an absolute $D_0$ such
+that for every positive multiple $n$ of $24(D_0+1)^g$ one can
+replace a triangle by three independent fibers of $n$ vertices,
+of maximum degree at most $D_0$ and girth at least $g$, whose
+only independent sets of size at least $n$ are the fibers.
+Thus every coloring of weight three is constant throughout
+each fiber and gives the old partition, by summing the
+coverages. Every triangle coloring extends by copying.
+
+Here are details for this use. Fix an integer $c$ with
+$2^c\ge36\cdot36^7$, put $d=7+12c$ and $D_0=219d$.
+From each vertex to each other fiber choose $d$ neighbors
+sequentially, avoiding vertices that have already received
+$216d$ choices and those currently within distance $g$.
+At most $n/24$ vertices are full by the bound $9nd$ on total
+choices. The degree bound holds throughout, hence the ball
+has size at most $n/24$. Choose uniformly among any $22n/24$
+remaining candidates at each step.
+
+For fixed sets $A,B$ in distinct fibers with $|A|=m>0$,
+$|B|\ge n/6$ and $n-|B|\le6m$, the probability of missing
+$B$ on all choices from $A$ to its fiber is at most
+\[
+                  \left((12m/n)^7\,2^{-c}\right)^m .
+\]
+Indeed use the bound on the complement for the first seven
+choices per source. At least $2n/24$ eligible targets in $B$
+remain at each choice, so the other $12c$ suffice, conditionally
+on any history. There are at most $(3n/m)^m$ subsets of size
+at most $m$, by weighting each subset $S$ by $(m/n)^{|S|}$.
+Express the holes of $B$ as a union of six such subsets.
+Together with $A$ this costs at most $(3n/m)^{7m}$ choices.
+Summing the failure bound over $m$ and all six orders of
+two fibers gives less than one.
+
+For such links, a set of size at least $n$ has a largest
+fiber part of size at least $n/3$. If any points lie outside,
+the largest outside part has size $m>0$, leaving at most
+$2m$ holes in the largest part. The cut just proved gives
+an edge. This proves the lift assertion.
+
+Now replace each core triangle separately. Let $d'$ count
+external incidences of the triangle, including any for $e$.
+Use the smallest permitted fiber size strictly above
+\[
+                   d'/(D-D_0)+(D+1)^g .
+\]
+Install the old edges outside the triangles in turn, reserving
+$e$ for last. A copy may take $D-D_0$ such edges. For the
+fiber at either end fewer than or equal to $d'/(D-D_0)$
+copies can be full. Choose one end first, taking the row
+vertex first if present. For the second end also avoid the
+ball of radius $g$ about the first. This preserves the girth
+and degree even on adding $e$. The lift assertion before
+adding $e$ ensures exactly the old tight colorings on the
+signals, including the integral ones. The compulsory overlap
+is unchanged.
+
+Summing the three fiber sizes per triangle and including the
+$R$ row vertices gives at most
+\[
+                  \left(1+\frac{9}{D-D_0}\right)R
+                           +O\big(U(D+1)^g\big)
+\]
+vertices. In either version write $F$ for the coefficient of
+$R$. Use the base-four construction of Section~\ref{sec:tensororder}
+with budget $(N-N^{7/8})/F$. Then $U=O(\sqrt N)$ and the error
+in the order is $O(N^{3/4})$. Pad by isolated vertices. Since
+$1\le F\le10$, the same logarithmic estimate gives
+$\log Q\ge (N/(2F))\log N-O(N)$ uniformly. The edge and
+tight-fold arguments of Section~\ref{sec:tensorforce} prove
+Theorem~\ref{thm:sparseden}.

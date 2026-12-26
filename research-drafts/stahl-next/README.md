@@ -1,5 +1,21 @@
 # Marked losses and higher uniformity — research draft
 
+**Thirty-fifth edition — 26 December 2026 UTC.** Source checkpoint `5c4d7833eec64c3614aa95c1365febabb65be841` (12:41:31 UTC). The preceding [complete rank-five edition 34](https://github.com/eidetic-arithmetic/marked-colorings/tree/00114547af80ba1f325855998f22db3bcad6e5eb/research-drafts/stahl-next) is preserved in Git history and its [theorem source](stahl-next/Stahl-Five.md#theorem) and [replay guide](stahl-next/Rank-Five-Replay.md) are unchanged.
+
+## Corrected ten-point loss proof
+
+The old claim that two intersecting families miss at least 27 of the 105 three-layer sites was false: two stars miss only 20, and another explicit pair misses 19. [Four roles](stahl-next/Four-Roles.md) replaces both uses with a four-point test in the ten-point problem; [distance](stahl-next/distance.md) explicitly corrects the dependency. The sharp 27-loss conclusion is retained in the repaired draft. [Direct proof by testing 21 whole complements](stahl-next/six.md#direct-proof-by-testing-whole-complements) is an additional route for the unmarked ten-point case; the source reports exact bipartiteness checks on eleven of these after ten direct exclusions. The four-role and new whole-complement C++ replays are source-reported in this edition, not freshly run. This correction concerns the rank-four loss argument; no direct invocation occurs in the full rank-five theorem, its joint reduction or replay guide, and the theorem source is unchanged. A full transitive proof and dependency audit is still needed.
+
+## Rank six and higher ranks
+
+[Three marked points at rank six](stahl-next/Six-Three-Weights.md) claims the exact price n-10+W at demand 1+e(S) on six-sets for n≥12, where arbitrary nonnegative integer point weights of total W are supported on at most **three points**. This does **not** claim the full rank-six or higher-uniformity Stahl conjecture. [Sharp palette growth](stahl-next/Sharp-Palette-Growth.md) gives the sharp threshold N≥(k-1)(k-2) for the one-deletion/one-extra-name theorem at rank k≥5. Further local constructions: [component labels](stahl-next/Three-Columns-Components.md), [exchange of fillings](stahl-next/Three-Columns-Exchange.md), and [projecting triples](stahl-next/Projecting-Triples.md). 
+
+[Sharp denominator companion](../sharp-denominators-2026-12-26/README.md) · [Verification](VERIFICATION.md) · [Source manifest](SOURCE-BLOBS.tsv) · [Checksums](SHA256SUMS)
+
+## Earlier editions (historical)
+
+# Marked losses and higher uniformity — research draft
+
 **Thirty-fourth edition — 26 December 2026 UTC: full five-subset case.** Source checkpoint `e9044416e336a1a576397e2cd1d148ff0ab98a89` (11:59:26 UTC); the theorem was first committed at `bd0d880079caa6811a15360b682cfcdbb78b1783` (10:53:57 UTC). The [thirty-third edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/1ce2770dff3272b962fea5f731d2f3e272ebc3a2/research-drafts/stahl-next) remains in Git history.
 
 ## Main result
