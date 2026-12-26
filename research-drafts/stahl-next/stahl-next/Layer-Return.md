@@ -1,5 +1,8 @@
 # Two successive tests of an almost tight matching
 
+The [eleven-loss classification](Eleven-Deficits.md#the-bounds)
+now supplies the hypothesis for arbitrary point weights.
+
 ## The conditional bound
 
 Let $D$ be a multiset of five-sets on twelve points. A perfect

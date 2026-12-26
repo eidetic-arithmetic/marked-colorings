@@ -1,5 +1,5 @@
 // Unmarked five-sets on twelve points. See Cube-Extension.md and Seventeen-On-Cube.md.
-// GNU C++17, with assertions enabled.
+// GNU C++17 with assertions enabled. -DPROVE_79 uses Simultaneous-Pairings.md and Cube-Prices.md.
 #ifdef NDEBUG
 #error Assertions are part of the proof.
 #endif
@@ -11,7 +11,11 @@
 #include <vector>
 using namespace std;
 
+#ifdef PROVE_79
+constexpr int limit = 18, target = 79;
+#else
 constexpr int limit = 17, target = 75;
+#endif
 int pop(int x) { return __builtin_popcount(x); }
 using Off = bitset<600>;
 using On = bitset<192>;
@@ -46,8 +50,50 @@ constexpr int palette[] = {1, 3, 2, 6, 4, 5, 0, 7};
 int label[64], row[15], pairs[15], triples[10];
 pair<int,int> incident[10][6];
 int cost[1<<18][8], least[1<<18];
-long long odd_count[18], complete[18], empty_count[18], swaps[18], alternate[18];
-long long branches[11], depth_count[18];
+long long odd_count[limit + 1], complete[limit + 1], empty_count[limit + 1], swaps[limit + 1],
+    alternate[limit + 1];
+long long branches[11], depth_count[limit + 1], balance_cut[limit + 1];
+
+// Entries 0..14 store the two-sign sums w, 16..30 the four-sign sums q.
+using Balance = array<signed char, 32>;
+Balance impact[192];
+int partitions[15][3];
+void setup_balance() {
+    int r = 0;
+    for (int i = 0; i < 15; ++i)
+        for (int j = i + 1; j < 15; ++j)
+            for (int k = j + 1; k < 15; ++k)
+                if ((pairs[i] | pairs[j] | pairs[k]) == 63) {
+                    partitions[r][0] = i;
+                    partitions[r][1] = j;
+                    partitions[r++][2] = k;
+                }
+    assert(r == 15);
+    for (int t = 0; t < 192; ++t)
+        for (int i = 0; i < 15; ++i) {
+            int p = pairs[i], x = edges[t].x, d = x ^ edges[t].y;
+            if (!(d & p))
+                impact[t][i] = (pop(p & x) % 2) ? -1 : 1;
+            else
+                impact[t][i + 16] = (pop(x & ~p) % 2) ? -1 : 1;
+        }
+}
+void plus_balance(Balance &x, const Balance &y) {
+    for (int j = 0; j < 32; ++j) x[j] += y[j];
+}
+int pair_sum(const Balance &f) {
+    int w = 0;
+    for (int i = 0; i < 15; ++i) w += abs(f[i]);
+    return w;
+}
+int triple_sum(const Balance &f) {
+    int s = 0;
+    for (auto &p : partitions) {
+        int a = f[p[0] + 16], b = f[p[1] + 16], c = f[p[2] + 16];
+        s += max(abs(b + c) - a, abs(b - c) + a);
+    }
+    return s;
+}
 
 void setup() {
     for (int s = 0; s < 4096; ++s)
@@ -157,16 +203,21 @@ void pack_chains(Off left, const Off blocked[3], vector<Off> &pieces) {
 struct Block {
     Off blocked[3];
     On absent;
+    Balance balance{};
     void add(int t) {
         auto &e = edges[t];
         int mask = palette[label[e.x]] & palette[label[e.y]];
-        if (!mask) absent.set(t);
+        if (!mask) {
+            absent.set(t);
+            plus_balance(balance, impact[t]);
+        }
         if (pop(mask) == 1) blocked[__builtin_ctz(mask)] |= e.disjoint;
     }
     Block operator+(const Block &other) const {
         Block b = *this;
         for (int i = 0; i < 3; ++i) b.blocked[i] |= other.blocked[i];
         b.absent |= other.absent;
+        plus_balance(b.balance,other.balance);
         return b;
     }
 };
@@ -187,10 +238,12 @@ void table() {
     }
 }
 
-On deleted;
-void check(int c, const Block *cache = nullptr) {
+#include "cube_prices.hpp"
+
+On deleted, confirmed;
+void check(int c, const Block *cache = nullptr);
+bool test_order(int c, const Block *cache) {
     assert(10 <= c && c <= limit);
-    ++depth_count[deleted.count()];
     int h = limit-c;
     Off blocked[3]{};
     int forced[192], nf = 0, missing[192], nm = 0;
@@ -211,9 +264,27 @@ void check(int c, const Block *cache = nullptr) {
         }
     }
     assert(nm == c);
+#ifdef PROVE_79
+    Balance f{};
+    if (cache)
+        f = cache->balance;
+    else
+        for (int i = 0; i < nm; ++i) plus_balance(f, impact[missing[i]]);
+    // 12 A <= cap - 54 r, where A counts losses containing
+    // exactly one full pair, and r is the number still missing on the cube.
+    int cap = 24 * (target - 1) - 69 * c - triple_sum(f);
+    int slack = cap - 30 * c - 3 * pair_sum(f);
+    if (slack < 0) {
+        ++balance_cut[c];
+        return true;
+    }
+    h = min(h, slack / 54);
+#else
+    constexpr int cap = 1000000; // Disable the new tests in the charge-17 replay.
+#endif
     Off isolated = blocked[0] & blocked[1] & blocked[2];
     int k = isolated.count(), first[300], second[300], np = 0;
-    if (k + c - 9*h >= target) return;
+    if (k + c - 9*h >= target || 12*k - 66*h > cap) return true;
 
     // Pack disjoint pairs of vertices with the same sole possible color.
     Off used = isolated, single[3];
@@ -233,18 +304,26 @@ void check(int c, const Block *cache = nullptr) {
             second[np++] = z;
         }
     }
-    if (k + np + c - 9*h >= target) return;
-    int bound = k + np + c;
-    if (cache && h) for (int t = 0; t < 192; ++t) {
-        auto &e = edges[t];
-        if (pop(palette[label[e.x]] & palette[label[e.y]]) == 1) forced[nf++] = t;
-    }
+    if (k + np + c - 9*h >= target || 12*(k+np) - 66*h > cap) return true;
+    int bound = k + np + c, paid = 12 * (k + np);
+    if (cache && h)
+        for (int t = 0; t < 192; ++t) {
+            auto &e = edges[t];
+            if (pop(palette[label[e.x]] & palette[label[e.y]]) == 1) forced[nf++] = t;
+        }
     if (h) {
-        int top[18]{};
-        for (int i = 0; i < nf; ++i)
-            retain(top, h, int((edges[forced[i]].disjoint & used).count()) - 1);
-        for (int i = 0; i < h; ++i) bound -= top[i];
-        if (bound >= target) return;
+        int top[limit + 1]{}, heavy[limit + 1]{};
+        for (int i = 0; i < nf; ++i) {
+            if (confirmed[forced[i]]) continue;
+            int d = (edges[forced[i]].disjoint & used).count();
+            retain(top, h, d - 1);
+            retain(heavy, h, 12 * d - 54);
+        }
+        for (int i = 0; i < h; ++i) {
+            bound -= top[i];
+            paid -= heavy[i];
+        }
+        if (bound >= target || paid > cap) return true;
     }
 
     // Both alternative pairings on each two coordinates.
@@ -262,7 +341,8 @@ void check(int c, const Block *cache = nullptr) {
         deficit += max(0,r);
     }
     bound += (deficit+1)/2;
-    if (bound >= target) return;
+    paid += 12*((deficit+1)/2);
+    if (bound >= target || paid > cap) return true;
 
     // Extend the packing. Each available color at the central vertex
     // needs a distinct neighbor whose only possible color it is.
@@ -293,7 +373,8 @@ void check(int c, const Block *cache = nullptr) {
     On candidates;
     if (h) {
         unsigned char count[3][600]{};
-        int color[192], top[18]{};
+        Off permanent[3];
+        int color[192], top[limit+1]{};
         for (int i = 0; i < nf; ++i) {
             int t = forced[i];
             auto &e = edges[t];
@@ -303,6 +384,7 @@ void check(int c, const Block *cache = nullptr) {
                 assert(j < 10);
                 nbr[t][j++] = a;
                 ++count[color[t]][a];
+                if (confirmed[t]) permanent[color[t]].set(a);
             }
             assert(j == 10);
         }
@@ -311,7 +393,7 @@ void check(int c, const Block *cache = nullptr) {
             for (int j = 0; j < 10; ++j) {
                 int a = nbr[t][j], d = count[color[t]][a];
                 assert(1 <= d && d <= 4);
-                rate[t][j] = all[a] && d <= h ? 12/d : 0;
+                rate[t][j] = all[a] && !permanent[color[t]][a] && d <= h ? 12/d : 0;
                 total += rate[t][j];
             }
             retain(top, h, total-12);
@@ -320,7 +402,14 @@ void check(int c, const Block *cache = nullptr) {
         for (int i = 0; i < h; ++i) penalty += top[i];
     }
     int base = k+np+c+int(pieces.size());
-    if (12*(base-target+1) > penalty) return;
+    if (12*(base-target+1) > penalty) return true;
+
+    if (deleted.none() && h >= 3)
+        for (const auto &pr : prices)
+            if (pr.reject(deleted)) {
+                ++priced;
+                return true;
+            }
 
     // A second matching pays for its entire cube. Keep only pieces
     // wholly outside that cube. Only positive penalties can matter.
@@ -344,8 +433,8 @@ void check(int c, const Block *cache = nullptr) {
         }
         if (v < target) continue;
         int budget = 12*(v-target+1);
-        if (budget > penalty) return;
-        int top[18]{};
+        if (budget > penalty) return true;
+        int top[limit+1]{};
         On current;
         for (int t = candidates._Find_first(); t < 192; t = candidates._Find_next(t)) {
             int d = -12*(1+int(!m.on[t]));
@@ -354,21 +443,85 @@ void check(int c, const Block *cache = nullptr) {
             retain(top, h, d);
         }
         for (int i = 0; i < h; ++i) budget -= top[i];
-        if (budget > 0) return;
+        if (budget > 0) return true;
         if (h == 1) branch &= current;
         else if (current.count() < branch.count()) branch = current;
-        if (branch.none()) return;
+        if (branch.none()) return true;
         if (branch.count() == 1) break;
     }
 
-    // At least one of these one-color cube positions must be missed.
-    assert(h && branch.any() && branch.count() < 192);
+    if (!h || branch.none() || branch.count() == 192) return false;
+    On base_confirmed = confirmed;
     for (int t = branch._Find_first(); t < 192; t = branch._Find_next(t)) {
-        assert(!deleted[t]);
+        assert(!deleted[t] && !confirmed[t]);
         deleted.set(t);
         check(c+1);
         deleted.reset(t);
+#ifdef PROVE_79
+        // Partition the alternatives by their first omitted witness.
+        confirmed.set(t);
+#endif
     }
+    confirmed = base_confirmed;
+    return true;
+}
+
+// Greedy pieces can depend on the order of the ground points.
+// Change coordinates and retry only when a packing leaves no branch.
+long long retries[limit + 1], attempts, unresolved;
+void check(int c, const Block *cache) {
+#ifndef PROVE_79
+    ++depth_count[deleted.count()];
+    assert(test_order(c, cache));
+#else
+    if (++depth_count[deleted.count()] % 1000000 == 0 && deleted.none())
+        cerr << "progress " << depth_count[0] << " priced " << priced << " retries " << attempts << endl;
+    if (test_order(c, cache)) return;
+    ++retries[c];
+    int saved[64];
+    copy(label, label + 64, saved);
+    On old = deleted, prior = confirmed;
+    int p[6] = {0, 1, 2, 3, 4, 5};
+    for (int it = 0; it < 256; ++it) {
+        ++attempts;
+        int shift = it ? (37 * it + 16) % 64 : 16;
+        if (it && it % 8 == 0) {
+            for (int j = 0; j < 23; ++j) next_permutation(p, p + 6);
+        }
+        int image[64];
+        for (int x = 0; x < 64; ++x) {
+            int y = shift;
+            for (int j = 0; j < 6; ++j)
+                if ((x >> j) & 1) y ^= 1 << p[j];
+            image[x] = y;
+            label[y] = saved[x];
+        }
+        deleted.reset();
+        confirmed.reset();
+        for (int t = prior._Find_first(); t < 192; t = prior._Find_next(t)) {
+            const auto &e = edges[t];
+            confirmed.set(at[image[e.x]][p[__builtin_ctz(e.x ^ e.y)]]);
+        }
+        for (int t = old._Find_first(); t < 192; t = old._Find_next(t)) {
+            const Edge &e = edges[t];
+            int i = __builtin_ctz(e.x ^ e.y);
+            deleted.set(at[image[e.x]][p[i]]);
+        }
+        if (test_order(c, nullptr)) {
+            copy(saved, saved + 64, label);
+            deleted = old;
+            confirmed = prior;
+            return;
+        }
+    }
+    cerr << "Unresolved cost " << c << " after " << depth_count[0] << " assignments\n";
+    for (int x : saved) cerr << x;
+    cerr << " " << old << endl;
+    copy(saved, saved + 64, label);
+    deleted = old;
+    confirmed = prior;
+    ++unresolved;
+#endif
 }
 
 // Restore a possible second empty palette after reversing the
@@ -386,7 +539,7 @@ void extra_empty(int c) {
             d += 1 + !u - !(palette[a] & t) - !(palette[b] & u);
         }
         if (d > limit) continue;
-        assert(d == 17);
+        assert(d >= 17);
         label[x] = 6;
         label[y] = 7;
         ++second_empty;
@@ -522,6 +675,28 @@ void search(int n, int c) {
 
 int main() {
     setup();
+    setup_balance();
+#ifdef PROVE_79
+    read_prices("cube_prices.txt");
+#ifdef TEST_PRICES
+    const char *word = "1111110011000055111111001100005522333344334444442233334433444444";
+    for (int i = 0; i < 64; ++i) label[i] = word[i] - '0';
+    for (int i = 0; i < 64; ++i)
+        assert((palette[label[i]] ^ palette[label[63-i]]) == 7);
+    const auto &pr = prices.at(0);
+    long long value = pr.constant;
+    int misses = 0;
+    for (int t = 0; t < 192; ++t) {
+        auto &e = edges[t];
+        int mask = palette[label[e.x]] & palette[label[e.y]];
+        misses += !mask;
+        value += pr.entry[t][mask];
+    }
+    assert(misses == 12 && value == 8 * (301717 - 78 * 3600));
+    cout << "Forced " << misses << " excess " << value << endl;
+    return 0;
+#endif
+#endif
     for (int t = 0; t < 192; ++t) {
         auto &e = edges[t];
         int i = __builtin_ctz(e.x ^ e.y);
@@ -545,6 +720,10 @@ int main() {
             int start = one ? 1 : 0;
             for (auto k : row) start += price(k);
             if (start <= limit) search(0, start);
+#ifdef PROVE_79
+            cerr << "done " << one << " " << R << " " << S << " " << complete[limit] << " all "
+                 << depth_count[0] << endl;
+#endif
         }
     }
     cout << "Prefixes";
@@ -553,8 +732,21 @@ int main() {
     for (int c = 10; c <= limit; ++c)
         cout << c << ' ' << odd_count[c] << ' ' << complete[c] << ' '
              << empty_count[c] << ' ' << swaps[c] << ' ' << alternate[c] << '\n';
+#ifdef PROVE_79
+    cout << "Balance cuts";
+    for (int c = 10; c <= limit; ++c) cout << " " << balance_cut[c];
+    cout << endl;
+    cout << "Retries";
+    for (int c = 10; c <= limit; ++c) cout << " " << retries[c];
+    cout << " attempts " << attempts << endl;
+#endif
     cout << "Two blanks " << second_empty << endl;
     cout << "By depth";
     for (int i = 0; i <= limit-10; ++i) cout << ' ' << depth_count[i];
     cout << endl;
+#ifdef PROVE_79
+    cout << "Priced " << priced << endl;
+    cout << "Unresolved " << unresolved << endl;
+    assert(!unresolved);
+#endif
 }

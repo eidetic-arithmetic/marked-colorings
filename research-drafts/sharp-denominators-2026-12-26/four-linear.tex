@@ -1,0 +1,511 @@
+\section{Linear error at price three and degree four}\label{sec:fourlinear}
+
+\begin{thm}[Three classes of paths]\label{thm:fourlinear}
+For all sufficiently large $N$ there is an $N$-vertex graph $G$
+with $\cf(G)=3$ and a nonedge $e$ such that $\Delta(G+e)\le4$ and
+\[
+            0<\cf(G+e)-3\le\exp(-\tfrac12 N\log N+O(N)).
+\]
+The first tight fold of $G$ and the reduced denominator of
+$\cf(G+e)$ are at least $\exp(\tfrac12 N\log N-O(N))$.
+\end{thm}
+
+We use the pinned paths of Section~\ref{sec:pathwords}.
+On one color we can read many products on the same path,
+one at the second site of each of several separated pairs.
+A choice at the first site is settled by the next layer.
+Other paths in the same layer supply fresh inputs for the next
+products. The positions of the pairs change across the palette
+so every site can read a separate product. These assignments
+can have very uneven densities. The first step is to leave
+room for them in a balanced coloring.
+
+\subsection{Three classes and their filler}\label{sec:threepathfiller}
+Take layers of paths with two pinned ends and $2h$ internal
+sites, grouped into $h$ consecutive pairs. Use three classes
+of paths, of equal size in each layer. At a path in class $X$
+label the two parities by the other classes $Y,Z$, in some
+fixed order. For each pair number and each ordered pair $X,Y$
+of distinct classes put a perfect matching from the $Y$ sites
+of class $X$ to the $X$ sites of class $Y$ in the next layer,
+at the same pair number. In the first layer every site has
+a separate input instead of a parent on a path. Suppose the
+incidence graph on paths, with edges given by the matchings,
+has girth greater than eight, counting parallel edges as a
+cycle of length two.
+
+An assignment for one color specifies the inputs, pins and
+internal sites by zeros and ones. We use independent sets
+which are maximum internally on every path with their inputs
+and pins fixed. A full alternation $X\to Y$ occupies the
+$Y$ parity of a class $X$ path, continuing the alternation
+to its ends. It is uniquely maximum whenever its occupied
+parity is unblocked, regardless of the other blockers.
+If a whole parity is blocked, we can simply take every
+available site of the other parity, with both pins zero.
+This too is uniquely maximum.
+
+Call such a maximum assignment controlled if in each layer
+before the last, changing to any other collection of internal
+maxima on its paths strictly reduces the sum of the maximum
+sizes in the next layer, with all pins unchanged.
+Here we compare the two sums using the respective sets of
+parents. When prescribed assignments are controlled and the
+intended total mass in each layer is the number of internal
+sites there, the induction of Section~\ref{sec:pathforce}
+forces all internal choices before the last layer. Indeed
+the maximum bound gives equality for almost every color,
+and a change on positive mass would make the next layer's
+total too small. This works also for disjoint systems with
+totals taken together.
+
+\begin{lem}\label{lem:threepathfiller}
+Include the pins and inputs in the $s$ vertices of this
+system. The convex hull of the controlled binary assignments
+contains a cube of radius $\exp(-O(s\log(2s)))$ in maximum
+norm about $\one/3$.
+\end{lem}
+
+\begin{proof}
+For background $Y$, the class $Y$ paths are fully blocked
+and empty with pins zero. The other two classes alternate
+toward $Y$. In the first layer prescribe the inputs one on
+class $Y$ and zero elsewhere. The three backgrounds average
+to $\one/3$. Suppose a linear form is maximized at this
+average. Then all backgrounds maximize it. We show its
+coefficients vanish, working backwards through the layers.
+
+Fix a layer $t$ and suppose all later path coefficients
+are zero. Start with background $Y$. In layer $t$ we may
+reverse any subset of the class $X$ paths, from $X\to Y$
+to $X\to Z$. Here and below a continuation stops when it
+reaches the last layer. In layer $t+1$ take $X\to Z$ and
+$Z\to Y$. The class $Y$ paths have the $Z$ parity fully
+blocked and take just the holes on the $X$ parity.
+From layer $t+2$ on take
+$X\to Z, Z\to Y, Y\to X$.
+All these choices are uniquely maximum. Comparing a single
+reversal with its reverse starting in background $Z$ shows
+that the two full alternations, including the pins, have
+the same weight on each class $X$ path. This holds for
+each choice of the classes. A pin in the fully blocked
+class can separately be turned on, so every pin coefficient
+is nonpositive.
+
+We show that on any one class $X$ path in layer $t$,
+every maximum for zero inputs with either two zero or two
+one pins has weight at most that of a full alternation.
+For either choice of pins the available interval has even
+length, and its maximum sets alternate from the left up
+to a switch and from the right thereafter. To detect any
+other maximum it suffices to monitor the two consecutive
+vacancies at the switch, ignoring pinned ends. There is
+at most one monitor in each parity. This includes the
+extreme switches where only one site needs monitoring.
+
+Here are the details of the continuation that gives this
+comparison. Keep background $Y$ up to layer $t-1$.
+In layer $t$ keep class $Y$ empty, take $Z\to X$ and
+use the specified maximum on the selected class $X$ path.
+At every other class $X$ path use a full alternation.
+In layer $t+1$ take
+\[
+                    X\to Y,\qquad Y\to Z,\qquad Z\to Y
+\]
+with at most two exceptions. The receiver $y$ in class $Y$
+of a monitored site takes $Y\to X$, and the corresponding
+receiver $z$ in class $Z$ takes $Z\to X$, when present.
+Make the other class $X$ suppliers to either receiver
+vacant on the edge entering it. This chooses their
+alternations in layer $t$ consistently since there are
+no parallel edges or four-cycles. All the indicated
+alternations in layer $t+1$ are available. A different
+maximum on the specified path blocks an occupied site on
+at least one of the exceptional receivers. Its maximum
+then decreases by uniqueness of the full alternation
+even with all blockers removed. No receiver can gain.
+
+For clarity, the following continuation uses only full
+alternations and choices with one parity completely blocked.
+A missing exception has no effects.
+\begin{itemize}
+\item In layer $t+2$ take $X\to Y$ except that paths
+receiving from $y$ take $X\to Z$. No such path receives
+from $z$, by the girth condition. Class $Y$ takes just
+the holes from $z$ on its $Z$ parity, the $X$ parity
+being fully blocked. Take $Z\to X$.
+\item In layer $t+3$ take $X\to Y$ and $Y\to Z$.
+For class $Z$ take $Z\to Y$ unless the path receives
+an occupied site from class $Y$, in which case take
+$Z\to X$. An occupied site from class $X$ here traces
+back two edges to $y$, and one from class $Y$ traces
+back two edges to $z$. A path receiving both would
+close a cycle of length six through the specified path
+in layer $t$.
+\item In layer $t+4$ take $X\to Y$ and $Z\to X$.
+Class $Y$ has its $X$ parity blocked and takes just
+the available sites of its $Z$ parity. From layer
+$t+5$ on take $X\to Y,Y\to Z,Z\to X$.
+\end{itemize}
+The new assignment is controlled. Every other change
+in layer $t$ was a reversal of a full alternation,
+so the claimed comparison follows.
+
+Removing the occupied pin of a full alternation gives a
+maximum with two zero pins. Thus each pin coefficient is
+also nonnegative. On the specified path let $o_i,e_i$
+denote the weights on the odd and even sites of pair $i$.
+Put $d_i=\sum_{j\le i}(e_j-o_j)$ and $d_0=0$.
+The full alternations give $d_h=0$. With pins zero
+take the odd sites through pair $i$ and the even ones
+thereafter. The comparison gives $d_i\ge0$.
+With pins one take the even sites before pair $i$ and
+the odd sites after it. This gives $o_i\ge d_{i-1}$.
+Hence $e_i=o_i+d_i-d_{i-1}\ge d_i$, and all internal
+weights are nonnegative.
+
+For $t>1$ now compare backgrounds $Y,Z$ together,
+reversing all class $X$ alternations in layer $t-1$
+in both. The changes there cancel. In layer $t$ the
+continuation for reversals above gains an entire $X$
+parity in class $Y$ for background $Y$ and in class
+$Z$ for background $Z$. All other changes there are
+full reversals. For $t=1$ instead exchange the two
+backgrounds' inputs on the $X$ parity of classes $Y,Z$,
+giving exactly these same lists in layer one.
+The total weight cannot increase. Thus those gained
+parities have weight zero, and varying $X$ proves the
+induction step on all sites.
+
+Finally any input can change alone from zero to one
+in a background where the corresponding path alternates
+vacant at its site. To change an input from one to zero,
+use the background with that path fully blocked. Take
+the resulting single available site. Say it has parity $X$
+on a class $Y$ path. Keep all other paths as in background
+$Y$ in layer one. In layer two use $X\to Z$, $Z\to Y$
+and class $Y$ empty, since its incoming sites are all
+blocked. From layer three take $X\to Z$, $Z\to Y$,
+$Y\to X$. Interchange $X,Z$ for the other parity.
+This proves both signs for each input coefficient.
+
+The center is therefore interior. A facet of a full
+dimensional hull of binary vectors in dimension $s$
+has integral coefficients of size at most
+$\exp(O(s\log(2s)))$ by taking minors of $s$ affinely
+independent augmented vectors. Its strict inequality
+at the center has gap at least $1/3$ with these
+coefficients. This proves the cube bound.
+\end{proof}
+
+\subsection{Many products in one layer}\label{sec:threepathroles}
+We give the rule for a data color, using $k+1$ layers.
+Temporarily name the classes $X,Y,Z$, with $X$ doing the
+readings. The roles of a class $X$ path are
+\[
+    A_Y^1,A_Y^2,A_Z^1,A_Z^2,\qquad
+    T_{Y,i},T_{Z,i}\quad(0\le i<4).
+\]
+Each of classes $Y,Z$ has roles
+\[
+             S_Y,S_Z,\quad N_1,N_2,N_3,\quad D,
+                       \quad P_1,\ldots,P_6 .
+\]
+Use pair numbers $j=0,\ldots,h-1$. A $T_{V,i}$ path
+has an active pair precisely at $j\equiv i\pmod4$.
+In an active pair call the site of parity $V$ the
+second site, the other the first, regardless of their
+order along the path. At the two sites of an inactive
+pair prescribe zeros.
+
+For a class $V\in\{Y,Z\}$ write $W$ for the other of
+these two classes. In class $V$ each $S$ path may
+alternate freely, independently of all other $S$ paths.
+Each $N$ alternates toward $W$, each $P$ toward $X$.
+A $D$ path takes just the available sites on its $X$
+parity, with both pins zero. In class $X$, each $A_V$
+alternates toward $V$, and each $T$ has both pins zero.
+In an active pair with blocker bits $a,b$ at the first
+and second sites respectively, take
+\[
+                            (1-a,\ a(1-b)).                  \tag{AA}
+\]
+Thus the only ambiguity of a maximum is when both
+blockers are absent, and moving to the second site
+then detects it.
+
+Here are the interlayer matchings at each $j$, as
+bijections between the twelve roles on each side.
+Unspecified choices of bijections between equal sized
+lists can be fixed once and for all as functions of the
+classes and $j\bmod4$.
+\begin{itemize}
+\item From $V$ to $X$, send $S_Y,S_Z$ to the active
+$T_{Y,i},T_{Z,i}$ respectively, and the six $P$ roles
+to the inactive $T$ roles. Send $N_1,N_2$ to the two
+$A_V$ roles and $N_3,D$ to the two $A_W$ roles.
+\item From $X$ to $V$, send the two $A_V$ roles
+to $N_1,N_2$, the active $T_{W,i}$ to $N_3$
+and the active $T_{V,i}$ to $D$. Send the remaining
+roles to the six $P$ and the two $S$ roles.
+\item From $W$ to $V$, send one $N$ to $D$, five
+$P$ to the three $N$ and two $S$ roles, and the
+remaining roles to the six $P$.
+\end{itemize}
+These rules give exactly the claimed availabilities.
+In particular the $S$ paths have no blockers, the $D$
+paths have the $W$ parity completely blocked, and a
+$T$ path has all inactive pairs completely blocked.
+The $A_W$ paths ignore incoming bits from $V$.
+To start, use a formal layer zero supplying the first
+inputs by these same rules, with arbitrary $S$ choices,
+the $N,P,A$ alternations as stated and all $D,T$ sites
+zero. These are separate input bits in the core.
+Use fixed $S$ choices in layers $k,k+1$, so the last
+layer can perform dummy readings.
+
+Every such assignment is controlled. On changing
+a maximum at an active pair, the deletion at the first
+site only affects an $N_3$ path, whose intended full
+alternation is maximum without any blockers. Each
+addition at a second site deletes one available site
+of a $D$ path. Its other parity stays fully blocked.
+These losses add, with no possible gains.
+
+\subsection{Simultaneous matchings and addresses}\label{sec:threepathlabels}
+Use actual classes in $\Z/3$. For each $c\in\Z/3$
+interpret $(X,Y,Z)=(c,c+1,c+2)$. Identify the twelve
+roles in each list with $[12]$. Put
+\[
+                      \mathcal G=(\mathfrak S_{12})^3 .
+\]
+Use phases $(c,s)$ for $s\in[12]$.
+A path in any class with label $g\in\mathcal G$
+plays role $g_c(s)$ in phase $(c,s)$, interpreted in
+the appropriate list. For a given ordered pair of actual
+classes and pair number $j$, let $\pi_c$ denote the
+role bijection above under interpretation $c$.
+A path of label $g$ supplies one with label $g'$ given
+by $g'_c=\pi_c g_c$ for all $c$. This is a bijection
+and implements all phases. Every physical site in a layer
+is the second site of an active pair in exactly one
+phase. Its class determines $c$, its parity and pair
+number determine the $T$ role, and its label determines $s$.
+
+Take $k,h,R,r$ all of the form $4q-1$ for powers
+of two $q\ge2$, with $R$ specified below. At every
+class and label in every layer use paths indexed by
+\[
+                  (l,b,f)\in\Z/h\times[R]\times[r].
+\]
+Keep $f$ unchanged along all edges. For each $c$
+the matching from $Z=c+2$ to $X=c$ adds $j$ to $l$
+modulo $h$, and that from $Y=c+1$ to $X=c$ keeps
+$l$ unchanged. These rules specify all six directed
+class pairs without conflict. Use the same rules
+from formal layer zero.
+
+First omit $b,f$. Take an $R$-fold cover of the
+resulting incidence graph on layers $1,\ldots,k+1$
+of girth greater than eight, keeping the site labels.
+That is, each path edge is lifted by a permutation on
+$b$. This is possible with $R$ the first allowed
+size greater than $(4h)^{12}$, by the matching
+construction of Section~\ref{sec:pathsystem} with
+maximum degree $4h$ and girth parameter eight.
+Use arbitrary permutations at the formal first
+transition. Finally take $r$ identical copies of this
+base, indexed by $f$.
+
+One block is indexed by $\lambda=(c,s,g)$ with
+$g_c(s)$ one of the two $S$ roles in class $Y$.
+There are $M=6|\mathcal G|$ blocks. For each block use
+a row index $u=(t,l,b,f)$ with $1\le t\le k$,
+and a column index $v\in\Z/h$. Thus a block has
+\[
+                              n=khRrh
+\]
+entries. In layer $t-1$, give the class $Y$ signal
+path with label $g$ and indices $(l,b,f)$ a row bit
+$U_{\lambda,u}$. Give each class $Z$ signal path
+with first index $v$ a column bit $V_v$, independent
+of the other indices and the label, in this phase.
+For either class, if its $S$ subscript names its own
+class, take the complement of its bit as the actual
+occupation toward $X$. Otherwise take the bit itself.
+This makes (AA) at the second site read
+$U_{\lambda,u}V_v$.
+
+Indeed every pair number $j$ of this row path supplies
+an active pair in layer $t$. Its other input comes from
+a class $Z$ signal path with $v=l-j$ modulo $h$, so
+the $h$ pairs give every column exactly once.
+Conversely each reading has a unique supplying row
+path. Thus these $Mn$ entries account exactly for the
+internal sites of layers $1,\ldots,k$ over all phases.
+The roles in (AA) ensure the first site depends only on
+one bit. In the next layer the $D$ response is the
+complement of the individual product, and it is ignored
+at the subsequent $A$ path.
+
+\subsection{Balancing the readings}\label{sec:threepathbalance}
+For each choice of sizes use two systems as above, one
+for each of two array equations. We call this a bundle.
+Let $s_0$ be the order of the base without the $r$ copies,
+including inputs and pins. Choose a positive integer $C$
+with $\log C=O(s_0\log(2s_0))$ large enough as specified
+below. Use
+\[
+                   \tau=1/C,\qquad a=\tau/n.
+\]
+Use the five coordinates of sizes $k,h,R,r,h$, in that
+order, identifying indices with the nonzero binary
+vectors of the corresponding lengths for orthogonality
+tests. Write $B=H_k\otimes H_h\otimes H_R\otimes H_r\otimes H_h$,
+where $H_l$ is the binary orthogonality matrix of order $l$
+on the nonzero vectors. Write $A$ for the row sum of $B$ plus one
+and $p$ for
+the product of the five parameters $q$ in the sizes $4q-1$.
+In particular $p=\Theta(n)$.
+
+In each block take arrays $x,y,z$ with uniform reference
+value $a$ and trial types $X_0,Y_0$ of mass $\tau$ each,
+using these subscripts to distinguish the types from
+the classes. Use the lexicographic interior, routing,
+endpoint equations (D) and two spare labels on each axis
+of Sections~\ref{sec:higher-rows} and~\ref{sec:higher-extension}.
+Require every coordinate line sum in each of $x,y,z$
+to equal its uniform value. Our two systems will force
+\[
+                    Bx+y=Aa\one,\qquad By+z=Aa\one.          \tag{AB}
+\]
+On disjoint trial types in sector zero use the phases
+of the blocks. In the first system, on $X_0$ of block
+$\lambda$, use the four row orthogonality tests at the
+source, conjoined, for $U_{\lambda,u}$ and the final
+coordinate orthogonality test for $V_v$. On $Y_0$
+use equality tests instead. On either type set every
+other row label in its phase to zero. In the second
+system use orthogonality on $Y_0$ and equality on
+$X_0$ at its destination. Thus the mass of the product
+for an entry in its phase is the corresponding entry
+$J_{uv}$ on the left of (AB). All individual bit
+masses are unchanged by deviations from uniform,
+by the coordinate line sums. This includes the column
+bit used across all labels of the phase.
+
+Compute the contribution of these data types at uniform
+arrays. It is independent of $f$ at every position,
+since on the data the only readings besides constants
+and single bits are the products and their complements.
+Each product has mass $Aa$ in its phase. In each
+system use filler on the remaining mass $3-2M/C$,
+with identical assignments over the $r$ copies.
+The necessary vector of conditional filler probabilities
+on the base differs from $\one/3$ by $O(M/C)$ in
+maximum norm. Choose $C$ large enough that the data fit
+in sector zero and that this error lies within the cube
+of Lemma~\ref{lem:threepathfiller}. The same $C$ works
+for every $r$ with this base size. Hence the filler
+exists. We may take at most $s_0+1$ assignments per
+system by convexity, with rational weights of bit length
+$O(s_0(\log(2s_0)+\log(Cn)))$ by solving on affinely
+independent columns. Split their masses across the three
+sectors as needed, independently for the two systems.
+Use the same data trials in both systems and refine the two
+filler partitions jointly on the remaining palette.
+
+Impose these filler frequencies, together with the tests
+for inputs and pins on all types, by the core of
+Section~\ref{sec:fixedseed}. In particular all inputs
+and pins have mass one. Now consider general arrays.
+In the intended internal masses, a product changes its
+site by $J_{uv}-Aa$ and its response in the next layer
+by the opposite amount. All other contributions are
+unchanged. For each row $\sum_v J_{uv}=hAa$ by the line sums and the
+constant column sums of the last factor of $B$. Thus the
+changes over $v$ sum to zero. All those columns are read
+in the same layer. Consequently every layer still has
+its required total, including the last layer which has
+only dummy readings and the final responses.
+The controlled assignments force the intended choices
+in layers $1,\ldots,k$ and each site has mass one there.
+In increasing order of layers the response terms
+therefore vanish, since the products in the preceding
+layer have already been fixed. Each site reads a
+product in just one phase, so this proves (AB) entry
+by entry. Conversely (AB) gives mass one everywhere
+and the intended choices satisfy all edges.
+
+\subsection{The logarithmic error}\label{sec:threepathorder}
+The interior size $L$ is the product of the five
+side lengths each decreased by two. By the array
+calculation of Section~\ref{sec:higher-extension},
+\[
+        z-a\one=p(x-a\one),\qquad
+                   R_{\rm out}=p^L R_{\rm in}.
+\]
+Indeed $B^2$ acts by $p$ on arrays with zero line
+sums. The two spare labels give the extension for any
+$0\le R_{\rm out}\le a$ also with unequal side lengths.
+Use one chain through the blocks of all bundles with
+$a$ nonincreasing and the last outgoing value the
+last $a$. Then
+\[
+            R_1=1/Q_*,\qquad
+              Q_*=C n_{\rm last}\prod_{\rm blocks}p^L.
+\]
+Here we keep $k,h,R,C$ fixed across bundles. The anchor
+gives price at least three, and the extension gives
+equality. Read the first incoming mass at the sector-zero
+anchor and add one edge as in Section~\ref{sec:patharrays}.
+It excludes equality at price three. Repairing that
+intersection with fresh colors costs $1/Q_*$, and
+every tight integral fold of the old graph is divisible
+by $Q_*$. The new reduced denominator is at least $Q_*$.
+
+We detail the size bounds. For order budget $N$ take
+$k=h$ of order $(\log N)^4$ in the allowed sequence.
+Thus $R,s_0$ are bounded by fixed powers of $\log N$.
+Only use $r\ge h$ with $n\le N$. Internal vertices in
+layers $1,\ldots,k$ of the two systems cost exactly
+$2Mn$ per bundle, of degree at most four.
+The last layer, inputs, pins and their contacts cost
+$O(n/k+n/h)$ before computing the tests. The number of
+coordinate lines is $O(n/h)$. Each line test is a
+conjunction of a type and fixed-coordinate equalities
+on binary addresses, taking $O(\log N)$ gates and
+incidences. Compare each to a shared scalar for its
+axis, formed once. Address routing, endpoint equations,
+scalar constants and all filler frequencies cost a fixed
+polynomial in $\log N$. In particular even the bit
+length of $C$ is bounded by such a polynomial.
+
+For each input or pin in a base, tabulate its filler
+bit once using the assignment tags, then distribute
+that bit to the copies. This table costs $O(s_0^2)$
+per system before distribution. On data, each prescribed
+input or pin is constant or computed from a single signal
+bit in each phase, at cost $O(\log N)$ per position in
+each copy, since the number of phases and labels is
+absolute. This includes the formal initial layer.
+Use degree-four splitting in the core, including all
+distribution, contacts and dedicated edge endpoints.
+Thus the additional order per bundle is
+$O(n\log N/h)$ plus a fixed polynomial in $\log N$.
+
+Greedily take whole bundles in decreasing $r$ within
+the budget $N-N/\log N$ for $2M\sum n$, the sum here
+over bundles. Consecutive sizes have bounded ratio
+and at least double, so the multiplicities are bounded
+and the unused budget is at most a fixed polynomial
+in $\log N$. The extra costs fit and we pad to $N$.
+Summing now over blocks, $2\sum n=N-O(N/\log N)$.
+Since $n-L=O(n/h)$, geometric summation gives
+\[
+     \log Q_*\ge\sum L\log p
+       \ge\sum n\log N
+          -O\left(\sum n\big(1+\log(N/n)+(\log N)/h\big)\right)
+       =\tfrac12N\log N-O(N).
+\]
+This proves Theorem~\ref{thm:fourlinear}.

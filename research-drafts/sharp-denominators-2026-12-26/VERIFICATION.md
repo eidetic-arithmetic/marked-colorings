@@ -1,3 +1,14 @@
+# Verification — further edition, 26 December 2026 UTC
+
+Ten new or changed mathematical originals are pinned to Math source `720b58f06531e043173edf2e2488b271d00bea23`. Source/destination Git blob SHA-1, byte count and independently computed SHA-256 were checked. Original standalone Python replays, assertions enabled, no bytecode:
+- check_four_linear.py: 168 monitored switches, 1,932 active-pair words, 8 role matching cases.
+- check_four_precision.py: 1,640 internal pivots, 16 report transitions, 4,097 orientation counts.
+- check_larger_lists.py: 45,000 mark readings.
+
+No fresh LaTeX rebuild, Lean proof or complete independent analytic proof audit is claimed. No original PDF was present. 
+
+## Previous verification (historical)
+
 # Verification — 26 December 2026 UTC, updated edition
 
 22 new or changed exact mathematical originals (including the two transfer-note dependencies) match the pinned Math Git blob identities, byte counts and independently computed SHA-256. The previous TeX inputs and archive are retained; the new main TeX includes the added companion inputs.

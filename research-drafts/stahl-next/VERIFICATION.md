@@ -1,3 +1,11 @@
+# Verification — fortieth edition, 26 December 2026 UTC
+
+Seventy-nine mathematical source/checker/data files newly included or changed at source `720b58f06531e043173edf2e2488b271d00bea23`; exact Git blob, byte count and SHA-256 verified. Direct same-directory Markdown file links and quoted C++ includes resolve in the combined inventory. Fresh replay of original matching_periods.py, assertions enabled, passed at ranks 1 through 256 (doubled periods at 2,6,14,30,62,126,254).
+
+Twelve-Deficits.md reports passed full equality and slack runs at deadf4741 (33,888 equality orbits, 3,931 payment lists at the final test, and 12,400 slack orbits). Four-Axes.md reports verified 40/45 certificates; Cube-Prices.md reports a finite trial of 1,200,001 assignments with no unresolved cases, but the full restarted PROVE_79 replay has not completed. These are source-reported runs, not fresh independent replays. No full written-proof or Lean audit is claimed.
+
+## Previous verification (historical)
+
 # Verification — thirty-ninth edition, 26 December 2026 UTC
 
 49 new or changed exact mathematical originals match pinned source Git blob identities, byte counts and independently computed SHA-256 values. All direct relative Markdown file links resolve in the combined public source inventory. The original 17-charge enumeration and exact C++ checker are included; the source reports all assertions passed, including 85,014,496 depth-zero checks. No fresh replay of that large enumeration or full written proof audit is claimed here. The logarithmic asymptotic bounds require independent mathematical review.

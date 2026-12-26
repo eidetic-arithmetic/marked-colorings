@@ -1,0 +1,373 @@
+\section{More precise orders for prescribed lists}\label{sec:fourprecision}
+
+Put $H=\log_2 Q$, $v=\nu_2(Q)$ and $T\log_2 T=H$.
+In the notation of Section~\ref{sec:pathlist} we obtain the
+following bounds. The degree limit includes each single join.
+
+\begin{thm}[Using the edges of the product tests]\label{thm:fourprecision}
+For large $Q$ at price three and degree four,
+\[
+ M_4(1,Q)\le 2T+
+  O\left(\frac{T}{\log T}
+        \left(1+(1-v/H)\log\log T\right)\right).
+\]
+For every $s\ge2$, uniformly,
+\[
+ M_4(s,Q)\le (s+1-v/H)T+
+           O\left(sT\,\frac{\log\log T}{\log T}\right).
+\]
+Every single fraction with power-of-two reduced denominator
+therefore costs $2T+O(T/\log T)$. For every $Q$ this last
+estimate also holds for the fraction $1/Q$.
+\end{thm}
+
+In particular the least order of a graph of price three
+and maximum degree four with first tight fold exactly $Q$
+is $2T+O(T/\log T)$ for \emph{every} large $Q$. The marked
+mass $1/Q$ forces divisibility and our graph works at every
+multiple. For the lower bound the determinant proof of
+Theorem~\ref{singleton} gives a tight fold at most
+$N^{N/2}$ on $N$ vertices. Inverting gives
+$N\ge 2T-O(T/\log T)$. This applies also to each prescribed
+reduced fraction.
+
+Three changes to Theorem~\ref{thm:fourlinear} are needed.
+We first obtain integer freedom in the filler. The matchings
+can then store arbitrary permutations and we can interrogate
+them on a separate part of the palette. Finally we choose the
+local digits to fit those permutations. One number alone
+can use both of the systems that impose the two equations (AB).
+
+\subsection{Integer counts near the center}\label{sec:threepathinteger}
+
+\begin{lem}\label{lem:threepathinteger}
+On a base as in Lemma~\ref{lem:threepathfiller} with $d$
+vertices including inputs and pins, let $\mathcal V$ consist
+of the vectors $(1,w)$ for the binary assignments used
+in the proof of that lemma. These remain controlled when
+repeated on all copies with independently permuted matches
+on the interlayer edges.
+For some $\epsilon>0$ with
+$\log(1/\epsilon)=O(d\log(2d))$, every integer vector
+within $\epsilon Q$ in maximum norm of $(3Q,Q\one)$
+is a nonnegative integer sum of vectors from $\mathcal V$
+using $O(d)$ distinct summands, provided $\log Q$ is
+sufficiently large compared to $d\log(2d)$.
+\end{lem}
+
+\begin{proof}
+In every comparison used in that proof there is at most
+one path per layer with an ambiguous maximum. Each receiver
+has at most one edge from that path. In the repeated assignment
+each affected receiving copy therefore sees the change of
+a single sending copy. The monitored losses add and there
+are no gains. This proves control under all the permutations.
+The same convex hull estimate holds for this restricted list
+because the proof used only these assignments.
+
+We give a list of $O(d)$ assignments whose differences
+generate the full vertex lattice. Use the comparisons
+from the proof of Lemma~\ref{lem:threepathfiller}, working
+from the last layer backwards. Modulo later coordinates
+we can toggle each pin individually in a fully blocked
+class, and reverse each full alternation with its pins.
+At any specified path we have all the switches for
+two zero pins and two one pins. The other changes on
+that layer are reversals, which we can subtract.
+Thus, writing $o_i,e_i$ now for the odd and even
+unit vectors of pair $i$, we can difference the patterns
+\[
+ A_i=\sum_{j\le i}o_j+\sum_{j>i}e_j\quad(0\le i\le h),
+ \qquad
+ B_i=\sum_{j<i}e_j+\sum_{j>i}o_j\quad(1\le i\le h).
+\]
+The differences $A_i-A_{i-1}$ give $o_i-e_i$.
+Modulo these, $A_0-B_i$ gives $e_i$. Finally the
+single-input changes in the same proof handle the inputs.
+
+Before eliminating later coordinates, the differences
+just obtained with one pivot per vertex form a triangular
+integer basis with diagonal one. Each uses $O(d^2)$ or
+fewer signed columns of $\mathcal V$ including repetitions,
+by the explicit one-layer subtractions. Adjoin any one
+augmented assignment for the leading coordinate. Cofactors
+now express each unit vector by the chosen list with signed
+coefficients of magnitude $\exp(O(d\log(2d)))$.
+
+Reserve $K$ copies of each assignment on this list, where
+$K=\lceil\exp(Cd\log(2d))\rceil$ for a sufficiently large
+absolute $C$. After subtracting the reserves, normalize
+the remaining vector by its first coordinate. The other
+coordinates differ from $\one/3$ by
+$O(\epsilon+dK/Q)$, within the cube of
+Lemma~\ref{lem:threepathfiller} by the stated choices.
+Use at most $d+1$ assignments in a convex representation.
+Multiply back and round down each coefficient. The
+resulting integer discrepancy is at most $d+1$ per
+coordinate. The reserved copies suffice for the signed
+unit corrections, as required.
+\end{proof}
+
+\input{four-reports}
+
+\subsection{Choosing the bit budgets}\label{sec:precisebudgets}
+Use the base, five factors and notation $k,h,R,r,M,n,L,p$
+from Sections~\ref{sec:threepathlabels}--\ref{sec:threepathorder}.
+In particular $p$ is a power of two and $p=\Theta(n)$.
+Let $k=h$ have order $(\log T)^4$ as before. All base
+parameters and the base order $s_0$ are bounded by fixed
+powers of $\log T$. A bundle now has \emph{two} stacks
+of $M$ blocks each. The bit gain of a bundle is
+$2ML\log_2 p$. The product $P$ of $p^L$ over its blocks
+and those of all other bundles gives the total multiplier.
+
+Set $B=\lfloor H-T^{2/3}\rfloor$. Use two budgets
+$B_0=\min(B,v)$ and $B_1=B-B_0$. For the reciprocal $1/Q$
+we may use just one budget $B$ throughout.
+In each budget greedily take whole bundles in decreasing
+$r$ in the allowed sequence, down to $r\ge\sqrt T$.
+Within a budget the multiplicities are bounded, since
+successive gains have bounded ratio. The unused bits of
+a budget are $O(\sqrt T(\log T)^{O(1)})$, by the smallest
+bundle, even if no bundle fits. Consequently
+\[
+             T^{2/3}\le\log_2(Q/P)=O(T^{2/3}).
+\]
+In each budget separately,
+\[
+                 \sum 2Mn=\frac{B_i}{\log_2 T}
+                                  +O(T/\log T).              \tag{AC}
+\]
+Indeed $n=O(T)$ and grows geometrically with $r$.
+Thus $\sum n(1+|\log(n/T)|)=O(T)$ and
+$n-L=O(n/h)$. Replacing $L\log_2 p$ by $n\log_2 T$
+costs $O(T)$ in the sum. The same proof applies with
+a single budget.
+
+Run one chain through the blocks, using budget zero first.
+Take the terminal outgoing scalar free and let $u$ denote
+the first incoming scalar. With $C_*$ large enough as
+specified below, in each bundle impose
+\[
+       C_* n a+(Q\bmod(C_*n))u=1,\qquad \tau=na .
+\]
+Here $a,\tau$ may vary between bundles. Use the trial
+types, source and destination addresses, line sums, routing
+and endpoint equations of Section~\ref{sec:threepathbalance}.
+In particular a line parallel to the $r$ coordinate in
+an $X_0$ type has prescribed mass $ra$, regardless of
+the other four indices.
+
+For each stack use $b$ systems. The first two impose the
+two equations (AB) on this stack. Each further system
+repeats the second equation. On the $X_0$ types of the
+opposite stack, all these systems check the digits of
+the required numbers, as follows.
+\begin{itemize}
+\item In budget zero the local digits of $Q$ all vanish.
+Check only the $s$ numerators, taking $b=\max(2,s)$.
+\item In budget one check the $s$ numerators and $Q$,
+taking $b=s+1$.
+\item For $1/Q$, use the single budget with $b=2$ and
+check $Q$ alone. The output here will be $u$ itself.
+\end{itemize}
+If there are at least two numbers, each system checks
+one number. For a single number the two systems check
+the two halves of each digit, splitting its binary
+length as evenly as possible.
+
+\subsection{What fits on a permutation}\label{sec:precisedigits}
+Expand each number in the mixed radices of
+Section~\ref{sec:digits}, with $p$ repeated $L$ times
+in its block. Report each required digit on its
+$X_0$ trials in the interior, and zero on the border.
+For each system fix a bijection of its $Mn/r$ base edges
+with the $Mn/r$ lines parallel to $f\in[r]$ in the
+opposite stack. Thus on a trial the line selects the
+edge and $f$ selects the position on that edge. The
+selection uses only the other four coordinates and
+the block name. Its table has size polynomial in
+$\log T$, independent of the permutations.
+
+Put $d=\log_2(r+1)$ and
+$w=\lfloor d-10\log_2 d\rfloor$. Each digit has
+$\log_2 p=d+O(\log\log T)$ bits, since $n/r$ is bounded
+by a fixed power of $\log T$. For a whole digit check
+the first $w$ bits by the permutation on the first
+$r'=\lfloor(1-1/d)r\rfloor$ indices. For a half digit
+use its entire length, at most $w$ for large $T$.
+Pad shorter words with zeros.
+
+In one system use a common shift at each index, as in
+Section~\ref{sec:pathdigits}. Tag the receiving copies
+as evenly as possible with $2^w$ tags. Independent uniform
+bitwise shifts on the sending indices make each tag count
+in each table on the first $r'$ positions binomial of
+mean $r'/2^w=\Theta(d^{10})$. Exceeding the available
+$\lfloor r/2^w\rfloor$ places has probability at most
+$\exp(-\Omega(d^8))$. There are only $(Mn/r)2^w$
+events. Thus one choice works for all tables of this
+system, with no union bound over $s$. Match the first
+$r'$ indices according to the shifted tags and finish
+each permutation arbitrarily. Use the sending indicator
+and receiving disagreement of Section~\ref{sec:fourreports}
+with the reported word shifted, setting both lists to
+zero beyond $r'$. Check all omitted bits in the core.
+In particular a violation of any reported word is either
+excluded directly or detected by the matched edge.
+
+\subsection{One palette at the primitive scale}\label{sec:precisebalance}
+
+Use all $4M$ data types of a bundle disjointly in sector
+zero, of mass $\tau$ each. Each system uses the ordinary
+array tests on its own stack, the report assignments on
+the other stack's $X_0$ types, and a fixed background
+on its remaining data. The test mass in each system is
+$M\tau$, counting an entire selected line even at indices
+where both lists are zero. Use an additional $2M\tau$
+for the orientation corrections of Section~\ref{sec:fourreports}
+in \emph{every} system on the same set of trials. Indeed
+each group gets correction mass equal to its sum of
+incident selector masses. This splits the common correction
+positions within each system independently. It also works
+integrally whenever $ra$ is integral at the scale in use.
+
+Use the prescribed baseline for orientations and uniform
+arrays for the baseline of the array tests. This calculation
+is identical across the copies of each system. In the array
+tests each signal has a fixed mass by the line sums, and
+only products and their responses vary from baseline.
+In report trials all sites outside the endpoint groups
+are determined by the selected edge. The same holds for
+correction trials outside the selected group. Thus each
+baseline count is an integer multiple of $a$, computable
+with coefficients $O(Mn)$. At each base vertex require the
+baseline plus the contribution of the filler to equal one.
+We also impose the actual mass one for all pins and inputs,
+using the prescribed sector tests throughout.
+
+At $u=1/Q$ we have $Qa=\lfloor Q/(C_*n)\rfloor$.
+The required filler vector of each base, with the total
+count included, is integral at scale $Q$ and within
+$6MQ/C_*$ of $(3Q,Q\one)$ in maximum norm. Choose
+$C_*\ge 12M/\epsilon$ with $\log C_*=O(s_0\log(2s_0))$
+as in Lemma~\ref{lem:threepathinteger}, large enough also
+for the nonfiller types to fit in sector zero. That lemma
+applies since $s_0$ is bounded by a fixed power of $\log T$.
+Keep only the $O(s_0)$ assignment names given by its
+representation, identical on all copies of a system.
+Use the baseline equations to impose their contributions,
+leaving the frequencies of the names as variables. Thus
+we need no large constants to prescribe individual
+multiplicities. The lists for different systems can occupy
+the same remaining positions in arbitrary order, splitting
+among sectors as needed.
+
+Conversely, at any coloring of weight three, the pin
+equations eliminate the orientation discrepancies by
+Section~\ref{sec:fourreports}. By the row sums over
+the final factor the array changes sum to zero in every
+layer, including the responses. The intended layer totals
+are therefore exact. The maximum argument may first
+ignore each checked edge on its own trials. It forces the
+report checks by uniqueness there and detects any other
+change in an earlier maximum by the next layer, just as
+in Section~\ref{sec:threepathfiller}. In increasing order
+of layers the responses then have zero discrepancies,
+so the first two systems of each stack give (AB) in full.
+
+As a result, each interior difference $a-x_{w_i}$ is
+$u$ times the corresponding place value, and the terminal
+scalar is $Pu$. With the reports now verified, use
+Section~\ref{sec:digits} to require $Qu=1$ and read the
+marked counts $p_j u$ for numerators $p_j$. Indeed a set
+of positions with a specified digit bit contributes its
+cardinality times $a$ less the frequency of this bit on
+the source trials. These cardinalities require only
+$O(\log T)$ bits each. The local digits omitted for $Q$
+in budget zero are all zero. The terminal quotients have
+$O(T^{2/3})$ bits each.
+
+For extension at $u=1/Q$ every outgoing scalar is at most
+$P/Q\le 2^{-T^{2/3}}$, below every $a$ for large $T$.
+The two-spare construction of Section~\ref{sec:higher-extension}
+therefore supplies integral arrays and routing at scale
+$Q$, even across the change of budget. Choose the correct
+reports and the complementary orientation counts on their
+correction trials. The filler lists, scalar equations and
+sector tests all extend at this scale. This proves price
+three and exactness. The common reduced denominator forces
+every tight integral scale to be divisible by $Q$, and repetition
+works at every multiple.
+
+\subsection{Counting all contacts}\label{sec:preciseorder}
+
+For one system the internal vertices before the last
+layer cost $Mn$. By Section~\ref{sec:threepathorder} the
+remaining paths, pins, inputs, line tests and distribution
+of the signal bits cost
+$O(n\log T/h)$ plus a polynomial in $\log T$. Use the
+same bound for each repeated system, including the
+incidences on the shared wires. The additional selections
+and free corrections of Section~\ref{sec:fourreports}
+fit this estimate. Filler and baseline equations and the
+blockwise scalar arithmetic take a polynomial in $\log T$
+per system, apart from the terminal quotients.
+
+To check the remaining bits, use the table construction
+of Section~\ref{sec:pathinverseorder}. The shifted address,
+tag and position lists and the common shift table cost
+$O(r)$ per system. The unchecked final $r-r'$ indices
+of a table cost $O(r/d)$ for all their bits. On the full
+interval the shared subset indicators cost $O(r)$ once
+per system. For a whole digit the remaining $O(\log d)$
+bits cost $O(r\log d/d)$ per table using these indicators.
+For a half digit there are no such bits. This includes
+selecting the answer on the indicated line, using a
+polynomial in $\log T$ further gates per system.
+Since each system has $Mn/r$ tables, $d=\Theta(\log T)$
+and $r=O(n/h)$, the additional cost, apart from polynomial
+terms, is
+\[
+ \begin{cases}
+    O(n/\log T)&\text{for half digits},\\
+    O(n\log\log T/\log T)&\text{for whole digits}.
+ \end{cases}
+\]
+Use the degree-four splitting on the core, with dedicated
+copies at all joins. There are $O(\log T)$ bundles, so
+the polynomial terms and terminal quotient costs together
+are $o(sT/\log T)$. In each budget the main cost is
+$b\sum 2Mn$. Substitution of (AC) proves the list estimate.
+For one mark, only the second budget pays the whole-digit
+error, and $B_1\le H-v$. For the reciprocal there are
+only half digits. This completes the proof of
+Theorem~\ref{thm:fourprecision}.
+
+\paragraph{Counting at finer resolution.}
+For fixed $s\ge2$ put $T_*=T(2^a)$ and consider integers
+$2^{a-1}\le Q<2^a$. Uniformly for $0\le\alpha\le1$ we have
+\[
+ \#\{Q:M_4(s,Q)\le (s+\alpha)T(Q)\}
+                   \le 2^{\alpha a+O_s(T_*)}.
+\]
+This is (Z) divided by the number of vectors per denominator.
+When $\alpha a\ge C_s T_*\log\log T_*$ the same count is at
+least $2^{\alpha a-O_s(T_*\log\log T_*)}$, for sufficiently
+large $C_s$. Indeed take valuation
+$\lceil(1-\alpha)a+(C_s/2)T_*\log\log T_*\rceil$ and use
+Theorem~\ref{thm:fourprecision}. Here $a=H+O(1)$, so the
+change in the coefficient $v/H$ from using $a$ is $O(1/a)$.
+
+Conversely, within a fixed valuation $v$ all but a fraction
+at most $2^{-T_*}$ have cost at least
+\[
+                  (s+1-v/a)T(Q)-O_s(T_*/\log T_*).
+\]
+In fact in (Z) take
+$N=\lfloor(s+1-v/a)T_*-C'_s T_*/\log_2 T_*\rfloor$.
+The bound on the number of bits drops by at least
+$C'_s T_*-O_s(T_*)$. There are at least $2^{a-v-2}$
+such denominators and $2^{sa-O_s(\log a)}$ vectors per
+denominator. Taking $C'_s$ sufficiently large gives the
+claim, also when the exceptional count is less than one.

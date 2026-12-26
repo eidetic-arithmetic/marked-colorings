@@ -1,5 +1,18 @@
 # Sharp denominators and prescribed fractions — research draft, 26 December 2026 UTC
 
+Nick Etz and Jason Gray. Source checkpoint `720b58f06531e043173edf2e2488b271d00bea23` (22:44:47 UTC). [Prior public edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/24b07d589b8761536bed9d6555d6296a98cc01eb/research-drafts/sharp-denominators-2026-12-26) remains in history.
+
+## Further sharp results
+
+- [Three classes of paths](four-linear.tex): at fractional chromatic price exactly 3 and maximum degree four including insertion, the full determinant scale is achieved with **linear** logarithmic error: a strictly positive one-edge jump at most exp(-N log N/2 + O(N)), first tight fold and reduced denominator at least exp(N log N/2 - O(N)). This resolves the larger-error bound at the same price and degree in the previous edition.
+- [Prescribed first tight folds](four-precision.tex): for every large Q, least order at price three and degree four with first tight fold exactly Q is 2T+O(T/log T), where T log T=log Q. Single arbitrary dyadic fractions and reciprocals meet that error; general numerators have the explicitly stated weaker uniform remainder. [Reports](four-reports.tex) describes the permutation queries.
+- [Long lists](long-lists.tex) and [both marked vertices](larger-lists.tex): sharp worst-case order for growing lists of length s=o(sqrt(Q) log Q), at fixed degree Δ≥4. Put a=(Δ-2)/2, H=log₂ Q, E=log₂(sH), F=log₂(QE²/s²); the claimed order is (1+o(1))sF/(aE), with all stated extension and degree conditions.
+- [Layer-certificate obstruction](four-obstruction.tex) establishes that the tighter order for reciprocals/dyadic fractions cannot generically be attained for arbitrary fractions solely by the small-core layer-maxima construction.
+
+These are written research proofs, not end-to-end formalizations. The three new original Python checks were independently replayed; see [verification](VERIFICATION.md). The source checkpoint has no original PDF. Compile the exact [master TeX](cost.tex) with its complete same-folder input set.
+
+## Earlier edition (historical)
+
 Nick Etz and Jason Gray. Exact research companion [The cost of a marked coloring](cost.tex), pinned to Math commit `a4ef9a0ccba50b4703186802d6ab6147781b07ed` (20:41:55 UTC). The [previous edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/1c7c8f4ef30614f6974a8282833669d3b487fdeb/research-drafts/sharp-denominators-2026-12-26) is preserved in Git history.
 
 ## New results in this edition

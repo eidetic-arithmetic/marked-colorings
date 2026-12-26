@@ -1,0 +1,248 @@
+\section{A limitation of forcing by layer maxima}\label{sec:layerlimit}
+
+The precision for a reciprocal or a dyadic fraction does not
+extend to general fractions by simply finding better permutations
+in the construction of Theorem~\ref{thm:fourprecision}. We give a restriction applying
+to arbitrary layer graphs, with no bound on the size of a layer
+or on how many layers an edge can cross.
+
+Say a graph has a \emph{layer certificate} with core $C$ if
+there is a coloring of weight three with every vertex covered
+exactly once, and an ordered partition of the vertices outside
+$C$ into layers, with the following property. For each color of
+positive weight and each layer, remove the sites blocked by that
+color in the core or earlier layers. The color uses a maximum
+independent set of the remaining layer graph. The witness
+need only exist for one coloring. For example, the extension
+in Section~\ref{sec:precisebalance} has this property with
+the inputs and pins in the core.
+
+\begin{thm}[An entropy loss for layer maxima]\label{thm:layerlimit}
+Put $T\log_2 T=\log_2 Q$ and $T_a\log_2 T_a=a$.
+Fix $K$ and a function $b(a)=o(T_a)$. Among the reduced
+fractions $p/Q$ with $0<p<Q$ and $2^{a-1}\le Q<2^a$,
+at most
+\[
+                         2^{2a-\omega(T_a)}
+\]
+have a graph of degree at most four and price three of
+order at most $2T+KT/\log_2 T$ forcing this single
+overlap of two marked pairs at every optimum and admitting
+a layer certificate
+with core size at most $b(a)$. This holds even without
+the integral extension or the degree condition on a join.
+\end{thm}
+
+We first prove a cut estimate. In a sequence of graphs of
+maximum degree four suppose that for each fixed radius all
+but $o(n)$ vertices have a tree as their neighborhood of
+that radius. Here $n$ is the ambient order, and the graphs
+in the estimate can have fewer vertices. Write $b(H)$
+for the fewest edges to delete to make $H$ bipartite.
+
+\begin{lem}\label{lem:wavecut}
+If $H$ has minimum degree at least two, order $m$, size
+$e$ and $d_*$ vertices of degree three or four, then
+for an absolute $\eta>0$,
+\[
+              b(H)\le (e-m)/3-\eta d_*+o(n).
+\]
+\end{lem}
+
+\begin{proof}
+Write $d_v$ for the degrees. Give the vertices independent
+standard normal variables $Z_v$. For a directed walk $w$
+from $v$ of positive length $t$ with no immediate reversal,
+let $P_v(w)$ be its probability when the first step is
+uniform and each later step is uniform among the choices
+other than a reversal. For a fixed integer $L$ put
+\[
+ G_v=L^{-1/2}\sum_{t=1}^L(-1)^t
+              \sum_{w:\,|w|=t,\ w_0=v}\sqrt{P_v(w)}\,Z_{w_t}.
+\]
+Use opposite signs for the two sides of the cut, breaking
+zero ties arbitrarily. The exceptional vertices without
+tree neighborhoods of radius $L+2$ affect only $o(n)$
+edges for fixed $L$.
+
+At a nonexceptional vertex $v$ the variable $G_v$ is
+standard normal. Decompose it as
+$d_v^{-1/2}\sum_{i\sim v}g_i$ according to the first
+neighbor $i$. The $g_i$ are independent standard normals.
+For $i\sim v$ we have
+\[
+ G_i=-\sqrt{(d_i-1)/d_i}\,g_i
+       -\frac{\sum_{j\sim v,\ j\ne i}g_j}{\sqrt{d_i(d_v-1)}}
+       +O_{L^2}(L^{-1/2}).
+\]
+Indeed on branch $i$ the walks from $i$ are shorter by one
+and their probabilities are $(d_i-1)/d_i$ times the
+probabilities conditional on that first branch from $v$.
+On each other branch the walks from $i$ are longer by one,
+with probability ratio $1/(d_i(d_v-1))$. The missing end
+shells give a random error of second moment $O(1/L)$.
+
+Consequently as $L$ increases the correlation on an edge
+$vi$ tends uniformly to
+\[
+      -\frac{\sqrt{d_v-1}+\sqrt{d_i-1}}{\sqrt{d_vd_i}}
+            =-\sin(\theta_v+\theta_i),\qquad
+             \theta_v=\arcsin(1/\sqrt{d_v}).
+\]
+By rotational symmetry of a standard Gaussian in the plane
+the limiting probability of equal signs is
+$1/2-(\theta_v+\theta_i)/\pi$. Summing over edges gives
+a contribution $d_v(1/4-\theta_v/\pi)$ at each vertex.
+For degrees two and four this equals $(d_v-2)/6$,
+and at degree three it is strictly smaller
+since $\arcsin(1/\sqrt3)>7\pi/36$.
+
+There is also a strict saving at degree four. In the
+limiting formula take three branch variables near $-1$
+and the fourth near $3+1/10$. The center and those first
+three neighbors are all positive for any of the allowed
+neighbor degrees. This event has probability bounded
+below by an absolute constant for all sufficiently large
+$L$, by the second moment bound and the strict inequalities.
+From the degree-four vertices having at least three
+neighbors of their own sign, greedily select an independent
+subset of size at least one fifth their number. Flipping
+their signs saves at least two uncut edges per selected
+vertex. Taking expectations, then letting $L$ tend to
+infinity after the ambient orders tend to infinity,
+proves the claimed estimate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:layerlimit}]
+Discard components containing no marks. At most four components
+remain. Every coloring of weight three on them extends by
+coupling with the old coloring on the discarded components
+on the same palette. The layer maxima restrict componentwise.
+Write $n$ for the remaining order. The incidence columns of
+the witness, augmented by a leading one, have rank
+$\rho$ with $Q\le\rho^{\rho/2}$. Indeed, preserve the
+right hand side $(3,\one)$ while reducing to independent
+columns, then use a nonsingular minor and the determinant
+bound. The overlap remains fixed. Thus
+\[
+ n=2T_a+O_K(T_a/\log T_a),\qquad n-\rho=O_K(n/\log n).
+\]
+
+We explain the counting reductions explicitly. A graph
+with at most four connected components has at most
+$4!n^4(4!)^n$ automorphisms, by choosing root images
+and local neighbor permutations. Thus passing from labeled
+graphs to isomorphism types saves a factor $n!\exp(-O(n))$.
+Mark choices cost only a polynomial. If a positive
+fraction of vertices have nontree neighborhoods of some
+fixed radius, there are $j=\Omega(n)$ vertex-disjoint
+cycles of bounded length by greedy selection. With $u$
+vertices on them their labeled descriptions cost at most
+$\exp(O(n))n^u/j!$, by ordering the vertices and dividing
+by the orders of the cycles in the list. The remaining
+edges cost at most $\exp(O(n))n^{2n-u}$ by pairing at
+most $4n-2u$ unused incidences. Thus such graphs give
+only $2^{n\log_2 n-\Omega(n\log n)}$ isomorphism types.
+
+It now suffices to show that every sequence of the
+remaining graphs with the tree neighborhood property of
+Lemma~\ref{lem:wavecut} admits a vertex order with $o(n)$
+edges across every initial cut. To see sufficiency, if the
+asserted count failed along a subsequence, there would be
+$2^{2a-O(T_a)}$ fractions there. By the preceding count
+one can remove a negligible fraction to obtain the tree
+neighborhood property uniformly, using successively more
+fixed radii and successively smaller fixed exceptional
+fractions by a diagonal choice. The resulting $o(n)$
+cut bound would also be uniform, by taking a worst
+sequence.
+
+For any fixed integer $J$ divide such an order into $J$
+nearly equal intervals. Only $o(n)$ edges cross between
+intervals. Assign interval labels in at most $J^n$ ways.
+Choose degrees and the incidences used for crossing edges
+in $\exp(O(n))$ ways. Pair within each interval and
+separately pair crossing incidences. With $q=o(n)$
+crossing edges this costs at most
+$(8n/J)^{2n-q}(4n)^q$ pairings. After division for
+isomorphism types the base-two logarithm of the count is
+at most
+\[
+                n\log_2 n-n\log_2 J+O(n)+o(n)\log_2 J,
+\]
+with the $O(n)$ independent of $J$. Since
+$n\log_2 n=2a+O_K(T_a)$, taking $J$ sufficiently large
+contradicts the indicated number of fractions, even
+after summing over all allowed orders.
+
+It remains to construct the vertex order. For a connected
+component of a single layer write $m,e$ for its vertices
+and edges and $p$ for its incoming edges from the core
+and previous layers. Removing $b(H)$ edges makes this
+component $H$ bipartite. On a color with $z$ available
+sites the two sides together can supply independent sets
+of total size at least $z-b(H)$ by deleting at most one
+endpoint per removed edge. Integrating twice the maximum
+over the palette therefore gives
+\[
+                  2m\ge 3m-p-3b(H).
+\]
+Here the total number of blocked sites integrated over
+colors is at most $p$ by the unit masses of their parents.
+
+On a tree component there is a stronger restriction.
+For each side $A$ of its bipartition the integrated
+number of available sites is at least $3|A|-p_A$, with
+$p_A$ the incoming edges into that side, and is at most
+$m$. If $p\le m+1$, one of these two integer lower
+bounds is at least $m$. Hence equality holds, giving
+on every witness column $I$ the affine relation
+\[
+          |I\cap H|=|A|-
+                \sum_{uv:\,u\text{ earlier},\ v\in A}[u\in I],
+\]
+where the core counts as earlier. These relations are
+independent across such components by their latest
+layer. Thus only $o(n)$ tree components can have
+$p\le m+1$, and even there $p\ge m$ by the preceding
+maximum bound. On all other trees $p\ge m+2$, one more
+than $2m-e$.
+
+In the nontree components prune leaves successively.
+This changes neither $b(H)$ nor $e-m$. Apply
+Lemma~\ref{lem:wavecut} to the disjoint union of the
+remaining cores of minimum degree two. The resulting
+graph inherits the tree neighborhood property.
+Summing the maximum bounds gives
+\[
+   \sum p\ \ge\ \sum(2m-e)
+       +\#\{\text{tree components}\}+3\eta d_*-o(n).
+\]
+The left side plus $\sum e$ is at most $2n$ by degree,
+and $\sum m=n-o(n)$. Thus the tree count and $d_*$
+are both $o(n)$. The same lower bound
+$\sum p\ge\sum(2m-e)-o(n)$ holds over any initial
+sequence of layers by the same argument on that
+subunion, uniformly by taking a worst prefix.
+Consequently the core together with any such sequence
+has $2|U|-o(n)$ or more internal edges, where $U$
+is its vertex set. At most $o(n)$ edges leave $U$.
+
+Finally the nontree components number $o(n)$, since
+components containing a bounded length cycle involve
+only $o(n)$ such cycles for every fixed length bound,
+and the longer cycles are vertex-disjoint across
+components. The sum of $e-m$ on these components is
+at most $d_*$ by the degrees in their pruned cores.
+Thus deleting $o(n)$ intralayer edges makes all layers
+forests. Order the core first, then the layers, and
+within each layer order the resulting forest by
+recursively removing a centroid first and processing
+the remaining subtrees consecutively. Each centroid
+has at most four edges and the recursion has logarithmic
+depth, giving $O(\log n)$ crossing forest edges.
+The restored edges add $o(n)$, and all interlayer
+edges crossing inside a layer were counted at one of
+its two adjacent layer boundaries. This gives the
+required order.
+\end{proof}

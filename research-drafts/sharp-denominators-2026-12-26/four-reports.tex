@@ -1,0 +1,143 @@
+\subsection{Reading the permutation on every path edge}\label{sec:fourreports}
+
+Keep the base of Section~\ref{sec:threepathlabels}. A group
+means one base path with its $r$ copies. On each base edge
+between layers $t,t+1$, $1\le t\le k$, replace the
+matching on $f$ by an arbitrary permutation of $[r]$,
+independently on different edges. There are exactly
+$Mn/r$ such base edges in one system.
+
+The array argument is unchanged. A row is still indexed
+by the copy of its supplying class $Y$ path. At pair
+number $j$ the class $Z$ supplier still has first index
+$l-j$ and its bit ignores its copy. For each row we
+therefore read all columns once, and for each entry
+there is a unique physical reading site. A response at
+$D$ follows one more matching. The two changes of
+mass are still opposite, and the proofs by layer totals
+and then by increasing layer apply without computing any
+of these permutations in the core.
+
+\begin{lem}\label{lem:fourreports}
+On a color testing one base edge of permutation $\pi$,
+arbitrary two lists of bits $(b_f),(d_f)$ can be checked
+for the relation
+\[
+                         b_f d_{\pi(f)}=0\quad(f\in[r]).
+\]
+Ignoring the checked edges on this color, every path
+has a uniquely maximum choice. Only the two endpoint
+groups vary with the copy, by full alternations including
+their pins. A violation strictly decreases the maximum
+at the receiving copy with its pins fixed. One can
+also prescribe arbitrary full alternations at just one
+group, without a check.
+\end{lem}
+
+\begin{proof}
+Rename the classes so the edge goes from group $F$
+of class $X$ in layer $t$ to group $H$ of class $Y$
+in layer $t+1$. Take background $Y$ up to layer $t-1$,
+including the initial inputs. In layer $t$ keep class
+$Y$ fully blocked and empty. Take $Z\to X$ and
+$X\to Z$, except that at $F$ use $X\to Y$ in copies
+with $b_f=1$. In layer $t+1$ take
+\[
+                       X\to Y,\quad Y\to Z,\quad Z\to Y,
+\]
+except that at $H$ use $Y\to X$ in copies with $d_f=1$.
+Indeed every class $Y$ path sees zero on its $Z$ parity,
+and $H$ sees zero on its $X$ parity except possibly on
+the checked matching, since there are no parallel base
+edges. All the other occupied parities are unblocked.
+Thus the claimed test is precisely the missing edge
+condition. A blocked occupied site decreases the
+maximum by uniqueness of the full alternation even
+with all blockers removed.
+
+Starting at $t+2$ alternate the following two rows
+until the layers end.
+\[
+\begin{array}{c|ccc}
+ &X&Y&Z\\ \hline
+ t+2,t+4,\ldots & X\to Z&\text{fully blocked and empty}& Z\to X\\
+ t+3,t+5,\ldots & X\to Y&Y\to Z&Z\to Y
+\end{array}
+\]
+In the first row both other classes had sent to $Y$,
+and neither new occupied parity receives from $Y$.
+The second row is available after the first. The
+one-group version omits the exception at $H$, and
+works also if $F$ is in the last layer. All empty
+paths have both pins zero. This proves the lemma.
+\end{proof}
+
+For example a trial may specify an edge, an index $i$,
+a grade $g$ and a reported word $w$. With a decoding
+function $c_g$ on receiving indices, take
+$b_f=[f=i]$ and $d_f=[c_g(f)\ne w]$. This checks
+$w=c_g(\pi(i))$. Both lists can be zero off the
+checked domain. The same matching can be queried at
+different grades, with every query subject to the same
+permutation. More generally either list may be any
+Boolean function of the trial and its local index.
+The tests hold in every coloring with the prescribed
+layer totals by the induction in
+Section~\ref{sec:threepathfiller}, ignoring the checked
+edge on its test color for the maximum bound. Restoring
+it can only reduce that bound, strictly at any violation.
+
+\paragraph{Balancing all grades together.}
+Use at most one edge test per color of a given system.
+For each group $F$ let $m_F$ be the total mass of its
+participations as either endpoint, over all grades.
+Give it a separate correction type of mass $m_F$ using
+the one-group version with one free orientation bit
+per copy. Use a fixed background in other systems
+without a task. The total correction mass in this
+system is twice its total test mass. The $m_F$ can
+be obtained by summing frequencies of edge selectors,
+so the separate grades need no prescribed frequencies.
+
+At each site of $F$, including its pins, assign the
+baseline $m_F$ from its participations and its own
+correction together. All other contributions from
+checks and corrections to this group are fixed by
+the selectors, independently of the copy and of
+the reports. The baseline extends integrally whenever
+the participating trial counts are integral. Indeed
+in each copy choose as many corrections in one
+orientation as there were participations in the
+opposite orientation. These choices are independent
+across copies on the same correction list.
+
+In the converse, require baseline mass one at all
+vertices after adding the uniform array and filler
+contributions, and impose the actual mass one at the
+pins. The only possible discrepancy on a pin is the
+change of orientation just described, since array
+pins depend only on individual signals of fixed mass.
+The contribution of the orientation changes to the
+discrepancy on the entire group in each copy is a
+multiple of the full alternating vector including the
+pins. Thus it vanishes coordinatewise. In
+particular the correction uses no dimension of the
+array readings.
+
+\paragraph{Circuit size.}
+Tabulate the constant bits and endpoint choices once
+per base using the edge and correction selectors.
+With $s_0$ base vertices this takes $O(s_0^2)$ gates
+and incidences including the participation sums and
+the contributions to each baseline. Given common
+sending and receiving lists evaluated on the trial,
+each pin or input in a copy now needs only a bounded
+number of selections, allowing complements and a free
+correction bit. This adds $O(r s_0/h)$ gates and
+incidences since $k=h$ and only pins and initial inputs
+need prescriptions. The lists themselves can be shared
+by all groups. If several pairs of lists are used, one
+can select the pair once per copy index by the grade
+before distribution whenever the grade is common on
+the trial. No table of the permutations occurs in
+these costs.

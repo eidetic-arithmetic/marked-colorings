@@ -2,6 +2,10 @@
 
 How much can a single edge change a fractional chromatic number? Which assignments of colors at marked vertices extend to a whole graph, and what do they cost?
 
+## Further sharp bounds at price three and matching periods — 26 December 2026 UTC
+
+The [denominator companion](research-drafts/sharp-denominators-2026-12-26/README.md) now achieves the full determinant-scale linear logarithmic remainder at price exactly three with degree four, determines the sharp order for every first tight fold, and extends sharp list costs to the square-root transition. The [fortieth marked-coloring edition](research-drafts/stahl-next/README.md) gives the exact least eventual period for matching covers in every rank, separates abstract 52-site covers from real marked deficits (at least 53), and proves sharp 90 misses when misses intersect. No unrestricted 90-loss or higher-rank Stahl closure is claimed. See the dated draft guides and verification boundaries.
+
 ## Subcubic determinant scale, prescribed fractions, and logarithmic marked range — 26 December 2026 UTC
 
 The [updated denominator companion](research-drafts/sharp-denominators-2026-12-26/README.md) reaches the full determinant scale at maximum degree **three**, including a single edge insertion at price 9/4, and sharp leading order for arbitrary prescribed fractions at price three and degree four. It also establishes the least degree budget for lists at that leading scale. The [thirty-ninth marked-coloring research edition](research-drafts/stahl-next/README.md) advances the logarithmic near-diagonal range and proves an unweighted 75-miss bound for three intersecting families on twelve points (construction: 90 misses). These are research drafts with targeted exact checks, not general Stahl closure or full proof certification. Previous status below is historical.

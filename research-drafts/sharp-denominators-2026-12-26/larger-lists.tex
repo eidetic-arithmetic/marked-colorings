@@ -1,0 +1,310 @@
+\section{Accounting for both vertices of a mark}\label{sec:largerlists}
+
+\begin{thm}[Up to the square-root transition]\label{thm:largerlists}
+Fix $\Delta\ge4$, put $a=(\Delta-2)/2$, and write
+\[
+ H=\log_2 Q,\qquad E=\log_2(sH),\qquad
+                 F=\log_2(QE^2/s^2).
+\]
+If $s\to\infty$ and $s=o(\sqrt Q\,H)$, then
+\[
+                 M_\Delta(s,Q)=(1+o(1))\frac{sF}{aE}.
+\]
+The lower bound allows arbitrary prices before the joins.
+The upper bound uses price three and includes each single
+join in the degree budget, with integral realizations
+at every multiple of $Q$.
+\end{thm}
+
+For $\log_2 s/H\to\rho\in(0,1/2)$ this gives the equivalent
+$s(1-2\rho)/(a\rho)$. At $s=\lfloor\sqrt Q\rfloor$ the
+equivalent is $(4/a)\sqrt Q\,(\log_2 H)/H$.
+
+If $\log_2 s=o(H)$, then $F\sim H$ and
+Theorem~\ref{thm:longlists} applies. Thus by passing to
+subsequences it suffices to assume $\log_2 s\ge cH$ for
+some fixed $c>0$. In this range $E\sim\log_2 s$,
+$F\to\infty$ and $F=O(E)$. At order $N=O(sF/E)$,
+\[
+                    \log_2 N\le \log_2 s-\log_2 E+\log_2 F+O(1).
+\]
+Subtract the cost of the $s$ marked pairs in (Z) from the
+$sH-O(\log H)$ bits required by the vectors. The graph still
+has to supply at least
+$s(F-2\log_2 F-O(1))-O(\log H)=(1-o(1))sF$ bits.
+Since $aN\log_2 N+O_\Delta(N)+2\log_2 N\le(1+o(1))aNE$
+in the relevant range, the lower bound follows.
+
+We give the upper bound. The first mark consists of two
+copies of the sector-zero anchor. For each output the choice
+of one vertex will supply a coarse interval. The choice of
+its partner will supply a residue. Their overlap selects
+which of many stored quotients to read. This needs an
+efficient way of putting targets with the same residue
+into different locations.
+
+\subsection{Fitting residues into columns}\label{sec:residuecolumns}
+
+Use $R=\lceil E\rceil$ slots in each column. Consider a list of
+distinct integers in $[0,Q]$, divided into classes. Suppose
+$V$ is an integer with $\log V=\Theta(E)$. Choose a prime $p$
+in $[V,2V]$. For each class subtract a fixed common base from
+its entries and take residues modulo $p$. There is a choice of
+$p$ and of three slots per residue, fixed across all classes,
+so the members of each class can be put in columns using
+permitted slots, at most once per slot in a column, with
+\[
+ \text{total columns}\le
+        (1+o(1))\frac{\text{number of entries}}{R}
+                    +O\big(\sqrt F\cdot\text{number of classes}\big).
+                                                               \tag{AD}
+\]
+Each column is used by one class only. The error is uniform
+when $\log V/E$ stays in a fixed compact subinterval of
+$(0,\infty)$.
+
+Take the prime uniformly and the slots independently and
+uniformly, allowing repetitions. The probability of a
+residue coincidence for distinct entries within a class
+is $O(H/V)$. Indeed their nonzero difference has at most
+$H/\log_2 V$ prime factors this large and the prime number
+theorem gives $\gg V/\log V$ choices. In a class of size
+$m>\sqrt V$ use only the first slot of each residue. If
+$L_j$ denotes the load of slot $j$, then
+\[
+        \mathbb E\sum_j(L_j-m/R)^2\le m+O(m^2H/V)
+\]
+by counting pairs, since noncoincident residues have
+independent slots. Thus the expected maximum load, which
+suffices in columns, is at most $m/R+o(m/R)$.
+For $m\le\sqrt V$ put aside repeated occurrences of any
+residue after its first one. The expected number put aside
+is $O(m^2H/V)=o(m/R)$. Give each a separate column.
+
+For the remaining $n\le m$ distinct residues put
+\[
+             \delta=F^{-1/4},\qquad
+             C=\lceil (1+\delta)n/R+\sqrt F\rceil .
+\]
+We claim that, except with probability $O(R^{-2})$,
+the three choices allow an assignment of all $n$ residues
+with load at most $C$ per slot. With $C$ columns one can
+then put these entries in different columns at each slot.
+
+By Hall's theorem a failure puts more than $Cj$ triples
+entirely in some $j$ slots. For $j\le R/2$ the union
+bound is at most
+\[
+ \binom Rj\binom n{Cj}(j/R)^{3Cj}
+ \le \left[\frac{eR}{j}\big(e(j/R)^2\big)^C\right]^j .
+\]
+For $j\le\sqrt R$ the bracket is at most $R^{-3}$ for
+large $F$. For larger $j\le R/2$ it is at most
+$2e(e/4)^C<1/2$, giving the claim in this range.
+For $j=R-x>R/2$ a failure needs $x\ge R\delta/(1+\delta)$
+and $n>CR/2$. For a fixed omitted set of $x$ slots the
+number of triples touching it has mean
+$n(1-(1-x/R)^3)\ge 7nx/(4R)$. A failure needs fewer than
+$n-C(R-x)\le nx/R$. The Chernoff bound, summed over the
+choices of omitted set, gives at most
+\[
+             \sum_x (eR/x)^x\exp(-\Omega(nx/R))
+                        =O(R^{-2}),
+\]
+since $\log(R/x)=O(\log F)$, $n/R>\sqrt F/2$ and
+$R\delta\gg R^{3/4}$. In case of failure one column
+per entry suffices. The expected column count now gives
+(AD) by summing over the classes. The proof allows the
+same random slots to be used throughout.
+
+\subsection{Dividing the targets by size}\label{sec:largersizes}
+Work with tokens of size $1/Q$ and use the common anchor
+as in Section~\ref{sec:jointmarks}. Ignore repeated targets
+until assigning the marks. Set
+\[
+             U=\lfloor s/(EF)\rfloor,\qquad t=\lceil E^8\rceil .
+\]
+Use $y=\min(p_i,Q-p_i)$ for numerator $p_i$, keeping the two
+signs separate. Supply all $y<2U^2$ and their complements by
+the two-prefix construction of Section~\ref{sec:table-range}.
+This costs $O(U+H)$ gates and incidences. Indeed use two
+lists of $O(U)$ cells, of one fixed size $O(U)$ and of
+size one respectively, and prescribe their sizes by binary
+doubling once. They fit since $U^2/Q\le 2^{-F}/F^2$.
+Their overhead is $o(sF/E)$.
+
+Group the remaining values by sign and by dyadic interval
+$[z,2z)$. Thus $z\ge U^2$. There are $O(H)$ groups.
+In one group take
+\[
+       V=\left\lceil U\left(\sqrt{z/Q}+H^{-2}\right)\right\rceil,
+       \qquad L=\lceil z/V\rceil .
+\]
+We have $\sum V=O(U)$, $\log_2 V\sim E$ uniformly, and
+$L/V\to\infty$ uniformly. For the last claim use
+$V^2/z=O(U^2/Q+U^2/(zH^4))$. Group into classes by
+$\alpha=\lfloor y/L\rfloor$, of which there are $O(V)$.
+Apply (AD), subtracting $\alpha L$ in the class of index
+$\alpha$, to obtain
+\[
+        y=\alpha L+b+p w,\qquad 0\le b<p,\qquad
+        0\le w\le D,\qquad
+        D=2^d-1,\quad d=\lceil\log_2(1+L/V)\rceil .
+\]
+Here $p$ is the prime chosen in this group and $w$ is the
+quotient after removing the coarse interval and residue.
+Since $z/V^2\le Q/U^2$,
+\[
+              d\le F+2\log_2 F+O(1)=(1+o(1))F,\qquad
+              pD=O(L).
+\]
+Each column has one value of $\alpha$. Each occupied slot
+specifies its residue by a choice of one of the permitted
+pairs (residue, slot), and the stored information there
+is only the $d$ bits of $w$.
+
+Within a group arrange the columns into batches of $t$,
+padding with empty columns. Write $G$ for the number of
+batches in that group. Counted over all groups,
+\[
+          \sum Gt\le (1+o(1))s/R+O(\sqrt F\, U+Ht)
+                     \le (1+o(1))s/R.                       \tag{AE}
+\]
+Fill all empty slots with word zero. We describe the layout
+of the signals first, then the implementation of the words.
+
+\subsection{The value of a pair}\label{sec:largerpairs}
+
+In each group separately partition the $Q$ tokens of sector
+zero. Reserve a high part and a middle part, the latter of
+size $p$. For each batch $g$ and slot $i\in[R]$ also take two
+parts $U_{gi},V_{gi}$ each of size $pD$, split into cells of
+sizes $p2^j$ for $0\le j<d$. All these parts are disjoint.
+The high part gets all remaining tokens. Indeed
+\[
+       2GRpD=O\big((s/t)z/V\big)=o(z)
+\]
+uniformly by (AE), $V\ge U/H^2$, $t\ge E^8$ and $F=O(E)$.
+Thus the high part has room for every prefix of length
+$\alpha L\le y\le Q/2$. The quantities
+$\alpha L-(G+R-1)pD$ for used columns are nonnegative,
+since $\alpha L>y-L\ge z-L$.
+
+For the positive sign $p_i=y$, use these two signals.
+\begin{itemize}
+\item For a permitted pair $(b,i)$ take the first $b$
+tokens of the middle part and all $U_{gi}$ across batches.
+\item For a column of batch $g$ take a high prefix of length
+$\alpha L-(G+R-1)pD$. For every slot of this batch take the
+cell in its $U$ part for a zero bit of its quotient and the
+cell in its $V$ part for a one bit.
+\end{itemize}
+The second signal takes exactly $RpD$ outside the high part.
+Its overlap with the first signal is $p(D-w)$ for the chosen
+slot of that column. Thus their union has size
+$\alpha L+b+pw$.
+
+For the other sign use the two negative signals. Before
+negation give the first signal the whole high part in addition
+to its former choices. Give the second signal a prefix of
+length $\alpha L$, the whole middle part and, just in its
+batch, the cells in the $U$ parts at one bits. The intersection
+is exactly $\alpha L+b+pw$, so the union after negation has
+size $Q-y$. As in Section~\ref{sec:table-compression}, the
+same signal can occur in many marks, since the degree promise
+is for each join separately. The output pairs need no gate
+per target.
+
+\subsection{Storing the quotient bits}\label{sec:largerwords}
+
+Use the collections of Section~\ref{sec:longreader} with
+$k=m$ fixed first. In each group use one collection per
+column index $\sigma\in[t]$ within batches. For this index
+concatenate the $GR$ quotient strings of length $d$, in
+batch and slot order. Cut the resulting string into words
+of length
+\[
+                     b_*=\lfloor E-20\log_2 E\rfloor,
+\]
+padding only the end. A word may cross several slots.
+Distribute the words as evenly as possible over the $B$
+checking places of the collection. Use
+\[
+ r=\max\left\{\left\lceil s/E^{12}\right\rceil,\,
+    \left\lceil(1+1/E)
+                \left\lceil GRd/(Bb_*)\right\rceil\right\rceil
+     \right\}.
+\]
+By (AE), $\log_2 r\sim E$ uniformly, and
+$r/2^{b_*}\ge E^8/H\gg E^7$. The same independent shifts
+as in Section~\ref{sec:longwords} therefore give the required
+permutations. For example the tail probability for one tag
+in one place is at most $\exp(-\Omega(E^5))$, and there are
+$B2^{b_*}$ events. The layout in a given group is identical
+for all $\sigma$.
+
+Use all the cells of the $U,V$ parts as test trials, asking
+on both cells of a given bit for that bit in the corresponding
+quotient. Their total mass is $o(1)$, sufficiently small for
+the chosen base. As in Section~\ref{sec:longreader} take the
+common correction positions outside these cells. Their use
+in the signals for the high and middle parts is independent
+of the orientation bits. Each group can superpose its own
+partition on the $Q$ positions, with separate wires on the
+same anchor. These prescriptions work together since in each
+sector independently the lists with integer counts can be
+placed on any ordering of its positions.
+
+Here are all the costs besides the reading collections.
+Prescribe the partition and its prefixes by the Boolean
+operations and frequency sums of Section~\ref{sec:table-tokens}.
+The high prefix lengths increase by $L$, the middle ones
+by one. To implement the former, start at the first used
+length and include all intermediate steps, stopping at the
+last used one. Thus per group $O(V)$ operations plus a
+polynomial in $H$ suffice for these lengths, including
+the initial offset and the unused remainder. Each low
+cell size is set once as a count and used by equality for
+all occurrences. The high and middle parts, all cells, and
+the unused remainder are mutually exclusive on the common
+list and fill it, by partial sums. In this description the
+high and middle parts are each subdivided by their prefixes.
+
+The cell selectors for batches, slots, halves, word positions
+and sending lists cost $O(GRd)$ per group by disjoining
+the appropriate cell indicators. Each cell occurs in a bounded
+number of these lists. Form once for each slot the union of
+its $U$ parts across batches. Thus giving the choices for
+all permitted pairs takes $O(V)$ more operations. For each
+$\sigma$, combine its single answer with the half indicator
+to select the required cells in all batches. Conjoin this
+result with each batch indicator separately and attach the
+high and middle choices. This costs $O(Gt)$ across the group.
+Distribution to all actual uses costs the same order, since
+only the distinct signals require dedicated terminals. Thus
+the total cost outside the collections is
+\[
+ O\left(U+\sum(GRd+Gt)\right)+H^{O(1)}=o(sF/E)
+\]
+by $d=O(F)$ and (AE). In particular the extra factor $d$
+for raw cells is paid only once per batch.
+
+The total number of copies summed over collections satisfies
+\[
+              \sum tr\le (1+o(1))\frac{sF}{BE}
+                         +O(tH(1+s/E^{12}))
+                   \le (1+o(1))\frac{sF}{BE}.
+\]
+Here the main term uses $d\le (1+o(1))F$, $b_*\sim E$
+and (AE), and $B$ is fixed. The mask, placement, orientation
+and pin costs of Section~\ref{sec:longsize} apply with exactly
+one answer bit per collection. The order is consequently
+at most
+\[
+        (1+o(1))\frac{sF}{aE}\frac{km}{(k-1)(m-1)}
+                    \big(1+O_\Delta(1/m)\big).
+\]
+Take $k=m$ arbitrarily large after the upper limit.
+The forced unit and prescribed integer cells give exactness
+at scale $Q$ and its multiples. This proves
+Theorem~\ref{thm:largerlists}.

@@ -1,14 +1,37 @@
 #pragma once
-// Included by ten_losses.cpp in equality mode. All optimal reductions,
-// including ties. See Matching-46.md.
+// All reductions within budget. See Matching-46.md and Eleven-Deficits.md.
 namespace Equality {
-long long records, distributions;
+long long records, distributions, sizes[12];
 using Caps = array<array<int,32>,6>;
 struct Reductions {
     Caps caps{};
     Vec reduction{};
     void check() {
         ++distributions;
+        if (R == 11) {
+            // A site is a direction and the five bits away from it.
+            // Presence, rather than multiplicity, must cover the layer.
+            uint64_t present[6]{};
+            int total=0;
+            for (int i=0; i<6; ++i) for (int j=0; j<32; ++j) {
+                int deficit=reduction[i]-caps[i][j];
+                if (deficit<=0) continue;
+                total+=deficit;
+                int x=vertex[0][j/2] ^ (j%2 ? 63 : 0);
+                present[i] |= uint64_t(1) << (x & ~(1<<i));
+            }
+            assert(10<=total && total<=11);
+            ++sizes[total];
+            for (int i=0; i<6; ++i) if (__builtin_popcountll(present[i])>=10) {
+                for (int y=0; y<64; ++y) if (!(y>>i & 1)) {
+                    int count=0;
+                    for (int x=0; x<64; ++x)
+                        if ((present[i]>>x & 1) && __builtin_popcount(x^y)==2) ++count;
+                    if (count==10) return;
+                }
+            }
+            assert(false);
+        }
         int direction = -1, size=0, count[6]{};
         int lost[10]{};
         for (int i=0; i<6; ++i) for (int j=0; j<32; ++j) {
@@ -39,15 +62,15 @@ struct Reductions {
     void visit(int i, int left, int loss) {
         if (i==6) {
             if (left==0) {
-                assert(loss==10);
+                assert(10<=loss && loss<=R);
                 check();
             }
             return;
         }
-        for (int r=0; r<=left && r<=10-loss; ++r) {
+        for (int r=0; r<=left && r<=R-loss; ++r) {
             int paid=loss;
             for (int cap:caps[i]) paid+=max(0,r-cap);
-            if (paid>10) break;
+            if (paid>R) break;
             reduction[i]=r;
             visit(i+1,left-r,paid);
         }

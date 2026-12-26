@@ -1,0 +1,249 @@
+\section{The sharp cost of longer lists}\label{sec:longlists}
+
+\begin{thm}[All growing lists of subpower length]\label{thm:longlists}
+Fix $\Delta\ge4$ and set $a=(\Delta-2)/2$, $H=\log_2 Q$.
+Whenever $s\to\infty$ and $\log s=o(H)$,
+\[
+               M_\Delta(s,Q)=(1+o(1))\frac{sH}{a\log_2(sH)} .
+\]
+The lower bound permits arbitrary prices and bounds the
+degree only before the joins. The upper bound has price
+three, allows every single join, and works at every
+integral multiple of $Q$.
+\end{thm}
+
+For instance, if $s=T^{\gamma+o(1)}$ with
+$\gamma>0$ fixed and $T\log T=\log Q$, the order is
+asymptotic to $sT/(a(1+\gamma))$. A separate system
+for each numerator would miss the factor $1+\gamma$.
+The point is to put parts of many numerators into the
+\emph{same} permutation. We give each binary place its
+own mass in advance and ask for one bit of a stored
+word per trial.
+
+\subsection{The information budget}\label{sec:longbudget}
+Write $\ell=\log_2(sH)$, so $\ell=o(H)$. For the
+lower bound take $N=O(sH/\ell)$, since larger orders
+suffice for the lower estimate. Then $\log_2 N\le
+\ell+O(1)$. Formula (Z) gives at most
+\[
+          aN\ell+O_\Delta(N)+O(s\ell)=aN\ell+o(sH)
+\]
+bits, including all marked pairs. The lists of common
+reduced denominator $Q$ need at least $sH-O(\log H)$
+bits, by the coprime count of Section~\ref{sec:listcount}.
+This proves the lower bound.
+
+For $s\le\ell^5$ we have $\log s=O(\log\log H)$ and
+$\ell\sim\log_2 T$. Theorems~\ref{thm:pathlist}
+and~\ref{thm:spareprescribed} give the upper bound since
+$s\to\infty$. We assume $s>\ell^5$ below.
+
+\subsection{A collection used only for reading}\label{sec:longreader}
+Choose $k=m$ a large even \emph{constant} and use the
+base of Section~\ref{sec:pathsystem}. Write $W$ for its
+number of paths per layer, $D=(k-1)(m-1)W$. We first
+let $Q$ grow at fixed base. Use the collection of
+Section~\ref{sec:sparelinks}, with $H_0$ systems and
+\[
+                         B=aH_0D
+\]
+places for checks. For degree four take simply $H_0=1$,
+$B=D$ and no extra edges. Every system has $r$ copies
+of the base, where $r$ is now arbitrary. Indeed the
+constraints on $r$ for the orthogonality matrix are
+unneeded, since we use no array tests. Each checking
+place carries a separate permutation of $[r]$.
+
+On a test trial select one place with permutation $\pi$,
+a sending index $f$, and a question $\psi:[r]\to\{0,1\}$.
+Force the answer bit to be $\psi(\pi(f))$. In detail,
+use the digit test of Section~\ref{sec:pathlift} or its
+extra-edge version of Section~\ref{sec:sparelinks}.
+The sending list is $[i=f]$ and the receiving list is
+$[\psi(i)\ne\text{answer}]$. At every checked pair the
+product of its two listed bits must be zero. Keep the
+background choices on inactive systems prescribed in
+Section~\ref{sec:sparelinks}. Only the two endpoint
+groups have variable orientations. The two lists may
+vary with the trial.
+
+We record precisely the balance needed here. Suppose
+test trials in sector zero have total mass $\beta$,
+with a prescribed mass for each place. Use another
+$2\beta$ of disjoint correction trials in the same sector,
+one type per participating group of paths, of mass
+equal to its total participation. Give it the free
+orientations of Section~\ref{sec:pathlift}. In each
+copy balance the orientations across the participations
+and corrections by using the opposite counts on the
+correction trials. This works with integer counts at
+any scale at which the trials have integer counts.
+All other contributions are fixed by the selected
+places or groups, independently of the copy. Thus each
+vertex has a baseline contribution, identical across
+copies, from these trials. Only the participation
+masses and the fixed background choices enter the
+baseline, so it can be imposed without knowing the answers.
+
+Take $3\beta<\min(1,\epsilon)$ with $\epsilon$ from
+Section~\ref{sec:sparefiller} or, for $\Delta=4$,
+Lemma~\ref{lem:pathlattice}. Use their filler lists
+on the remaining palette, identically across copies.
+At scale $Q$, if the prescribed trial counts are integral,
+the required filler counts, including the total, differ
+from the central counts by at most $3\beta Q$.
+The integer filler therefore exists. Impose by frequency
+equations that its contributions plus the baseline be
+one at every base vertex, and impose actual mass one
+on the pins and inputs. The filler frequencies can be
+variables. All these equations use a fixed number of
+terms for a fixed base.
+
+Conversely a feasible coloring has exact intended totals
+on every layer because a variable full alternation always
+occupies $m/2$ internal sites. The argument of
+Section~\ref{sec:sparecount} now forces the checks.
+For original edges the intended endpoint alternations
+are uniquely maximum even if that edge is ignored, and
+the next layer detects deviations in the controlled filler.
+For extra edges the prescribed alternations are forced
+already by the original system. Thus every answer is
+correct on each trial of positive mass.
+
+\subsection{Shared binary places}\label{sec:longcells}
+Put $t=\lceil\ell^2\rceil$, $u=\lceil s/t\rceil$.
+Put the numerators into a rectangular table with $u$
+rows and $t$ columns, padding with zeros. Use one
+collection per column. Choose a fixed integer $c$,
+depending only on the base and degree, with
+$3\cdot2^{-c}<\min(1,\epsilon)$, and take
+\[
+                         d=\lfloor H-\log_2 u\rfloor-c .
+\]
+Thus $d\sim H$. Force a unit of mass $1/Q$ in sector zero
+by binary additions. Within that sector take disjoint cells
+\[
+         (i,j),\qquad 1\le i\le u,\quad 0\le j<d,
+                      \qquad\text{of mass }2^j/Q .
+\]
+One shared circuit adds their indicators by successive
+Boolean partial sums, enforcing disjointness in $O(uH)$
+gates and incidences. Their total $\beta=u(2^d-1)/Q$
+satisfies the required bound.
+These are the common test trials for \emph{all} columns.
+The common correction positions can also be used in every
+collection, each with its own orientations. Place the
+remaining filler lists on the same remaining positions.
+All prescribed counts are integral at scale $Q$.
+
+For column $l$, on cell $(i,j)$ ask for bit $j$ of its
+numerator in row $i$, numbering from the least significant
+bit. Intersect the answer bit with the indicator of row
+$i$ in the cells. The frequency is exactly the low $d$
+bits of this numerator in units of $1/Q$. Precompute
+all multiples of $2^d/Q$ up to one by successive addition.
+There are $O_c(u)$, since $Q/2^d\le 2^{c+1}u$.
+Add the required one to each frequency by
+Lemma~\ref{long}. These sums read the desired marks.
+In particular we need just one binary answer on a trial
+per column, and no per-numerator circuit for summing
+its individual powers of two.
+
+\subsection{One word per incidence of the permutation}\label{sec:longwords}
+Group the low bits of each numerator into words of length
+$w=\lfloor\ell-14\log_2\ell\rfloor$, padding the last with
+zeros. For a column the number of words is
+$U=u\lceil d/w\rceil$. Distribute their positions as evenly
+as possible among the $B$ places of its collection. Use the
+same layout in every column. In a place give the words
+distinct sending indices in $[r]$, with
+\[
+            r=\left\lceil(1+1/\ell)\lceil U/B\rceil\right\rceil.
+\]
+Thus at each cell we know the place, the sending index $f$
+and the position $j\bmod w$ in the word. A word is queried
+in many cells but has just one sending index.
+
+Assign tags of $w$ bits to the $r$ receiving indices as evenly
+as possible. Within one collection shift the words at index
+$f$ by a common bitwise XOR mask $z_f$. There are masks and
+permutations sending every used index to a receiver with
+the required shifted tag. Indeed
+\[
+         r\sim \frac{sH}{Bt\ell},\qquad
+         r/2^w=\Omega_B(\ell^{11}).
+\]
+With independent uniform masks per index, in any one place
+the count of any specified tag is binomial with mean at most
+$r/((1+1/\ell)2^w)$. The probability of exceeding
+$\lfloor r/2^w\rfloor$ is at most
+$\exp(-\Omega_B(\ell^9))$ by the Chernoff bound.
+There are only $B2^w$ events. Match the successful tags
+and complete each permutation. Columns can choose masks
+independently. At a cell use for $\psi$ the requested bit
+of the tag of the receiving index, XOR the same bit of
+$z_f$. This gives exactly the required answer.
+
+\subsection{Size and exactness}\label{sec:longsize}
+We count gates and incidences before degree reduction in
+the core. The unit, the powers and cell frequencies, and
+all high parts and output sums cost $O_c(H+uH+s)$.
+The common layout from the cells to the place, sending
+index and bit within the word costs $O(uH)$ further
+operations. Indeed form each indicator by disjoining the
+corresponding cells, each used once in each of the three
+lists. Thus no binary address has to be copied separately
+for every cell.
+
+Each collection receives a copy of these lists. The common
+mask table of that collection takes $O(r)$ operations by
+Section~\ref{sec:pathinverseorder} since $w=O(\log r)$.
+The one-hot sending address can be converted to binary
+at linear cost by a binary tree recording whether a subtree
+is active and disjoining the appropriate active subtrees at
+each level. Select the requested mask bit. For each possible
+tag use the position indicators to select its corresponding
+bit, then compare after shifting with the answer. This costs
+$O(w2^w+r)=O(r)$ including distribution to receiving indices.
+The constants in the linear terms here are absolute for all
+sufficiently large $Q$ at the chosen base. There is one common
+pair of lists per collection, used on whichever place is
+selected.
+
+As in Section~\ref{sec:pathinverseorder}, tabulate for
+each pin and input of each base system the choice of a fixed
+bit, a sending or receiving bit, or a free correction bit,
+allowing complements. Per copy this choice among a bounded
+number of possibilities costs constant size. The common
+selectors, balancing equations and filler assignments have
+cost bounded in terms of the base per collection, since
+each place mass is obtained from its common selector.
+Including distribution, contacts, degree reduction of the
+core and dedicated output terminals, the total order is
+at most
+\[
+ \begin{split}
+ & tH_0rkmW
+       +O_\Delta\big(tH_0r(k+m)W+tr\big)\\
+ &\hspace{38mm}{}+O_{\rm base,\Delta}(t+H+uH+s).
+ \end{split}
+\]
+The first error term has a constant independent of the
+base. Internal sites have their two path neighbors, at most
+two vertical neighbors and at most $\Delta-4$ extra neighbors.
+The last error is $o(sH/\ell)$ since $s>\ell^5$,
+$t\sim\ell^2$ and $\ell=o(H)$. Finally
+\[
+         tH_0rkmW\sim
+          \frac{sH}{a\ell}\,\frac{km}{(k-1)(m-1)} .
+\]
+Take the upper limit first at fixed $k=m$, then let that even
+integer grow. The first error has relative size $O_\Delta(1/m)$.
+The desired leading constant follows.
+
+The construction realizes every prescribed count at scale $Q$.
+The answers are forced in every optimum of weight three, and
+the unit forces divisibility by $Q$ at integral scales.
+Repetition realizes all multiples. This proves
+Theorem~\ref{thm:longlists}.

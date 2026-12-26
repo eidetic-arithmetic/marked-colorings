@@ -8,7 +8,8 @@ prescribed perfect matching, then
 $$
                               |D|\ge52.
 $$
-This is independent of any coloring hypothesis. The key is to
+This is sharp by the [cycle construction](Cycle-Cover.md#construction).
+It is independent of any coloring hypothesis. The key is to
 couple the conditional counts for **all three ways of pairing
 four points**. Each second-edge count has a residue constraint.
 Taking all three together can force at least four more than the

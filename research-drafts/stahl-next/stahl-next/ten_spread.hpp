@@ -57,6 +57,7 @@ void restore(int t, int d, int start, const Key &prefix, const Edges &D) {
     }
 }
 
+template<int limit = R>
 bool use(int d) {
     long long size=1;
     int cost_sum=0;
@@ -67,7 +68,7 @@ bool use(int d) {
     }
     if (size<256) return false;
     ++large;
-    allowed=4*(24+R-cost_sum);
+    allowed=4*(24+limit-cost_sum);
     for (int t=0; t<d; ++t) {
         const auto &g=groups[chosen[t]];
         auto &v=choices[t];

@@ -1,5 +1,19 @@
 # Marked losses and higher uniformity — research draft
 
+**Fortieth public edition — 26 December 2026 UTC.** Nick Etz and Jason Gray. Pinned mathematical source `720b58f06531e043173edf2e2488b271d00bea23` (22:44:47 UTC); [thirty-ninth public edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/24b07d589b8761536bed9d6555d6296a98cc01eb/research-drafts/stahl-next) remains available.
+
+## New results and boundaries
+
+- [The least matching period in every rank](stahl-next/Matching-Periods.md): the period of the integer covering excess is 2^k when k+2 is a power of two, and 2^(k-1) otherwise. This is a theorem about matching covers; the original arithmetic checker independently passed for k=1,…,256.
+- [Twelve deficits](stahl-next/Twelve-Deficits.md): arbitrary nonnegative integral point weights on twelve points, total W, and W+3 intersecting families of five-sets leave at least **53** deficits against demand 1+e(S). Abstract matching covers can attain 52; the source-reported equality/slack searches exclude their realization by families. This is not the unrestricted unweighted 90-loss theorem.
+- [Intersecting misses](stahl-next/Triple-Pricing.md): sharp 90 misses under the assumption misses are pairwise intersecting, equivalently every class in every proper four-coloring of KG(12,5) has at least 90 sites. The [minimum-profile reduction](stahl-next/Minimum-Profile.md) and exact source checker accompany the argument.
+- [Two-axis](stahl-next/Two-Axes.md), [three-axis](stahl-next/Three-Axes.md), and [four-axis](stahl-next/Four-Axes.md) restrictions eliminate all palettes using at most three essential coordinates below 90 misses and 40 of 45 four-coordinate types. Five four-coordinate patterns survive. [Cube prices](stahl-next/Cube-Prices.md) and [opposite stars](stahl-next/Opposite-Stars.md) sharpen the restricted bounds and witness search. The source explicitly requires completion of the restarted full search before raising the unrestricted bound of 75. This edition does not claim that search has finished.
+- Further continuations: [all reversible folds](stahl-next/All-Reversible.md), [interlacing switches](stahl-next/Interlace-Switches.md), [active paths](stahl-next/Active-Paths.md), and [stable trimming](stahl-next/Stable-Trimming.md).
+
+The existing size-five all-fold Stahl manuscript claim is retained as a research draft; this follow-up does not add a full independent proof audit, unrestricted rank six, or all-rank Stahl. The older source handoff remains the prior edition; use the links above for the latest checkpoints. Source identities, checksums and replay boundaries are in [verification](VERIFICATION.md), [source manifest](SOURCE-BLOBS.tsv) and [checksums](SHA256SUMS).
+
+## Earlier editions (historical)
+
 **Thirty-ninth edition — 26 December 2026 UTC.** Nick Etz and Jason Gray. Pinned Math source `a4ef9a0ccba50b4703186802d6ab6147781b07ed` (20:41:55 UTC). The [thirty-eighth edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/1c7c8f4ef30614f6974a8282833669d3b487fdeb/research-drafts/stahl-next) is preserved in Git history.
 
 ## Marked logarithmic near-diagonal range

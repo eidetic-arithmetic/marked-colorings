@@ -416,6 +416,7 @@ struct Wide : Test {
     }
 };
 int Wide::four_id[4096], Wide::exterior[495], Wide::point[495][8];
+#ifndef MINIMUM_PROFILE_LIBRARY
 int main(int argc, char **argv) {
     build_sites();
     Wide::setup_fours();
@@ -426,3 +427,4 @@ int main(int argc, char **argv) {
     if (s == "all" || s == "3311") Wide({3, 3, 1, 1}).verify();
     if (s == "all" || s == "4211") Wide({4, 2, 1, 1}).verify();
 }
+#endif

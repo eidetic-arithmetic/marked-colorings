@@ -180,5 +180,6 @@ after the prefix columns can vary with the price heuristic.
 | $3221$ | 1,284 | 48 | 65, 14,131, 417,221, 6,684,205 | 6,687,502 | 2,520 | 28 |
 | $4211$ | 546 | 96 | 36, 3,075, 122,554, 189,775 | 191,254 | 555 | 14 |
 
-Both rows pass. The `3311` argument runs the outstanding
-component case. Its result is not used here.
+Both rows pass. The [triple pricing proof](Triple-Pricing.md#the-sharp-bound-for-intersecting-misses)
+settles the remaining component case with a faster search
+using the same bounds.
