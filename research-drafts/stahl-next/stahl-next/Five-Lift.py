@@ -10,14 +10,17 @@ X = 15 << 10
 CUBE = [choice(i) for i in range(32)]
 TRACES = sorted({d for a in CUBE for j in range(1, 5) for d in subsets(a, j)})
 SITES = sorted({d | b for d in TRACES for b in subsets(X, 5 - d.bit_count())})
-K = 7
 assert len(SITES) == 970
 
 
-def clauses(z, constant=False):
-    """Use z empty-core colors, with one or two doubled points."""
-    doubled = {3: 1, 4: 5}[z]
-    assert not constant or z == 4
+def clauses(z, constant=False, *, double_column=False, triple_entry=False, projection=True):
+    """Test ten positive entries or the relaxed eleven-point projection."""
+    assert not constant or z == 4 and not triple_entry
+    assert not triple_entry or z == 4 and not projection
+    low_choice = 3 if z == 4 and not triple_entry else 1
+    points_with_excess = {3: 1, 4: 1 if triple_entry else 5}[z]
+    x = 1 << 10
+    names = range(7 + int(double_column))
     indices = {}
 
     def bit(*key):
@@ -28,7 +31,10 @@ def clauses(z, constant=False):
             yield list(c) + list(guard)
 
     def extra(a):
-        return (a & doubled).bit_count()
+        return (a & points_with_excess).bit_count() * (2 if triple_entry else 1)
+
+    def demand(s):
+        return 1 + (s & X).bit_count() + int(double_column and bool(s & x))
 
     def palette(a, k):
         return bit("palette", a, k)
@@ -61,16 +67,16 @@ def clauses(z, constant=False):
         guard = [-bit("hit", d), -bit("tight", d)]
         # Extra relaxation for the deletion test in Five-Lift-Eleven.md.
         # At z=3 the second endpoint of the first pair may need a witness.
-        if z == 3 and not (d & 3):
+        if projection and z == 3 and not (d & 3):
             guard += [bit("escape", d)]
             for a in CUBE:
                 if a & 2 and not a & d:
                     for t in subsets(a, 4):
                         yield [-bit("escape", d), -bit("tight", t)]
-        yield from at_least([use(s, k) for k in range(K)], 1 + (s & X).bit_count(), guard)
+        yield from at_least([use(s, k) for k in names], demand(s), guard)
         for t in SITES[:i]:
             if not s & t:
-                for k in range(K):
+                for k in names:
                     yield [-use(s, k), -use(t, k)]
 
     if constant:
@@ -83,28 +89,27 @@ def clauses(z, constant=False):
         yield [palette(a, 0)]
     else:
         # Normalize a change in the last of the unweighted directions.
-        i = {3: 1, 4: 3}[z]
-        a, b = CUBE[i], CUBE[i + 16]
+        a, b = CUBE[low_choice], CUBE[low_choice + 16]
         yield [palette(a, z - 1)]
         yield [palette(b, z - 2)]
 
     t = a & b
     opposite = 1023 ^ (a | b)
     assert t.bit_count() == opposite.bit_count() == 4
-    # Choose an opposite pair of sites with demands 2 and 4.  The trace
+    # Choose an opposite pair of sites with demands 2 or 3 and 4. The trace
     # on the second side must retain all doubled points on that side.
     e = next(e for e in subsets(opposite, 2) if extra(e) == extra(opposite))
-    x = t | (1 << 10)
-    y = e | (X ^ (1 << 10))
-    assert x in SITES and y in SITES and not x & y
-    for k in range(K):
-        yield [use(x, k) * (1 if k < 2 else -1)]
-        yield [use(y, k) * (1 if 2 <= k < 6 else -1)]
+    s = t | x
+    u = e | (X ^ x)
+    assert s in SITES and u in SITES and not s & u
+    for k in names:
+        yield [use(s, k) * (1 if k < demand(s) else -1)]
+        yield [use(u, k) * (1 if demand(s) <= k < demand(s) + demand(u) else -1)]
 
 
-def verify(z, constant):
+def verify(z, constant, **options):
     with Solver(name="glucose4", with_proof=True) as solver, Solver(name="m22") as verifier:
-        for count, clause in enumerate(clauses(z, constant), 1):
+        for count, clause in enumerate(clauses(z, constant, **options), 1):
             solver.add_clause(clause)
             verifier.add_clause(clause)
         if solver.solve():
@@ -127,6 +132,16 @@ def verify(z, constant):
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions")
+    from sys import argv
+
+    cases = [(3, False), (4, False), (4, True)]
     print("empty-core colors, constant low layer, clauses, checked additions", flush=True)
-    for case in [(3, False), (4, False), (4, True)]:
-        print(*case, *verify(*case), flush=True)
+    if argv[1:] == ["--upper"]:
+        for case in cases:
+            print(*case, "double column", *verify(*case, double_column=True, projection=False), flush=True)
+        print(4, False, "triple entry", *verify(4, False, triple_entry=True, projection=False), flush=True)
+    elif not argv[1:]:
+        for case in cases:
+            print(*case, *verify(*case), flush=True)
+    else:
+        raise SystemExit("Usage: Five-Lift.py [--upper]")

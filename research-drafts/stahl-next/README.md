@@ -1,5 +1,20 @@
 # Marked losses and higher uniformity — research draft
 
+Public research-draft snapshot, 23–26 December 2026, thirty-third edition. **Current source checkpoint:** `7d33ba0673d4e027c8ffe1d0657c0d049c215332`, 26 December 2026 10:42:08 UTC. The prior [thirty-second edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/fbc8d081dc05d452eca6bd568d40019cc4bd9bed/research-drafts/stahl-next) is retained intact in Git history.
+
+## Thirty-third edition (26 December UTC): rank five through order eighteen
+
+- The [order sixteen proof](stahl-next/Five-Lift-Parity.md#theorem), with [direct eleven-point activity](stahl-next/Five-Lift-Direct.md#theorem), excludes the last five-unit overlap using the incompatible odd and even signed-boundary comparisons. In particular the sixth fold costs 24.
+- The [order seventeen proof](stahl-next/Seventeen.md#theorem) exhausts the residual thirteen-point prescriptions by marked matching. There are 9,132 patterns: 7,529 with six unprescribed names and 1,603 with seven. The sixth and eleventh folds cost 26 and 43.
+- The [order eighteen proof](stahl-next/Eighteen.md#theorem) excludes the residual fourteen-point cases; the [independent matching/payment route](stahl-next/Residual-Payments.md#a-second-exclusion-at-fourteen) gives another written proof. The sixth and eleventh folds cost 28 and 46. For each order 16–18, the written draft establishes the formula `chi_(5q-r)(KG(n,5)) = qn-2r` for q≥1 and 0≤r≤4, and the marked price with arbitrary nonnegative integral point weights of sum W is qn−2r+W.
+- The [latest payment reduction](stahl-next/Residual-Payments.md#larger-orders) leaves **eight profiles** at residual orders 15–18 (212 incidence patterns with t=a+2, plus three profiles with t=a+1). The [joint first-failure reduction](stahl-next/five.md#theorems) leaves **seven sufficient tests at fold eleven, price 3n−8, orders 19–25**. These are still OPEN, so the draft does not establish all of rank five or the general Stahl conjecture. All statements above are the scope of the written research proof, not a new full independent proof or Lean certification.
+
+[Exact proof index](stahl-next/README.md) · [Working mathematical guide](stahl-next/HANDOFF.md) · [Verification](VERIFICATION.md) · [Fresh targeted replay](REPLAY-THIRTY-THIRD.txt) · [Exact source manifest](SOURCE-BLOBS.tsv) · [Checksums](SHA256SUMS)
+
+## Historical editions
+
+# Marked losses and higher uniformity — research draft
+
 Public research-draft snapshot, 23–26 December 2026, thirty-second edition. **Current source checkpoint:** `15439caa3ce46c05b8aee2bb0624b360ee34bfad`, 26 December 2026 08:41:33 UTC. This edition's Stahl proof changes were committed between 08:03 and 08:36 UTC on 26 December. The prior [thirty-first edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/e7f4640273bd5ec89264553a187f69a8b7798e44/research-drafts/stahl-next) is preserved intact in Git history.
 
 ## Thirty-second edition (26 December UTC): only five unit marks at sixteen

@@ -1,5 +1,286 @@
 # How much does one fewer color cost?
 
+## Eight residual profiles at a deficiency
+
+**[Paying down to two marks](Residual-Payments.md#larger-orders)**
+excludes seven more profiles and forces $15\le l\le18$.
+After `d3bb38e0d`, `residual_payments.py` leaves 212 of 10,690
+patterns when $t=a+2$. Except for one repeated marked triple
+all the short rows left are ordinary and disjoint from the
+rest. [Intersecting palettes after deleting an ordinary point](Ordinary-Deletion.md#theorem)
+works for a separate four-set beside a protected triple or
+a separate triple beside four-sets. The replay also gives a
+[second proof at eighteen](Residual-Payments.md#a-second-exclusion-at-fourteen)
+by 699 matching certificates and 19 payments. Next handle
+the two short ordinary rows together, and retain three marks
+in the three profiles at $t=a+1$.
+
+## Stahl at five through order eighteen
+
+**[Every fold and arbitrary point weights at eighteen](Eighteen.md#theorem).**
+In particular $\chi_6(KG(18,5))=28$,
+$\chi_{11}(KG(18,5))=46$ and the ordinary marked price is $10+W$.
+The [joint first-failure tests](five.md#theorems) are **fold 11
+at price $3n-8$ for $19\le n\le25$**.
+
+**[Fifteen remaining profiles](Eighteen.md#the-remaining-fifteen-profiles).**
+After `48e0aae68` the [signed center calculation](Upper-25-Adaptive.md#the-sum-of-the-smallest-signed-counts)
+leaves [27 profiles](Upper-25-Adaptive.md#replay) from 98 in
+`upper25_adaptive.py`. The [majority theorem](Two-Column-Majority.md#paying-down-to-two-distinct-marks)
+removes three. [Forcing large classes away from the marks](Upper-25-Unmarked.md#theorem)
+removes seven more. At fourteen points the two remaining
+lists are $23444,24444$. [Ordering the seven names](Upper-25-Fourteen-Pair-Triple.md#choosing-the-order)
+lets us flip signs without meeting a term of the incoming cycle.
+Thus $15\le l\le19$, $a=3,4$, $t=5,6$ and $t-a=1,2$.
+Next retain three marks with five rows and four units, and
+study the shorter rows when paying down to two units.
+
+**[Order seventeen](Seventeen.md#theorem)** gives
+$\chi_{11}(KG(17,5))=43$ and marked price $9+W$.
+The [six-cube with two marked endpoints](Upper-25-Three-Columns.md#theorem)
+retains three units of demand. Together with the [two-column
+price](Upper-25-Two-Columns.md#theorem) it excludes all
+[9,132 incidence patterns](Seventeen.md#exhaustion-at-thirteen)
+at residual order thirteen. After `9e8f20313` the replays of
+`upper25_three_columns.py` and `upper25_thirteen.py` gave
+371,908 checked additions in four cases and 7,529 plus 1,603
+matching certificates. Hence singleton deletion leaves
+$l\ge14$ at every four-only deficiency.
+
+The [payment argument](Upper-25-Adaptive.md#which-payments-are-forced)
+reserves four prescriptions and assigns the rest to points.
+Signed counts force payments by specified unprescribed names even
+when a small restriction alone falls short. Return to the original
+ground and hide their exceptions on one cycle.
+
+For larger grounds, [two units with four overlapping rows](Upper-25-Two-Marks.md#theorem)
+still require $l-6$ names under a six-set condition. The proof
+[delays the use of certain points](Upper-25-Two-Marks.md#a-positive-facet)
+to prevent a full list of positive names. Next classify the
+possible partial payments at $t=a+2$ and compare them with this
+theorem. [A prescribed pair](Upper-25-Short-Row.md#theorem)
+can now replace one four-set for distinct marks.
+
+**[Three marks with four prescribed four-sets](Upper-25-Three-Marks.md#theorem)**
+retain the full price under local palette and incidence conditions.
+After `cdc71628f` the [contraction on the row symbols](Upper-25-Three-Marks.md#two-singletons-outside-the-rows)
+keeps the ordinary names in every term unchanged. The
+[last dimension](Upper-25-Three-Marks.md#completion) can equal
+the dimension of the ground sphere. [Ordinary palette growth](Upper-25-Palette-Growth.md#theorem)
+supplies the [two bounds at orders 17 through 21](Upper-25-Three-Marks.md#a-range-with-automatic-palette-bounds)
+with disjoint projections of size at least two. After `aa9d8e1d4`
+the replays `upper25_palette_growth.py` and `upper25_palette_example.py`
+checked the degree cases and the [failure of the singleton inference](Upper-25-Palette-Example.md)
+on eleven ordinary points. Next exploit the prescribed incidence
+degrees and the mixed sites in the small cases.
+
+## Two marks and arbitrarily many four-sets
+
+[The full price for two distinct marks](Two-Column-Majority.md#theorem)
+survives omission of all sites containing a prescribed four-set
+when the rows are disjoint off the marks. Three ordinary colors
+concentrated on majorities of a single five-set can be merged,
+[retaining one sign](Two-Column-Majority.md#three-names-cannot-be-merged-on-ordinary-sites)
+to compare the original lists. After `a9b643965`, this and
+[local payment at two marks](Two-Column-Majority.md#paying-down-to-two-distinct-marks)
+give **$l\le3a+7$ in all cases and $a\ge3$**. Next allow shorter
+unpaid rows and retain three marks when $t=a+1$.
+
+## One mark in every rank
+
+[One alternating subsequence](Alternating-Window.md#theorem)
+gives the full one-mark price $n-2k+3$ on $n\ge2k$ points even
+if ordinary sites must avoid three consecutive points and the
+marked sites use only nonconsecutive ordinary points. A
+[second version](Alternating-Window.md#a-forbidden-first-pair-instead)
+allows a forbidden first pair beside runs of four.
+
+At rank five [ordering the rows](Opposite-Intervals.md#ordering-the-rows)
+and the [three triples through a common point](Alternating-Window.md#three-triples-through-a-common-point)
+force a pair whenever $t=a+3$. After `0e9ea23cb`, the replay
+`opposite_intervals.py` gives 121 numerical profiles after the
+center, stable, shortfall and order tests, then 110. Next control
+the remaining pair rows and keep two columns when $t=a+2$.
+
+[Intersecting the palettes over deletions](Upper-25-Two-Pairs.md#theorem)
+prices a single mark in the presence of two ordinary forbidden
+pairs beside four-sets. A different proof for [a pair and a
+triple](Upper-25-Pair-Triple.md#a-pair-beside-an-ordinary-triple)
+modifies the final alternating count by a coboundary. Consequently
+[$t=a+3$ requires $l\le3a+7$](Upper-25-Shortfall.md#four-shortfall-units).
+Allowing [a third block or two touching pairs](Upper-25-Two-Pairs.md#a-third-block)
+improves this to [$l\le3a+6$ at $l\ge14$](Upper-25-Shortfall.md#five-shortfall-units).
+
+[Assigning ordinary names in order](Upper-25-Center-Restriction.md#compatibility-between-prefixes)
+forces the number of unpaid units and the size of the retained
+ground to follow one sequence. After `5b47f1321` the replay
+`upper25_center_restriction.py` excludes 18 of 193 profiles
+before imposing $l\ge14$ or the new shortfall bounds. Next use
+the actual prescription intersections at the surviving profiles.
+
+## One mark after paying overlapping prescriptions
+
+[Stopping the signed count early](One-Column-Blocks.md#the-signed-count-can-stop-early)
+prices one mark from order twelve on, allowing arbitrarily many
+disjoint pairs as marked traces when the ordinary blocks have
+size four. The [local payments](One-Column-Blocks.md#paying-locally-at-every-point)
+give $l\le3a+10$ when $t=a+3$. One intersecting name also
+[absorbs the exceptional triangle](One-Column-Blocks.md#a-triangle-costs-one-extra-name).
+After `d6fb7f746`, the replay `python3 -B opposite_surplus.py`
+leaves 218 numerical profiles from the 339 in the quartic budget.
+The largest group has $t=a+3$ and $z=l-8$. For several
+ordinary triples use [seven alternating points](Upper-25-Alternating.md#theorem).
+
+## Stahl at five through order sixteen
+
+**[All folds and arbitrary marks hold at sixteen](Five-Lift-Parity.md#theorem).**
+In particular $\chi_6(KG(16,5))=24$ and ordinary demand with
+weights of sum $W$ costs $8+W$.
+
+The [unit and center reductions](Distinct-Leaf-Centers.md#result)
+leave five marks. The [joint conflict bound](Exterior-Spectrum.md#theorem)
+forces an [eleven-point overlap](Five-Lift.md#theorem) with an
+unmarked column. [Comparing weighted completions](Five-Lift-Faces.md#the-comparison-signs)
+leaves an odd number of pair errors for **every** orientation of
+the final comparisons. [Separating the ordered lists](Five-Lift-Parity.md#keeping-the-ordered-lists)
+and reversing one comparison at a time force even parity. After
+`60675428d` the final replay `python3 -B five_lift_parity.py` and an
+independent linear functional check agreed on all 3,372 patterns.
+
+[Direct activity on eleven points](Five-Lift-Direct.md#theorem)
+now proves the same exclusion with arbitrary weights and arbitrarily
+many outside points when $X$ has an unmarked column. It replaces
+the singleton test for this step by an odd cycle and a count of
+the admissible completions of a triple. The order-sixteen proof
+is integrated at `cfec19500`.
+
+**[Every remaining first failure needs at least four nonsingleton
+cores at a four-only deficiency](Upper-25-Three-Rows.md#theorem).**
+Such a deficiency [exists at every weight](Upper-25-Five.md#theorem).
+On the eleven points, a column of weight one permits
+[three orders of the first pairs](Five-Lift-Marked.md#choosing-the-middle-pair).
+The last [44 partitions](Five-Lift-Cover.md#the-linear-check)
+require one active four-set to meet each of two disjoint triples
+twice. Testing this separately for every possible four-set leaves
+none. After `63630cf4d` the replays `five_lift_marked.py` and
+`five_lift_cover.py` gave 3,802, then 44, then zero. For the
+ten-point tests use `Five-Lift.py --upper`.
+
+**[The eleven-point exclusion works for arbitrary weights](Five-Lift-Cover.md#theorem).**
+Given the active four-set to test, choose the two extremes
+of the first-column order to force both covers. After `dd1852c59`
+the full replay `five_lift_cover.py --all` eliminated all 5,525
+partitions in at most three rounds. Next exclude the
+[residual weights through six](Upper-25-Quartic-Budget.md#result)
+by using the incidence condition after singleton deletion.
+
+**[The eleven-point profile is impossible for arbitrary weights](Eleven-All-Weights.md#theorem)**,
+including four marked columns and any number of outside points.
+Order the first columns using the multiplicity of the four lists
+at the doubled point. [Reading the opposite signs](Eleven-All-Weights.md#which-signs-can-reach-a-private-pair)
+then forces more than four records. After `63630cf4d` the check
+`python3 -B eleven_all_weights.py` passed all 120 triple choices
+and the four-record test.
+
+After [singleton deletion with four or more cores](Upper-25-Quartic.md#result)
+the remaining order is at least thirteen and the mass at least
+two. [A weakened demand on one facet](Upper-25-Square.md#a-matching-with-a-marked-pair)
+of a six-cube still needs six names. The replay of
+`upper25_square.py` checked 81,705 additions. At fourteen and
+fifteen points the [positive simplex](Upper-25-One-Column.md#the-positive-simplex)
+handles an ordinary triple as well as a marked one.
+[Two units on thirteen- and fourteen-cycles](Upper-25-Quartic-Budget.md#two-units-on-thirteen--and-fourteen-cycles)
+and [three on thirteen- and fifteen-cycles](Upper-25-Quartic-Budget.md#three-units-on-thirteen--and-fifteen-cycles)
+remove 42 numerical profiles. After `b4439c9c1` the four
+`upper25_stable_budget.py` replays and `upper25_quartic_budget.py`
+give 305 remaining profiles before the overlap tests.
+
+[Keeping only the last alternating length](Upper-25-Alternating.md#general-rank)
+proves the full price with one mark in **every rank $k\ge3$**
+at orders $n\ge2k+2$, allowing disjoint ordinary forbidden triples
+and marked pair traces. [Applying this after each partial payment](Upper-25-Shortfall.md#theorem)
+forces $l\le3a+9$ and a failure of Hall's condition when $t=a+3$.
+Test these restrictions against the actual incidences.
+
+**[Paying units before counting overlaps](Upper-25-Overlap.md#result)
+forces $t\le a+3$**, where $t$ counts nonsingleton prescriptions
+and $a$ is the residual weight. This uses the [one-column theorem
+for disjoint blocks](Upper-25-One-Column.md#theorem) at arbitrary
+orders and removes 115 of the 347 rows before the stable price
+tests. On thirteen points, [the five-cube palette alternative](Upper-25-Two-Columns.md#the-palette-alternative)
+retains the full price with **two marks of arbitrary weight**
+even after forbidding five ordinary pairs and two pairs through
+one more point. After `1b973a16e` the `upper25_overlap.py` and
+`upper25_two_columns.py` replays passed, the latter with 35,970
+checked additions. The [matching argument](Seventeen.md#exhaustion-at-thirteen)
+applies these prices to all the actual incidence patterns at thirteen.
+
+A [second proof at sixteen](Sixteen.md#theorem) uses the
+[two-facet degree](Eleven-Parity.md#reading-a-critical-pair).
+Admit just the actual tips of each row. At a private pair both
+ends must be tips of both other rows. The [two negative completions](Sixteen.md#the-four-private-points-in-the-third-row)
+then cancel for each fixed comparison. After `cecd65458`
+the optional check `python3 -B sixteen_row_cones.py` leaves zero
+odd coefficients in 1,368 cases. Replays of both Five-Lift
+SAT checks, the unit and distinct-center tests and the exterior
+spectrum passed, with maximum 111 in the last test.
+
+## Earlier checkpoints
+
+**[An odd obstruction in the four-point row at sixteen](Eleven-Parity.md#two-triangles-and-one-graph-on-four-points).**
+After `b3556331f` the signed proof uses
+[a two-facet degree](Eleven-Parity.md#reading-a-critical-pair)
+to recover exact palettes despite the spare name and
+[compares unions of first columns](Eleven-Parity.md#comparing-columns-and-triples)
+at two triples. Two private triangles can be excluded by ordering
+these unions. The [ordered-list projection](Five-Lift-Parity.md#twelve-directed-entries)
+of the parallel proof at `083ac21d6` controls the additional chain at $(xd,y)$
+when $x,y$ lie in the third row by tracking each comparison separately.
+
+**[Every weight requires a four-only deficiency](Upper-25-Five.md#theorem)**
+at orders 17–25. The new five-unit calculation tests both arms of
+the same cross-intersecting pair and supplies at least six such
+deficiencies. Two survive even after admitting all four-extension
+choices in several more types. Replays after `bfa5f371c` are
+`upper25_five.py` and `eleven_large_assignments.py --spectrum`.
+An [independent comparison of neighboring profiles](Eleven-Large-Assignments.md#comparing-two-bad-four-sets)
+uses the agreement of the actual row names. Next exclude the
+eleven-point support by its signed comparisons and classify all
+four-only profiles on the larger grounds.
+
+**[Six](Upper-25-Six.md#theorem) and [seven](Upper-25-Seven.md#theorem)
+also force an overlap with no five-extension choice** at 17–25.
+In particular the three-center obstruction at six marks applies
+throughout the interval. At seven, first carry the original
+conflicts into every projection, then price the excess where two
+marked centers meet. After `996a8e18a` the integer replays
+`upper25_six.py` and `upper25_seven.py` left zero placements
+and five rows with at most 65 units of room respectively. The
+last rows require at least 81. Next price the remaining mass five
+and classify the possible opposite cores in larger orders.
+
+**[Splitting the rank of a link](Upper-25-Balance.md#theorem)**
+forces four-only deficiencies at every mass from eight through ten
+and at seven without marked Hilton–Milner classes. A rank budget
+passes to a projected deletion and link *additively*, so a degree
+ceiling sharpens the colex bound. The [large assignment count at sixteen](Eleven-Large-Assignments.md#joint-counts)
+excludes all three-excess cases. Test the remaining eleven-point
+profiles by comparing signed faces of sizes four and three.
+After `bef8bc1f7` the replays `upper25_balance.py` and
+`eleven_large_assignments.py` give $120,121,95,87$ and the five
+fixed-edge majorities respectively.
+
+**[At least 25 eleven-point profiles at sixteen](Five-Lift-Skip.md#theorem).**
+The matching test forces at least six small classes. At least
+19 of these profiles have every large absent class centered in $X$.
+Compare the singleton exceptions at *different* profiles of the
+same class, and the ordinary palettes at $v$ and on $P$.
+Across orders 17–25 [the projected mass test](Upper-25-Mass.md#theorem)
+forces four-only deficiencies at masses nine and ten and in most
+cases at eight. After `8378d09b2` both the C++ matching test
+and `upper25_mass.py` were replayed. The latter gives upper bounds
+$121,111,106,106,76,38$ on the six conflict totals.
+
 **[At least fifteen copies of the last overlap are compulsory](Exterior-Spectrum.md#theorem).**
 All five-extension records plus the four-extension records
 of classes larger than 936 cost [at most 111 deletions](Exterior-Spectrum.md#the-joint-computation),
@@ -120,9 +401,8 @@ at `5039283ec` and the first reductions at `e8c049163`. The companion proves [on
 test for all folds](Star-Quotient.md#one-optimization-for-every-fold-in-a-residue),
 [reconstruction from pairs or a modular relation](Star-Quotient.md#a-pair-record-either-identifies-the-palette-or-leaves-a-modular-relation)
 and [local descent on every small ground](Star-Quotient.md#a-local-descent-in-every-rank).
-At sixteen try to reconcile the [27 losses per ordinary pair](Star-Quotient.md#the-first-failure-of-agreement-at-sixteen)
-with one set of names across neighboring ten-sets. Five and six
-units remain open. For the unmarked second saving, the [support
+The [eleven-point argument](Five-Lift-Parity.md#theorem)
+resolves the earlier five-unit question. For the unmarked second saving, the [support
 threshold](Star-Quotient.md#a-support-threshold-for-the-second-saving)
 gives 252 through fourteen and 243 thereafter when the total size
 of the supporting rules is at most the ground size. Run `python3 -B support_loss.py`.
@@ -163,13 +443,13 @@ classes at mass eight. Combine this with [the unpaid unit](Lower-Paid.md#theorem
 and the [799-member class](Lower-Spread.md#theorem) when pricing
 the three distinct excess centers.
 
-## Ten joint tests
+## Joint first-failure tests
 
 Neither [26](Upper-26.md#statement-and-notation) nor
 [27](Upper-Layers.md#result-and-hypotheses) can be the first failure.
-The [joint reduction](five.md#theorems) and [unit profiles](Lower-Units.md#theorem)
-leave **24 at fold 6 on sixteen points**, then **$3n-8$ at fold 11
-on 17 through 25 points**. The first-failure qualification matters.
+The [joint reduction](five.md#theorems) now leaves **$3n-8$ at fold 11
+on 19 through 25 points** after [order eighteen](Eighteen.md#theorem).
+The first-failure qualification matters.
 Run `leancap-run python3 -B five.py`, `leancap-run bash replay-order26.sh`
 and `leancap-run bash replay-order27.sh` with NumPy and python-sat 1.9.dev27.
 At 26 the smallest of 4,880 margins is $1069520/10^7$ at six marks
@@ -688,9 +968,10 @@ deficit histogram. A heuristic miss in `seek27.cpp` gives no lower bound.
 Prove the price $qn-8$ for fold $5q-4$, or find a saving. Read
 [five.md](five.md#theorems) and the first-failure qualification below.
 By [the exclusion of triple marks](no-triple.md#theorem) and
-[the order-26 calculation](Upper-26.md#statement-and-notation), the joint test is
-**$\chi_6(KG(16,5))=24$** by [the unit reduction](Lower-Units.md#theorem)
-and **$\chi_{11}(KG(n,5))=3n-8$ for $17\le n\le25$**.
+[the order-26 calculation](Upper-26.md#statement-and-notation), the joint test
+after [orders sixteen](Five-Lift-Parity.md#theorem),
+[seventeen](Seventeen.md#theorem) and [eighteen](Eighteen.md#theorem) is
+**$\chi_{11}(KG(n,5))=3n-8$ for $19\le n\le25$**.
 Every residual weight is one or two at a marked point.
 [Block deletions](mass-ten.md#theorem) leave total weight
 at most ten. [With a double](double-ten.md#result) the bound

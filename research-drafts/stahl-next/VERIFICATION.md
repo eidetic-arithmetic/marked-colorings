@@ -1,3 +1,9 @@
+# Verification record — thirty-third edition, 26 December 2026 UTC
+
+74 exact changed/new Math originals, SHA identities and SHA-256 recorded. Fresh Python assertions reproduced ordered parity (3,372 cases), row cones, 5,525 marked partitions with 44 middle cases followed by the complete all-cover test eliminating every partition, 9,132 matching certificates at order thirteen, 699 matching certificates and 19 payment configurations at fourteen, and the 10,690 residual patterns with 212 remaining. The last three are targeted tests of the source functions on the explicit manuscript profile lists. This is not a fresh complete replay of the proof-generating reductions, full SAT checks, full written-proof audit or Lean certification. See [replay](REPLAY-THIRTY-THIRD.txt). The exact written research proofs settle every fold and arbitrary integer point weights at 16, 17, 18; seven joint sufficient tests at orders 19–25 remain open.
+
+## Earlier verification records (historical)
+
 # Verification record — thirty-second edition, 26 December 2026 UTC
 
 Thirty exact original files and source identity checks. A fresh independent integer JavaScript translation of the spectral recurrence and budget optimization in `exterior_spectrum.py` reproduces the deletion ceiling 111; it also checks the size cascade and monotonicity bounds in the underlying arithmetic functions. This is not a replay of the original Python/SAT harness, nor a check of the combinatorial reduction or its hypotheses. The 7,886 source-reported systems, longer SAT checks and full Lean audit were not rerun. See [replay receipt](REPLAY-THIRTY-SECOND.txt). Six unit marks at sixteen are now excluded under the stated minimum first-failure hypotheses, leaving five units and the eleven-point overlap profile; ten sufficient tests remain.

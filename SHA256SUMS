@@ -685,7 +685,7 @@ e94097ed366f84bfcab24cdbace104392e554f7ddc78c5f50ba4bef5294c9cf5  ./papers/01-fr
 92c9777c01b4c38d7e83ec0c81a0cfeadf8c4ca1bca386031d027d4c92b36434  ./papers/01-fractional-chromatic-denominators/thetaintr.tex
 7c198b6ae21d3c2d8b3fec89a889bd280edad7c203cf108b4e35ea218d41c323  ./papers/01-fractional-chromatic-denominators/two.tex
 cf26026d639d3427aa12a12dee75d1e48b5e379221486583031b3710ba4e9a71  ./papers/01-fractional-chromatic-denominators/twointro.tex
-772c885961728c88cb44a6b9f212db6d1eb7f35234c65228a90e2e76feacb168  ./README.md
+4cfbefbf11daff40d46678b291785241a00336c549e87c7df8d3255b632de677  ./README.md
 c168c7b76a5822e3992b0c97bb92ea01223e44122f5f5edeb2edb969a8088075  ./scripts/check_axioms.py
 6a12e2e3ebeed46609342fbf68f85a792a5b6fbe0e35944d66ce34e21a2a95f9  ./scripts/check_proof_map.py
 a3fde24022e337c23bfe4296f362f16f3826672c661e1c14cbe86b85adfc906f  ./scripts/verify.sh

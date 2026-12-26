@@ -1,0 +1,13 @@
+26 December 2026 UTC — thirty-third edition
+Pinned Math source 7d33ba0673d4e027c8ffe1d0657c0d049c215332
+74 changed/new exact source originals; all Git blob identities and SHA-256 checked. 83 unchanged Python imports checked against public blobs.
+
+Fresh targeted original-script replay, Python 3 with assertions:
+five_lift_parity.py: (15,312,3045) ordered partitions, maximum span sizes (8,8,32) as asserted; 3372 total.
+sixteen_row_cones.py: clear 6408; odd_before_tip_test 2520; tip_test 1368; nontrivial 144.
+five_lift_marked.py: all 5525; parity 3802; middle 44; by number of blocks [(1,1),(2,13),(3,19),(4,9),(5,2)].
+five_lift_cover.py --all: exit zero; all 5525 partitions eliminated in at most 3 rounds; rounds [(0,1723),(1,656),(2,3136),(3,10)].
+upper25_palette_example.py: 462 proper ordinary sites, 55 pair caps, both exceptional singletons use all six labels.
+Order-13 matching and order-14 second proof: extracted the original columns/bits, incidences/tests/matched/succeeds and fourteen functions by Python AST, passed the explicitly listed profile inputs in Seventeen.md and Residual-Payments.md. All 9132 order-13 patterns succeed (7529 with z=6 and 1603 with z=7); at fourteen 203+496 matching successes, remaining 6+13 satisfy the source payment assertions.
+Residual payment: extracted original six/payments/price/certificate functions, ran the 12 displayed profile inputs in Residual-Payments.md. Counts 10690 total, 212 open agree with source profile table. This reproduces finite incidence and payment enumerations for the listed inputs, not the preceding derivation that these exhaust all possibilities.
+The original adaptive profile generator, longer SAT replay, full combinatorial audit and Lean verification are not claimed freshly replayed. Exact originals, dependencies and all earlier replay records preserved. No general Stahl proof claimed.
