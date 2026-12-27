@@ -1,5 +1,5 @@
 // Check twelve deficits subject to Eight-Omissions.md or Nine-Omissions.md.
-// See Twelve-Deficits.md and Twelve-At-53.md.
+// See Twelve-Deficits.md, Twelve-At-53.md and Twelve-Structure.md.
 #include "loss_orbits.hpp"
 #ifdef NDEBUG
 #error Assertions are required
@@ -12,7 +12,9 @@ constexpr int R = 12;
 #include "loss_search.hpp"
 #include "ten_spread.hpp"
 
-#ifdef NINE_OMISSIONS
+#ifdef STRUCTURAL_TWELVE
+constexpr int omissionLimit = 9, priceLimit = 168, oneDirection = 2;
+#elif defined(NINE_OMISSIONS)
 constexpr int omissionLimit = 9, priceLimit = 84, oneDirection = 2;
 #else
 constexpr int omissionLimit = 8, priceLimit = 60, oneDirection = 3;
@@ -51,6 +53,10 @@ Signature addSite(Signature a, int i, int x) {
     return a;
 }
 bool eligible(const Signature &a, const Vec &counts) {
+#ifdef STRUCTURAL_TWELVE
+    (void)a;
+    return *max_element(counts.begin(), counts.end()) <= omissionLimit;
+#else
     int W = 0, S = 0;
     for (int i = 0; i < 15; ++i) W += abs(a[i]);
     if (W > priceLimit / 3) return false;
@@ -61,6 +67,7 @@ bool eligible(const Signature &a, const Vec &counts) {
     int b = *max_element(counts.begin(), counts.end());
     if (omissionLimit == 8 && b == 8) return 3 * W + S == 36;
     return b <= omissionLimit && 3 * W + S <= priceLimit;
+#endif
 }
 
 // For the equality case, try the edge capacities alone before generating
@@ -118,7 +125,21 @@ void inspect(const Signature &a, const Vec &counts) {
     ++affordable;
     if (*max_element(counts.begin(), counts.end()) > omissionLimit) return;
     ++small;
+#ifdef STRUCTURAL_TWELVE
+    // Test every list with maximum omission at most nine, with no price cap.
+    auto sorted = counts;
+    sort(sorted.begin(), sorted.end());
+    const Vec pattern = {0, 0, 1, 1, 1, 9};
+    int W = 0, S = 0;
+    for (int i = 0; i < 15; ++i) W += abs(a[i]);
+    for (auto row : blocksOfThree) {
+        int u = a[row[0]], v = a[row[1]], w = a[row[2]];
+        S += max(abs(v + w) - u, abs(v - w) + u);
+    }
+    if (sorted != pattern || W != 36 || S != 60) {
+#else
     if (eligible(a, counts)) {
+#endif
         ++survivors;
         cerr << "survivor " << h << " " << room << " " << gapLimit;
         for (int b : counts) cerr << " " << b;

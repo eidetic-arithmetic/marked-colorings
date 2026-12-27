@@ -1,5 +1,17 @@
 # A minimum cube using five coordinates
 
+## The theorem
+
+If a partial proper three-coloring of the five-sets of twelve
+points admits complementary cube palettes using at most five
+coordinates at **one** minimizing matching, then **at least 90
+sites are missed**. Consequently a counterexample to the
+ordinary bound of 90 would require **all six coordinates in
+every choice of palettes at every minimizing matching**.
+The [known example with 90 misses](Four-Walks.md#why-the-known-example-needs-six-coordinates)
+itself uses all six. This theorem leaves the six-coordinate
+case open.
+
 ## From five coordinates to 23 patterns
 
 Partially color the five-sets of twelve points with three colors,
@@ -130,3 +142,40 @@ adding violated matching comparisons in batches. Round the dual
 multipliers at scale 100, 1,000 or 100,000 and retain a table
 only when the integer lower bound exceeds 89 times its scale.
 The replay requires no optimization software.
+
+## Closing the 23 cases
+
+The [integer certificates](five_walks.txt) now exclude all
+23 strings in [the list](five_remaining.txt). Use the
+[walk and matching inequality](Three-Axes.md#a-certificate-for-fixed-palettes-in-any-number-of-directions)
+with all five coordinates fixed. Vertices of a walk are
+site-color events. Consecutive events exclude one another,
+including the last and first. A closed walk of length $r$
+therefore has at most $\lfloor r/2\rfloor$ true events counted
+with multiplicity. Matching comparisons charge a nonnegative
+multiple of $m_M-m_N\le0$. Average over the flip of pair five
+(numbered from zero). Minimize the resulting coefficients
+at each site over the allowed colors and a miss.
+
+Every header gives the scale $D$ and resulting bound $T$ in
+$DL\ge T$. The least ratio is for `05540004044412230554111313331223`,
+where $40000L\ge3560574>89\cdot40000$. Across all 23 tables
+there are 942 matching comparisons, 17,421 pair conflicts and
+1,933 odd walks, with maximum length 29. No split by a
+site's actual color is needed.
+
+For discovery, average also over all permutations, end flips
+and color changes preserving the given string. In the fractional
+solution let $x_u$ be the value of event $u$. Give a conflict
+edge $uv$ length $1-x_u-x_v$. A violated odd walk has length
+below one in this metric. Find it as a shortest path between
+opposite parities of the same event in the graph with a parity
+bit toggled at every edge. Add these walks and violated matching
+comparisons, then round the dual multipliers and expand the
+extra symmetries. Their use is confined to discovery.
+
+After the [classification replay](#replay) run
+`leancap-run python3 -B five_walks.py`. The [checker](five_walks.py)
+uses [the original integer verifier](axis_walks.py) and checks
+equality of the certified and remaining sets. All 23 strict
+inequalities passed.

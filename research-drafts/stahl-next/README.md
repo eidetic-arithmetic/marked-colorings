@@ -1,5 +1,18 @@
 # Marked losses and higher uniformity — research draft
 
+**Forty-second public edition — 27 December 2026 UTC.** Nick Etz and Jason Gray. Source snapshot `6c7cd8f5062a844eb07237af95651f0bdde21db1` (00:42:13 UTC). [Prior edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/60bc7af544c9b44ac453e07d1507be3856f65d73/research-drafts/stahl-next) preserved.
+
+- [55 marked deficits](stahl-next/Fifty-Five.md): arbitrary nonnegative point weights of sum W on twelve points and W+3 intersecting families of five-sets, demand one plus the sum of point weights, force at least 55 missing incidences. [58](stahl-next/Low-Prices.md) when the matching minimum is ten, or eleven with the common-omission condition; the [twelve-structure theorem](stahl-next/Twelve-Structure.md) establishes that condition for marked deficits. These are lower bounds; not claims of exact attainability. The 54-exclusion finite search reports zero survivors for all three omission cases 10–12.
+- [90 ordinary misses through five coordinates](stahl-next/Five-Axes.md): if a minimizing matching allows complementary cube palettes with at most five essential coordinates, at least 90 sites are missed. All 23 earlier necessary five-coordinate configurations excluded by strict odd-walk certificates. Known example uses six coordinates; the six-coordinate case remains open. The general lower bound 79 is unchanged.
+- [Six-cube flag cap](stahl-next/Local-Curl.md) at most four flags per direction with at most 31 marks; [light projections](stahl-next/Light-Slabs.md) at most six flags per projected direction under stated assumptions; [connected curl](stahl-next/Curl-Cut.md) for at most 31 marks, and [sharp component inequality](stahl-next/Curl-Blocks.md) for stars and components of size at most five. [Tricolor price](stahl-next/Tricolor-Price.md) improves payment for tricolored six-sets under private-active-face hypotheses.
+- [Johnson descent](stahl-next/Johnson-Descent.md) exact sharp palette bound under stated descent/coverage assumptions; [simultaneous correction](stahl-next/Correct-All.md), [rainbow transfers](stahl-next/Rainbow-Transfers.md), [pilot/advice costs](stahl-next/Advice-Cells.md) remain conditional structural tools.
+
+Exact new individual proof sources, checks and data (28 files), with source/byte manifests. Prior source guide and handoff are historical, not re-exported organizational history. [Verification](VERIFICATION.md). Source-reported finite replays only; no fresh exhaustive, Lean or analytic proof replay. No full Stahl or unrestricted rank-six claim.
+
+## Prior release guide (historical)
+
+# Marked losses and higher uniformity — research draft
+
 **Forty-first public edition — 26 December 2026 UTC.** Nick Etz and Jason Gray. Pinned Math source `c62421d15504911ab283a642d1d94f666f5d3b1d` (23:52:11 UTC). [Fortieth public edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/ad41fe00a0f87a196b9b8870de7161cbe2267381/research-drafts/stahl-next) remains intact.
 
 ## New exact lower bounds and remaining cases
