@@ -51,7 +51,7 @@ U canonical(int n) {
 
 int count_rows[8], max_price[8][3];
 #ifdef FLAG_ROWS
-int flag_price[8][3];
+int flag_price[8][4], distance_price[8][5];
 #endif
 void score() {
     int color[7][4] = {}, labels[7] = {}, types[7] = {}, neighbors[7] = {};
@@ -111,6 +111,21 @@ void score() {
     flag_price[r][0] = max(flag_price[r][0], 100*w3+87*(z-p)+150*h);
     flag_price[r][1] = max(flag_price[r][1], 10*w3+9*(z-p)+12*h);
     flag_price[r][2] = max(flag_price[r][2], 5*w3+6*(z-p)+5*h);
+    flag_price[r][3] = max(flag_price[r][3], 2*w3+3*(z-p)+3*h);
+    // Lose one apex per pair at distance five. The third row is doubled
+    // to clear the half from counting both ends of a conflict.
+    int twice = r*(2-isolated);
+    int d0 = 100*w3+87*(z-p)+150*h-210*twice;
+    int d1 = 10*w3+9*(z-p)+12*h-18*twice;
+    int d2 = 10*w3+12*(z-p)+10*h-25*twice;
+    // The last two rows include internal edges. Each deleted vertex
+    // has at most five neighbors in the original antipode-free set.
+    int d3 = 200*w3+204*(z-p)+240*h-600*r-75*r*(r-1)+675*r*isolated;
+    int d4 = 40*w3+40*(z-p)+51*h-120*r-18*r*(r-1)+150*r*isolated;
+    int values[] = {d0,d1,d2,d3,d4};
+    for (int j=0; j<5; j++)
+        if (count_rows[r]==1 || values[j]>distance_price[r][j])
+            distance_price[r][j] = values[j];
 #endif
     max_price[r][0] = max(max_price[r][0], w3);
     max_price[r][1] = max(max_price[r][1], 17*w3+24*(z-p));
@@ -156,7 +171,10 @@ int main() {
 #ifdef FLAG_ROWS
     for (int r=0; r<=7; r++)
         cout << r << " " << count_rows[r] << " " << flag_price[r][0]
-             << " " << flag_price[r][1] << " " << flag_price[r][2] << endl;
+             << " " << flag_price[r][1] << " " << flag_price[r][2]
+             << " " << flag_price[r][3] << " " << distance_price[r][0]
+             << " " << distance_price[r][1] << " " << distance_price[r][2]
+             << " " << distance_price[r][3] << " " << distance_price[r][4] << endl;
 #else
     for (int r=1; r<=7; r++)
         cout << r << " " << count_rows[r] << " " << max_price[r][0]

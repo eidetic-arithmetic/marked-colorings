@@ -1,3 +1,7 @@
+# Verification — 27 December 2026 UTC (02:42 source)
+
+70 exact pinned original files transferred; source and destination Git blob SHA-1 values agreed for every file and each decoded byte length was checked. SHA-256 checksums generated from those exact bytes. No original verification script, full numerical computation, manuscript rebuild, proof audit, or Lean replay was newly executed in this sync. The earlier source-reported and fresh replays below remain historical; their scope is unchanged by this continuation.
+
 # Verification — forty-second public edition
 
 All 28 new/updated original files are Git-blob identical to the pinned source; their SHA-256 and byte counts were calculated. Direct relative note/checker dependencies in the new sources exist in the combined public inventory. The 54 exclusion source reports 58,602,180 main multisets tried across the three omission cases (10,003,396 + 5,095,376 + 43,503,408); all eligible final lists excluded. The 23 five-pattern odd-walk checks and the flag-cap/partial-curl RUP checks are source-reported, not freshly regenerated here. No full analytic, Lean, or computational audit asserted. Original previous edition and prior source guides preserved in Git.

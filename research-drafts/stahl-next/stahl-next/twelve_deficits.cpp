@@ -1,5 +1,5 @@
 // Check twelve deficits subject to Eight-Omissions.md or Nine-Omissions.md.
-// See Twelve-Deficits.md, Twelve-At-53.md and Twelve-Structure.md.
+// See Twelve-Deficits.md, Twelve-At-53.md, Twelve-Structure.md and Fifty-Seven.md.
 #include "loss_orbits.hpp"
 #ifdef NDEBUG
 #error Assertions are required
@@ -12,7 +12,9 @@ constexpr int R = 12;
 #include "loss_search.hpp"
 #include "ten_spread.hpp"
 
-#ifdef STRUCTURAL_TWELVE
+#ifdef ORIENTED_TWELVE
+constexpr int omissionLimit = 12, oneDirection = 1;
+#elif defined(STRUCTURAL_TWELVE)
 constexpr int omissionLimit = 9, priceLimit = 168, oneDirection = 2;
 #elif defined(NINE_OMISSIONS)
 constexpr int omissionLimit = 9, priceLimit = 84, oneDirection = 2;
@@ -53,7 +55,7 @@ Signature addSite(Signature a, int i, int x) {
     return a;
 }
 bool eligible(const Signature &a, const Vec &counts) {
-#ifdef STRUCTURAL_TWELVE
+#if defined(STRUCTURAL_TWELVE) || defined(ORIENTED_TWELVE)
     (void)a;
     return *max_element(counts.begin(), counts.end()) <= omissionLimit;
 #else
@@ -121,8 +123,47 @@ bool possible() {
 // upper cap across the sixteen opposite pairs.
 int mag[6][16];
 long long affordable, small, survivors;
+#ifdef ORIENTED_TWELVE
+// Keep both orientations. At each opposite pair, the even index
+// denotes the larger cap. Report the global antipodal image of the
+// list so the even index uses the end where T_i H is nonnegative.
+int sites12[6][32];
+void emit(const Signature &a, const Vec &counts) {
+    int k = *max_element(counts.begin(), counts.end());
+    if (R == 12 && k < 10) return;
+    ++small;
+    int W = 0, S = 0;
+    for (int i = 0; i < 15; ++i) W += abs(a[i]);
+    for (auto row : blocksOfThree) {
+        int u = a[row[0]], v = a[row[1]], w = a[row[2]];
+        S += max(abs(v + w) - u, abs(v - w) + u);
+    }
+    cerr << k << " " << 3 * W + S << " " << W << " " << S;
+    Signature check{};
+    for (int i = 0; i < 6; ++i) {
+        int t = 0;
+        for (int j = 0; j < 32; ++j) {
+            int x = vertex[0][j / 2];
+            bool pos = H[x] + H[x ^ (1 << i)] >= 0;
+            x ^= 63 * ((j % 2) ^ !pos);
+            for (int z = 0; z < sites12[i][j]; ++z) {
+                ++t;
+                check = addSite(check, i, x);
+                cerr << " " << (i * 64 + (x & ~(1 << i)));
+            }
+        }
+        assert(t == counts[i]);
+    }
+    assert(check == a);
+    cerr << '\n';
+}
+#endif
+
 void inspect(const Signature &a, const Vec &counts) {
     ++affordable;
+#ifdef ORIENTED_TWELVE
+    emit(a, counts);
+#else
     if (*max_element(counts.begin(), counts.end()) > omissionLimit) return;
     ++small;
 #ifdef STRUCTURAL_TWELVE
@@ -145,6 +186,7 @@ void inspect(const Signature &a, const Vec &counts) {
         for (int b : counts) cerr << " " << b;
         cerr << endl;
     }
+#endif
 }
 void saturated(int d, const Edges &D) {
     int paymentSum = 0;
@@ -162,6 +204,10 @@ void saturated(int d, const Edges &D) {
         for (int j = 0; j < 16; ++j) {
             int v = int(D[i] >> (4 * j) & 15) + mag[i][j] - high;
             assert(v >= 0 && v % 2 == 0);
+#ifdef ORIENTED_TWELVE
+            sites12[i][2 * j] = v / 2;
+            sites12[i][2 * j + 1] = 0;
+#endif
             counts[i] += v / 2;
             for (int t = 0; t < v / 2; ++t) a = addSite(a, i, vertex[0][j]);
         }
@@ -182,7 +228,11 @@ struct Reductions {
     void visit(int i, int units, int loss, Signature a) {
         if (i == 6) {
             if (units) return;
+#ifdef ORIENTED_TWELVE
+            assert(10 <= loss && loss <= 12);
+#else
             assert(loss == 12);
+#endif
             inspect(a, counts);
             return;
         }
@@ -191,6 +241,9 @@ struct Reductions {
             Signature b = a;
             for (int j = 0; j < 32; ++j) {
                 int q = r - offsets[i][j];
+#ifdef ORIENTED_TWELVE
+                sites12[i][j] = max(q, 0);
+#endif
                 if (q <= 0) continue;
                 add += q;
                 for (int z = 0; z < q; ++z) b = addSite(b, i, vertex[0][j / 2]);
@@ -382,7 +435,19 @@ void magnitude(int start, int left, int t) {
     if (gapLimit >= 0 && room >= 2) {
         assert(t <= 3);
         ++number[t];
+#ifdef ORIENTED_TWELVE
+        // At equality at least ten losses in one direction require
+        // total capacity at least ten there. The slack pass is unrestricted.
+        int cap = 0;
+        for (auto &row : mag) {
+            int s = 0;
+            for (int m : row) s += m;
+            cap = max(cap, s);
+        }
+        if (R != 12 || cap >= 10) {
+#else
         if (R != 12 || gapLimit <= 6400 || Support::possible()) {
+#endif
             for (int x = 0; x < 32; ++x) qH[x] = entry(x, H[x], a, b);
             columns();
             order12();
@@ -445,7 +510,11 @@ int main() {
          << Support::leaves << " lists\n";
     cout << generated << " columns, " << retained << " after norm test\n";
     cout << Spread::large << " sums using spread, " << Spread::pruned << " prefixes pruned\n";
+#ifdef ORIENTED_TWELVE
+    cout << affordable << " reductions, " << small << " reported" << endl;
+#else
     cout << affordable << " reductions, " << small << " within bound, " << survivors
          << " survivors" << endl;
     assert(!survivors);
+#endif
 }

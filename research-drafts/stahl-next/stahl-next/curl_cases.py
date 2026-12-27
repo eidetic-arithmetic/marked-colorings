@@ -115,8 +115,8 @@ def case(shape, priced=False):
     return f
 
 
-def projected_price(f, axis, mark, flag, curl):
-    prefix = ('projection', axis)
+def projected_price(f, axis, mark, flag, curl, orientation=0, light=False):
+    prefix = ('projection', axis) if orientation == 0 else ('projection', axis, 1)
     side = (axis + 1) % DIMENSION
     vertical = 1 << axis
 
@@ -145,7 +145,7 @@ def projected_price(f, axis, mark, flag, curl):
             # In the repair table B' is c on the opposite square plus D_j b.
             terms = [curl(opposite, axis, j)]
             for endpoint in (opposite, opposite ^ (1 << j)):
-                if not endpoint & (1 << side):
+                if (endpoint >> side) & 1 == orientation:
                     terms.append(flag(endpoint, axis))
             for slab in (0, 1):
                 lift = slab << axis
@@ -180,12 +180,15 @@ def projected_price(f, axis, mark, flag, curl):
     for slab in (0, 1):
         at_least(projected_marks[slab], 16)
         heavy = f.var(*prefix, 'heavy slab', slab)
-        witnesses = []
-        for direction, flags in enumerate(projected_flags[slab]):
-            witness = f.var(*prefix, 'heavy direction', slab, direction)
-            witnesses.append(witness)
-            at_least(flags, 7, guard=witness)
-        f.add(-heavy, *witnesses)
+        if light:
+            f.add(-heavy)
+        else:
+            witnesses = []
+            for direction, flags in enumerate(projected_flags[slab]):
+                witness = f.var(*prefix, 'heavy direction', slab, direction)
+                witnesses.append(witness)
+                at_least(flags, 7, guard=witness)
+            f.add(-heavy, *witnesses)
         at_least(prices[slab], 12, guard=-heavy)
         expensive = f.var(*prefix, 'price at least thirteen', slab)
         at_least(prices[slab], 13, guard=expensive)

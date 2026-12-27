@@ -106,3 +106,21 @@ All eight shapes in rank four give checked derivations.
 ~~~sh
 leancap-run python3 -B curl_cases.py 4 --priced --checker /tmp/square_rup
 ~~~
+
+## At most two flags when every direction has three marks
+
+In fact with at most 31 marks and at least three in each
+direction, **every flag count is at most two**. Retain the
+same price tests and fix a largest flag set of size three.
+The three orbit representatives give the following independent
+derivations, using CaDiCaL 2.1.2 and the same RUP checker.
+
+| Largest flag set | Variables | Clauses | Checked RUP inferences |
+|---|---:|---:|---:|
+| $(0,1,2)$ | 34787 | 311422 | 2927065 |
+| $(0,1,6)$ | 34771 | 311242 | 1255813 |
+| $(0,3,5)$ | 34755 | 311058 | 1365104 |
+
+~~~sh
+leancap-run python3 -B curl_cases.py 3 --priced --checker /tmp/square_rup
+~~~
