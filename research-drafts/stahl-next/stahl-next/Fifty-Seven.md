@@ -1,4 +1,21 @@
-# The twelve-loss case at total at most 56
+# At least 57 marked deficits
+
+## The bound
+
+Assign arbitrary nonnegative integer weights of sum $w$ to
+twelve points and take $w+3$ intersecting families of five-sets.
+At each five-set count the positive part of one plus its point
+weight minus its number of memberships. The sum of these
+deficits, with multiplicity, is **at least 57**.
+
+Indeed take a perfect matching retaining as few of the deficits
+as possible. At most eleven retained already forces
+[58](Twelve-Structure.md#nine-common-omissions-without-a-price-hypothesis).
+At least thirteen on every matching gives
+[57 by reconstruction](Thirteen-Cover.md#a-bound-for-thirteenfold-covers).
+For a minimum of twelve we give a local obstruction and
+[check all its hypotheses](#checking-the-two-local-conditions-for-marked-deficits)
+at total at most 56.
 
 ## A test on the tight matchings
 
@@ -254,8 +271,11 @@ $D_e-1-T_iH(e)$ and at the antipode it is $D_e-1+T_iH(e)$,
 by [the opposite demands](five-losses.md#the-cube-budget).
 The checker orders the two counts by decreasing cap. Its
 output applies the **same** global antipodal map to all sites,
-so the first count is reported on $x$ if $T_iH(e)\ge0$.
-At a tie the two lower bounds agree. The symmetry reductions
+so when $T_iH(e)>0$ the first count **belongs to the antipode**
+and is **printed on $x$**. When $T_iH(e)<0$ it belongs to $x$
+and is printed on its antipode. Reversing all six pairs at once
+carries each layer to the layer with complemented center and
+preserves all tests. At a tie the two lower bounds agree. The symmetry reductions
 of [the sign enumeration](ten-losses.md#matching-the-nonlinear-part)
 also preserve the test, since they simultaneously permute
 coordinates and flip ends. The sign output is $k,P,W,S$
@@ -273,8 +293,25 @@ The 210 lists with $k<10$ have $P>156$, as required.
 The remaining full lists pass the two conditions, allowing
 $P>156$ as an immediate exclusion.
 
-The unrestricted equality pass remains to be completed before
-the local obstruction gives a new marked bound.
+At equality the sign search gives 13,720 reductions. Of these
+12,378 have $k\ge10$ and all pass. The structural theorem already
+excludes the rest at this total. The two passes therefore give
+the stated hypotheses at **every** tight matching, completing
+the proof.
+
+| Oriented list check | Slack | Equality |
+|---|---:|---:|
+| Short with a full layer | 3,404 | 0 |
+| Maximum omission below ten, price above 156 | 210 | 0 |
+| Mixed with nine or more layer members and price above 78 | 5,376 | 4,448 |
+| Mixed with a full layer and price at most 78 | 38 | 33 |
+| Pure with nine or more layer members | 18,702 | 7,869 |
+| Other pure, excluded by $P+90$ | 83 | 0 |
+| Other pure, needing the opposite-choice improvement | 0 | 28 |
+| **Total reported** | **27,813** | **12,378** |
+
+The 28 lists in the penultimate row explain why it matters
+whether a minimizing opposite choice forces a mixed matching.
 
 ## Replay
 
@@ -282,6 +319,11 @@ Compile in this folder with assertions enabled. Keep the
 list output separate from the queue diagnostics. The two
 summary counts of reported lists must match the line counts
 before applying the Python checks.
+
+| Sign budget | Orbits | Nodes | Sums | Allocations | Reductions | Reported |
+|---|---:|---:|---:|---:|---:|---:|
+| Slack | 12,400 | 2,885,338,833 | 5,794,830 | 267,437,201 | 27,813 | 27,813 |
+| Equality | 33,888 | 47,013,694,144 | 43,741,161 | 1,786,032,077 | 13,720 | 12,378 |
 
 ~~~sh
 g++ -std=c++17 -O3 -march=native -Wall -Wextra -DORIENTED_TWELVE -DRELAXED_TWELVE twelve_deficits.cpp -o /tmp/marked-slack

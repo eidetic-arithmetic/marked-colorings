@@ -15,8 +15,7 @@ struct Prices {
 };
 vector<Prices> prices;
 long long priced;
-void read_prices(const char *name) {
-    ifstream f(name);
+void read_price_stream(std::istream &f) {
     assert(f);
     char ch;
     while (f >> ch) {
@@ -51,7 +50,7 @@ void read_prices(const char *name) {
                 sum[type(s)][j] += amount;
                 sum[type(t)][j] += amount;
                 penalty += amount;
-#ifdef CUBE_LIBRARY_90
+#if defined(CUBE_LIBRARY_90) || defined(PROVE_82)
             } else if (ch == 'T') {
                 // The minimum matching retains at most limit misses.
                 for (int s : on_sites) sum[type(s)][3] += amount;
@@ -86,4 +85,9 @@ void read_prices(const char *name) {
         prices.push_back(pr);
     }
     assert(f.eof() && !prices.empty());
+}
+
+void read_prices(const char *name) {
+    ifstream f(name);
+    read_price_stream(f);
 }

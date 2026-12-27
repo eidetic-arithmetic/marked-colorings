@@ -92,7 +92,4 @@ if __name__ == "__main__":
         raise RuntimeError("Run with assertions enabled")
     slack, equal = sys.argv[1:]
     run(slack, 27813)
-    with open(equal) as rows:
-        count = sum(1 for _ in rows)
-    assert count > 0
-    run(equal, count)
+    run(equal, 12378)

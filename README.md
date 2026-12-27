@@ -1,5 +1,9 @@
 # Marked colorings
 
+## Stronger marked and ordinary losses — 27 December 2026 UTC
+
+The [forty-fourth research draft](research-drafts/stahl-next/README.md) reports unconditional lower bounds 57 marked deficits and 82 ordinary missed five-sets for the specified twelve-point problems, with a 90-miss construction. Under the two active conditions a single active layer forces 90. These remain research drafts supported by source-reported checks; the consolidated 82 replay is still underway. Full higher Stahl remains open. Earlier status below is historical.
+
 ## Marked-coloring continuation: sharper Johnson and private-face losses — 27 December 2026 UTC
 
 The [forty-third research draft](research-drafts/stahl-next/README.md) bounds the first three-unit witness by 3r ≤ n+10 in the stated marked setting and gives sharp 90 ordinary misses when each active miss has a private four-face. Unconditional bounds remain 55 marked deficits and 79 ordinary misses. The 56-target equality search and unrestricted Stahl remain open. Earlier status below is historical.

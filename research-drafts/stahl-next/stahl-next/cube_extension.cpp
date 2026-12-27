@@ -1,4 +1,5 @@
 // Unmarked five-sets on twelve points. See Cube-Extension.md and Seventeen-On-Cube.md.
+// -DPROVE_82 also reads the final integer prices from standard input. See Eighty-Two.md.
 // GNU C++17 with assertions enabled. -DPROVE_79 uses Simultaneous-Pairings.md and Cube-Prices.md.
 #ifdef NDEBUG
 #error Assertions are part of the proof.
@@ -14,6 +15,9 @@ using namespace std;
 #ifdef CUBE_LIBRARY_90
 #define PROVE_79
 constexpr int limit = 20, target = 90;
+#elif defined(PROVE_82)
+#define PROVE_79
+constexpr int limit = 18, target = 82;
 #elif defined(PROVE_79)
 constexpr int limit = 18, target = 79;
 #else
@@ -470,6 +474,9 @@ bool test_order(int c, const Block *cache) {
 }
 
 #ifndef CUBE_LIBRARY_90
+#ifdef PROVE_82
+#include "cube_82.hpp"
+#else
 // Greedy pieces can depend on the order of the ground points.
 // Change coordinates and retry only when a packing leaves no branch.
 long long retries[limit + 1], attempts, unresolved;
@@ -527,6 +534,8 @@ void check(int c, const Block *cache) {
     ++unresolved;
 #endif
 }
+
+#endif // PROVE_82
 
 // Restore a possible second empty palette after reversing the
 // single-empty reduction. Even vertices need no special role here.
@@ -681,6 +690,11 @@ int main() {
     setup();
     setup_balance();
 #ifdef PROVE_79
+#ifdef PROVE_82
+    read_price_stream(cin);
+    prices.swap(final_prices);
+    assert(final_prices.size() == 720);
+#endif
     read_prices("cube_prices.txt");
 #ifdef TEST_PRICES
     const char *word = "1111110011000055111111001100005522333344334444442233334433444444";
@@ -752,6 +766,14 @@ int main() {
     cout << "Priced " << priced << endl;
     cout << "Unresolved " << unresolved << endl;
     assert(!unresolved);
+#ifdef PROVE_82
+    cout << "Restarts " << restarts << " five axes " << five_axes
+         << " longer visits " << long_calls << " final price tests " << price_tests
+         << " final price cuts " << final_cuts << endl;
+    assert(depth_count[0] == 410920755 && !second_empty);
+    assert(restarts == 17914 && five_axes == 86);
+    assert(price_tests == 1205 && price_tests == final_cuts);
+#endif
 #endif
 }
 #endif // CUBE_LIBRARY_90

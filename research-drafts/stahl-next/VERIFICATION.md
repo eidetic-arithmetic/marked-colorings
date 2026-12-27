@@ -1,3 +1,9 @@
+# Verification — 27 December 2026 UTC (04:42 source)
+
+74 exact pinned source files added or replaced from `efda039a7376c42c8fdf0dda249317fec3a9b50c`. Each source/destination Git blob identity and decoded byte length is checked; SHA-256 manifests regenerated. Earlier public editions stay in Git history. The source reports all slack/equality tests for 57, the completed three-pass 82 exclusion, and the independent 3,2 / 4,1 opposite-class correction replays (56,061 and 1,051,468 RUP inferences). The single combined 82 replay remains in progress. No fresh exhaustive search, proof audit, Lean or manuscript replay was performed in this transfer. Read the exact notes and all prerequisite assumptions.
+
+## Previous verification record (historical)
+
 # Verification — 27 December 2026 UTC (02:42 source)
 
 70 exact pinned original files transferred; source and destination Git blob SHA-1 values agreed for every file and each decoded byte length was checked. SHA-256 checksums generated from those exact bytes. No original verification script, full numerical computation, manuscript rebuild, proof audit, or Lean replay was newly executed in this sync. The earlier source-reported and fresh replays below remain historical; their scope is unchanged by this continuation.

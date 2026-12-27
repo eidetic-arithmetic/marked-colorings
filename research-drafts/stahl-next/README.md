@@ -1,5 +1,18 @@
 # Marked losses and higher uniformity — research drafts
 
+**Forty-fourth public edition — 27 December 2026 UTC.** Nick Etz and Jason Gray. Source snapshot `efda039a7376c42c8fdf0dda249317fec3a9b50c` (04:42:12 UTC). [Previous edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/1ef704a9a91607cc9b93270a5d440d80f25d7803/research-drafts/stahl-next) remains preserved.
+
+- [57 marked deficits](stahl-next/Fifty-Seven.md): arbitrary nonnegative integral point marks with the stated demand. The two source-reported passes (2,885,338,833 and 47,013,694,144 nodes) covered 27,813 slack and 12,378 equality lists.
+- [82 ordinary misses](stahl-next/Eighty-Two.md): three intersecting families of five-sets on twelve points cover at most 710 of 792 sites, leaving eight to the known 90-miss construction. The source reports three completed passes over 410,920,755 assignments, no unresolved root; the consolidated combined all-in-one replay remains in progress at the pinned source. [Checker](stahl-next/cube_extension.cpp), [720 integer tables](stahl-next/cube_82.txt.xz), [restart code](stahl-next/cube_82.hpp).
+- [90 misses under two active conditions and one active layer](stahl-next/Triple-Block.md), including the [opposite-class repair](stahl-next/Layer-Opposite.md) (source 56,061 and 1,051,468 RUP inferences on projected and full terminal tests). [Balanced crossings](stahl-next/One-Crossing.md), [common partial lists](stahl-next/Partial-Lists.md), and [terminal component](stahl-next/Terminal-322.md) extend the conditional sharp bound. No unconditional 90 is asserted.
+- [Two Johnson degrees](stahl-next/Harmonic-Rows.md) couple color-changing neighbor sets across radii in a hypothetical antipodal one-change failure. [Common-start orders](stahl-next/Common-Orders.md) and [two arbitrary directions](stahl-next/Two-Arbitrary-Affine.md) give an exact restricted geodesic result. No unrestricted higher Stahl conjecture resolution.
+
+74 exact original notes, source code and compressed verification data transferred. [Verification](VERIFICATION.md) describes source-reported checks, not a fresh full replay or Lean certification. [Source manifest](SOURCE-BLOBS.tsv) · [Checksums](SHA256SUMS).
+
+## Prior release guide (historical)
+
+# Marked losses and higher uniformity — research drafts
+
 **Forty-third public edition — 27 December 2026 UTC.** Nick Etz and Jason Gray. Source snapshot `36426f0cbaee9494e1382649cd82dfae30f4f10d` (02:42:22 UTC). [Prior edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/60b89354a650ab8ac44cc5096ab3d8270441e679/research-drafts/stahl-next) preserved.
 
 - [One third of the diameter, up to a constant](stahl-next/One-List-Error.md): in a hypothetical marked saving on KG(2n,n−1), for every monotone complementary extension, the first three-unit excess distance r satisfies 3r ≤ n+10. This extends [the both-parity bound](stahl-next/Odd-First.md) 2r+2 ≤ n and the [four-color localization](stahl-next/Four-Product-Colors.md); [two separated sets](stahl-next/Two-Separated-Sets.md) supplies a general Johnson-layer connectivity theorem. [Residual flags](stahl-next/Residual-Flags.md) further bound the sum of the first three- and four-unit distances by n+11000. These are necessary obstructions to a saving, not a proof of the unrestricted conjecture.
