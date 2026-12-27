@@ -1,0 +1,15 @@
+Forty-ninth edition — 27 December 2026 UTC
+Math source: 52a29c14fca93c0aeaef5ff135ef8358aecc6e00
+Three direct JavaScript adaptations of the pinned Python diagnostics were executed with all assertion conditions checked. Exact Python sources are included; the original Python interpreters were not rerun and no C++ or SAT jobs were rerun.
+
+short_squares.js (direct adaptation): 1631 admissible ordered edges
+111 zero boundaries, 30 square boundaries
+1 into 4 bits, 5 maps, 4 nonzero top faces
+2 into 4 bits, 65 maps, 12 nonzero top faces
+3 into 4 bits, 4325 maps, 24 nonzero top faces
+tree_polygon_cells.js (direct adaptation):
+3 1 180 720 720 180
+3 2 11760 52080 60480 20160
+5 1 23940 85680 75600 13860
+
+Finite diagnostics only. No full independent proof audit, PDF compilation or Lean verification. The written claims in this edition retain their hypotheses.

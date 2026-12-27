@@ -1,3 +1,9 @@
+# Verification — 27 December 2026 UTC (13:26 source)
+
+21 changed notes and checkers were selected from Math `52a29c14fca93c0aeaef5ff135ef8358aecc6e00`. All 21 Git blob identities matched exact UTF-8 source bytes after upload. All 17 new mathematical notes carry both Jason Gray and Nick Etz on the first page/heading; existing author acknowledgments are preserved. The 26 direct supporting-file dependencies (including shift_graph.hpp) match the source pin or their recorded public credit-only editions. Private handoffs and navigation journals were not exported. Earlier public versions remain pinned.
+
+Direct JavaScript adaptations of the three finite diagnostic scripts passed: 1,631 admissible ordered edges and 141 boundaries; 4,395 cube maps; three explicit polygon cell count checks with Euler characteristics 180, 20,160 and 13,860. See [transcript](REPLAY-FORTY-NINTH.txt). This is not a fresh original Python, C++ or SAT replay, independent full proof audit, or Lean certification. The earlier five-subset theorem proof source is unchanged.
+
 # Verification — 27 December 2026 UTC (12:42 source)
 
 78 mathematical notes and checkers were selected from Math `4c989cf17f095dfa4f5caf850b7fc9fbb03e8486`. Each exact UTF-8 byte stream was hashed independently (SHA-256 and Git blob SHA-1 including the Git blob framing). All source IDs matched the connector and all uploaded objects matched those IDs. The new mathematical notes already credit both Jason Gray and Nick Etz; no credit-only derivative was needed. The earlier credit-only Seven-Point-Traces edition is preserved at the preceding public commit; the replacement includes actual new source mathematics and both authors' names. Internal handoff and private staging/tripling sources were intentionally omitted.

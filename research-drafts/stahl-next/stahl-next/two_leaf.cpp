@@ -43,7 +43,7 @@ const Cut cuts[] = {
     {2,2,0, 27,79, 6}, {1,3,0, 21,87, 1},
     {1,2,0, 13,23, 14},
 };
-struct Test { Large I, J; int need; };
+struct Test { Large I, J; int need; int i,u,v,z; Large weak; };
 vector<Test> tests;
 int index9[512];
 shift_graph::Checker<2*610> ordinary;
@@ -97,7 +97,7 @@ void prove(Cut t, bool repeat = false) {
 
 // Flexible-Triple.md. For each tested position give its red and blue
 // representatives, which can be different physical sites.
-void prove_flexible(Cut t, bool repeat, int f=511, int g=1) {
+bool bound_flexible(Cut t, bool repeat, int f=511, int g=1, int e=511) {
     const int u = (1<<t.a)-1, v = ((1<<t.b)-1)<<t.a;
     const int z = ((1<<t.c)-1)<<(t.a+t.b);
     constexpr int a=1024, x=512, b=2048;
@@ -120,26 +120,29 @@ void prove_flexible(Cut t, bool repeat, int f=511, int g=1) {
             if (repeat) slot(m,m);
         }
         if (count_bits(m)==4) {
-            int base=2-(m==f ? g-1 : 0);
-            demand(m,(m&f) ? base+(t.J>>j&1) : 3);
-            if (repeat) demand(m,(m&f) ? base : 3);
+            int base=2-(m==f ? g-1 : (m==e ? 1 : 0));
+            demand(m,(m&f)&&(m&e) ? base+(t.J>>j&1) : 3);
+            if (repeat) demand(m,(m&f)&&(m&e) ? base : 3);
         }
         if (count_bits(m)==3) {
-            int d=(m&f) ? (t.I>>j&1) : g;
+            int d=max({(t.I>>j&1), (m&f)?0:g,(m&e)?0:2});
             demand(m,d);
             if (repeat) demand(m,d);
         }
     }
     vector<vector<int>> parts={{a,x,b}};
     for (int m : {u,v,z,511-u-v-z})
-        for (int y : {m&f,m&~f}) if (y) {
+        for (int w : {m&f,m&~f}) for (int y : {w&e,w&~e}) if (y) {
             vector<int> part;
             for (int i=y; i; i&=i-1) part.push_back(i&-i);
             parts.push_back(part);
         }
     int target=int(red.size()) - (repeat ? 178 : 89) - t.need + 1;
-    if (repeat) assert(!doubled.possible_slots(red,blue,parts,target));
-    else assert(!ordinary.possible_slots(red,blue,parts,target));
+    return !(repeat ? doubled.possible_slots(red,blue,parts,target) : ordinary.possible_slots(red,blue,parts,target));
+}
+
+void prove_flexible(Cut t, bool repeat, int f=511, int g=1) {
+    assert(bound_flexible(t,repeat,f,g));
 }
 
 // Extra-Triple.md. Index -1 for either global inequality.
@@ -168,6 +171,104 @@ void prove_exception(Cut t, bool repeat, int index, int g) {
     }
 }
 
+// Two-Doubles.md. Pay for a second exceptional row by one unit,
+// then check the residual orbits directly.
+bool twin = false;
+int sum_target = 82;
+int quad9[126];
+using Orbit = array<int,5>;
+set<Orbit> certified;
+long long reached, placements, switched;
+
+Orbit orbit(int i, int u, int v, int z, int f, int g) {
+    Cut t=cuts[i];
+    int p=t.tag(f,u,v,z), q=t.tag(g,u,v,z);
+    return {i,min(p,q),max(p,q),t.tag(f&g,u,v,z),count_bits(f&g)};
+}
+
+void two_rows() {
+    for (int g : {23,51,113}) {
+        assert(count_bits(g)==4 && count_bits(15&g)>0 && g!=15);
+        assert(bound_flexible({0,0,0,1,1,56},false,15,2,g));
+    }
+    prove_exception({0,0,0,1,1,82},true,-1,2);
+    const int cases[][3] = {
+        {7,15,113}, {7,15,23},
+        {13,15,113}, {13,15,51}, {13,15,23},
+        {14,15,23}, {14,57,89}, {14,15,113}, {14,15,57},
+        {15,15,23},
+        {16,15,23}, {16,15,51}, {16,15,113},
+        {16,15,29}, {16,29,45}, {16,15,53},
+    };
+    for (auto [i,f,g] : cases) {
+        Cut t=cuts[i];
+        int u=(1<<t.a)-1, v=((1<<t.b)-1)<<t.a;
+        assert(!t.c && count_bits(f)==4 && count_bits(g)==4 && f!=g && (f&g));
+        assert(bound_flexible(t,false,f,2,g));
+        certified.insert(orbit(i,u,v,0,f,g));
+    }
+}
+
+set<int> weak_tags(Cut t) {
+    set<int> weak;
+    t.need+=2;
+    if (bound_flexible(t,false)) return weak;
+    --t.need;
+    auto group=[](int d,int start) { return ((1<<d)-1)<<start; };
+    int u=group(t.a,0), v=group(t.b,t.a), z=group(t.c,t.a+t.b);
+    for (int p=0; p<=t.a; ++p)
+    for (int q=0; q<=t.b; ++q)
+    for (int r=0; r<=t.c; ++r) {
+        int s=4-p-q-r;
+        if (s<0 || s+t.a+t.b+t.c>9) continue;
+        int f=group(p,0)|group(q,t.a)|group(r,t.a+t.b)|group(s,t.a+t.b+t.c);
+        if (!bound_flexible(t,false,f,2)) {
+            Cut a=t;
+            --a.need;
+            assert(bound_flexible(a,false,f,2));
+            weak.insert(t.tag(f,u,v,z));
+        }
+    }
+    return weak;
+}
+
+void check_two(Large H, Large K) {
+    vector<const Test*> tight;
+    Large allowed=K;
+    for (const auto& t : tests) {
+        int score=pop(H&t.I)+pop(K&t.J);
+        // At pattern 0, score zero puts every double through one point.
+        if ((t.i==0 && !score) || score<t.need-1) return;
+        if (score==t.need-1) {
+            allowed &= t.weak;
+            tight.push_back(&t);
+        }
+    }
+    ++reached;
+    for (Large a=allowed; a; a&=a-1)
+    for (Large b=a&(a-1); b; b&=b-1) {
+        int f=quad9[low(a)], g=quad9[low(b)];
+        if (!(f&g)) continue;
+        ++placements;
+        bool excluded=false;
+        for (auto t : tight) {
+            if (certified.count(orbit(t->i,t->u,t->v,t->z,f,g))) {
+                excluded=true;
+                break;
+            }
+            // Switch to y=t->u, using cut 8 at x and the other common point.
+            if (t->i==7 && (f&g&t->u) && count_bits(f&g)==2) {
+                assert(pop(H)+pop(K&t->J)==25);
+                assert(25+2+16<cuts[8].need);
+                ++switched;
+                excluded=true;
+                break;
+            }
+        }
+        assert(excluded);
+    }
+}
+
 void prepare_cuts(int mode) {
     auto check=[&](Cut t, bool repeat=false, int index=-1) {
         if (mode>=2) prove_exception(t,repeat,index,mode);
@@ -177,28 +278,35 @@ void prepare_cuts(int mode) {
     int h = 0, k = 0;
     for (int t = 0; t < 512; ++t) {
         if (count_bits(t) == 3) index9[t] = h++;
-        if (count_bits(t) == 4) index9[t] = k++;
+        if (count_bits(t) == 4) { quad9[k]=t; index9[t]=k++; }
     }
     assert(h == 84 && k == 126);
-    check({0,0,0,1,1,56});
-    check({0,0,0,1,1,82}, true);
+    if (twin) two_rows();
+    else {
+        check({0,0,0,1,1,56});
+        check({0,0,0,1,1,82}, true);
+    }
     for (int i=0; i<int(size(cuts)); ++i) {
         Cut t=cuts[i];
-        check(t,false,i);
+        set<int> weak;
+        if (twin) weak=weak_tags(t);
+        else check(t,false,i);
         for (int u = 0; u < 512; ++u) if (count_bits(u) == t.a)
         for (int v = 0; v < 512; ++v) if (!(u&v) && count_bits(v) == t.b)
         for (int z = 0; z < 512; ++z) if (!(z&(u|v)) && count_bits(z) == t.c) {
-            Test row{0,0,t.need};
+            Test row{0,0,t.need,i,u,v,z,0};
             for (int x = 0; x < 512; ++x) {
                 int j = t.tag(x,u,v,z);
                 assert(j < 31);
                 if (count_bits(x) == 3 && (t.I>>j&1)) row.I |= Large(1)<<index9[x];
                 if (count_bits(x) == 4 && (t.J>>j&1)) row.J |= Large(1)<<index9[x];
+                if (count_bits(x) == 4 && weak.count(j)) row.weak |= Large(1)<<index9[x];
             }
             tests.push_back(row);
         }
     }
-    if (mode>=2) cout << "multiplicity " << mode << ", graph tests " << extra_checks << endl;
+    if (twin) cout << "two-row orbits " << certified.size() << endl;
+    else if (mode>=2) cout << "multiplicity " << mode << ", graph tests " << extra_checks << endl;
     cout << "cut certificates " << 2+size(cuts) << ", placements " << tests.size()
          << ", graph calls " << ordinary.nodes << " + " << doubled.nodes << endl;
 }
@@ -286,7 +394,7 @@ int closures;
 void check(Small L, Small M, Small N, Large P) {
     int h = count_bits(L)+count_bits(M), k = count_bits(N)+pop(P);
     int n = count_bits(N), m = count_bits(M);
-    if (h+pop(P) < 26) return;
+    if (h+pop(P) < 26-twin) return;
     int dh[9]{}, dk[9]{};
     Large H = 0, K = 0;
     auto add = [](Large& mask, int* degrees, int t) {
@@ -302,6 +410,7 @@ void check(Small L, Small M, Small N, Large P) {
         if (make_pair(h-dh[i]+dk[i],dk[i]) > make_pair(m+n,n)) return;
     }
     ++checked;
+    if (twin) return check_two(H,K);
     for (auto t : tests)
         if (pop(H&t.I)+pop(K&t.J) < t.need) return;
     assert(false && "surviving green pair");
@@ -311,7 +420,7 @@ void check(Small L, Small M, Small N, Large P) {
 // possible new J's into single current members of H they would delete,
 // and allow a second copy of each target for the doubled score.
 bool could_reach(Small L, Small M, Large choices, int h, int k) {
-    if (h+k >= 56 && 2*h+k >= 82) return true;
+    if (h+k >= 56 && 2*h+k >= sum_target) return true;
     int single = 0, twice = 0;
     Small L2 = L, M2 = M;
     auto pay = [](Small& available, Small mask) {
@@ -327,7 +436,7 @@ bool could_reach(Small L, Small M, Large choices, int h, int k) {
         if (pay(M2,lower3[j]) || pay(L2,lower2[j])) continue;
         ++twice;
     }
-    return h+k+single >= 56 && 2*h+k+twice >= 82;
+    return h+k+single >= 56 && 2*h+k+twice >= sum_target;
 }
 
 // M and L shrink, N is fixed, P grows. P records the complements J
@@ -336,8 +445,8 @@ void extend(Small L, Small M, Small N, Large P, int start, Small sym) {
     ++rooted;
     int m = count_bits(M), n = count_bits(N);
     int h = m+count_bits(L), k = n+pop(P);
-    if (h < 11 || 9*(m+n) < 6*m+4*k || m+n < 31 || h+n < 26) return;
-    if (h+k >= 56 && 2*h+k >= 82 && 6*h+4*k <= 9*(m+n))
+    if (h < 11-twin || 9*(m+n) < 6*m+4*k || m+n < 31 || h+n < 26-twin) return;
+    if (h+k >= 56 && 2*h+k >= sum_target && 6*h+4*k <= 9*(m+n))
         check(L,M,N,P);
     Large choices = (four & ~P) & (four<<start);
     if (!could_reach(L,M,choices,h,k)) return;
@@ -345,7 +454,7 @@ void extend(Small L, Small M, Small N, Large P, int start, Small sym) {
         int j = low(r);
         if (reducible[j] & sym) continue;
         Small nextM = M & ~lower3[j], nextL = L & ~lower2[j];
-        if (count_bits(nextM)+n < 31 || count_bits(nextM)+count_bits(nextL) < 11)
+        if (count_bits(nextM)+n < 31 || count_bits(nextM)+count_bits(nextL) < 11-twin)
             continue;
         Large closure = four;
         BITS(q,nextM) closure &= avoiding3[first(q)];
@@ -403,11 +512,16 @@ int main(int argc, char** argv) {
     assert(argc==1 || argc==2);
     string option=argc==1 ? "" : argv[1];
     int mode=option=="" ? 0 : option=="--flexible" ? 1 :
-             option=="--double" ? 2 : option=="--triple" ? 3 : -1;
+             option=="--double" ? 2 : option=="--triple" ? 3 :
+             option=="--two-doubles" ? 4 : -1;
     assert(mode>=0);
+    twin=mode==4;
+    if (twin) sum_target=80;
     prepare_cuts(mode);
     prepare_eight();
     list_pairs();
+    if (twin) cout << "weak pairs " << reached << ", row placements " << placements
+                   << ", changed pivot " << switched << endl;
     cout << "large triple pairs " << closures << ", rooted nodes " << rooted
          << ", tests of green pairs " << checked << endl;
 }
