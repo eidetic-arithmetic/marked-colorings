@@ -1,3 +1,7 @@
+# Verification — 27 December 2026 UTC (08:31 source)
+
+Four exact files transferred at pinned source, checked by Git blob identity, size, SHA-256. Master cost.tex already credits both authors; new TeX sections are part of that master. Direct TeX input closure is present. No new proof, numerical/Lean, or typesetting replay.
+
 # Verification — 27 December 2026 UTC
 
 Two exact source files at 25748f58a23ec076830c06a9d3981af0fd1a87bb transferred and checked by Git blob identity, size and SHA-256; all explicit TeX inputs in the combined package exist. No new proof verification or build. Existing author credit, historical files and previous pinned source versions remain.

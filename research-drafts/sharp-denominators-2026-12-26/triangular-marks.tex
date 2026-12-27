@@ -1,0 +1,109 @@
+\section{The exact number of vertices used by the output pairs}
+\label{sec:triangularmarks}
+
+At the square-root transition the number of vertices used
+as endpoints and the cost of forcing their palettes are
+different questions. We can answer the first exactly. Put
+$T_i=i(i+1)/2$ for $i\ge0$.
+
+\begin{thm}[All numerators on the fewest endpoints]\label{thm:triangularmarks}
+For $Q\ge1$ let $m$ be least with $T_m\ge Q$. In an exact
+representation of the single vector
+\[
+                  (0,1/Q,2/Q,\ldots,1)
+\]
+the minimum possible size of $\bigcup_i B_i$ is $m+2$.
+The lower bound needs only a single realization. The minimum
+is attained at price three and degree four, including the
+single joins, with $O(m)$ vertices in total. With zero
+left out, the minimum is $m+1$ at the same budgets.
+\end{thm}
+
+\begin{proof}
+For the positive entries alone, $k$ endpoints give at most
+$\binom{k}{2}$ different values. A pair reading zero has
+two endpoints whose events both avoid $A$ on the support.
+Pairing either one with a third vertex gives the same
+reading. Hence at most $\binom{k-2}{2}+k-2=T_{k-2}$ distinct
+positive values are possible if zero is required.
+
+\paragraph{A triangular array.}
+Use three sectors of mass one. Take $A$ to read the first
+two sectors together. Besides two copies of the third
+sector, use endpoints $1,\ldots,m$. In sector zero give
+them nested events $H_i$ and in sector one disjoint events
+$D_i$. In units of $1/Q$ the sizes are
+\[
+   d_i=i\ (i<m),\qquad d_m=0,\qquad
+   h_i=1+T_{i-1}-d_i .
+\]
+Indeed $h_1=0$ when $m>1$, $h_i=T_{i-2}$ for
+$2\le i<m$, and $h_m=1+T_{m-1}\le Q$. Complete each
+event to mass one in sector two. Pairing $i$ with one copy
+of sector two gives numerator $1+T_{i-1}$. Pairing it with
+$j<i$ gives
+\[
+             Q E_{ij}=h_i+d_i+d_j=1+T_{i-1}+j .
+\]
+Thus row $i$ supplies the consecutive numerators from
+$T_{i-1}+1$ through $T_i$. Use only the requested pairs in
+the last row. The two copies together give zero, and the
+second copy is unnecessary if zero is left out.
+
+\paragraph{Forcing the array.}
+Use the bit triangles and sector tests in
+Lemma~\ref{transfer} at total mass $3s$. We describe all
+counts at mass $s$ per sector. Force $Qu=s$ on a count
+$u$ by binary doubling and addition along the prefixes
+of $Q$, at cost $O(\log(2Q))$. Use successive additions
+of $u$ to prescribe counts $iu$ for bits $D_i$, $1\le i<m$.
+Put $D_m=0$. Take running disjoint unions
+$U_i=U_{i-1}\mathbin{\dot\cup}D_i$ up to $m-1$,
+starting at $U_0=0$. Take $H_i=U_{\max(0,i-2)}$ for $i<m$,
+and $H_m$ the disjoint union of $U_{m-1}$ and one more
+bit of count $u$. Finally require exactly one of
+$H_i,D_i,C_i$ for each $i$, with $C_i$ a fresh bit.
+All these trial constraints are imposed in sector zero.
+The count additions use Lemma~\ref{long}.
+
+In sector one also require $U_{i-1}\subseteq U_i$,
+$D_i\subseteq U_i$ and $D_i\cap U_{i-1}=\varnothing$
+for $1\le i<m$, each by one forbidden pair of literals.
+This makes the $D_i$ disjoint there. All bit counts agree
+across sectors by triangle balance.
+
+Use one new triangle $X_i$ per endpoint. Require that
+selecting its entry zero implies $H_i$ in sector zero,
+$D_i$ in sector one and $C_i$ in sector two. For each
+implication join entry zero to the single test for falsity
+of the indicated bit in the specified sector, as in the
+proof of Lemma~\ref{transfer}. On that sector this forbids
+every unwanted selection. The three allowed masses sum to
+$s$, so entry zero must use all three in full. It therefore
+has exactly the desired events on the two sectors of $A$.
+
+For the converse take disjoint consecutive blocks for
+$D_1,\ldots,D_{m-1}$ and the last bit of count $u$. They
+fit since $(T_{m-1}+1)u\le s$. Fill in the prescribed
+unions and complements. Complete the count equations by
+the long-sum construction and repeat the same trials in
+all three sectors, as in Lemma~\ref{transfer}. At any
+trial the three bits $H_i,D_i,C_i$ select one sector
+$t_i\in\{0,1,2\}$. Use value $r-t_i$ modulo three on
+$X_i$ in sector $r$. This balances the triangle and avoids
+every test edge. Indeed a test for falsity can occur off
+its designated sector only when its bit is true, and on
+the repeated trial this means entry zero is selected
+only in the designated sector.
+
+Distribute edges as in Lemma~\ref{transfer}. Use two fresh
+terminals of anchor indices zero and one for $A$, the
+required copies of anchor index two and \emph{one} terminal
+of entry zero of each $X_i$ for all the output pairs.
+Each such terminal has degree two before a join. Listing
+many pairs costs no more vertices. All steps take linear
+size in $m$, and the construction is integral whenever
+$Q\mid s$. Otherwise the count $u$ already excludes any
+integral realization, as does the requested coordinate
+$1/Q$. This proves exactness.
+\end{proof}

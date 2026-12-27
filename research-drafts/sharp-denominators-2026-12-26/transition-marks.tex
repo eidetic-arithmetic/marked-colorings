@@ -7,7 +7,7 @@ neither endpoint can be freed by successively deleting vertices
 of degree at most two.
 
 \begin{thm}[A lower bound at the transition]\label{thm:transitionmarks}
-Fix $\Delta\ge4$. Set $a=(\Delta-2)/2$, $b=5/2$ if $\Delta=4$
+Fix $\Delta\ge4$. Set $a=(\Delta-2)/2$, $b=3$ if $\Delta=4$
 and $b=1$ otherwise. Put $H=\log_2 Q$ and $N=M_\Delta(s,Q)$.
 For $s/(\sqrt Q\,H)\to\lambda\in(0,\infty)$ we have
 \[
@@ -29,12 +29,12 @@ They require only that every optimum give the prescribed vector.
 
 \subsection{When both vertices matter}\label{sec:essentialmarks}
 
-Fix a graph and $A$. Use subsets of a nonatomic palette of
-measure three, with adjacent vertices receiving disjoint subsets.
+Fix a graph and $A$. Use Lebesgue measure on $\Omega=[0,3]$,
+with adjacent vertices receiving disjoint subsets.
 Use measure one at every vertex, which we may do by trimming.
 Write $P_v$ for these sets and $J$ for the union at $A$.
 Each such assignment gives an optimum on a graph of price three.
-For a potential mark $uv$ count only values in $(0,1)$ of
+For a join-admissible $uv$ count only values in $(0,1)$ of
 \[
                        |J\cap(P_u\cup P_v)|
 \]
@@ -53,18 +53,18 @@ The moves are simultaneous measure-preserving rearrangements,
 possible by splitting the finitely many color atoms. Any unit
 assignment on the retained components extends by a fixed unit
 assignment on all the others. Hence we may use a single
-assignment determined just by the retained graph, even when
+assignment fixed by the retained graph and $A$ for decoding, even when
 its own price is smaller.
 
-Discard pairs with an endpoint within distance six of $A$
-or at distance at most six from each other. They contribute
-$O_\Delta(N)$ more possible values. Every remaining endpoint
+Fix an integer $h\ge4$. Discard pairs with an endpoint within
+distance $10h$ of $A$ or at distance at most $10h$ from each
+other. They contribute $O_{\Delta,h}(N)$ more possible values. Every remaining endpoint
 has degree at most $\Delta-2$ by the join test. For $\Delta>4$
 we simply take all such endpoints as our dictionary, of size
-$L\le N$. We prove $L\le 2N/5$ at degree four, allowing the
+$L\le N$. We prove $3L\le(1+1/h)N$ at degree four, allowing the
 identification of vertices with identical palettes.
 
-Suppose $uv$ is a remaining pair. Delete vertices other than
+Assume $\Delta=4$ and let $uv$ be a remaining pair. Delete vertices other than
 $A,u,v$ in any order in which their current degrees are at most
 two. If $v$ now has degree at most one we may give it any
 unit subset of an allowed set of measure at least two, keeping
@@ -81,47 +81,209 @@ their palettes must be disjoint, since otherwise $v$ can vary
 within a set of measure greater than one. In particular equal
 neighbor pairs give identical palettes.
 
-\subsection{Counting the neighbors at degree four}\label{sec:twoneighbors}
+\subsection{An edge tested on a path}\label{sec:freepaths}
 
-Take one representative for each distinct neighbor pair among
+Take one representative for each \emph{distinct palette} among
 the remaining endpoints and write $Y$ for this set, $L=|Y|$.
-Each $v\in Y$ has its own witnessing partner $u$ at distance
-greater than six. All deletions used below are within distance
-four of $v$, so never require removing $u$ or an anchor.
-The two neighbors of $v$ have degree at least three, since
-otherwise either could be deleted. In particular $Y$ is
-independent. No vertex has more than two neighbors in $Y$.
-Indeed, we could retain one of them as $v$, delete the others,
-and then delete the vertex itself. A vertex with two such
-neighbors must have degree four by the same argument.
+Each $v\in Y$ has a witnessing partner $u$ at distance greater
+than $10h$, where $h\ge4$ is a fixed integer. Below we change
+only vertices within this distance of the mark being tested.
+The neighbors of $v$ have degree at least three, since either
+could otherwise be deleted. In particular $Y$ is independent.
+No vertex has more than two neighbors in $Y$. We could retain
+one as $v$, delete the others and delete the vertex itself.
+The same argument gives degree four at a vertex with two such
+neighbors.
 
-Partition the vertices outside $Y$ into $D,B,Z$ according as
-they have two, one or zero neighbors in $Y$. For $d\in D$
-write $S_d$ for its pair of neighbors in $Y$.
-Two different $d,d'$ cannot have $S_d=S_{d'}$, since the two
-members would then have identical neighbor pairs. We claim
+On the vertices of $F=G-Y$ draw a second graph $M$, one edge
+for the neighbor pair of each $v\in Y$. It is simple, since
+equal neighbor pairs force identical palettes. Write $D,B,Z$
+for the vertices of $M$-degrees $2,1,0$. Their $F$-degrees
+are respectively $2$, at most $3$ and at most $4$. To change
+a local assignment in $F$ we may remove all incident members of
+$Y$ and restore them at the end. In every such change, the
+endpoints of a tested edge of $M$ must remain disjoint. Indeed
+if their union had measure less than two, the mark could vary
+over all unit subsets of a set of measure greater than one.
+Writing
 \[
-     D\ \text{is independent},\qquad
-     \text{each member of }B\text{ has at most one neighbor in }D.
+                  W=J\setminus P_u ,
 \]
-For the first assertion suppose $d,d'$ adjacent. Retain
-$v\in S_d\setminus S_{d'}$. Delete the other member of $S_d$
-and both members of $S_{d'}$, without repetition. Now delete
-$d'$ and then $d$, a contradiction.
-For the second assertion let $w\in B$ have neighbors $d,d'\in D$.
-The symmetric difference of $S_d,S_{d'}$ has at least two
-members, so choose one other than the sole neighbor of $w$
-in $Y$. Say it is $v\in S_d\setminus S_{d'}$. Make the same
-deletions in $Y$, also deleting that sole neighbor. We may
-now delete $d'$, then $w$, then $d$. This too is impossible.
+we need a fixed contribution $c=|P_v\cap W|$ with
+\[
+                    0<c<1,\qquad c<|W|.
+\]
+This follows from the discarded singles and the reading
+strictly below one, since $|J|\ge1$. Free choice of a unit
+subset would give either zero or one if constant.
 
-Writing lower case letters for the three sizes, with $b'$ for
-$|B|$, we have
+It is equally impossible to have free choice of a unit
+\emph{superset} of a fixed set $C$ of measure less than one.
+Indeed $W$ would contain all or none of the complement of $C$
+in the palette $\Omega$. The former contradicts $|W|\le2$,
+the latter contradicts $c<|W|$. As throughout, set relations
+are up to null sets.
+
+Consider a path numbered $0,\ldots,l$ starting at $0\in D$.
+Suppose that we can use \emph{every} sequence of unit sets
+$Q_i$ avoiding a fixed unit set $A_i$ at position $i$ and
+disjoint at consecutive positions. Suppose also that these
+choices include the original assignment. This holds for an
+induced path with at most one fixed outside neighbor per
+vertex, provided any temporarily omitted vertices can be
+restored. Where there is no outside neighbor, choose any
+$A_i$ disjoint from the original palette there.
+
+We claim that an $M$-edge from $0$ to a position $j$ on the
+path has mark palette exactly $A_0$ in the original assignment.
+This applies also if its second endpoint copies the palette
+at $j$ throughout. An edge from $0$ to a vertex fixed outside
+the path is impossible. Indeed we can start at any unit subset
+of $\Omega\setminus A_0$ and extend greedily. A fixed mate
+would have to use $A_0$, leaving the mark free on its complement.
+
+For the claim, only the segment through $j$ matters, by the
+same greedy extension. We first show
 \[
-                 2L=2d+b',\qquad 2d\le b'+4z .
+ j\ \text{odd},\qquad A_1=A_2,\quad A_3=A_4,\quad
+       \ldots,\quad A_{j-2}=A_{j-1} ,
 \]
-The second inequality counts the two neighbors of each $d\in D$
-outside $Y$. Hence $N\ge L+d+b'+z\ge 5L/2$ as claimed.
+where the list of equalities is empty for $j=1$.
+
+Fix a small set $S\subseteq\Omega\setminus(A_0\cup A_j)$ of
+positive measure less than one and smaller than every positive
+$|A_i\setminus A_k|$. Require $S\subseteq Q_0$. Among choices
+on prefixes ending at $i$, let $T_i$ be the intersection of all
+possible $Q_i$, and $E_i$ the complement of their union, both
+in the measure algebra. Then $T_0=S$, $E_0=A_0$ and
+\[
+ E_i=A_i\cup T_{i-1},\qquad
+ T_i=\begin{cases}
+       E_{i-1}\setminus A_i & A_i\subseteq E_{i-1},\\
+       \varnothing &\text{otherwise}.
+     \end{cases}
+\]
+Indeed every available color can occur. If some $Q_{i-1}$
+meets $A_i$ in positive measure there is slack and no color
+is forced. Otherwise the whole available set must be used.
+Putting $T_{-1}=\varnothing$, induction gives $T_i\subseteq S$.
+For $i\ge1$ a nonempty $T_i$ requires
+$A_i\subseteq A_{i-1}\cup T_{i-2}$, hence $A_i=A_{i-1}$ by
+the size of $S$, and $T_i\subseteq T_{i-2}$. Now $S\subseteq E_j$
+by disjointness on the tested edge. Thus $S\subseteq T_{j-1}$,
+giving the assertion by going back in steps of two. It also
+shows that $S$ avoids every interior blocker $A_i$. The choice
+of $S$ was arbitrary, so each such $A_i$ lies in $A_0\cup A_j$.
+
+Conversely any disjoint $Q_0,Q_j$ avoiding their blockers
+extend to the segment. For $j\ge3$ take $Q_2$ disjoint from
+$A_2\cup Q_j$ and containing $Q_0\setminus A_2$, possible since the available set contains this difference and has measure at least one. Take
+$Q_1=\Omega\setminus(A_2\cup Q_2)$ and continue from $2$.
+Consequently the mark can be any unit superset of $A_0\cap A_j$.
+For such a set the remaining two units can be split between
+the endpoints, first assigning each color forbidden at one
+end to the other. Thus $A_0=A_j$ by the superset test.
+All intervening blockers equal this same set. The original
+palette at the mark is $A_0$, proving the claim.
+
+\subsection{Counting the regions at degree four}\label{sec:twoneighbors}
+
+No two members of $D$ are at distance at most $2h$ in $F-Z$.
+Indeed take a shortest such path between two members, with
+interior in $B$. Each vertex has at most one neighbor off the
+path in $F$. By the path claim the two $M$-edges at its start
+would both have mark palette $A_0$, impossible by the choice
+of $Y$.
+
+A component of $F-Z$ with at least $h$ vertices contributes
+at most its order divided by $h$ members of $D$, by disjoint
+balls of radius $h-1$ there. Call a smaller component meeting
+$D$ a region. It has a unique member $p\in D$. Its contacts
+are the distinct members of $Z$ adjacent to the region.
+
+No $z\in Z$ contacts three regions. Otherwise take three
+shortest paths to $z$, one within each region up to the last
+edge, starting at the respective $p$. Use the path from the
+first start through $z$ to either other start. The remaining
+arm can be omitted and restored from $z$ outwards, since its
+last vertex has $F$-degree two. Thus $z$ too has at most one
+fixed outside neighbor. For each $M$-edge at the first start
+use the path including its mate if on the three arms. A mate
+outside them is impossible. The blocker at the first start
+is the same in either path, so again two mark palettes coincide.
+
+\paragraph{A region with fewer than two contacts.}
+There must be a contact. Otherwise permute the entire palette
+within the region. An $M$-edge from $p$ leaving the region
+could lose disjointness, and for an internal edge the mark
+could vary freely.
+
+Suppose there is just one contact $z$, with palette $R=P_z$.
+Permute colors in the region preserving $R$ setwise, restoring
+incident marks afterwards. We have two rules.
+
+\begin{enumerate}
+\item Each vertex of the region with an $M$-mate outside it
+must use $R$. In fact if it uses positive amounts on both
+sides of $R$, no fixed external palette can stay disjoint.
+If it avoids $R$ the external mate must use $R$, leaving
+the mark free on its complement. This test applies to every
+local coloring of the region with the same exterior.
+\item Every internal $M$-edge has mark palette $R$ in the
+original assignment. To see this, first color the region
+using three unit parts, one being $R$. Restore greedily
+towards $p$ along a spanning tree, with $p$ last. All other
+vertices have a later neighbor and $p$ has degree two.
+The mark must use $R$, since any other part can vary freely
+in $\Omega\setminus R$. Thus $|W\cap R|=c\in(0,1)$ for this
+mark. In the original assignment the mark cannot avoid $R$
+for the same reason, or meet it partially since permutations
+within $R$ would change its contribution.
+\end{enumerate}
+
+At least one $M$-edge at $p$ must leave the region by the
+second rule and distinctness. Thus $P_p=R$ by the first,
+and both edges leave. The two $F$-neighbors $w,t$ of $p$
+are in the region and avoid $R$, so must be mated internally.
+Since only one internal $M$-edge is possible, they are mated
+to one another. All remaining vertices of the region use $R$.
+Now $w,t$ must be adjacent in $F$, since otherwise we could
+give them identical palettes outside $R$. Each has $F$-degree
+three. Otherwise in $G$ retain a mark at $p$, delete all other
+marks in $Y$ incident to $p,w,t$, then delete the neighbor of
+smaller degree and $p$, freeing the mark.
+
+In fact there are no more vertices in the region. Any further
+one would have neighbors only among $w,t$, as it uses $R$.
+It needs both, since with just one its palette could vary,
+contrary to the first rule. Then neither $w$ nor $t$ has
+room to contact $z$. Hence both $w,t$ are adjacent to $z$.
+The two triangles on $wt$ enforce $P_p=P_z$ even when $z$
+changes.
+
+This $z$ cannot contact another region. If it did, take a
+shortest path to $z$ from the double incidence in that region.
+Omit $p,w,t$ and restore by copying $z$ at $p$ and splitting
+its complement between $w,t$. The end $z$ now has degree at
+most two before restoration, so the path test applies. A
+mate of the start in the omitted triangle can only be $p$,
+which copies the end. Thus both marks at the start would
+again have the same palette.
+
+All tests above are local. The longest path considered has
+at most $2h$ edges. The three arms together use at most $3h$
+edges, and even with the incident marks no tested change
+reaches distance $10h$ from the mark in question.
+
+\paragraph{The count.}
+Each region can charge one unit to its contacts, placing a
+half on each of two different contacts if possible and one
+on its unique contact otherwise. No vertex receives more
+than one. Including the larger components gives
+\[
+ |D|\le |Z|+N/h,\qquad 2L=2|D|+|B|,\qquad
+ N\ge L+|D|+|B|+|Z|\ge3L-N/h .
+\]
 
 \subsection{Counting with the same dictionary}\label{sec:samedictionary}
 
@@ -134,13 +296,13 @@ there are at most $an-L+2$ edges beyond the spanning forest.
 Thus the argument of (Z) gives the following bound for the
 number of descriptions, before choosing the output pairs,
 \begin{equation}\label{eq:markcode}
-                     2^{(aN-L)\log_2 N+O_\Delta(N)} .
+                     2^{(aN-L)\log_2 N+O_{\Delta,h}(N)} .
 \end{equation}
-Indeed for $k=O_\Delta(N)$ additional edges the cost is at
+Indeed for $k=O_{\Delta,h}(N)$ additional edges the cost is at
 most $k\log_2 N+k\log_2(eN/k)$ bits for $k>0$, and the second
 term is $O(N)$ from above.
 
-Each description gives a set of at most $L^2/2+C_\Delta N$
+Each description gives a set of at most $L^2/2+C_{\Delta,h} N$
 candidate readings. For this assertion evaluate everything
 in the chosen unit assignment. A pair of identical representatives
 gives a single reading. All the discarded exceptional pairs and
@@ -148,24 +310,28 @@ singles are included in the linear term. We may also cap the
 number of readings by $Q+1$ since the targets are on that grid.
 At least $Q^s/(1+H)$ ordered vectors have common reduced
 denominator $Q$, by the coprimality count following (Z).
-Sum over $L$ and take the largest term. For some $0\le L\le N/b$,
+Sum over $L$ and take the largest term. For some
+$0\le L\le (1+1/h)N/b$,
 \[
- (aN-L)\log_2 N + O_\Delta(N+\log_2(1+H))
+ (aN-L)\log_2 N + O_{\Delta,h}(N+\log_2(1+H))
  \ \ge\
- s\log_2\frac{Q}{\min\{Q+1,L^2/2+C_\Delta N\}} .             \tag{AF}
+ s\log_2\frac{Q}{\min\{Q+1,L^2/2+C_{\Delta,h} N\}} .             \tag{AF}
 \]
 
 For the transition bounds pass to any subsequence with
 $N/\sqrt Q\to c<\infty$ and $L/\sqrt Q\to x$. As
 $\log_2 N\le H/2+O(1)$, dividing (AF) by $\sqrt Q\,H$
-rules out $x=0$. We have $c\ge bx$. If $x\ge\sqrt2$ this
+rules out $x=0$. Thus $\log_2 N/H\to1/2$. We have $c\ge bx/(1+1/h)$, even $c\ge x$ for $\Delta>4$. If $x\ge\sqrt2$ this
 suffices. Otherwise the right side after division tends to
 $\lambda\log_2(2/x^2)$ for finite $\lambda$ and diverges
-in the remaining case, proving both bounds.
+in the remaining case. We may let $h$ tend to infinity
+after taking these bounds, since replacing $bx$ by
+$bx/(1+1/h)$ costs at most $b\sqrt2/h$ in the displayed
+minimum. For the uniform bound simply fix $h=4$.
 
-Finally put $y=L+\sqrt{2C_\Delta N}$. Replacing the denominator
+Finally put $y=L+\sqrt{2C_{\Delta,h} N}$. Replacing the denominator
 on the right of (AF) by $y^2/2$ and $L$ on the left by $y$
-costs at most $O_\Delta(N)$ in the error. Minimize
+costs at most $O_{\Delta,h}(N)$ in the error. Minimize
 \[
                     y\log_2 N+s\log_2(2Q/y^2)
 \]

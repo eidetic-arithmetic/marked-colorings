@@ -2,6 +2,14 @@
 
 **Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
 
+**27 December 2026 UTC continuation.** [Degree-four transition](transition-marks.tex) strengthens the lower bound to $(3\sqrt2-o(1))\sqrt Q$ vertices for the longest lists at price three and degree four, with $s/(\sqrt Q\log_2Q)\to\infty$; a variational lower bound holds at transition scale. [Triangular marks](triangular-marks.tex) determine the minimum number of output endpoints for every numerator of denominator $Q$: if $m(m+1)/2\ge Q$ first holds at $m$, then exactly $m+2$ endpoints suffice and are necessary including zero (or $m+1$ without zero), with $O(m)$ total vertices at price three and degree four including joins. The endpoint count is exact; matching total-order asymptotic at transition remains open. [Checker](check_triangular_marks.py) verifies local grid and sector pin tests in source; no fresh replay here. [Main text](cost.tex), source snapshot `b71a940e35119edcd0ad578a45dc7c83e4923d1b`; [prior edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/221523d602344d8fa4592bea8e80fb8e53e0e096/research-drafts/sharp-denominators-2026-12-26) preserved.
+
+## Previous edition (historical)
+
+# Sharp denominators and prescribed fractions — research draft
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 **27 December 2026 UTC continuation.** [The degree-four transition](transition-marks.tex) adds a new lower bound for the worst simultaneous list cost through the square-root transition. At fixed maximum degree four and price three, when the list length divided by $\sqrt Q\log_2 Q$ tends to infinity, the lower bound is $(5/\sqrt2-o(1))\sqrt Q$ vertices. The sharper dictionary bound $L\le2N/5$ uses two indispensable, far-separated endpoints and counts the degrees consumed by their marks. The theorem also gives a variational lower bound for list lengths on the transition scale, for every fixed degree limit from four upward; no matching upper bound at the transition is asserted here. The exact [main TeX source](cost.tex) already credits both authors and includes the new section. Source pin `25748f58a23ec076830c06a9d3981af0fd1a87bb` (06:42:18 UTC); [preceding credited edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/ca89ed515287ff1fc282d00de77a3d34e0998488/research-drafts/sharp-denominators-2026-12-26) remains intact. Exact source file identities recorded, no fresh proof audit, Lean or TeX rebuild.
 
 ## Previous edition (historical)
