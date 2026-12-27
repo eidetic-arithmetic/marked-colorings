@@ -1,5 +1,6 @@
 // Check twelve deficits subject to Eight-Omissions.md or Nine-Omissions.md.
 // See Twelve-Deficits.md, Twelve-At-53.md, Twelve-Structure.md and Fifty-Seven.md.
+// THIRTEEN_SLACK checks 13 losses with the old sign budget. See Thirteen-Deficits.md.
 #include "loss_orbits.hpp"
 #ifdef NDEBUG
 #error Assertions are required
@@ -12,7 +13,17 @@ constexpr int R = 12;
 #include "loss_search.hpp"
 #include "ten_spread.hpp"
 
-#ifdef ORIENTED_NINE
+#ifdef THIRTEEN_SLACK
+constexpr int lossLimit = 13;
+static_assert(R == 12, "Need the full sign budget 36");
+#define ORIENTED_TWELVE
+#else
+constexpr int lossLimit = 12;
+#endif
+
+#ifdef THIRTEEN_SLACK
+constexpr int omissionLimit = 9, oneDirection = 2;
+#elif defined(ORIENTED_NINE)
 // Complement the equality run of Fifty-Seven.md with the other
 // maximum omissions, retaining the orientations in both parts.
 #define ORIENTED_TWELVE
@@ -119,7 +130,7 @@ bool possible() {
     for (int j = int(edges.size()) - 1; j >= 0; --j)
         suffix[j] = suffix[j + 1] + edges[j].capacity;
     counts = {};
-    if (fillSites(0, 12, {})) return true;
+    if (fillSites(0, lossLimit, {})) return true;
     ++closed;
     return false;
 }
@@ -144,6 +155,12 @@ void emit(const Signature &a, const Vec &counts) {
         int u = a[row[0]], v = a[row[1]], w = a[row[2]];
         S += max(abs(v + w) - u, abs(v - w) + u);
     }
+#ifdef THIRTEEN_SLACK
+    int count = 0;
+    for (int n : counts) count += n;
+    if (3 * W + S > 81 + 45 * (lossLimit - count)) return;
+    ++survivors;
+#endif
     cerr << k << " " << 3 * W + S << " " << W << " " << S;
     Signature check{};
     for (int i = 0; i < 6; ++i) {
@@ -221,12 +238,12 @@ void saturated(int d, const Edges &D) {
     if (paymentSum != d + 3) return;
     int total = 0;
     for (int b : counts) total += b;
-    assert(total == 12);
+    assert(total == lossLimit);
     inspect(a, counts);
 }
 
 // With smaller sign budget, scan every reduction of total price
-// at most twelve. Any componentwise lower bound must itself
+// at most lossLimit. Any componentwise lower bound must itself
 // respect the omission bound on the chosen matching.
 struct Reductions {
     array<array<int, 32>, 6> offsets{};
@@ -235,14 +252,14 @@ struct Reductions {
         if (i == 6) {
             if (units) return;
 #ifdef ORIENTED_TWELVE
-            assert(10 <= loss && loss <= 12);
+            assert(10 <= loss && loss <= lossLimit);
 #else
-            assert(loss == 12);
+            assert(loss == lossLimit);
 #endif
             inspect(a, counts);
             return;
         }
-        for (int r = 0; r <= min({units, omissionLimit, 12 - loss}); ++r) {
+        for (int r = 0; r <= min({units, omissionLimit, lossLimit - loss}); ++r) {
             int add = 0;
             Signature b = a;
             for (int j = 0; j < 32; ++j) {
@@ -254,7 +271,7 @@ struct Reductions {
                 add += q;
                 for (int z = 0; z < q; ++z) b = addSite(b, i, vertex[0][j / 2]);
             }
-            if (add > omissionLimit || loss + add > 12) break;
+            if (add > omissionLimit || loss + add > lossLimit) break;
             counts[i] = add;
             visit(i + 1, units - r, loss + add, b);
         }
@@ -280,7 +297,7 @@ void relaxed(int d, const Edges &D) {
     for (int t = need; t > 0; t -= 2) {
         int i = min_element(next.begin(), next.end()) - next.begin();
         paid += next[i];
-        if (paid > 12) return;
+        if (paid > lossLimit) return;
         top[i] -= 2;
         next[i] += freq[i][top[i]];
     }
@@ -296,14 +313,14 @@ void relaxed(int d, const Edges &D) {
 }
 void losses(int d, const Edges &D) {
     ++expanded;
-    if (R == 12)
+    if (R == lossLimit)
         saturated(d, D);
     else
         relaxed(d, D);
 }
 void complete(int d) {
     ++exact;
-    if (!Spread::use<12>(d)) expand(0, d, 0, Edges{});
+    if (!Spread::use<lossLimit>(d)) expand(0, d, 0, Edges{});
 }
 // One contiguous range per cost and gap. Leave large ranges for the last-term lookup.
 void order12() {
@@ -415,7 +432,7 @@ void magnitude(int start, int left, int t) {
     assert(total % 4 == 0);
     room = budget - total / 4;
     // If just one direction has nonzero averages, use the required slack.
-    // The budget for R = 11 already saves one unit.
+    // The slack runs already save one unit.
     int active = 0;
     for (int i = 0; i < 6; ++i) {
         bool used = false;
@@ -426,7 +443,7 @@ void magnitude(int start, int left, int t) {
         }
         active += used;
     }
-    if (R == 11 && active == 1) room -= oneDirection - 1;
+    if (R < lossLimit && active == 1) room -= oneDirection - 1;
     int score = 0;
     Code rem = 0;
     Vec a{}, b{};
@@ -441,7 +458,9 @@ void magnitude(int start, int left, int t) {
     if (gapLimit >= 0 && room >= 2) {
         assert(t <= 3);
         ++number[t];
-#if defined(ORIENTED_TWELVE) && !defined(ORIENTED_NINE)
+#if defined(THIRTEEN_SLACK)
+        {
+#elif defined(ORIENTED_TWELVE) && !defined(ORIENTED_NINE)
         // At equality at least ten losses in one direction require
         // total capacity at least ten there. The slack pass is unrestricted.
         int cap = 0;
@@ -465,7 +484,7 @@ void magnitude(int start, int left, int t) {
                     if (Orbit::transform(h, i) == h) sym[0].push_back(i);
             for (int c = room; c >= 2 && A * c >= score; --c) {
                 walk(0, 0, c, A * c - score, rem, qH);
-                if (R == 12) break;
+                if (R == lossLimit) break;
             }
         }
     }
@@ -516,7 +535,11 @@ int main() {
          << Support::leaves << " lists\n";
     cout << generated << " columns, " << retained << " after norm test\n";
     cout << Spread::large << " sums using spread, " << Spread::pruned << " prefixes pruned\n";
-#ifdef ORIENTED_TWELVE
+#ifdef THIRTEEN_SLACK
+    cout << affordable << " reductions, " << small << " within bound, " << survivors
+         << " passing the price test" << endl;
+    assert(!survivors);
+#elif defined(ORIENTED_TWELVE)
     cout << affordable << " reductions, " << small << " reported" << endl;
 #else
     cout << affordable << " reductions, " << small << " within bound, " << survivors

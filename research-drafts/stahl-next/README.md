@@ -2,6 +2,22 @@
 
 **Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
 
+**Forty-sixth public edition — 27 December 2026 UTC.** Source snapshot `b71a940e35119edcd0ad578a45dc7c83e4923d1b` (08:31 UTC). [Prior credited edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/f3c007f049d74fbec731fff737b1244b7655d217/research-drafts/stahl-next) remains intact; exact originals and attribution-only hashes are separately recorded.
+
+- [58 marked deficits on twelve points](stahl-next/Thirteen-Deficits.md): unconditional for arbitrary nonnegative integral point weights, with the proved sign-budget equality and computer-assisted exclusion at thirteen retained. [Structure at thirteen](stahl-next/Thirteen-Structure.md): every matching retaining thirteen has at least nine sharing an omission; if the minimum is thirteen then at least 59 total, and the nine-omission tight case costs at least 61. [Layer prices](stahl-next/Layer-Prices.md) give at least 62 if some matching retains exactly ten or eleven. Only minimum twelve remains at total 58; general 59 is not proved.
+- [Mixed-partial 90 misses](stahl-next/Effective-Swaps.md), [Mixed links](stahl-next/Mixed-Links.md), [Independent singleton factor](stahl-next/Singleton-Factor.md) advance the 90 bound under respective explicit active-exterior and effective-exchange conditions. The unrestricted ordinary bound remains 82.
+- [Two-unit deficit](stahl-next/Two-Unit-Deficit.md) forces a deficit within two exchanges of each complementary monotone extension of a hypothetical saving. [Three middle ranks](stahl-next/Three-Ranks-Winding.md) force `q >= 2r+3` if the first excess distances satisfy `q+r=n` in a minimizing extension. [Band switches](stahl-next/Band-Switches.md) and [star cuts](stahl-next/Star-Cuts.md) add further structural controls; no all-rank Stahl closure.
+- [Typical cubic paths](stahl-next/Typical-Cubic-Paths.md) prove the one-change property for almost all cubic parts simultaneously with every lower-order perturbation preserving antipodality, failure fraction at most $2^{-(1-o(1))(\log_2 m)^2}$ on the layer. [Eight cubic terms](stahl-next/Two-Tetrahedra.md), [rank-gain corrections](stahl-next/Four-Corrections.md), and [independent three-bit groups](stahl-next/Parallel-Quadratics.md) extend restricted deterministic results.
+- [Witt-period and small covers](stahl-next/Witt-Period.md), [signed/ordinary difference](stahl-next/Small-Covers.md) refine the exact matching-cover progression, including least eventual period sixteen; not an assertion that corresponding colorings exist.
+
+76 original note, checker, and data paths updated. [Verification](VERIFICATION.md) · [Exact source manifest](SOURCE-BLOBS.tsv) · [Credit editions](CREDIT-EDITION.tsv) · [Checksums](SHA256SUMS).
+
+## Previous edition (historical)
+
+# Marked losses and higher uniformity — research drafts
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 **Forty-fifth public edition — 27 December 2026 UTC.** Source snapshot `25748f58a23ec076830c06a9d3981af0fd1a87bb` (06:42:18 UTC). [Prior credited edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/bd5ca9441827ef4411c172eb679734365762b9f9/research-drafts/stahl-next) remains intact. New or updated Markdown proofs carry both authors' names; exact original source blobs and credit-only hashes are recorded separately.
 
 - [One change on twenty-eight points](stahl-next/Fourteen-Signs.md): every antipodal two-coloring of the fourteen-sets of 28 points admits a shortest path from some set to its complement changing color only once. The computer-assisted comparison of [upper](stahl-next/Fourteen-Upper.md) and [lower](stahl-next/fourteen_lower.py) certificates separates bounds $3/10^6$ and $2171597/10^{10}$. It yields the full marked formula on KG(28,13) at all folds, and price $W+2d+2$ for $KG(2k+2,k)$ with demand $d+e(S)$, $1\le d\le k$, if $k\le13$ or the weight support has at most 27 points. Source reports separate proof and code review. This is not a general proof of Stahl at order 13 (other ground-set sizes are not covered).

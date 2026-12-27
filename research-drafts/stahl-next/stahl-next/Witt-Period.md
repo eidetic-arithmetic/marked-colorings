@@ -18,15 +18,29 @@ matched pair is contained in the set. No coloring is assumed.
 
 | $h$ | $N(h)$ at least |
 |---|---:|
+| [$1+16t$](Small-Covers.md#floors-and-small-tables) | $6+66t$ |
+| [$2+16t$](Small-Covers.md#floors-and-small-tables) | $10+66t$ |
 | $3+16t$ | $16+66t$ |
+| [$4+16t$](Small-Covers.md#floors-and-small-tables) | $18+66t$ |
 | $5+16t$ | $24+66t$ |
+| [$6+16t$](#six-and-fourteen) | $27+66t$ |
 | [$7+16t$](Seven-Cover.md#the-result) | $32+66t$ |
+| [$8+16t$](Small-Covers.md#results) | $34+66t$ |
+| [$9+16t$](Small-Covers.md#floors-and-small-tables) | $40+66t$ |
 | $10+16t$ | $44+66t$ |
 | $11+16t$ | $49+66t$ |
 | $12+16t$ | $52+66t$ |
 | $13+16t$ | $57+66t$ |
+| [$14+16t$](#six-and-fourteen) | $60+66t$ |
+| [$15+16t$](#fifteen-is-exact) | $65+66t$ |
 
-The row for twelve is [an equality for every $t$](Cycle-Cover.md#the-exact-progression),
+At one, two, four and eight the [ordinary lower bounds](Small-Covers.md#results)
+at the initial term improve by one to $7,11,19,35$ respectively.
+At eight the signed bound is exact for all $t$ and the ordinary
+bound $34+66t$ is exact for $t\ge3$.
+
+The rows for [twelve](Cycle-Cover.md#the-exact-progression) and
+[fifteen](#fifteen-is-exact) are equalities for every $t$,
 including with signed integer multiplicities.
 
 In particular **any 81 occurrences admit a matching retaining
@@ -104,6 +118,79 @@ are sites and $r=192$. The previous section computes $p=16$.
 For other ranks this separates the question of finding the
 period from the question of constructing small positive covers.
 
+## Six and fourteen
+
+For any integer $a$ the signed optimum satisfies
+$$
+                     Z_A(6+8a)\ge 27+33a.
+$$
+This step of eight concerns necessary conditions. It does not
+assume an integral realization of a constant eight.
+
+Put $h=6+8a$ and pad the total weight to $L=26+33a$.
+Write $T,B$ for the [first and second counts](Matching-52.md#two-conditional-means).
+On prescribing two disjoint edges, the sum of the nonnegative
+excesses over $h$ is $J=12B-105h\equiv6\pmod{12}$.
+The [single-matching cancellation](Matching-44.md#a-cancellation-on-eight-points)
+excludes $J=6$ here too. Indeed, through any third edge the
+sum is divisible by six since $h$ is even. If $J=6$, every
+edge of any positive matching would belong to every positive
+matching. This would concentrate the excess on one matching,
+which violates the alternating sum over the bijections across
+a split it crosses. Therefore
+$$
+          B\ge54+70a,\qquad T\ge\lceil 9(54+70a)/10\rceil=49+63a.
+$$
+
+The nonnegative slacks $r_{ij}=T_{ij}-(49+63a)$ have row sum
+$21L-11(49+63a)=7$. Moreover
+$$
+ r_{ij}\equiv s_i+s_j\pmod5,\qquad s_i=1+2d_i\pmod5
+$$
+by the degree formula. Each row has at least four zero entries.
+If a nonzero residue $s$ occurs, both $s$ and $-s$ must occur
+at least four times. Within these classes the least positive
+residues of the slacks are $2s$ and $-2s$ modulo five. One is
+at least three, giving at least nine in a row, impossible.
+Thus all residues are zero, contrary to row sum seven.
+
+In particular **any 59 sites admit a matching retaining at most
+thirteen**. This applies to the deficit multiset before any
+use of the intersecting families.
+
+## Fifteen is exact
+
+For any integer $a$,
+$$
+                     Z_A(7+8a)\ge 32+33a.
+$$
+Here the [sevenfold proof](Seven-Cover.md#the-result) transfers
+in full. Suppose $h=7+8a$ and pad to $L=31+33a$. Use the shifted
+tables $T'=T-63a$ and $B'=B-70a$. On each eight-point remainder
+the total excess $12B-105h=12B'-735$ and the congruence of
+each third-edge sum modulo six are unchanged. The
+[partition of 28 edges](Seven-Cover.md#twenty-eight-is-not-a-multiple-of-six)
+therefore gives $B'\ge64$. The row sums of $B'$ are $10T'$,
+so $T'\ge58$. At equality the slacks over 64 have row sum four,
+and the shift of $B$ is even. Hence the
+[parity argument](Seven-Cover.md#what-a-minimum-first-count-forces)
+gives constant parity of $T'_{ik}+T'_{jk}$ off $ij$ when
+$T'_{ij}=58$.
+
+The rows of $T'$ sum to $21\cdot31$ and
+$T'_{ij}\equiv31+2(d_i+d_j)\pmod5$ since $33-63=-30$.
+The degree residues still sum to zero modulo five. These are
+exactly the hypotheses of the [two-list contradiction](Seven-Cover.md#two-degree-lists).
+The argument uses no other property of the shifted tables.
+
+Take $a=1+2t$. Omitting one block from $t+1$ copies of the
+Witt design loses at most one on every matching. Thus
+$$
+                  N(15+16t)=Z_A(15+16t)=65+66t\quad(t\ge0).
+$$
+For the signed optimum the same formula holds for every integer
+$t$ by translation.
+
 ## Excluding nineteen on every matching
 
 Use the same conditional counts at $h=19$. Padding with arbitrary
@@ -166,8 +253,10 @@ applies to the following five arguments.
 Hence $Z_A(21),Z_A(10),Z_A(11),Z_A(12),Z_A(13)$ are at least
 $90,44,49,52,57$ respectively. Translate these and the nineteen
 bound in **both** directions by the Witt profile. Since
-$N(h)\ge Z_A(h)$, this gives the whole table, including its
-first two entries at three and five.
+$N(h)\ge Z_A(h)$, this gives the rows at three, five and
+ten through thirteen. The other rows follow above, in the
+[small-demand calculation](Small-Covers.md#floors-and-small-tables)
+and in the [sevenfold proof](Seven-Cover.md#the-result).
 
 The next question is to find the sixteen signed optima. A
 signed witness would determine an eventual constant immediately

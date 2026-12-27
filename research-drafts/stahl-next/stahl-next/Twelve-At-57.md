@@ -260,7 +260,12 @@ leancap-run python3 -B twelve_prices.py /tmp/marked-slack.lst /tmp/marked-equal.
 The third run has 33,888 orbits, 20,446,461,568 nodes,
 40,583,741 sums, 1,754,904,827 allocations and 10,903
 reductions, of which 1,483 are reported. The exact replay
-uses Python 3.10 or later with assertions enabled.
+uses Python 3.10 or later with assertions enabled. A second
+run using the sources at `b55a79fd3` reproduced the third
+file byte for byte. With the two earlier files the checker
+verified 3,374 mixed and 758 pure rows. The minimum bounds
+were $150925822/3333333$ and $2708956098/60000023$ respectively,
+both strictly above 45.
 
 | Input | Short | Nine | Mixed | Pure |
 |---|---:|---:|---:|---:|

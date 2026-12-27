@@ -1,5 +1,7 @@
 // Two-edge tables. See Eight-Remainder.md and Simultaneous-Pairings.md.
-// For 13, see also Thirteen-Cover.md. Use -DCOVER_13, -DCOVER_19 or -DCOVER_21.
+// For small demands see Small-Covers.md. For 13 see Thirteen-Cover.md.
+// Define COVER_1, COVER_2, COVER_4, COVER_8, COVER_9, COVER_13, COVER_19
+// or COVER_21. The default checks eleven.
 #include <algorithm>
 #include <cassert>
 #include <iostream>
@@ -8,9 +10,19 @@
 #endif
 
 constexpr int n = 12;
-#ifdef COVER_13
-constexpr int L = 56, floorT = 105, floorB = 116;
 long long marginal;
+#if defined(COVER_1)
+constexpr int L = 6, floorT = 11, floorB = 11;
+#elif defined(COVER_2)
+constexpr int L = 10, floorT = 18, floorB = 19;
+#elif defined(COVER_4)
+constexpr int L = 18, floorT = 33, floorB = 35;
+#elif defined(COVER_8)
+constexpr int L = 34, floorT = 63, floorB = 70;
+#elif defined(COVER_9)
+constexpr int L = 39, floorT = 74, floorB = 81;
+#elif defined(COVER_13)
+constexpr int L = 56, floorT = 105, floorB = 116;
 #elif defined(COVER_21)
 constexpr int L = 89, floorT = 168, floorB = 186;
 #elif defined(COVER_19)
@@ -54,6 +66,27 @@ int minimum(int i, int j, int k, int l) {
     return low + mod4(residue - low);
 }
 
+#if defined(COVER_1) || defined(COVER_2) || defined(COVER_4)
+// Only for nonnegative site weights. Lift the actual point counts
+// and test the inclusion-exclusion interval for every pair.
+int actual[n];
+bool lifts(int i, int left) {
+    if (i == n) return left == 0;
+    for (int x = d[i]; x <= std::min(L, left); x += 10) {
+        actual[i] = x;
+        bool valid = true;
+        for (int j = 0; j < i; ++j) {
+            int y = actual[j];
+            int r = L + 2 * (x + y) - t[i][j];
+            assert(r % 5 == 0);
+            if (r / 5 < std::max(0, x + y - L) || r / 5 > std::min(x, y)) valid = false;
+        }
+        if (valid && lifts(i + 1, left - x)) return true;
+    }
+    return false;
+}
+#endif
+
 void triples() {
     ++tables;
     int least = 10000;
@@ -65,7 +98,24 @@ void triples() {
                     if (l != i && l != j && l != k) r -= minimum(i, j, k, l);
                 least = std::min(least, r);
             }
-#ifdef COVER_13
+#if defined(COVER_1) || defined(COVER_2) || defined(COVER_4)
+    if (least >= 0) {
+        ++marginal;
+        assert(!lifts(0, 5 * L));
+    }
+#elif defined(COVER_8)
+    if (least >= 0) {
+        ++marginal;
+        bool special[n]{};
+        for (int i = 0; i < n; ++i)
+            for (int j = 0; j < n; ++j)
+                if (i != j && t[i][j] == 70) special[i] = true;
+        assert(std::count(special, special + n, true) == 4);
+        for (int i = 0; i < n; ++i)
+            for (int j = 0; j < i; ++j)
+                assert(t[i][j] == (special[i] != special[j] ? 63 : special[i] ? 70 : 66));
+    }
+#elif defined(COVER_13)
     if (least >= 0) {
         ++marginal;
         // All degree residues coincide. The exceptional T values form a matching.
@@ -80,7 +130,7 @@ void triples() {
             assert(count == 1);
         }
     }
-#elif defined(COVER_21) || defined(COVER_19)
+#elif defined(COVER_21) || defined(COVER_19) || defined(COVER_9)
     assert(least < 0);
 #else
     if (least >= 0) {
@@ -169,7 +219,21 @@ int main() {
     std::cout << lists << " degree lists, " << tables << " tables";
     if (tables) std::cout << ", " << best << " best minimum triple slack";
     std::cout << "\n";
-#ifdef COVER_13
+#if defined(COVER_1) || defined(COVER_2) || defined(COVER_4) || defined(COVER_8)
+    std::cout << marginal << " tables with nonnegative slack\n";
+    assert(best == 0);
+#ifdef COVER_1
+    assert(lists == 7 && tables == 2 && marginal == 2);
+#elif defined(COVER_2)
+    assert(lists == 64 && tables == 4 && marginal == 4);
+#elif defined(COVER_4)
+    assert(lists == 116 && tables == 2235 && marginal == 4);
+#else
+    assert(lists == 1240 && tables == 3 && marginal == 2);
+#endif
+#elif defined(COVER_9)
+    assert(lists == 6 && tables == 0);
+#elif defined(COVER_13)
     std::cout << marginal << " tables with nonnegative slack\n";
     assert(lists == 1240 && tables == 110 && best == 0 && marginal == 2);
 #elif defined(COVER_21)
