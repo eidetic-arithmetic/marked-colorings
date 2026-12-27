@@ -1,6 +1,6 @@
 # At least 82 uncovered five-sets
 
-**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+Jason Gray and Nick Etz · Eidetic Arithmetic research draft (27 December 2026 UTC; attribution header added for public edition).
 
 ## Theorem
 
@@ -75,7 +75,11 @@ checked. No linear optimizer is needed to replay the proof.
 
 ## Replay
 
-The three completed passes used the following counts.
+The three separate passes and the combined replay agreed on
+every count below. The combined run at `9ca553a2f` used the
+checker and tables from `4e86d97ea`, with an optional restart
+reader. It started at the first root and ran to completion
+without a restart file. The assertions passed.
 
 | Test | Count |
 |---|---:|

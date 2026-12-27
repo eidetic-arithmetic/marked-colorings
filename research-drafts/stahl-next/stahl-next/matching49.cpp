@@ -1,7 +1,8 @@
 // Two-edge tables. See Eight-Remainder.md and Simultaneous-Pairings.md.
 // For small demands see Small-Covers.md. For 13 see Thirteen-Cover.md.
 // Define COVER_1, COVER_2, COVER_4, COVER_8, COVER_9, COVER_13, COVER_19
-// or COVER_21. The default checks eleven.
+// or COVER_21. For COVER_6 and COVER_14 see Low-Excess.md.
+// The default checks eleven.
 #include <algorithm>
 #include <cassert>
 #include <iostream>
@@ -17,6 +18,10 @@ constexpr int L = 6, floorT = 11, floorB = 11;
 constexpr int L = 10, floorT = 18, floorB = 19;
 #elif defined(COVER_4)
 constexpr int L = 18, floorT = 33, floorB = 35;
+#elif defined(COVER_6)
+constexpr int L = 27, floorT = 50, floorB = 54;
+#elif defined(COVER_14)
+constexpr int L = 60, floorT = 113, floorB = 124;
 #elif defined(COVER_8)
 constexpr int L = 34, floorT = 63, floorB = 70;
 #elif defined(COVER_9)
@@ -102,6 +107,31 @@ void triples() {
     if (least >= 0) {
         ++marginal;
         assert(!lifts(0, 5 * L));
+    }
+#elif defined(COVER_6) || defined(COVER_14)
+    if (least >= 0) {
+        ++marginal;
+        // Normalize the additive labels of B - floorB modulo four.
+        // A common shift by two preserves all pair sums.
+        bool found = false;
+        for (int i = 0; i < n; ++i)
+            for (int j = 0; j < i; ++j)
+                if (t[i][j] == floorT) {
+                    int m[4]{};
+                    for (int k = 0; k < n; ++k)
+                        if (k != i && k != j) {
+                            int u = d[i] + d[j] - 2 * c[i][j] + 2 * d[k] + c[i][k] + c[j][k];
+                            ++m[mod4(u - floorB / 2)];
+                        }
+                    for (int a : {0, 2}) {
+                        int z = m[a], o = m[a + 1], b = m[a ^ 2], h = m[(a ^ 2) + 1];
+                        if (b == 0 && ((z == 8 && o == 2 && h == 0) ||
+                                       (z == 2 && o == 7 && h == 1) ||
+                                       (z == 2 && o == 5 && h == 3)))
+                            found = true;
+                    }
+                }
+        assert(found);
     }
 #elif defined(COVER_8)
     if (least >= 0) {
@@ -230,6 +260,13 @@ int main() {
     assert(lists == 116 && tables == 2235 && marginal == 4);
 #else
     assert(lists == 1240 && tables == 3 && marginal == 2);
+#endif
+#elif defined(COVER_6) || defined(COVER_14)
+    std::cout << marginal << " tables with nonnegative slack, all excluded labels\n";
+#ifdef COVER_6
+    assert(lists == 194 && tables == 33 && marginal == 8 && best == 0);
+#else
+    assert(lists == 196 && tables == 32 && marginal == 16 && best == 4);
 #endif
 #elif defined(COVER_9)
     assert(lists == 6 && tables == 0);

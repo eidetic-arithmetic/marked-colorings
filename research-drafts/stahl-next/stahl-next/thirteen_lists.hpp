@@ -7,6 +7,9 @@ int sites13[6][32];
 void emit(const Signature &a, const Vec &counts) {
     int k = *max_element(counts.begin(), counts.end());
     if (k > omissionLimit) return;
+#ifdef LIST_LARGE
+    if (k <= 9) return;
+#endif
     ++small;
     int W = 0, S = 0;
     for (int i = 0; i < 15; ++i) W += abs(a[i]);

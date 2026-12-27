@@ -1,4 +1,4 @@
-"""Two eight-cover profiles, with and without signed coefficients. See Small-Covers.md."""
+"""Three eight-cover profiles, with and without signed coefficients. See Small-Covers.md."""
 from collections import Counter
 from itertools import combinations
 
@@ -30,6 +30,21 @@ def translate(x, t):
             return j ^ (t & 3)
         return 4 + ((j - 4) ^ t)
     return sum(1 << image(j) for j in range(12) if x >> j & 1)
+
+
+def cyclic_cover():
+    # Rotate the last eight points, keeping the distinguished four fixed.
+    reps = (31, 115, 117, 121, 179, 213, 214, 279, 316, 369, 409,
+            410, 465, 597, 598, 604, 626, 692, 824, 976, 1362, 1368)
+    weights = Counter()
+    for x in reps:
+        orbit = {sum(1 << (j if j < 4 else 4 + (j-4+t) % 8)
+                     for j in range(12) if x >> j & 1) for t in range(8)}
+        assert min(orbit) == x and orbit.isdisjoint(weights)
+        for z in orbit:
+            weights[z] = 2 if x in (692, 1362) else 1
+    assert len(weights) == 156 and min(weights.values()) == 1
+    return weights
 
 
 def positive_cover():
@@ -69,4 +84,5 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled")
     check(signed_cover(), 8, 34)
+    check(cyclic_cover(), 40, 166)
     check(positive_cover(), 56, 232)

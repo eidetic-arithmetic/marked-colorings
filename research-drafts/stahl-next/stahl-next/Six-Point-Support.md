@@ -1,4 +1,6 @@
-# A negative excess by the first three-unit distance
+# A negative excess at or beyond the first three-unit distance
+
+Jason Gray and Nick Etz · Eidetic Arithmetic research draft (27 December 2026 UTC; attribution header added for public edition).
 
 **Nick Etz and Jason Gray**
 Mathematical investigation and drafting assisted by OpenAI models.
@@ -18,7 +20,7 @@ $$
                                   r+q\le n .
 $$
 Equivalently there is a pair of **negative excess at
-distance at most $r$**, since $E(X,Y^c)=3-E(X,Y)$.
+distance at least $r$**, since $E(X,Y^c)=3-E(X,Y)$.
 
 By the [one-step bound](One-Step-Faces.md#result) suppose
 for contradiction $q+r=n+1$. Write $m=n-q=r-1\ge2$.

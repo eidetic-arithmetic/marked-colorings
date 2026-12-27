@@ -2,6 +2,19 @@
 
 **Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
 
+**47th public edition — 27 December 2026 UTC.** Pinned source `528505190a3273b96715814a7986933d5d4a7eae` (10:42 UTC). The previous edition remains in public Git history.
+
+- [Sixty-one marked deficits on twelve points](stahl-next/Sixty-One.md) is unconditional for nonnegative integral marks. Its exact templates and price tables are included (`twelve_one.py`, `twelve_one.txt`, `twelve_sixty.py`). Retention ten or eleven gives at least 62 under the separate earlier theorem.
+- [Seven-point traces](stahl-next/Seven-Point-Traces.md) proves a sharp 90-miss bound for three-color coverage when one family has intersecting traces on seven points. [82 misses](stahl-next/Eighty-Two.md) remains the ordinary unconditional bound; this is separate from marked incidence. Source reports a combined 410,920,755-root replay and 1,205 integer exclusions with no unresolved cases. The sharp conditional trace proof reports agreement on 716 representatives and 790,808 search nodes.
+- [Four consecutive multicoloring prices](Four-Prices.md) gives an unconditional finite product-and-lattice criterion for each proposed monoid, and a single bounded reduced-coloring obstruction. At rank four it realizes both all positive folds and the monoid omitting only the first positive fold. Universal success at four remains open. The source's historical references to the private staging companion and tripling note are retained as provenance, rather than silently rewriting the proof.
+- [Signed profiles](stahl-next/Signed-Profiles.md), [Tree frequencies](stahl-next/Tree-Frequencies.md), [Tree point forms](stahl-next/Tree-Point-Forms.md), [Tree Pfaffians](stahl-next/Tree-Pfaffians.md), [Ranked trees](stahl-next/Ranked-Trees.md), and [Exterior balancing](stahl-next/Exterior-Balancing.md) give new positive/signed path identities, simultaneous sign oscillations and proportional excess-gap bounds with explicit hypotheses. General-rank Stahl and unrestricted robustness remain open. These are research drafts, not independently certified theorems.
+
+## Previous edition (historical)
+
+# Marked losses and higher uniformity — research drafts
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 **Forty-sixth public edition — 27 December 2026 UTC.** Source snapshot `b71a940e35119edcd0ad578a45dc7c83e4923d1b` (08:31 UTC). [Prior credited edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/f3c007f049d74fbec731fff737b1244b7655d217/research-drafts/stahl-next) remains intact; exact originals and attribution-only hashes are separately recorded.
 
 - [58 marked deficits on twelve points](stahl-next/Thirteen-Deficits.md): unconditional for arbitrary nonnegative integral point weights, with the proved sign-budget equality and computer-assisted exclusion at thirteen retained. [Structure at thirteen](stahl-next/Thirteen-Structure.md): every matching retaining thirteen has at least nine sharing an omission; if the minimum is thirteen then at least 59 total, and the nine-omission tight case costs at least 61. [Layer prices](stahl-next/Layer-Prices.md) give at least 62 if some matching retains exactly ten or eleven. Only minimum twelve remains at total 58; general 59 is not proved.

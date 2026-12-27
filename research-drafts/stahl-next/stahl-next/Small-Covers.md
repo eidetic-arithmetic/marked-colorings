@@ -1,6 +1,6 @@
 # When the signed matching bound cannot be attained by a multiset
 
-**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+Jason Gray and Nick Etz · Eidetic Arithmetic research draft (27 December 2026 UTC; attribution header added for public edition).
 
 ## Results
 
@@ -14,7 +14,7 @@ $$
  \begin{aligned}
  Z_A(8+16t)&=34+66t &&(t\in\mathbb Z),\\
  N(8)&\ge35,\\
- N(8+16t)&=34+66t &&(t\ge3).
+ N(8+16t)&=34+66t &&(t\ge2).
  \end{aligned}
 $$
 In particular the eventual signed value of the excess on this
@@ -30,8 +30,8 @@ $$
  N(1)\ge7,\quad N(2)\ge11,\quad N(4)\ge19,\quad
  Z_A(9+16t)\ge40+66t.
 $$
-The signed lower bounds at one, two and four are at least six,
-ten and eighteen, respectively. Only the bounds for signed
+The [signed values](Signed-Profiles.md#the-signed-optima) at
+one, two and four are exactly six, ten and eighteen, respectively. Only the bounds for signed
 inputs automatically translate by the [Witt design](Witt-Period.md#the-exact-density-obstruction).
 
 ## Floors and small tables
@@ -154,6 +154,16 @@ Subtract one Witt design to obtain total 34 and (1) at $t=0$.
 
 ## A nonnegative realization
 
+For demand 40 use the 22 masks in [cyclic_cover](small_covers.py).
+Fix the four points of $U$, rotating the remaining eight
+points cyclically. Take each distinct member of each orbit once,
+doubling the orbits of 692 and 1362. The 156 distinct sites give
+166 occurrences. The checker finds weight 40 on the 10,080
+crossings and 48 on the 315 internal matchings. Addition of
+Witt designs gives equality at every $t\ge2$. Only $N(24)=100$
+remains to decide the first term of ordinary equality.
+
+There is a second construction at demand 56.
 Use the 31 masks in [the construction](small_covers.py).
 Identify $U$ with the numbers $0,\ldots,3$ and its complement
 with $4+j$, $0\le j<8$. Translate by a three-bit vector $v$,

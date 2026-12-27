@@ -1,6 +1,7 @@
 // Thirteen losses on a six-cube. See Thirteen-Deficits.md and Thirteen-Structure.md.
 // Default: equality at price at most 81. Use -DLIST_EQUAL or -DLIST_SLACK
-// to emit oriented reductions without a price limit.
+// to emit oriented reductions without a price limit. Add -DLIST_LARGE
+// for reductions with an omission count above nine.
 // Use the common integer Fourier, symmetry, indexing and grouping routines.
 #include "loss_orbits.hpp"
 #ifdef NDEBUG
@@ -15,7 +16,14 @@ constexpr int R = 13;
 #include "ten_spread.hpp"
 #endif
 
+#ifdef LIST_LARGE
+#if !defined(LIST_SLACK) && !defined(LIST_EQUAL)
+#error Select a listing mode
+#endif
+constexpr int omissionLimit = 13;
+#else
 constexpr int omissionLimit = 9;
+#endif
 int rawnorm[maximum + 1];
 
 // Use all residual sign orbits. For each h maximize the individual
@@ -673,7 +681,7 @@ void magnitude(int start, int left, int t) {
     }
 #ifdef LIST_SLACK
     // At least four losses outside a unique active direction use two units.
-    room -= 1 + (active == 1);
+    room -= 1 + (omissionLimit == 9 && active == 1);
 #endif
     int score = 0;
     Code rem = 0;
@@ -692,7 +700,7 @@ void magnitude(int start, int left, int t) {
 #ifdef LIST_SLACK
         if (canonicalH(t)) {
 #elif defined(LIST_EQUAL)
-        if (active > 1 && canonicalH(t)) {
+        if ((omissionLimit == 13 || active > 1) && canonicalH(t)) {
 #else
         if (active > 1 && canonicalH(t) && (gapLimit < 5600 || Support::possible())) {
 #endif
@@ -751,7 +759,7 @@ int main() {
     cout << searches << " targets searched, " << generated << " prefix columns, " << retained
          << " after filters\n";
 #if defined(LIST_EQUAL) || defined(LIST_SLACK)
-    cout << exact << " sums, " << affordable << " reductions, " << small << " within nine"
+    cout << exact << " sums, " << affordable << " reductions, " << small << " listed"
          << endl;
 #else
     cout << Restore::cut << " sums cut by direction, " << survivors << " eligible lists"

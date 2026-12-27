@@ -1,6 +1,6 @@
 # The period of the matching cover problem
 
-**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+Jason Gray and Nick Etz · Eidetic Arithmetic research draft (27 December 2026 UTC; attribution header added for public edition).
 
 ## The result
 
@@ -23,7 +23,7 @@ matched pair is contained in the set. No coloring is assumed.
 | $3+16t$ | $16+66t$ |
 | [$4+16t$](Small-Covers.md#floors-and-small-tables) | $18+66t$ |
 | $5+16t$ | $24+66t$ |
-| [$6+16t$](#six-and-fourteen) | $27+66t$ |
+| [$6+16t$](Low-Excess.md#results) | $28+66t$ |
 | [$7+16t$](Seven-Cover.md#the-result) | $32+66t$ |
 | [$8+16t$](Small-Covers.md#results) | $34+66t$ |
 | [$9+16t$](Small-Covers.md#floors-and-small-tables) | $40+66t$ |
@@ -31,13 +31,15 @@ matched pair is contained in the set. No coloring is assumed.
 | $11+16t$ | $49+66t$ |
 | $12+16t$ | $52+66t$ |
 | $13+16t$ | $57+66t$ |
-| [$14+16t$](#six-and-fourteen) | $60+66t$ |
+| [$14+16t$](Low-Excess.md#results) | $61+66t$ |
 | [$15+16t$](#fifteen-is-exact) | $65+66t$ |
 
 At one, two, four and eight the [ordinary lower bounds](Small-Covers.md#results)
 at the initial term improve by one to $7,11,19,35$ respectively.
 At eight the signed bound is exact for all $t$ and the ordinary
-bound $34+66t$ is exact for $t\ge3$.
+bound $34+66t$ is exact for $t\ge2$. The [signed and eventual
+ordinary values](Signed-Profiles.md#the-signed-optima) are now
+exact on twelve classes.
 
 The rows for [twelve](Cycle-Cover.md#the-exact-progression) and
 [fifteen](#fifteen-is-exact) are equalities for every $t$,
@@ -156,7 +158,9 @@ Thus all residues are zero, contrary to row sum seven.
 
 In particular **any 59 sites admit a matching retaining at most
 thirteen**. This applies to the deficit multiset before any
-use of the intersecting families.
+use of the intersecting families. The [two small excess
+profiles](Low-Excess.md#two-small-excess-profiles) improve
+the same cutoff to **sixty** and give $Z_A(6)=28$.
 
 ## Fifteen is exact
 
@@ -258,7 +262,8 @@ ten through thirteen. The other rows follow above, in the
 [small-demand calculation](Small-Covers.md#floors-and-small-tables)
 and in the [sevenfold proof](Seven-Cover.md#the-result).
 
-The next question is to find the sixteen signed optima. A
-signed witness would determine an eventual constant immediately
-once matched by a lower bound. Positivity would remain a separate
-finite question about the onset of that constant.
+The [four profiles](Signed-Profiles.md#four-profiles) settle
+eight more signed classes by addition with the [new bound
+at six](Low-Excess.md#results). Four signed optima
+[remain open](Signed-Profiles.md#remaining-signed-questions),
+as do several ordinary onsets.

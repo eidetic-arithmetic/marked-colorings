@@ -1,3 +1,7 @@
+# Verification — 27 December 2026 UTC (10:42 source)
+
+82 scoped source files retrieved at pinned Math snapshot `528505190a3273b96715814a7986933d5d4a7eae`. Original Git blob identity, source SHA-256 and byte counts are recorded. Public blobs are exact source identities except for documented attribution-only Markdown header additions. Source-reported finite replay counts are reproduced in the guide; no fresh exhaustive replay, Lean check or full independent mathematical audit is claimed. Prior editions remain in Git history.
+
 # Verification — 27 December 2026 UTC (08:31 source)
 
 76 original files fetched from pinned Math source `b71a940e35119edcd0ad578a45dc7c83e4923d1b`; source Git blob IDs, byte lengths and SHA-256 hashes recorded. Unaltered destinations match exact source blob identity; separate credit-only Markdown hashes recorded. Direct note/checker references resolve within combined public inventory. Earlier editions remain in Git history. Computer-assisted claims are source-reported; no fresh exhaustive search, proof audit, Lean or LaTeX replay asserted.
