@@ -1,5 +1,7 @@
 # Exception triples down to 672 members
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $F$ be an intersecting family of at least **672 five-sets on

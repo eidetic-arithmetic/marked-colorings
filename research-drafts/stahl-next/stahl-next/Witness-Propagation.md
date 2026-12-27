@@ -1,5 +1,7 @@
 # A second pair of rainbow witnesses
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A sharp bound through three inactive partners
 
 Keep the [two active hypotheses](Closed-Swaps.md#a-sharp-bound-without-active-privacy).

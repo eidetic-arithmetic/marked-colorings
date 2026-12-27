@@ -1,5 +1,7 @@
 # Short exception lists and transversal triples
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Two size tests
 
 Take a maximal intersecting family of five-sets on $n$ points. An exception at $x$ is a member missing $x$. The following tests use no covering or minimality hypothesis on any other family.

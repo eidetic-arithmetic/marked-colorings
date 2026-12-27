@@ -1,5 +1,7 @@
 # A matching from three disjoint cores
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On sixteen points with arbitrary nonnegative integral weights, suppose

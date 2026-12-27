@@ -1,5 +1,7 @@
 # Equality in the five-dimensional price
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Use the [matching cube tests](Matching-Squares.md#an-exact-projection)

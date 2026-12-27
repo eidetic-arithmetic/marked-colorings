@@ -1,5 +1,7 @@
 # Adaptive choices on whole blocks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Predictable paths](Predictable-Paths.md#the-adaptive-path-theorem) · [Reversible motion](All-Reversible.md#the-law-of-the-motion)
 
 ## A block version of the path bound

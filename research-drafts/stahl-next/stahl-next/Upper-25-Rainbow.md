@@ -1,5 +1,7 @@
 # Five positive weights at order 25
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 A minimum-mass first failure at order 25 requires at least six

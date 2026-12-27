@@ -1,5 +1,7 @@
 # When can a small marked palette be extended?
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Finite order and the leading coefficient
 
 In the [rank-independent optimization](radius-core.md#proof-and-finite-bounds),

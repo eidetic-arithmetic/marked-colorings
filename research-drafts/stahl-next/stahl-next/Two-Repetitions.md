@@ -1,5 +1,7 @@
 # Matching opposite sites a second time
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## At least three opposite bad incidences
 
 Keep the [three-partner setting](Single-Repetition.md#at-least-two-incidences).

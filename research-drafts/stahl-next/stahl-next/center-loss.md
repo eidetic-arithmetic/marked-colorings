@@ -1,5 +1,7 @@
 # Charging a surplus center to the losses through it
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 A strict improvement below 27 reduces to **at most three mark units**.

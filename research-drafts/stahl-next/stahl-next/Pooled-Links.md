@@ -1,5 +1,7 @@
 # Pooling several links before descending
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A triple with a two-color deficit
 
 In any rank-five saving on $n\ge16$ points take **any three ordinary

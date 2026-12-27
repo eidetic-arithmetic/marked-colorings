@@ -1,5 +1,7 @@
 # A double mark requires exactly one surplus point
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In a [minimum-mass first failure](heavy.md#theorem) at fifteen

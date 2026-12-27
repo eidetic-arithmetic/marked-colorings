@@ -1,5 +1,7 @@
 # When every exterior color occurs twice
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A product theorem in arbitrary dimension
 
 Let $c\ge2$. On $3c$ points take a nonempty connected family

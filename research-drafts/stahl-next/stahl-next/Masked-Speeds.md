@@ -1,5 +1,7 @@
 # Masking a good change that predicts a rare moving error
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Application to marked prices](Half-Log-Range.md)
 
 ## Parameters and restriction

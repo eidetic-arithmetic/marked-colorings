@@ -1,5 +1,7 @@
 # The original link above a ground of least surplus
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In a [minimum-mass first failure](heavy.md#theorem) at rank

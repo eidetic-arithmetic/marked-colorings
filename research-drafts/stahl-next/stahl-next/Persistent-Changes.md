@@ -1,5 +1,7 @@
 # Repeated moving errors on parallel edges
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A necessary obstruction to the two-thirds range
 
 Start with $N=2ms+\Delta$ binary labels on the middle layer

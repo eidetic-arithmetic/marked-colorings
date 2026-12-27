@@ -1,5 +1,7 @@
 # How to test a cut without finding a path
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The linear alternative
 
 Use the [binary cut](Cut-Paths.md#a-question-on-the-boolean-lattice)

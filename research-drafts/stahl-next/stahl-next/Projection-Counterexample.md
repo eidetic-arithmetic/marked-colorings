@@ -1,5 +1,7 @@
 # All twelve projections can cost more
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The example
 
 In a partial proper three-coloring of five-sets on twelve

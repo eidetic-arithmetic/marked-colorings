@@ -1,5 +1,7 @@
 # Orienting the four-unit interval to absorb an error
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [The first product coloring](Four-Product-Colors.md) ·
 [The long interval](Three-Neighbor-Colors.md) ·
 [Endpoint arrays](Opposite-Slices.md#endpoint-lists-at-four-units)

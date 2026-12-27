@@ -1,5 +1,7 @@
 # The shortest interval with three units of excess
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Marked reduction](Beyond-Square-Root.md#the-price-consequence) · [Pair flags](Pair-Flags.md)
 
 ## A witness within half the diameter plus one

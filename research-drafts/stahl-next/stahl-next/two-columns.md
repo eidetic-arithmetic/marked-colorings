@@ -1,5 +1,7 @@
 # Two losses on a common four-set
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On $n=m+4$ points, $m\ge10$, give four marked points

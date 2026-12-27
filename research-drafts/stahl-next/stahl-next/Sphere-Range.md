@@ -1,5 +1,7 @@
 # A finite quadratic range for the marked price
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The bound
 
 Let $d$ be a positive integer and put

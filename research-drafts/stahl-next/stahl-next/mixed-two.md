@@ -1,5 +1,7 @@
 # Ignoring the pure five-sets on eight points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $V$ have eight points and $T$ five more. Retain only

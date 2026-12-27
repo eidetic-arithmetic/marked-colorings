@@ -1,5 +1,7 @@
 # Near a triangle on eighteen points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A degree obstruction
 
 Take a minimum-mass first failure of mass ten with

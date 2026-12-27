@@ -1,5 +1,7 @@
 # A terminal component of exterior sizes three, two, two
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The result
 
 Assume the [two active conditions](Closed-Swaps.md#a-sharp-bound-without-active-privacy)

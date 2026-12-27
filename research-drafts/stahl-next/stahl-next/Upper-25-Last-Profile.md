@@ -1,5 +1,7 @@
 # The five prescribed four-sets on sixteen points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Give sixteen points four units of nonnegative integral weight,

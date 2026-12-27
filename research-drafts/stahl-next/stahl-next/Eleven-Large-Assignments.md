@@ -1,5 +1,7 @@
 # Large assignments at an eleven-point obstruction
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Joint counts
 
 Take a minimum-mass first failure at sixteen with five unit marks. Call a

@@ -1,5 +1,7 @@
 # Four-sets with disjoint partners
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Use [five marks and $W+3$ names](five-blocks.md#theorem), with

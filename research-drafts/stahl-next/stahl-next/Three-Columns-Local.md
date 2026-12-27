@@ -1,5 +1,7 @@
 # A local bound for three weighted columns at every rank
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $k\ge4$, $n\ge2k+2$. Put nonnegative integral weights of

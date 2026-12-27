@@ -1,5 +1,7 @@
 # Simultaneous monochromatic paths with eight points left
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A restriction at one endpoint
 
 Color the $m$-sets of $2m$ points antipodally, $m\ge4$, and assume

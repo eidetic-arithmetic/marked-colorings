@@ -1,5 +1,7 @@
 # Grouping short lists of holes at three marks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Take $m\ge17$ ordinary points and three designated points $T$

@@ -1,5 +1,7 @@
 # Paying an inactive row from its disjoint neighbors
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Seven disjoint partners
 
 Take a partial proper three-coloring of five-sets on twelve

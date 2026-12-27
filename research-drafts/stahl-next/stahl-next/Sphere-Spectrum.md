@@ -1,5 +1,7 @@
 # Comparing single sphere increments with four-step prices
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The finite ranges
 
 At base demand $d+e(S)$, $1\le d\le k$, the marked price on

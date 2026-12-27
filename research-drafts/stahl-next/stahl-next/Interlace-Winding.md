@@ -1,5 +1,7 @@
 # Winding around a circle of positions
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A local inequality for every rank
 
 Let $R$ be any graph of disjoint pairs of $k$-sets on

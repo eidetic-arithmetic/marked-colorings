@@ -1,5 +1,7 @@
 # The seventh unit and the six common names
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 A minimum-mass first failure at sixteen has **five or six units**.

@@ -1,5 +1,7 @@
 # No two doubles at fifteen
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 A minimum-mass [first failure](heavy.md#theorem) at fifteen points

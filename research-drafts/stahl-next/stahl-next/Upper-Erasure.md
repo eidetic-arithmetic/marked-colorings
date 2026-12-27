@@ -1,5 +1,7 @@
 # Erased centers among six units at 26
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a minimum-mass first failure on 26 points with six unit marks, take maximal classes. There are no $M_{40}$ or $M_{43}$. More generally, fix a mark $y$, and call the other five marks $T$. Neither of the following lists can contain all the members of a class missing $y$.

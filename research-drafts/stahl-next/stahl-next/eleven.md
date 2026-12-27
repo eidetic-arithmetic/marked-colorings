@@ -1,5 +1,7 @@
 # Four intersecting families on eleven points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 The maximum union of four intersecting families of four-sets on

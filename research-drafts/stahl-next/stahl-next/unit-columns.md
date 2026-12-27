@@ -1,5 +1,7 @@
 # How many units can have four ordinary leaves?
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Consider a saving on five-sets with demand $1+e(S)$, total

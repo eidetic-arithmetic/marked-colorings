@@ -1,5 +1,7 @@
 # An extra color from two columns
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $k\ge2$, $s\ge2k-2$. On $s$ points forbid any number of

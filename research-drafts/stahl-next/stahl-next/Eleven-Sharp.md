@@ -1,5 +1,7 @@
 # The price of one saving on eleven points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Give eleven points nonnegative integral weights of sum $W$.

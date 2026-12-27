@@ -1,5 +1,7 @@
 # Four extensions at every deficiency
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a minimum-mass first failure at $16\le n\le25$, take maximal

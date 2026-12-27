@@ -1,5 +1,7 @@
 # Two more losses on the nine-by-three split without marks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Let $U,K$ have sizes nine and three. On the positions $A+i$
 with $A$ a four-set of $U$ and $i\in K$, suppose two intersecting
 colors miss exactly **92** positions. With a third arbitrary

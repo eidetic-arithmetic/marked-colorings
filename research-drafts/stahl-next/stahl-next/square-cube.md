@@ -1,5 +1,7 @@
 # Four colors incident to a square
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Color the edges of the $m$-dimensional cube with arbitrarily many

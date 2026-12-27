@@ -1,5 +1,7 @@
 # An odd cycle of four-sets forces a triangle
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Use a family of active traces closed under taking subsets and

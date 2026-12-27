@@ -1,5 +1,7 @@
 # Two colors on eleven, twelve and thirteen points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Two intersecting families of five-sets have the following sharp

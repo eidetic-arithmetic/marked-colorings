@@ -1,5 +1,7 @@
 # Average the palettes before choosing a matching
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A joint bound in all ranks
 
 Properly color some $r$-sets of $2r+2$ points with three

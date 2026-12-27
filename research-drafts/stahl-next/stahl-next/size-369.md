@@ -1,5 +1,7 @@
 # The two highest exception degrees at size 369
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $F$ be any intersecting family of $f\ge369$ five-sets on

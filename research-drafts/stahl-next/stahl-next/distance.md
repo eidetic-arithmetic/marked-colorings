@@ -1,5 +1,7 @@
 # The cost of saving one color on four-sets
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 **Proof audit, December 26.** The old preliminary reduction at positive
 mass undercounted forced supply. [The corrected reduction](radius-core.md#residue-three)
 uses [three savings](Multiple-Loss.md#theorem), then [two](two-savings.md#theorem).

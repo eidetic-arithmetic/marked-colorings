@@ -1,5 +1,7 @@
 # The first three-unit witness stays two steps inside the doubled diameter
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Even witness distance](Even-First.md#result) ·
 [Two separated sets](Two-Separated-Sets.md#the-connected-family-theorem) ·
 [One bit on the proper slice](One-Bit-Slice.md#the-exact-slice)

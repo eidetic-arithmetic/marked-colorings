@@ -1,5 +1,7 @@
 # Flipping a random subset of the active directions
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Predictable paths](Predictable-Paths.md) · [Uniform mixed corners](Uniform-Corners.md) · [Moving errors](Free-Squares.md#incoming-and-outgoing-errors)
 
 ## A bound with interactions between tests

@@ -1,5 +1,7 @@
 # A single flag in its direction
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Localizing the cost of a conflicting assignment
 
 Use the [ordinary curl tests](Matching-Squares.md#curl-and-removing-a-flag)

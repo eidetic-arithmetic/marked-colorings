@@ -1,5 +1,7 @@
 # A prescribed pair with two units
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Use [two marks](Upper-25-Two-Marks.md#theorem) at distinct

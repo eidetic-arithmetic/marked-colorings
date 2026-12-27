@@ -1,5 +1,7 @@
 # Independent sets with groups of incident edges
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In the [first failure](heavy.md#theorem) at rank five, a point of

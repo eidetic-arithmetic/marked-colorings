@@ -1,5 +1,7 @@
 # Hiding eighteen five-sets on a cycle
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On thirteen points a cyclic order makes all of any **eighteen**

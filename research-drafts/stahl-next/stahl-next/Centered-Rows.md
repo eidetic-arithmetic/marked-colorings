@@ -1,5 +1,7 @@
 # Centered row constraints on a hypothetical failure
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Four labels with exact complement symmetry
 
 Color the $m$-sets of $2m$ points antipodally by $h\in\{0,1\}$.

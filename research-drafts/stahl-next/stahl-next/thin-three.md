@@ -1,5 +1,7 @@
 # Three marks with one pair of columns removed
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Take $m\ge9$ ordinary points and three designated points $1,2,3$

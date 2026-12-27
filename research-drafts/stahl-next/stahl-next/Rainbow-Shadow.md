@@ -1,5 +1,7 @@
 # Counting the sites of a specified color
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Two singleton colors are necessary
 
 Partially color the five-sets of twelve points with three colors,

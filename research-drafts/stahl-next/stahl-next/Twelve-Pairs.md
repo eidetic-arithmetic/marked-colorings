@@ -1,5 +1,7 @@
 # Opposite pairs in a four-cube give rank eleven
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The price
 
 At every fold $11q-r>0$, $0\le r<11$, with arbitrary

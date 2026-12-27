@@ -1,5 +1,7 @@
 # A bipartite graph on the palettes of triples
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Use [five marked points](five-palettes.md#theorem), of arbitrary

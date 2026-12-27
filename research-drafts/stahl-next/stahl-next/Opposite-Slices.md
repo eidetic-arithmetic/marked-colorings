@@ -1,5 +1,7 @@
 # The first four-unit interval cannot close against the first three-unit interval
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [First excess](First-Excess.md) · [Signed lists](Signed-Intervals.md) ·
 [One exchange below its weight](Edge-Deficit.md)
 

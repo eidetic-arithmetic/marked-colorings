@@ -1,5 +1,7 @@
 # Integer signs also require a square-root error
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 The order of the error in the [square-root inequality](Square-Root-Threshold.md#tests-for-one-sign)
 is sharp even for an unweighted sum of odd signs, with $H$ equal
 to the parity character. This strengthens the

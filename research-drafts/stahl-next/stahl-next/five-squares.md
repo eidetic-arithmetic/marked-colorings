@@ -1,5 +1,7 @@
 # Filling all squares at five marks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Take five designated points $T$ with arbitrary nonnegative

@@ -1,5 +1,7 @@
 # Four-sets meeting pairs or triples
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Take a nonempty family $A$ of four-sets and a family $B$ of

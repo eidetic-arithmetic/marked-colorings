@@ -1,5 +1,7 @@
 # Pair flags and a coincidence after conditioning
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Three-target obstruction](Three-Target.md) · [Endpoint comparison](Paid-Slices.md#only-the-endpoint-errors-enter)
 
 ## More errors at a moving pair

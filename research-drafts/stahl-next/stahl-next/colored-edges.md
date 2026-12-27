@@ -1,5 +1,7 @@
 # Counting the colors of edges on four-sets
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Let $G$ be any simple graph on $m$ points, with edges partitioned

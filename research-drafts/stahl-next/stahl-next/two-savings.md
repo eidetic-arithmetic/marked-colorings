@@ -1,5 +1,7 @@
 # The exact cost of saving two colors
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $n\ge8$ and give each four-set $S$ demand $1+e(S)$ for arbitrary

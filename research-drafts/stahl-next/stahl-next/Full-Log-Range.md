@@ -1,5 +1,7 @@
 # The marked price at every logarithmic exponent below one
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Directional residual estimates](Directional-Residuals.md) · [Comparison construction](Half-Log-Range.md#comparison-and-phase) · [Winding test](Mixed-Winding.md#a-test-allowing-zeros)
 
 ## The theorem

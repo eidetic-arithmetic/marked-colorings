@@ -1,5 +1,7 @@
 # One extra name with any number of disjoint blocks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $n\ge12$, with $N=n-1$ ordinary points and a marked point

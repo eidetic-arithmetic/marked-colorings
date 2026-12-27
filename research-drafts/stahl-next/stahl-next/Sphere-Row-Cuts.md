@@ -1,5 +1,7 @@
 # A comparison of the cuts in a sphere step
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Let $P$ be a palette on the $m$-sets of $[2m]$, $m\ge2$, with $N$
 names. Write $f_c$ for the indicator of membership of name $c$ and
 $D$ for Hamming distance. Assume $f_c(X^c)=1-f_c(X)$ and, for some

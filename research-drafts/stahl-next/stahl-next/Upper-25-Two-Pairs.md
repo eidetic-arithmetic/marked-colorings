@@ -1,5 +1,7 @@
 # Intersecting the palettes over all deletions of a block
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On $n\ge13$ points in the [one-mark setting](Upper-25-Alternating.md#theorem)

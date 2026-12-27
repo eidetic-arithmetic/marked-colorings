@@ -1,5 +1,7 @@
 # Four groups outside the rainbow pair
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 A least-order saving on five-sets with weights supported on at most

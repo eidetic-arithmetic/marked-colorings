@@ -1,5 +1,7 @@
 # At least 55 marked deficits
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The bound
 
 For nonnegative integral weights on twelve points with sum $w$,

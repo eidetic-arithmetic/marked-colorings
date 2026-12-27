@@ -1,5 +1,7 @@
 # Erasing centers until three marks remain
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In a minimum-mass saving for $1+e(S)$ on five-sets at

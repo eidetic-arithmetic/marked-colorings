@@ -1,5 +1,7 @@
 # Three arbitrary point weights at rank six
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $n\ge12$ and put arbitrary nonnegative integer weights of total

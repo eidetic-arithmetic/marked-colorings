@@ -1,5 +1,7 @@
 # An error forced by an ordinary contact
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Contact arrays](Contact-Arrays.md) ·
 [Adjacent ordinary readings](Adjacent-Ordinary.md) ·
 [Three exchanges](Adjacent-Three.md)

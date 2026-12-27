@@ -1,5 +1,7 @@
 # Repeated groups and edge colors on triples
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Use the [pair-of-marks setup](paired-marks.md#result) with

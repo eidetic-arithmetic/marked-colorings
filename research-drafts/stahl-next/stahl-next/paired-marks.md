@@ -1,5 +1,7 @@
 # Payments through a pair of unit marks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Take maximal colors in a [minimum-mass first failure](heavy.md#theorem)

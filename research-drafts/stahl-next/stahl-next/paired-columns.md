@@ -1,5 +1,7 @@
 # Two columns on a cube in every rank
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Pair $2k+2$ points into $k+1$ pairs for any $k\ge2$, and

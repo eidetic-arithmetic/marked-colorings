@@ -1,5 +1,7 @@
 # Separation on faces of every matching cube
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Residual potential](Residual-Potentials.md#pointwise-separation-without-consistent-assignments) · [Path with fixed matched pairs](Local-Transfers.md#a-path-bound-with-fixed-pairs)
 
 ## Two bounds for product means

@@ -1,5 +1,7 @@
 # A single intact column over a four-set
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $Q$ be an ordinary four-set on $m+4$ points, $m\ge10$,

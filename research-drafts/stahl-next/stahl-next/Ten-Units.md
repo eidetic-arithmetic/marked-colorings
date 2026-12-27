@@ -1,5 +1,7 @@
 # Ten units force one fewer Hilton–Milner class
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 In a minimum-mass first failure with ten unit marks and $16\le n\le27$, the total number $u$ of Hilton–Milner classes satisfies **$u\le n-8$**. At most nine copies have marked centers. At order 27 these two bounds exclude the entire ten-unit case.
 
 ## Why ten marks still give blocks

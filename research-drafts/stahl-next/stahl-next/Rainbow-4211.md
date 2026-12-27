@@ -1,5 +1,7 @@
 # Alternation for a single rainbow profile
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The result
 
 Take a proper four-coloring of the five-sets of twelve points.

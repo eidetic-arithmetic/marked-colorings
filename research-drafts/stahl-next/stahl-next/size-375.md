@@ -1,5 +1,7 @@
 # A pair or two four-sets at size 375
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $F$ be any intersecting family of $f\ge375$ five-sets on

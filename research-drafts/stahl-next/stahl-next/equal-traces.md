@@ -1,5 +1,7 @@
 # Three equal four-sets among six marks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In a minimum-mass saving for $1+e(S)$ at $n\ge17$ with six

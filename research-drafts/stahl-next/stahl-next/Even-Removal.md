@@ -1,5 +1,7 @@
 # Removing directions with even dependence
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## An unrestricted number of ordinary directions
 
 In an antipodal coloring of the edges of $Q_{d+2}$ distinguish

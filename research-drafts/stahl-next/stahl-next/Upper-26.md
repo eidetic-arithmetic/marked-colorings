@@ -1,5 +1,7 @@
 # Counting the same triangles at order 26
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Statement and notation
 
 **Order 26 cannot be the first failure of rank-five residue four.**

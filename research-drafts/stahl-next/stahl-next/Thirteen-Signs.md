@@ -1,5 +1,7 @@
 # One change on twenty-six points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 **In every antipodal two-coloring of the thirteen-sets on 26
 points, more than $3/125$ of all starting sets admit a shortest
 Johnson path to the complement with only one change.** This gives

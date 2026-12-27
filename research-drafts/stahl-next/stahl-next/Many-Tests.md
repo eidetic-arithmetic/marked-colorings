@@ -1,5 +1,7 @@
 # A waist for many simultaneous odd tests
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Two-dimensional estimate](Palette-Waist.md) · [Two labels at a corner](Frequent-Corners.md)
 
 ## A logarithmic dependence on the number of tests

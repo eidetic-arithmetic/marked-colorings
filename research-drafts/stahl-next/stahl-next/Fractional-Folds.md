@@ -1,5 +1,7 @@
 # Removing moving allowances by fractional folds
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Local fitting](Local-Transfers.md#the-local-estimate) · [Correction by contractions](Correcting-Owners.md#a-criterion-in-terms-of-uncancelled-changes)
 
 ## The contraction

@@ -1,5 +1,7 @@
 # Two free points and implications between palette choices
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Repeated compression](Johnson-Losses.md#the-invariant-on-the-middle-layer) ·
 [Protecting an odd number of points](Johnson-Medians.md#reduction-to-the-marked-ground-and-one-extra-coordinate) ·
 [Thirteen-set theorem](Thirteen-Signs.md)

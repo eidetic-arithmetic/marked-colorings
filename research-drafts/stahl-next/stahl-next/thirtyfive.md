@@ -1,5 +1,7 @@
 # Four intersecting exceptions and a split between centers
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Order 35 cannot be a first failure of the rank-five residue-four

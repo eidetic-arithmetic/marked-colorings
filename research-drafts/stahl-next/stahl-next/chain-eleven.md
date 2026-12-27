@@ -1,5 +1,7 @@
 # Three common colors on eleven points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Color the five-sets of eleven points $U$ so that disjoint sets have

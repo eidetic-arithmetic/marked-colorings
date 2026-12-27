@@ -1,5 +1,7 @@
 # A single transversal pair with two long lists
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $\mathcal U,\mathcal V$ be cross-intersecting families of four-sets on $N=n-2$ points, $n\ge18$. Each has empty intersection and at least five members. In each family suppose that no triple belongs to all but at most one member. The upper bound $H(n)$ on their size sum given below has the following values.

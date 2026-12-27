@@ -1,5 +1,7 @@
 # Moving a Hilton–Milner center
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On $n\ge14$ points take a minimum-mass saving with exactly six

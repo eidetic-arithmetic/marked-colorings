@@ -1,5 +1,7 @@
 # Coding on the cells of an advice message
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Sampled entropy](Sampled-Entropy.md) · [Pilot selectors](Pilot-Selectors.md) · [Refreshment](Block-Refreshment.md)
 
 ## An estimate without a minimum cell probability

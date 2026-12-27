@@ -1,5 +1,7 @@
 # Triangle losses across all twelve orders
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On $10\le n\le27$ points with unit marks and at most one double,

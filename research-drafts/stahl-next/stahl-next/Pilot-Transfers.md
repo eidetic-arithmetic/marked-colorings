@@ -1,5 +1,7 @@
 # Pilot advice at a cost depending only on transfers
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Pilot selectors](Pilot-Selectors.md) · [Sampled entropy](Sampled-Entropy.md)
 
 ## The transfer parameter

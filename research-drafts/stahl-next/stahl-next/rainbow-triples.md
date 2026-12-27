@@ -1,5 +1,7 @@
 # The five singleton runs outside a rainbow pair
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In a least-order saving at order 26 with arbitrary weights

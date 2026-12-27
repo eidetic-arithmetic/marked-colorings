@@ -1,5 +1,7 @@
 # The same conflict cost on every restriction
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A link bound in arbitrary rank
 
 Take the [extension records](Upper-25-Exterior.md#the-rank-bound)

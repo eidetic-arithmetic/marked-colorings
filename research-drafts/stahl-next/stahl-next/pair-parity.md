@@ -1,5 +1,7 @@
 # Descending the square test to two pairs
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Use the [setting of the square test](two-name-parity.md#what-the-test-decides)

@@ -1,5 +1,7 @@
 # Two marks and five ordinary pairs
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On thirteen points take five disjoint pairs and three more

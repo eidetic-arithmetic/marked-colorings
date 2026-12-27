@@ -1,5 +1,7 @@
 # When the common four-sets contain erased centers
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In a minimum-mass saving for $1+e(S)$ on five-sets with six

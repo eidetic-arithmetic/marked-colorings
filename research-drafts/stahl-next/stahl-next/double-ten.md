@@ -1,5 +1,7 @@
 # Mass ten forces ten units
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In a minimum-mass first failure at rank five, **if a double

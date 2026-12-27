@@ -1,5 +1,7 @@
 # Exterior rank pays for conflicting extension choices
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The rank bound
 
 In a maximal intersecting family $F$ of $k$-sets on $n\ge2k$ points,

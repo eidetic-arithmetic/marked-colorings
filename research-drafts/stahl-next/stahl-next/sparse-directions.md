@@ -1,5 +1,7 @@
 # Weighted directions and simultaneous collisions in trees
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The result
 
 Fix a perfect matching of $2k+2$ points, $k\ge2$. Keep just the

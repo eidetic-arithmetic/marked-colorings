@@ -1,5 +1,7 @@
 # A square-root bound on a matching
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Put $m=k+1$. Fix a perfect matching of $2k+2$ points, $k\ge2$, and

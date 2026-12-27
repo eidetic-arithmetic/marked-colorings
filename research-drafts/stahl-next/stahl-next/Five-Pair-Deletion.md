@@ -1,5 +1,7 @@
 # A pair of deletions on five-sets
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Seven units
 
 Let $k\ge4$ and $n\ge2k$. On any three designated points put

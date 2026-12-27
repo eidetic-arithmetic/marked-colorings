@@ -1,5 +1,7 @@
 # A second compression removes every loss
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Reduction to one or two unmarked points
 
 On $2m$ points at rank $m-1$, give each point a nonnegative

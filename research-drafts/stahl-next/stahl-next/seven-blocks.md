@@ -1,5 +1,7 @@
 # Seven chosen centers on eleven unit marks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The configurations
 
 In a minimum-mass saving at $n\ge16$ take eleven unit marks,

@@ -1,5 +1,7 @@
 # A whole antipodal geodesic of bad starting sets
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Linear cost along a prescribed geodesic
 
 Let $k\ge3$ be odd and $m\ge10k+5$. In the Johnson graph of the

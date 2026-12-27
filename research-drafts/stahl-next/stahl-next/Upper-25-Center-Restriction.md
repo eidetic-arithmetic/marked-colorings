@@ -1,5 +1,7 @@
 # Restricting to nonpositive center counts
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Setting
 
 Use the [opposite-prescription setting](Upper-25-Overlap.md#result).

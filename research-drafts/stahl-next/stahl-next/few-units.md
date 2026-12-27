@@ -1,5 +1,7 @@
 # At most eight mark units on fourteen points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 At order fourteen a minimum-mass [first failure](five.md#theorems)

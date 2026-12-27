@@ -1,5 +1,7 @@
 # Transferring exceptions before erasing a mark
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Ordered repair
 
 Take intersecting classes of sets of one size on any ground. Fix

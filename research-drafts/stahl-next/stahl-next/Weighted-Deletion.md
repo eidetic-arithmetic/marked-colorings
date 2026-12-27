@@ -1,5 +1,7 @@
 # Deleting a pair without reducing the excess
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Weighted complete fold](Median-Folds.md#a-complete-fold-on-the-remaining-weighted-layer) · [A limit to iteration](Fold-Obstruction.md)
 
 ## One rank reduction

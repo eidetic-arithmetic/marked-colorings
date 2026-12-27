@@ -1,5 +1,7 @@
 # Excluding two four-blocks by moving colors
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Use the [single empty core notation](Lower-Single-Empty.md#theorem).

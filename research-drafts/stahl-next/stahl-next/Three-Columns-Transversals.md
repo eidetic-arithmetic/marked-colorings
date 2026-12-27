@@ -1,5 +1,7 @@
 # Using only the transversals of a perfect matching
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A two-name obstruction with arbitrarily many forbidden pairs
 
 Let $k\ge4$, $m=n-3\ge2k$, $p=m-2k+2$. Give three

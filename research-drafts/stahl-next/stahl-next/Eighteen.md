@@ -1,5 +1,7 @@
 # Eighteen points in every fold
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 For $q\ge1$ and $0\le r\le4$, the price of demand

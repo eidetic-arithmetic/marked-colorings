@@ -1,5 +1,7 @@
 # Completing the matching before paying for the centers
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Independent audit of the order-sixteen exclusion at mass nine, with a further restriction at five and six units
 
 ## Results and scope

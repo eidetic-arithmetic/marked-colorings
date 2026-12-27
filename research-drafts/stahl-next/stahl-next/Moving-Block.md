@@ -1,5 +1,7 @@
 # The moving block at a crossing
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A transfer with inactive exchanges allowed
 
 Use the [two active conditions](Closed-Swaps.md#a-sharp-bound-without-active-privacy).

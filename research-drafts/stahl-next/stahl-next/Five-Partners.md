@@ -1,5 +1,7 @@
 # One additional loss on the seven-by-five split
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Let $U,T$ have sizes seven and five with nonnegative integral
 marks of total weight $W$ on $U$ alone. On the $(3,2)$ layer
 the minimum loss of $W+2$ colors against $1+e(S)$ is

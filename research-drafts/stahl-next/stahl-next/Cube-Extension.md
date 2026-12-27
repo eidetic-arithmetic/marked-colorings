@@ -1,5 +1,7 @@
 # A minimum matching forces losses outside itself
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 The [extended proof](Seventeen-On-Cube.md#theorem) raises
 the unmarked lower bound here to **75**. The argument and
 replay below record the earlier calculation through charge 16.

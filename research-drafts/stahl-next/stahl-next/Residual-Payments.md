@@ -1,5 +1,7 @@
 # Matching on thirteen points and paying down to two marks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A second exclusion at fourteen
 
 The [adaptive bound](Upper-25-Adaptive.md#theorem) leaves

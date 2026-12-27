@@ -1,5 +1,7 @@
 # Paying for four remaining prescriptions
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Take a deficient four-set with no five-extension choice at a

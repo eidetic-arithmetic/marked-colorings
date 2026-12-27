@@ -1,5 +1,7 @@
 # Products of two sampled edge readings at the first-moment rate
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Comparison and price](Centered-Comparison.md#the-price) · [Free squares](Free-Squares.md#setting-and-notation) · [Original product formula](Mixed-Lift.md#a-mixed-area-formula)
 
 ## Parameters and estimates

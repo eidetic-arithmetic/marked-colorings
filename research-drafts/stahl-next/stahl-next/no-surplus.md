@@ -1,5 +1,7 @@
 # Every large center fits its weight at fourteen
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Take a [minimum-mass first failure](five.md#normalization-and-capacities)

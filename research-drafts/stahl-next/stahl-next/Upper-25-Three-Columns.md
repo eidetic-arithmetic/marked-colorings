@@ -1,5 +1,7 @@
 # A matching with a marked pair and a marked singleton
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On thirteen points take six disjoint pairs and a free point $v$.

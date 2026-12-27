@@ -1,5 +1,7 @@
 # Saturated four-sets and low ordinary degrees
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Order 36 cannot be a first failure of the rank-five residue-four

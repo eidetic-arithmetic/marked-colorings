@@ -1,5 +1,7 @@
 # Removing near-point labels at sub-square-root total error
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The reduction
 
 Consider $N\ge2ms$ binary labels on the $m$-sets of $[2m]$, each

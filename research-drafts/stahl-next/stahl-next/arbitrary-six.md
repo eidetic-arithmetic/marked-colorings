@@ -1,5 +1,7 @@
 # Three unit centers with six positive weights
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 At $n\ge17$ take a minimum-mass saving for $1+e(S)$ on five-sets

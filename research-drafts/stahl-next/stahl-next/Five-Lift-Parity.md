@@ -1,5 +1,7 @@
 # The last pair obstruction and order sixteen
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Stahl's formula holds on sixteen points at rank five. For every

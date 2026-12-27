@@ -1,5 +1,7 @@
 # All folds on fifteen points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 For $n=15$ and arbitrary nonnegative integer point weights

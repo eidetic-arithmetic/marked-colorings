@@ -1,5 +1,7 @@
 # A tight matching with at most eight losses per omission
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The conclusion
 
 Let $D$ be a multiset of 52 five-sets on twelve points. Assume

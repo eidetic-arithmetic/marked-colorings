@@ -1,5 +1,7 @@
 # A two-thirds logarithmic gain by grouping labels twice
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Masking proof](Masked-Speeds.md) · [Smoothed gradient estimate](Half-Log-Range.md#recovering-gradients-from-the-smoothed-assignment) · [Comparison on short steps](Persistent-Changes.md#comparison-on-short-steps-of-arbitrary-shape)
 
 ## The theorem

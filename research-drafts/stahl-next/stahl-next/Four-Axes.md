@@ -1,5 +1,7 @@
 # Four essential coordinates at a minimum matching
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Odd walks and a split at one site](Four-Walks.md#the-theorem)
 now exclude all five remaining patterns.
 

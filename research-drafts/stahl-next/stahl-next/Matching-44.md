@@ -1,5 +1,7 @@
 # A tenfold cover of perfect matchings needs 44 five-sets
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $D$ be a multiset of five-sets on twelve points. Suppose that for every perfect matching at least ten members of $D$, with multiplicity, contain no matched pair. Then

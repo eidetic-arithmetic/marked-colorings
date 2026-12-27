@@ -1,5 +1,7 @@
 # Ten losses form a layer, and a full saving costs at least 46
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The two bounds
 
 Give twelve points arbitrary nonnegative integer weights of sum

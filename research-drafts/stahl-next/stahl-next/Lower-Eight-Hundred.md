@@ -1,5 +1,7 @@
 # Four-set coverage from 800 members
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a [minimum-mass first failure](heavy.md#theorem) on sixteen

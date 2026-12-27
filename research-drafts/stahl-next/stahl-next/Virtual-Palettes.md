@@ -1,5 +1,7 @@
 # Allow blank six-sets in the row bound
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The statements
 
 Take a proper partial three-coloring of five-sets on twelve

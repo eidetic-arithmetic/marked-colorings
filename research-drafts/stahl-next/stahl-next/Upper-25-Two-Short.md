@@ -1,5 +1,7 @@
 # Two short rows and four units
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In the [opposite-prescription setting](Upper-25-Adaptive.md#theorem)

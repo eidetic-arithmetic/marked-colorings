@@ -1,5 +1,7 @@
 # Seven ordinary points with three marks at fourteen
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Give fourteen points nonnegative integral weights of total $W$,

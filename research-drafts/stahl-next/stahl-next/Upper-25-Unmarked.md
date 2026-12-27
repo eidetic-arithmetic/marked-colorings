@@ -1,5 +1,7 @@
 # Forcing the large classes to have unmarked centers
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In the [opposite-prescription setting](Upper-25-Adaptive.md#theorem)

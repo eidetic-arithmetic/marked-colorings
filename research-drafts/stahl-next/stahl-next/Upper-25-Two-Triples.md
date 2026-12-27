@@ -1,5 +1,7 @@
 # Two ordinary triples
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Use two distinct unit marks $x,y$ on $15\le l\le18$ points.

@@ -1,5 +1,7 @@
 # When the number of rows exceeds the weight by three
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Continue from the [one-column reductions](One-Column-Blocks.md#replay)

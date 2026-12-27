@@ -1,5 +1,7 @@
 # When members of profile 4211 are never adjacent
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The result
 
 Take a proper four-coloring of five-sets on twelve points.

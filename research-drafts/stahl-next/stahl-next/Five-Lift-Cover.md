@@ -1,5 +1,7 @@
 # Four-set covers of the recorded pairs
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 The [eleven-point profile](Five-Lift-Direct.md#theorem) is

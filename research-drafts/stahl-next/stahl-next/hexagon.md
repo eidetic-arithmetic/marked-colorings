@@ -1,5 +1,7 @@
 # Ten missing edges on the cube
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Pair twelve points, and keep the 192 five-sets using at most one

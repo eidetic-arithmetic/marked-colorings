@@ -1,5 +1,7 @@
 # Simultaneous contradictions on overlapping links
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 For every $24\le n\le27$ there are nine unit marks and exactly $n=n-9+W$ nonstar intersecting families of five-sets with the following properties on a **partial domain**.

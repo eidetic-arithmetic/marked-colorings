@@ -1,5 +1,7 @@
 # Complementary pairs with a prescribed color
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A pair inside the doubles suffices
 
 On twelve points take three intersecting five-families, called

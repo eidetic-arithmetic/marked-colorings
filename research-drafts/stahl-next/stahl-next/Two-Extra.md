@@ -1,5 +1,7 @@
 # Two colors beyond the prescribed weight
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On five-sets of $n\ge10$ points, give every point a nonnegative

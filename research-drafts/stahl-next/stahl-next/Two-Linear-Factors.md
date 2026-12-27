@@ -1,5 +1,7 @@
 # Cubic colorings with two linear factors
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Results
 
 An antipodal binary coloring of the $m$-sets of $2m$ points has a

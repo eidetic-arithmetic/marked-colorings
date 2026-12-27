@@ -1,5 +1,7 @@
 # Four-point traces and a cube of signs
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In the [five-point complement problem](five-outside.md#result),

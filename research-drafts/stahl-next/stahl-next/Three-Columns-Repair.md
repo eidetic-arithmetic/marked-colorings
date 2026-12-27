@@ -1,5 +1,7 @@
 # Restoring many dense names by returning a few points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A necessary covering condition from the marked palettes
 
 Let $m=n-3$, $p=m-2k+2$ with $k\ge4$ and $m\ge3k$.

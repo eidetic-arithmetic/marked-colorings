@@ -1,5 +1,7 @@
 # Four weighted points at every order
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On five-subsets of $n\ge10$ points with nonnegative integer

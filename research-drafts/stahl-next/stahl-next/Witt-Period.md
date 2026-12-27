@@ -1,5 +1,7 @@
 # The period of the matching cover problem
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The result
 
 Let $N(h)$ be the least number of five-sets on twelve points,

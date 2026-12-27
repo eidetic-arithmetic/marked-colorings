@@ -1,5 +1,7 @@
 # Four special points in the two-color problem
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Results
 
 Take three intersecting families of $k$-sets on $2k+2$ points with

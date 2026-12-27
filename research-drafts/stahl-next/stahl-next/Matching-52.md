@@ -1,5 +1,7 @@
 # Twelvefold covers and the three splittings of four points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## An abstract covering theorem
 
 Let $D$ be a multiset of five-sets on twelve points. If at least

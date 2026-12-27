@@ -1,5 +1,7 @@
 # Pricing two and three rows before the fourth
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The sharp bound for intersecting misses
 
 In a partial proper three-coloring of the five-sets of twelve

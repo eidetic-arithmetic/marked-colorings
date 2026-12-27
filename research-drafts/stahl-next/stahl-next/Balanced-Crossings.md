@@ -1,5 +1,7 @@
 # Balanced crossings of one exceptional color
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## An odd walk suffices without closure of all swaps
 
 Assume just the [two active conditions](Closed-Swaps.md#a-sharp-bound-without-active-privacy).

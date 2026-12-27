@@ -1,5 +1,7 @@
 # A first failure has only single and double marks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a [minimum-mass first failure](heavy.md#theorem) of

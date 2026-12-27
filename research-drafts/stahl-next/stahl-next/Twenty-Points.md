@@ -1,5 +1,7 @@
 # Rank nine on twenty points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The price
 
 For every $b=9q-r>0$, $0\le r<9$, and arbitrary nonnegative

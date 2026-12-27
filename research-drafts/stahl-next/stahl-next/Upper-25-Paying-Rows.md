@@ -1,5 +1,7 @@
 # Paying down to two units
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In the [opposite-prescription setting](Upper-25-Adaptive.md#theorem),

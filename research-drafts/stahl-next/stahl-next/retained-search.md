@@ -1,5 +1,7 @@
 # Testing several regular colors at once
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Scope
 
 For the [six retained demands](retained-catalog.md#how-far-the-large-lists-have-to-reach)

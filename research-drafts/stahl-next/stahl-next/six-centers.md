@@ -1,5 +1,7 @@
 # Six lists of exceptions on one matching
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A matching lemma
 
 Call a list of five-sets on twelve points admissible if either

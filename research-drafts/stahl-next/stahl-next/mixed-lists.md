@@ -1,5 +1,7 @@
 # One or two traces beside lists of four-sets
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On twelve points prescribe a list of $q$ four-sets and a list

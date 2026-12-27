@@ -1,5 +1,7 @@
 # Joining independent changes through mixed pairs
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A reduction to diagonals without antipodality
 
 Color the $m$-sets of $2m$ points antipodally by $h$. Suppose the

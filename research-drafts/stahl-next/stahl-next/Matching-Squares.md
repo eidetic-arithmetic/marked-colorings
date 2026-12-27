@@ -1,5 +1,7 @@
 # What remains of the switching class on a perfect matching
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## An exact projection
 
 Take the $k$-sets on $2k+2$ points, $k\ge2$, and put $n=k+1$.

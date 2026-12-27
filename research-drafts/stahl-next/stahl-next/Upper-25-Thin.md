@@ -1,5 +1,7 @@
 # Almost transversal pairs in the costly class
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 At order sixteen take [one repair per deficient four-set](Lower-Nine.md#choosing-a-single-repair)

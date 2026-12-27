@@ -1,5 +1,7 @@
 # Three weighted points at every order
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On the five-sets of $n\ge10$ points with nonnegative integral

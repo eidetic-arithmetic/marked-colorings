@@ -1,5 +1,7 @@
 # Counting exchange rectangles with a repeated color
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Ninety through two inactive partners
 
 In a partial proper three-coloring of the five-sets of twelve

@@ -1,5 +1,7 @@
 # Using just the cubic coefficients on one matching
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## An exterior product that forces one change
 
 Take an antipodal binary coloring of the $m$-sets of $2m$ points.

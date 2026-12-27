@@ -1,5 +1,7 @@
 # Seven units on three points by counting the five-set cores
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 For $k\ge4$, $n\ge2k$, demand $1+e(S)$ with $W\le7$ units on

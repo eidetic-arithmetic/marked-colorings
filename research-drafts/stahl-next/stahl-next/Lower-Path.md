@@ -1,5 +1,7 @@
 # Four weighted columns outside an eight-point path
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Take a path on eight points $U$ and four further points $X$.

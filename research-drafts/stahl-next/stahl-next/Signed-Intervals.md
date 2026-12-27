@@ -1,5 +1,7 @@
 # What an actual shortest interval can change
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Strict localization](Strict-Half.md) ·
 [Tight endpoint palettes](Two-Spare-Paths.md#repeated-names-at-both-ends)
 

@@ -1,5 +1,7 @@
 # Three colors from the first four-unit interval
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Two thresholds](Opposite-Slices.md) · [Exterior parity](Exterior-Parity.md) ·
 [The next boundary](Double-Boundary.md)
 

@@ -1,5 +1,7 @@
 # A subcubic planar transfer at nine quarters
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Let $G$ be a nonempty graph of maximum degree at most four. There

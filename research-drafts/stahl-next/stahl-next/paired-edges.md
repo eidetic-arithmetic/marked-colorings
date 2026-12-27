@@ -1,5 +1,7 @@
 # Two edges seeing three names
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Cube lemma
 
 Give the vertices and edges of a cube of dimension at least two

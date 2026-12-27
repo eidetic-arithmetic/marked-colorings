@@ -1,5 +1,7 @@
 # Common exterior lists along adjacent ordinary matches
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Forced match](Adjacent-Three.md) ·
 [Rigidity of three-unit intervals](Signed-Intervals.md#rigidity-on-all-proper-intermediates)
 

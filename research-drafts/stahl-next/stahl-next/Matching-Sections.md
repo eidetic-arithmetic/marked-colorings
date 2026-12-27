@@ -1,5 +1,7 @@
 # A path on one matching with quadratic sections
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The theorem
 
 Fix **one** perfect matching of the $2m$ points. Color all $m$-sets

@@ -1,5 +1,7 @@
 # Two successive contacts force a second meeting
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Contact arrays](Contact-Arrays.md) · [Full central band](All-Band-Contacts.md)
 
 ## Result

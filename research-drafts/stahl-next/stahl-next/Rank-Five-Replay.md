@@ -1,5 +1,7 @@
 # Replaying the rank-five finite checks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 The [rank-five theorem](Stahl-Five.md#theorem) uses exact arithmetic, finite enumerations and SAT refutations. Run [replay-rank-five.sh](replay-rank-five.sh) to repeat the checks below from the sources and certificate tables in this checkout. The written reductions establish the hypotheses of the programs.
 
 ## Checked run

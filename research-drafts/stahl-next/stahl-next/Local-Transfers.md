@@ -1,5 +1,7 @@
 # Fitting sparse changes into the moving owner slots
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Owner counts](Concentrated-Owners.md#counting-excess-owners) · [Comparison with a global correction](Correcting-Owners.md#a-criterion-in-terms-of-uncancelled-changes)
 
 ## The local estimate

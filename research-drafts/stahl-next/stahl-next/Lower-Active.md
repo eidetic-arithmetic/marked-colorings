@@ -1,5 +1,7 @@
 # Trimming cores at a deficient four-set
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On sixteen points suppose $7+W$ intersecting five-families supply

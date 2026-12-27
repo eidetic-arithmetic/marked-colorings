@@ -1,5 +1,7 @@
 # Median costs under a reversible fold
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Reversible fold](Reversible-Folds.md#a-single-pair) · [Complete fold](Complete-Fold.md)
 
 ## Arbitrary tests in the transverse graph

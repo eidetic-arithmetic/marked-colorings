@@ -1,5 +1,7 @@
 # A winding test for two names
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Let two binary labels on the $m$-subsets of $[2m]$ be opposite at
 complements, with $m\ge2$. An edge of the Johnson graph is
 **simultaneous** if both labels change. The following test controls

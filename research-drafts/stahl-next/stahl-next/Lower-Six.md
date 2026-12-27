@@ -1,5 +1,7 @@
 # Counting colors on the first three layers at six units
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 The [stronger four-deletion theorem](Verification-December26.md#any-four-names-cost-at-least-222-lower-incidences)
 uses the same first-failure hypotheses and maximal classes. It gives
 **222** lower-layer losses across the twelve orders, using a shared

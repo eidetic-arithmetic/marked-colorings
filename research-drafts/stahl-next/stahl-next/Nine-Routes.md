@@ -1,5 +1,7 @@
 # Nine paths and the marked coordinates
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On $KG(2k+2,k)$, $k\ge2$, let $1\le d\le k$ and take arbitrary

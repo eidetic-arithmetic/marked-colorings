@@ -1,5 +1,7 @@
 # An exact parity test for the face with two names
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## What the test decides
 
 Use the [construction on growing lists](five-palettes.md#chains-in-increasing-order-of-size)

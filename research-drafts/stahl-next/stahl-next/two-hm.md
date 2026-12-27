@@ -1,5 +1,7 @@
 # Two unit centers in a six-point block
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a minimum-mass saving on $n\ge14$ points with **six positive

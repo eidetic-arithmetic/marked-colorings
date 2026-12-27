@@ -1,5 +1,7 @@
 # Two surplus units at fifteen
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 At order fifteen take a [minimum-mass first failure](heavy.md#theorem)

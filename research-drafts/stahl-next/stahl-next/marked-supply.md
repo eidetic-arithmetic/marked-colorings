@@ -1,5 +1,7 @@
 # How many marked centers must supply large classes?
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Take maximal classes in a [minimum-mass first failure](heavy.md#theorem)

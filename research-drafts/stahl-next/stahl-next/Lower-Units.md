@@ -1,5 +1,7 @@
 # Only unit marks at sixteen
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a minimum-mass first failure at sixteen the weights are **five,

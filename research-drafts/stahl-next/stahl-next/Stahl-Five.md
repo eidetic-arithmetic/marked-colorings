@@ -1,5 +1,7 @@
 # Stahl's conjecture for five-subsets
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 For $n\ge10$, let $KG(n,5)$ have the five-subsets of $[n]$

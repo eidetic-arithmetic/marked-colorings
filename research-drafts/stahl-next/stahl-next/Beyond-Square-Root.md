@@ -1,5 +1,7 @@
 # Beyond the quadratic range for marked Kneser prices
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Cube collision theorem](Gaussian-Collision.md#a-cube-theorem-without-antipodality-of-the-labels) · [Concentration of owners](Concentrated-Owners.md#the-reduction) · [Finite checks](collision_checks.py)
 
 ## The price consequence

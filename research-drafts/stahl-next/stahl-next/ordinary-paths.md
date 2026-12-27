@@ -1,5 +1,7 @@
 # Hiding paths in the ordinary restriction
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Two paths
 
 In a [minimum-mass first failure](heavy.md#theorem) on $n\ge16$

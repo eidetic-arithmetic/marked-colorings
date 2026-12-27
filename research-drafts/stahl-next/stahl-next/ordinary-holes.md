@@ -1,5 +1,7 @@
 # Missing ordinary sites in the signed-face argument
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A separate symbol for a missing site
 
 With three designated points of arbitrary nonnegative integer

@@ -1,5 +1,7 @@
 # Six losses on every matching
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 For any pairing of twelve points, any nonnegative integer point

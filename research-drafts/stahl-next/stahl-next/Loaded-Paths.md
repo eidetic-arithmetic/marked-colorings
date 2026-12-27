@@ -1,5 +1,7 @@
 # A path through every edge and the price at rank nine
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On $KG(20,9)$ with arbitrary nonnegative integral point weights

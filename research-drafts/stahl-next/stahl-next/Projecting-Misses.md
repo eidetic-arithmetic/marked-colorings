@@ -1,5 +1,7 @@
 # Projecting intersecting misses
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Results
 
 Take a partial proper three-coloring of five-sets on twelve points.

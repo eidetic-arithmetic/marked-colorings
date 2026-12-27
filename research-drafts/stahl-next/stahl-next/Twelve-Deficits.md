@@ -1,5 +1,7 @@
 # Marked deficits exceed the optimum for abstract covers
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## At least 53 deficits
 
 Give the twelve points nonnegative integer weights totaling $W$.

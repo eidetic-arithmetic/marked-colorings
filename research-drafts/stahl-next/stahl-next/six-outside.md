@@ -1,5 +1,7 @@
 # Six outside points in a local Kneser coloring
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $U$ have $m\ge13$ points. Color its five-sets with different

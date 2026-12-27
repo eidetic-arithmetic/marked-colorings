@@ -1,5 +1,7 @@
 # A singleton direction in even dimension
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The bound
 
 Use the [matching cube tests](Matching-Squares.md#an-exact-projection).

@@ -1,5 +1,7 @@
 # At least seven small classes at fifteen
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 A [minimum-mass first failure](heavy.md#theorem) on fifteen points

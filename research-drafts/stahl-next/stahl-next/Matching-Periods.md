@@ -1,5 +1,7 @@
 # The least matching period in every rank
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The theorem
 
 Take $k\ge1$ and put $m=k+1$. For perfect matchings on $2m$

@@ -1,5 +1,7 @@
 # Direct activity on eleven points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $X$ have size four and $Y$ be its complement. Suppose intersecting

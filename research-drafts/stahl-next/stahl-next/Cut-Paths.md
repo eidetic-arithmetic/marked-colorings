@@ -1,5 +1,7 @@
 # A path criterion for the full marked formula
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A question on the Boolean lattice
 
 Let $n>2k$. Color all sets of size at most $k$ low and

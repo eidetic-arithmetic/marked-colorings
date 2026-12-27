@@ -1,5 +1,7 @@
 # Nineteen points and cycles of variable length
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 For every $q\ge1$, $0\le r\le4$ and nonnegative integral

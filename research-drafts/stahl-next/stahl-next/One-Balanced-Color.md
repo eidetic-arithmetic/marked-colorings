@@ -1,5 +1,7 @@
 # One balanced color suffices, even across a transfer
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The theorem
 
 Assume only the [two active conditions](Closed-Swaps.md#a-sharp-bound-without-active-privacy)

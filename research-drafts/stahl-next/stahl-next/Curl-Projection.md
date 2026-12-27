@@ -1,5 +1,7 @@
 # Projecting the curl and repairing just the opposite pairs
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The unconditional graph bound
 
 For the [matching cube tests](Matching-Squares.md#an-exact-projection)

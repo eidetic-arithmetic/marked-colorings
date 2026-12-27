@@ -1,5 +1,7 @@
 # A triple for the exceptions up to charge 198
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $F$ be an intersecting family of five-sets on fourteen points,

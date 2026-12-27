@@ -1,5 +1,7 @@
 # Approximating a color by pairs
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Lemma
 
 Let $F$ be a maximal intersecting family of five-sets on 39 points,

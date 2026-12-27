@@ -1,5 +1,7 @@
 # Counting a path at its exact multiplicity
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The graph theorem
 
 In the [graph obstruction on twelve points](Cone-Spectrum.md#an-obstruction-for-a-graph-of-disjoint-pairs)

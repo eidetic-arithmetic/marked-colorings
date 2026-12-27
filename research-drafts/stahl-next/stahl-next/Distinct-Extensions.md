@@ -1,5 +1,7 @@
 # Distinct extensions in a reversible system
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The sharp bound on eleven points
 
 On eleven points let $\mathcal R$ be a nonempty family of four-sets.

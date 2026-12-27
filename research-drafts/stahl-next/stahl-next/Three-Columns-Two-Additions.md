@@ -1,5 +1,7 @@
 # Losing at most three names on two deletions
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Three arbitrary weights below the quadratic threshold
 
 For $k\ge2500$ and

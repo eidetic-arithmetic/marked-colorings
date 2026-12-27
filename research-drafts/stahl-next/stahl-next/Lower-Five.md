@@ -1,5 +1,7 @@
 # Five small classes at sixteen
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a [minimum-mass first failure](heavy.md#theorem) at order

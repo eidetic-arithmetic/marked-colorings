@@ -1,5 +1,7 @@
 # Which ordinary names may be split or identified?
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Recoloring locally
 
 In the [three-column setting](Three-Columns-Anchors.md#a-criterion-with-varying-ranks)

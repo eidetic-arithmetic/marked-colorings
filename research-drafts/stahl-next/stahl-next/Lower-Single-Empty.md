@@ -1,5 +1,7 @@
 # A single empty core forces just two larger cores
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Suppose $7+W$ intersecting five-families on sixteen points supply

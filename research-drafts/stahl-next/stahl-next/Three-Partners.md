@@ -1,5 +1,7 @@
 # The remaining case with three inactive partners
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Reduction to repetitions of a single color
 
 Use six-set coverage and the two hypotheses on active misses in

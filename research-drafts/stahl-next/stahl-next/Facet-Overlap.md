@@ -1,5 +1,7 @@
 # How much of a facet palette can disappear?
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The four common names
 
 At **24 through 27** in a minimum-mass first failure with six unit marks, let two ordinary-centered HM classes have the same purely marked exception E. Their centers may agree. Then the **other four names at E occur on all six marked facets**. Every member of each of the four contains at least two marks. In particular the same four names work simultaneously for every repeated pure exception.

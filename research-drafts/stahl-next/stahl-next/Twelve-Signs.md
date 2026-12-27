@@ -1,5 +1,7 @@
 # One change on twenty-four points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 **Every antipodal two-coloring of the twelve-sets on 24 points has
 a shortest Johnson path to a complement with only one change.**
 By [the path equivalence](Cut-Paths.md#relation-to-instability-in-consensus)

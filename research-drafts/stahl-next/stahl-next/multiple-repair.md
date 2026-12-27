@@ -1,5 +1,7 @@
 # Transferring several copies of the same extension
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A counting rule
 
 Suppose we erase classes of a cover by intersecting families,

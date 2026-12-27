@@ -1,5 +1,7 @@
 # Two additional losses on the seven-by-five split
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Keep the [seven-by-five setup](Five-Partners.md). The ground
 is $U+T$ with $|U|=7, |T|=5$, all $W$ mark units on $U$,
 and the demand at $S$ is $1+e(S)$. Rows are triples of $U$,

@@ -1,5 +1,7 @@
 # Two lists with four common points at a double
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Take a minimum-mass saving by maximal intersecting classes on

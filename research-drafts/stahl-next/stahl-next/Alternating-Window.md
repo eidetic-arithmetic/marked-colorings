@@ -1,5 +1,7 @@
 # A one-mark price in every rank from one alternating subsequence
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $k\ge2$ and $n\ge 2k$. Put the $N=n-1$ ordinary points

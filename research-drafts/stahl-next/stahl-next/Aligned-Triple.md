@@ -1,5 +1,7 @@
 # Ninety with three inactive partners
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The theorem
 
 Partially color the five-sets of twelve points with three colors,

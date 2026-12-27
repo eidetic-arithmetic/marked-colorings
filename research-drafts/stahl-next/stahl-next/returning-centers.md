@@ -1,5 +1,7 @@
 # Putting ordinary centers back on the ground
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In the [first improvement problem below 27](two-loss.md#theorem),

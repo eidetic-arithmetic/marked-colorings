@@ -1,5 +1,7 @@
 # A negative excess within one of the three-unit distance
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Two-step faces](Two-Step-Faces.md) ·
 [Three-step faces](Three-Step-Faces.md)
 

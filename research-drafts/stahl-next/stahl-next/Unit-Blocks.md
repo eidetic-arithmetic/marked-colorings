@@ -1,5 +1,7 @@
 # Six common names without a double
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Consider a minimum-mass first failure with unit marks at orders 16 through 27. Work with maximal classes. A block here is a set B of six marks on which the six five-subsets have one identical palette L of size six. Every marked Hilton–Milner center supplies a block by [one-exception repair](repair.md#one-exception). The argument below also detects blocks without specifying any center.
 
 ## Finding a block

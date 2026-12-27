@@ -1,5 +1,7 @@
 # Four ordinary points outside a full palette
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $n\ge14$. Suppose $n-9+w_x+w_y$ names supply demand $1+e(S)$ on the

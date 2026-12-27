@@ -1,5 +1,7 @@
 # An exceptional pair with both singleton palettes full
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 On eleven ordinary points, the pair bounds in the
 [palette growth problem](Upper-25-Palette-Growth.md#theorem) do
 not imply the singleton bounds. This remains true with four

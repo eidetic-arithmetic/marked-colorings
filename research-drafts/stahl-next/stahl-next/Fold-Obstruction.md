@@ -1,5 +1,7 @@
 # The square test alone does not iterate a complete fold
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Weighted complete fold](Median-Folds.md#a-complete-fold-on-the-remaining-weighted-layer)
 
 ## A weighted local obstruction

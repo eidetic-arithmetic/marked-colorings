@@ -1,5 +1,7 @@
 # One balanced crossing suffices
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Only the two incident components
 
 Assume the [two active conditions](Closed-Swaps.md#a-sharp-bound-without-active-privacy).

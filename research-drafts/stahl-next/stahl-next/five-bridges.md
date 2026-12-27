@@ -1,5 +1,7 @@
 # Filling a circle by fixing the edge between signs
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In the [five-mark alternative](five-palettes.md#coupling-to-the-ordinary-coloring),

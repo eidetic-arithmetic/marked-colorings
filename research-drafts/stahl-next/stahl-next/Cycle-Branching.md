@@ -1,5 +1,7 @@
 # Each further independent cycle costs a whole boundary
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A sharp inequality in every rank
 
 Let $\mathcal F$ be any family of distinct $k$-sets, $k\ge2$.

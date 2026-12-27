@@ -1,5 +1,7 @@
 # A linear forest and five further sites
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 A linear forest of at most five edges can be extended to a

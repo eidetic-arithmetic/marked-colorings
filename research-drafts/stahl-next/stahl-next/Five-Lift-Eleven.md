@@ -1,5 +1,7 @@
 # All four names in each projection
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Use [the eleven-point profile](Five-Lift.md#theorem) and its

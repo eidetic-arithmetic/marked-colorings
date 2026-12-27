@@ -1,5 +1,7 @@
 # A stronger marked bound without stars
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On ten points suppose every intersecting four-family in the list

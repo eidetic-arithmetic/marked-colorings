@@ -1,5 +1,7 @@
 # Four marks and the first varying column
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On $m+4$ points, $m\ge10$, give four designated points

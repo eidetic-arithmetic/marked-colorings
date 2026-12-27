@@ -1,5 +1,7 @@
 # Parity corrections from a linear order
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Order theorem
 
 Let $V$ be any square matrix with zero diagonal over $\mathbb F_2$.

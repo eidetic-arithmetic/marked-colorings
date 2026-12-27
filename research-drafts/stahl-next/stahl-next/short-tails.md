@@ -1,5 +1,7 @@
 # Short lists when a common triple fails
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $F$ be an intersecting family of five-sets on $n=14,15$

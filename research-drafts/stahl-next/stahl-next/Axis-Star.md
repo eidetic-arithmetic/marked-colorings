@@ -1,5 +1,7 @@
 # One axis meeting all interacting pairs
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The cube theorem
 
 On the $n$-cube write $B$ for antipodal reversal, $x^i$ for

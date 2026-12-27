@@ -1,5 +1,7 @@
 # Repair winding separately at every matching
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The weighted bound
 
 Partially color the five-sets of twelve points by three colors,

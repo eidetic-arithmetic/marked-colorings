@@ -1,5 +1,7 @@
 # A fixed singleton in an unbalanced rainbow component
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The dichotomy
 
 In a proper four-coloring of the five-sets of twelve points,

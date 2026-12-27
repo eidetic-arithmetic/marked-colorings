@@ -1,5 +1,7 @@
 # Charging the unpaid changes at one end of each edge
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Residual potential](Residual-Potentials.md) · [Local fitting](Local-Transfers.md) · [The extra neighbor](Complete-Fold.md#the-last-square)
 
 ## A pointwise square-root bound

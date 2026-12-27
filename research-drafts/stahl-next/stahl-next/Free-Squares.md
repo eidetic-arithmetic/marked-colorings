@@ -1,5 +1,7 @@
 # Cofilling the projected squares on the free ground
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Setting and notation
 
 Work on the $n$-sets of $2n$ points. The full binary palette has

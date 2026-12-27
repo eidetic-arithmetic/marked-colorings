@@ -1,5 +1,7 @@
 # Start with the least rainbow profile
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The results
 
 In a proper four-coloring of the five-sets of twelve points,

@@ -1,5 +1,7 @@
 # Following displaced colors around a rainbow pair
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Alternating pairs](rainbow-pairs.md#general-hypotheses) ·
 [Descent in the middle layer](Johnson-Descent.md#an-exact-bound-from-descent)
 

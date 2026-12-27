@@ -1,5 +1,7 @@
 # The sharp bound when one direction is a single flag
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The result
 
 Suppose a direction of the six-cube has just two marks, opposite

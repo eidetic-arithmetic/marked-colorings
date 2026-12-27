@@ -1,5 +1,7 @@
 # How many losses can avoid a pair?
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Statement
 
 In a partial proper three-coloring of the five-sets on twelve

@@ -1,5 +1,7 @@
 # One marked point at every order
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 For every $n\ge10$, every point $x$ and integer $w\ge0$, the price

@@ -1,5 +1,7 @@
 # Two opposite pairs and a test on four fixed points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 For $KG(22,10)$ with nonnegative integral point weights of sum $W$

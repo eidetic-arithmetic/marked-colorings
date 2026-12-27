@@ -1,5 +1,7 @@
 # Three different four-sets among six marks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Take a minimum-mass saving for $1+e(S)$ at $n\ge16$ with

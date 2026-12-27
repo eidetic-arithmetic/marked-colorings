@@ -1,5 +1,7 @@
 # Prices that apply to nearby cube palettes
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A bound from four coordinates
 
 In a partial proper three-coloring of the five-sets on twelve

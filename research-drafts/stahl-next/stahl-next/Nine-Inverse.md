@@ -1,5 +1,7 @@
 # All equality pairs at nine points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The classification
 
 Let two intersecting families of four-sets on nine points cover

@@ -1,5 +1,7 @@
 # A linear order bound for bounded weight on four points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The theorem
 
 Fix $\epsilon>0$. For all sufficiently large $k$, give four

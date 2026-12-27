@@ -1,5 +1,7 @@
 # Independent sets seen from one vertex
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 At eighteen points a strict improvement below 27 is impossible

@@ -1,5 +1,7 @@
 # Counting forced members by their marked points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Consider the [minimal improvement problem](three-loss.md#theorem)

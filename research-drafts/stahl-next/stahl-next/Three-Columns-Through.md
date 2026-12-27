@@ -1,5 +1,7 @@
 # Requiring the witnesses to contain the added points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A stronger source of losses
 
 Use a deep exceptional face $\sigma=(A,B)$ and lists $C$ of

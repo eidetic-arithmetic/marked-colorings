@@ -1,5 +1,7 @@
 # Removing reversible components before testing winding
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The bound on the remaining misses
 
 Partially color the five-sets of a twelve-point ground $U$ with

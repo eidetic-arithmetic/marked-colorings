@@ -1,5 +1,7 @@
 # Four colors on the triples of a rainbow pair
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A sufficient condition for zero parity
 
 Fix one three-name list $C$ in the

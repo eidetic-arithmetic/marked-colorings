@@ -1,5 +1,7 @@
 # Ordinary palette growth with four disjoint projections
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Take $14\le m\le18$ ordinary points and three additional points.

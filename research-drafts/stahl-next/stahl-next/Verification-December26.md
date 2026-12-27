@@ -1,5 +1,7 @@
 # Rank-five verification and lower-layer loss
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The first-failure reduction
 
 The sufficient joint tests are fold 11 at price $3n-8$ for $16\le n\le27$. The order-28 step assumes the residue-four formula at every smaller admissible order and fold of that residue. A weighted restriction to a smaller ground uses that premise by adding stars to bring every point up to the largest retained weight. [First-failure reduction](five.md#theorems) · [Order-28 induction step](ORDER28.md#theorem)

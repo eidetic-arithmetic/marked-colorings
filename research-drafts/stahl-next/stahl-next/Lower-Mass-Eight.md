@@ -1,5 +1,7 @@
 # Excluding mass eight at sixteen
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a minimum-mass first failure at sixteen, **$5\le W\le7$**.

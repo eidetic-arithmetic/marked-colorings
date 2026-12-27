@@ -1,5 +1,7 @@
 # A logarithmic gain with an explicit iterated logarithm loss
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Full range proof](Full-Log-Range.md) · [Adaptive moments](Adaptive-Slices.md#incoming-errors-and-tails)
 
 ## The result

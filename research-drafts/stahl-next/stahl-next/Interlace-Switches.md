@@ -1,5 +1,7 @@
 # An exact switching theorem for odd interlacing
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## All ranks and all allowed pairs
 
 Fix $k\ge2$ and a ground $U$ of $2k+2$ points. All matrices and

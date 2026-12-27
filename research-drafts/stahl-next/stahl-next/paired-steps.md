@@ -1,5 +1,7 @@
 # Two flips at a time on a matching
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On $2k+2$ points, $k\ge2$, fix any perfect matching and retain the

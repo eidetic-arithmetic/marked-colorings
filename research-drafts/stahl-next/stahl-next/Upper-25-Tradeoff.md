@@ -1,5 +1,7 @@
 # Class size versus the cost of conflicting choices
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Take the [extension records](Upper-25-Exterior.md#the-rank-bound) at

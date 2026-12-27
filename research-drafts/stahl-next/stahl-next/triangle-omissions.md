@@ -1,5 +1,7 @@
 # A triangle of omissions with an extra name in one column
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On $m+4$ points with $m\ge10$, give four points $1,2,3,4$

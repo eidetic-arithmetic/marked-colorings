@@ -1,5 +1,7 @@
 # What can remain on the last eight points?
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The elevenfold covering theorem
 
 If every perfect matching on twelve points retains at least

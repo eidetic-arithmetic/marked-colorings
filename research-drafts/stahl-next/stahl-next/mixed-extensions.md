@@ -1,5 +1,7 @@
 # Transferring some units and omitting the other lists
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Three groups of damaged sites
 
 In the [three-mark problem](three-marks.md#theorem) take

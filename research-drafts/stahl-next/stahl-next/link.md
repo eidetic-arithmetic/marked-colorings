@@ -1,5 +1,7 @@
 # A fixed link and a shrinking ground
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 The last rank-five residue reduces to **fold 26** at orders

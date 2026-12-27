@@ -1,5 +1,7 @@
 # Forced overlaps and their prices at every rational slope
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Fix coprime integers $p,k$ with $k>0$ and $p>2k$. The three circles of
 [rings.md](rings.md) allow an arbitrary observation in one cell of the
 $1/k$ grid. Reading the check circle at an intermediate vertex moves the

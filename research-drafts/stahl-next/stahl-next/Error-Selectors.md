@@ -1,5 +1,7 @@
 # A deficit at distance at least the first three-unit distance minus 29
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Error counts](Residual-Entropy.md#a-matched-cube-and-its-possible-errors) ·
 [Face tests](Residual-Flags.md#error-sets-and-the-tests-at-opposite-faces)
 

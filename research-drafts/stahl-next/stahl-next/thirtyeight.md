@@ -1,5 +1,7 @@
 # Pairs at both endpoints
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Order 38 cannot be the first failure of Stahl's formula for rank five

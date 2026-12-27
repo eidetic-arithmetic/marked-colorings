@@ -1,5 +1,7 @@
 # Three disjoint triples leave six units of slack
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $T$ consist of five points of nonnegative integral weights

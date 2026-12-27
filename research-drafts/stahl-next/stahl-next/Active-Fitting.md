@@ -1,5 +1,7 @@
 # A square-root bound for sparse surplus at moving errors
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Active-direction paths](Active-Paths.md) · [Local fitting](Local-Transfers.md#the-local-estimate)
 
 ## Result

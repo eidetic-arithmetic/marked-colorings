@@ -1,5 +1,7 @@
 # All folds on sixteen points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 This is a second proof of [the order-sixteen result](Five-Lift-Parity.md#theorem).
 It uses the degree of a filling on two facets. Keeping actual tips
 in the row permissions lets us finish by cancellation of two paths

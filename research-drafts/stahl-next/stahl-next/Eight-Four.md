@@ -1,5 +1,7 @@
 # The eight-by-four split
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A sharp 105 on two layers
 
 Partition twelve points into $U,T$ of sizes eight and four.

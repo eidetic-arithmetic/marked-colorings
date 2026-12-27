@@ -1,5 +1,7 @@
 # Five extensions on nine points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Permutation bound
 
 Let $F$ be a maximal intersecting family of five-sets on $n\ge10$

@@ -1,5 +1,7 @@
 # Nine units and a second restriction
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A bound in all twelve orders
 
 In a minimum-mass first failure on $16\le n\le27$ points with nine unit marks, the total number of maximal Hilton–Milner classes satisfies **$u\le n-10$**.

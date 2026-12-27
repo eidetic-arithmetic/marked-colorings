@@ -1,5 +1,7 @@
 # Two moving sets and the Johnson obstruction in all ranks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Color the $k$-subsets so disjoint sets have different colors. There is no palette bound. For every $k\ge2$ the following hold.

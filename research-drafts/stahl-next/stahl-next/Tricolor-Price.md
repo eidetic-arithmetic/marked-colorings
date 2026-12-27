@@ -1,5 +1,7 @@
 # Charging tricolored six-sets only on transversal splits
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The bounds
 
 Partially color the five-sets of twelve points by three colors,

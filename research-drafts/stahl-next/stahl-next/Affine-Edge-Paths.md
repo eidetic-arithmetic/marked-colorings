@@ -1,5 +1,7 @@
 # Cube edges between two transversal sets
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## An affine one-switch theorem
 
 Color the edges of $Q_d$ by two colors, writing $c_i(x)$ for

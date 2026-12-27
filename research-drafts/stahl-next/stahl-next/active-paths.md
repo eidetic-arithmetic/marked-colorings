@@ -1,5 +1,7 @@
 # Exchanging active four-sets
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Two points make the disjointness graph bipartite
 
 Use the [three outside points](active-cube.md#three-outside-points)

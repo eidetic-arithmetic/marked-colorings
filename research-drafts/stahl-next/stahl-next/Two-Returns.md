@@ -1,5 +1,7 @@
 # Two low comparisons force too many losses
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## At least 54 if a matching retains at most eleven
 
 Let $D$ be a multiset of five-sets on twelve points. A perfect

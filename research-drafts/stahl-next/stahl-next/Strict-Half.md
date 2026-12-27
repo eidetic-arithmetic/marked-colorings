@@ -1,5 +1,7 @@
 # A three-unit excess strictly before the halfway point
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [The shortest interval](First-Excess.md) · [The closed interval argument](Half-Excess.md)
 
 ## Strict localization

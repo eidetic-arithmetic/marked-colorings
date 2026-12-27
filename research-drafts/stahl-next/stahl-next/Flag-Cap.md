@@ -1,5 +1,7 @@
 # At most five flags per direction below thirty-two marks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In the [matching cube tests](Matching-Squares.md#an-exact-projection)

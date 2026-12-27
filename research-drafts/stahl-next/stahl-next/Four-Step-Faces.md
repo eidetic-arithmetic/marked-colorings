@@ -1,5 +1,7 @@
 # A negative excess within four of the three-unit distance
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Five-step faces](Five-Step-Faces.md) ·
 [Gain and loss capacities](Signed-Intervals.md#separation-by-the-departing-and-arriving-points)
 

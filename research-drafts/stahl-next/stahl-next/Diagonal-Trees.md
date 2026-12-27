@@ -1,5 +1,7 @@
 # When diagonal steps give a tree
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Geodesics inside each fiber
 
 On a cube declare one or both diagonals of each square available.

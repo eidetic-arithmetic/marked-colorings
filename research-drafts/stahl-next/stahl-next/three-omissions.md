@@ -1,5 +1,7 @@
 # Omitting three sites over an ordinary triple
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Take $m\ge10$ ordinary points, a triple $Z$ among them, and

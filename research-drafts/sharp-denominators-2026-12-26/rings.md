@@ -1,5 +1,7 @@
 # Changing the ratio with three circles
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 In the change-of-ratio construction in Section 6 of Jason Gray's
 *The Arithmetic of Optimal Multicoloring*, a copy of the Kneser graph
 on the $k$-subsets of $[p]$ is used at every vertex. We can replace

@@ -1,5 +1,7 @@
 # A negative excess within three of the three-unit distance
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Four-step faces](Four-Step-Faces.md) ·
 [Switches between paths](Five-Step-Faces.md#switching-paths-on-a-face)
 

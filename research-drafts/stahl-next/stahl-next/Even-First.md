@@ -1,5 +1,7 @@
 # The first odd boundary is impossible at even witness distance
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [The exact slice](One-Bit-Slice.md#the-exact-slice) ·
 [The two thresholds](Opposite-Slices.md#two-distances)
 

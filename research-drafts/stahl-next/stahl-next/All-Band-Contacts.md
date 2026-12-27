@@ -1,5 +1,7 @@
 # An imperfect contact in every remaining band
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Forced error](Impure-Contact.md) ·
 [First two thresholds](Opposite-Slices.md#two-distances)
 

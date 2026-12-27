@@ -1,5 +1,7 @@
 # A loss bound at eleven points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 The [sharp marked result](Eleven-Sharp.md#theorem) gives 100.
 See also the [sharp two-color bound](Opposite-Shifts.md#theorem)
 and the [reduction for arbitrary weights](Eleven-Structure.md#reduction).

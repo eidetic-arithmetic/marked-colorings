@@ -1,5 +1,7 @@
 # What twelve retained marked deficits must look like
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Nine common omissions without a price hypothesis
 
 In the [marked deficit problem](Eleven-Deficits.md#the-bounds)

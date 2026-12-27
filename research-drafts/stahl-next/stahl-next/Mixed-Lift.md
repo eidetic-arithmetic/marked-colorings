@@ -1,5 +1,7 @@
 # Integrating products from disjoint lists of labels
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 We work in the [free-slice setting](Free-Squares.md#setting-and-notation)
 with $n\to\infty$, $M=O(\sqrt n)$ further labels, and total
 designated error $Q=o(\sqrt n)$. The matching and its uniform

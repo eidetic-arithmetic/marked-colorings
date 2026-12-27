@@ -1,5 +1,7 @@
 # The symmetric sphere test on nine points is a cut test
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Fix $C$ and $K=O\setminus C$ in the

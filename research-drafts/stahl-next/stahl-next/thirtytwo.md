@@ -1,5 +1,7 @@
 # What remains on ordinary five-sets
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Order 32 cannot be a first failure of the rank-five residue-four

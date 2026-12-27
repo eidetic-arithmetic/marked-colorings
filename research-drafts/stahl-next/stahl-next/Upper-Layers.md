@@ -1,5 +1,7 @@
 # The common degrees at order 27
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result and hypotheses
 
 **Order 27 cannot be the first failure.** Suppose otherwise. Use a minimum-order, minimum-mass first failure of the [rank-five residue-four price](five.md#theorems), with maximal classes and the [preferred choice at six marks](ordinary-paths.md#a-choice-at-six-marks). The [mass and multiplicity reductions](one-double.md#theorem), [five-mark exclusion](rainbow-greedy.md#result), [ten-unit exclusion](Ten-Units.md) and [other weight exclusions](Coexistence.md#order-27-with-nine-units-is-impossible) at 27 leave $z=6,7,8$ unit marks. There are $m=27-z$ ordinary points and $b=18+z$ colors. A site with $i$ marks needs $1+i$ colors.

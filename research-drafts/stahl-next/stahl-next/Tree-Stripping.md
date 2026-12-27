@@ -1,5 +1,7 @@
 # Removing paid directions by relabeling on a tree
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A sufficient condition for removing a pair
 
 Consider the [matching reduction](paired-steps.md#the-two-diagonals-of-a-square)

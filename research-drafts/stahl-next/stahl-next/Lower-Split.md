@@ -1,5 +1,7 @@
 # Four weighted columns at the sign changes alone
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Pair ten points $U$ and give the 32 full choices of one point per

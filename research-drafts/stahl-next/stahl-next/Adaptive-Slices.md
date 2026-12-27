@@ -1,5 +1,7 @@
 # Adaptive restrictions and moments of the designated error count
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Suppose $N=2ms+\Delta$ labels on the middle layer of $2m$ points

@@ -1,5 +1,7 @@
 # At least 57 marked deficits
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The bound
 
 Assign arbitrary nonnegative integer weights of sum $w$ to

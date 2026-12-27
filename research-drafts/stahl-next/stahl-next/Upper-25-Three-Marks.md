@@ -1,5 +1,7 @@
 # Three marks and four prescribed four-sets
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On $l=m+3\ge14$ points designate three marks of nonnegative

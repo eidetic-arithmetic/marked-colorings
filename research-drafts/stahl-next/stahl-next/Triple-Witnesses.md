@@ -1,5 +1,7 @@
 # Exchange arrays with three partners
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## When two points repeat the same color
 
 Keep six-set coverage and the two

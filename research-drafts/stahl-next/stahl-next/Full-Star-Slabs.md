@@ -1,5 +1,7 @@
 # Full stars in a five-cube slab
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 A full star is a vertex with every incident edge marked. In

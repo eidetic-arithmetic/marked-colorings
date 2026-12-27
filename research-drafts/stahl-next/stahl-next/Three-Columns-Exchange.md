@@ -1,5 +1,7 @@
 # Exchanging a missing filling between faces
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A test on three successive levels
 
 Use the [anchored criterion](Three-Columns-Anchors.md#a-criterion-with-varying-ranks)

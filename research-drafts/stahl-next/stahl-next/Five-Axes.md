@@ -1,5 +1,7 @@
 # A minimum cube using five coordinates
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The theorem
 
 If a partial proper three-coloring of the five-sets of twelve

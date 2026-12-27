@@ -1,5 +1,7 @@
 # Ordering the exceptions outside a rainbow pair
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 If there is a saving on five-sets with weights supported on at

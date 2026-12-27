@@ -1,5 +1,7 @@
 # Weight six forces a four-extension choice
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a minimum-mass first failure on $17\le n\le25$ points of mass six,

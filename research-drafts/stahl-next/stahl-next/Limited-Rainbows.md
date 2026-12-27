@@ -1,5 +1,7 @@
 # Three representatives per color at rainbow four-sets
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The result
 
 Take a proper coloring of the five-sets of twelve points with

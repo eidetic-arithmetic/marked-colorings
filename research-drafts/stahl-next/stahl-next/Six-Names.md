@@ -1,5 +1,7 @@
 # Six names on a shorter cycle
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On sixteen points put four weight units at distinct points or

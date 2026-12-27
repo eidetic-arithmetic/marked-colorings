@@ -1,5 +1,7 @@
 # Separating the fourth color
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The test
 
 In a partial proper three-coloring of the five-sets of twelve

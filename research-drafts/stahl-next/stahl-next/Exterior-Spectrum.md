@@ -1,5 +1,7 @@
 # Five-extension choices cannot cover the deficiencies
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a minimum-mass first failure at sixteen there must be **at least

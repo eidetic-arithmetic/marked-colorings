@@ -1,5 +1,7 @@
 # Two distinguished pairs in a minimum matching
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A ninety bound from sixteen prescribed misses
 
 Partially color the five-sets of twelve points with three colors,

@@ -1,5 +1,7 @@
 # Seventeen points in every fold
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 For every $q\ge1$ and $0\le r\le4$,

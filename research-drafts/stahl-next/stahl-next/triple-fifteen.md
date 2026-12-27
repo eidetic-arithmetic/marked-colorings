@@ -1,5 +1,7 @@
 # No triple mark at fifteen
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In a [minimum-mass first failure](heavy.md#theorem) at fifteen

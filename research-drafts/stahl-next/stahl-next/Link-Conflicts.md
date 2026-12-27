@@ -1,5 +1,7 @@
 # A rank-four test by switching two links
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Consider a rank-five saving at $n\ge12$ with $n-9+W$ names, integral nonnegative weights $e$ of mass $W$ and demand $1+e(S)$. Fix two points $a,b$ with equal weight $r\le3$. The following holds for **every** trimming to exact demand.

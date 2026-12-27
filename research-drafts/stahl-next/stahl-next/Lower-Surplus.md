@@ -1,5 +1,7 @@
 # No single empty core
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a cover on sixteen points by $7+W$ intersecting five-families

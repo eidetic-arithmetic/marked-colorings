@@ -1,5 +1,7 @@
 # Two successive tests of an almost tight matching
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 The [eleven-loss classification](Eleven-Deficits.md#the-bounds)
 now supplies the hypothesis for arbitrary point weights.
 

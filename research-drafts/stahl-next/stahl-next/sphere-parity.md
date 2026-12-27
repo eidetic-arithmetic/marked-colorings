@@ -1,5 +1,7 @@
 # Reading a three-name obstruction on ordered triples
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The parity to test
 
 Use [five marked points](five-squares.md#theorem), the ordinary

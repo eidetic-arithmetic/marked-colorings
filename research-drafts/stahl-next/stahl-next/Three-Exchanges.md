@@ -1,5 +1,7 @@
 # Three exchanges at a time on the middle layer
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Every antipodal two-coloring of the nine-sets of eighteen points

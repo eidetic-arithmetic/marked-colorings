@@ -1,5 +1,7 @@
 # Joint deletions at two marked four-leaf centers
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In a minimum-mass first failure on sixteen points with six unit marks,

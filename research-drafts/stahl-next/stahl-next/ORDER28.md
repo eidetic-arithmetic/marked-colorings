@@ -1,5 +1,7 @@
 # Order 28 cannot be the first failure
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Assume the rank-five residue-four formula at all smaller admissible orders and all folds of that residue. Then for every positive integer $q$,

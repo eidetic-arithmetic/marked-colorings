@@ -1,5 +1,7 @@
 # Compatible clock folds on overlapping products
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Common clock construction](Clock-Folds.md#construction-and-proof)
 
 ## Comparison parameters on one probability space

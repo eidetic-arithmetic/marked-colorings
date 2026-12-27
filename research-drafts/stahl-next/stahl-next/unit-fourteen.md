@@ -1,5 +1,7 @@
 # Only unit marks at fourteen points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 For the last residue at rank five the sufficient test at fourteen

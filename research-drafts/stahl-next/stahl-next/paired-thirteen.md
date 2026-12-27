@@ -1,5 +1,7 @@
 # Five pairs and three free points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On thirteen points choose **five disjoint pairs**. Retain only

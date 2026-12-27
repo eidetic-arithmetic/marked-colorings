@@ -1,5 +1,7 @@
 # Two restrictions at a triple mark
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 A minimum-mass first failure at fourteen points has **no weight

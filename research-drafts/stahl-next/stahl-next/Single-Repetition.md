@@ -1,5 +1,7 @@
 # A single opposite repetition does not suffice
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## At least two incidences
 
 Consider the [remaining triple of aligned edges](Three-Partners.md#reduction-to-repetitions-of-a-single-color)

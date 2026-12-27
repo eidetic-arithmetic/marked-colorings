@@ -1,5 +1,7 @@
 # Weighted completions on eleven points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Take a deficient four-set $X$ in the eleven-point profile with

@@ -1,5 +1,7 @@
 # A common concentration measure for the corrected palette
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Simultaneous tests](Many-Tests.md) · [Graphs of corrected values](Palette-Flows.md)
 
 ## Expansion away from antipodes

@@ -1,5 +1,7 @@
 # Two and three full stars of diameter four
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The low flag cases for two stars
 
 In the [weighted matching cube](Separated-Stars.md#sufficient-cube-tests)

@@ -1,5 +1,7 @@
 # Twelve points by the cost of diversity
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 See also the [perfect matching theorem](matching-cube.md#theorem), which gives an independent proof on a smaller graph.
 
 ## Theorem

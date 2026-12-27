@@ -1,5 +1,7 @@
 # Block refreshment and coding on almost clean cubes
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Common concentration measure](Palette-Expansion.md) · [Predictable exchanges](Predictable-Paths.md) · [Comparison errors](Concentrated-Owners.md)
 
 ## A reduction to conditional coding

@@ -1,5 +1,7 @@
 # Projecting the matching cube onto two slabs
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [The matching projection](Matching-Squares.md#an-exact-projection) · [The cube conditions](Axis-Star.md#the-cube-theorem)
 
 ## Removing one axis

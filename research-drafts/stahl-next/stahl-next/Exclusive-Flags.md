@@ -1,5 +1,7 @@
 # Opposite flags require a strict majority of one ordered pair
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Three sufficient cube inequalities
 
 Keep the [tricolored split setting](Tricolor-Price.md#the-bounds).

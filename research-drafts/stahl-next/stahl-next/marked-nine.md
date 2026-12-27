@@ -1,5 +1,7 @@
 # Thirty losses at nine points for every weighting
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 For every nonnegative integral weighting $e$ of nine points, put

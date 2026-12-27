@@ -1,5 +1,7 @@
 # Saving two names against four marked points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On the five-sets of $n\ge10$ points prescribe demand $1+e(S)$,

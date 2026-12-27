@@ -1,5 +1,7 @@
 # Dense labels without a common center, and why the cycle matters
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Sharp dependence in the ordinary step
 
 The ordinary inputs in the

@@ -1,5 +1,7 @@
 # Four protected rows and the marks already paid
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Put unit weights at distinct $x,y$ on $l\ge14$ points and

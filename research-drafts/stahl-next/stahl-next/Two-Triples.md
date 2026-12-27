@@ -1,5 +1,7 @@
 # Two disjoint triples at twelve points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The sharp loss
 
 Take three intersecting families of five-sets on twelve points, called

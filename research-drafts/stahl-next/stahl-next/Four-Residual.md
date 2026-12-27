@@ -1,5 +1,7 @@
 # Four residual labels on a nearly opposite slice
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Tree on a Johnson graph](Johnson-Descent.md#a-tree-on-the-clean-vertices) ·
 [Signed capacities](Signed-Intervals.md#separation-by-the-departing-and-arriving-points)
 

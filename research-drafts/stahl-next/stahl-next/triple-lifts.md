@@ -1,5 +1,7 @@
 # Paths of triples lift to a tree
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let a family of active sets be closed under taking subsets.

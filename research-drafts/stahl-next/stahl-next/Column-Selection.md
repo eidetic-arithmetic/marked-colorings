@@ -1,5 +1,7 @@
 # Choosing one marked extension on every row
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A simultaneous lower bound
 
 Take $m\ge8$ points $V$ of total weight $w$ and a disjoint set $C$ of $t\ge m-6$ unit marks. Only use sites $A+i$ with $A$ a four-set of $V$ and $i\in C$. Suppose $m-4+w-j$ intersecting colors leave deficits $D(A,i)$ against demand $2+e(A)$, with $j=1$ or $2$. Then for **every** proper $C$-coloring $f$ of $KG(V,4)$,

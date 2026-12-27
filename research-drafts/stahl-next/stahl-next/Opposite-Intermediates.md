@@ -1,5 +1,7 @@
 # Two extra changes and the opposite intermediates
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Correcting all pairs](Correct-All.md) · [The extra Johnson neighbor](Complete-Fold.md#the-last-square)
 
 ## A necessary square on every matching with two extras

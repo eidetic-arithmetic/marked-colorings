@@ -1,5 +1,7 @@
 # Erasing a center without restoring all its exceptions
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Suppose a first failure of the rank-five residue-four formula

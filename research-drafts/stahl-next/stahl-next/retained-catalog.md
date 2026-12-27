@@ -1,5 +1,7 @@
 # Completing a large class with an avoidance requirement
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A witness survives restriction
 
 Let $F$ be an intersecting family of four-sets of diversity at

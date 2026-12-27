@@ -1,5 +1,7 @@
 # Eight lists and the price on the opposite ground
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Take a [minimum-mass first failure](heavy.md#theorem) of Stahl's

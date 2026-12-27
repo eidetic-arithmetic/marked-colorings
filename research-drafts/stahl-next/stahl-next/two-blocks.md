@@ -1,5 +1,7 @@
 # Two pairs of unit centers with the same four other points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a minimum-mass saving at $n\ge16$ with eight positive points,

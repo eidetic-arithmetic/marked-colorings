@@ -1,5 +1,7 @@
 # Six marks without a marked Hilton–Milner center
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a minimum-mass first failure at sixteen with six unit marks,

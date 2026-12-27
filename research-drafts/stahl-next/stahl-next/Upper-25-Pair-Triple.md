@@ -1,5 +1,7 @@
 # Moving the last alternating count away from a pair and a triple
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Use the [single-mark setting](Upper-25-Alternating.md#theorem)

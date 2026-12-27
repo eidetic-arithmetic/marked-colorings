@@ -1,5 +1,7 @@
 # An adjacent ordinary match at the three-exchange boundary
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Adjacent ordinary readings](Adjacent-Ordinary.md) ·
 [Nonincident readings](One-Step-Faces.md#the-three-exchange-boundary)
 

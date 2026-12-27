@@ -1,5 +1,7 @@
 # Palette growth with a few larger deletion lists
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Choose a proper coloring of the five-sets of $N\ge16$ points

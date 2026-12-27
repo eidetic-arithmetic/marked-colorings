@@ -1,5 +1,7 @@
 # Pairs of marks and paths through ordinary centers
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Order 31 cannot be a first failure of the rank-five residue-four

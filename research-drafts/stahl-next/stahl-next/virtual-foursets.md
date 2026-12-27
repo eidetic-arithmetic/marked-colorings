@@ -1,5 +1,7 @@
 # Ordinary four-sets and one exceptional point
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Take $m\ge10$ ordinary points and four further points of

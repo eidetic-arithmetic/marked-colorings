@@ -1,5 +1,7 @@
 # How many independent four-sets can one class pay?
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a [minimal improvement below 27](two-loss.md#theorem) with no

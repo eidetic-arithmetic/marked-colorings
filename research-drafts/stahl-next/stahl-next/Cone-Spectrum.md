@@ -1,5 +1,7 @@
 # Sharp cost when opposite misses have a common point
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The coloring theorem
 
 Partially color the five-sets of twelve points with three colors,

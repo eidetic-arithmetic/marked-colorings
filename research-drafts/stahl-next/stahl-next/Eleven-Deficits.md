@@ -1,5 +1,7 @@
 # The eleventh loss cannot destroy a layer
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The bounds
 
 On the five-sets of twelve points take nonnegative integer point

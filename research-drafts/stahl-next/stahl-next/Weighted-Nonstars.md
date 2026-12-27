@@ -1,5 +1,7 @@
 # The order of a first Stahl failure
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A weighted nonstar bound
 
 Write $e(S)=\sum_{i\in S}e_i$ for arbitrary nonnegative integer

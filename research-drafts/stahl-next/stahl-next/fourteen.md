@@ -1,5 +1,7 @@
 # All folds at fourteen points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On five-subsets of fourteen points demand $1+e(S)$ costs exactly

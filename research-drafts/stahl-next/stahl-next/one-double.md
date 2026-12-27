@@ -1,5 +1,7 @@
 # At most one double
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 A [minimum-mass first failure](heavy.md#theorem) at rank five

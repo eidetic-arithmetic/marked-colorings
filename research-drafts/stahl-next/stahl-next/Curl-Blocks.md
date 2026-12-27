@@ -1,5 +1,7 @@
 # A sharp cube bound from the connected components of the curl
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Arbitrarily many components
 
 On a cube let $B$ denote opposition, $D_i$ the binary difference

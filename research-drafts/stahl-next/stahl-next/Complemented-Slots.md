@@ -1,5 +1,7 @@
 # Comparing parities after common random complements
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Suppose $N$ binary labels on the middle slice of $2m$ points are

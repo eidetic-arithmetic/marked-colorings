@@ -1,5 +1,7 @@
 # Limiting one-exception families on eleven points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Proposition
 
 Suppose $4+W$ intersecting four-families on eleven points leave at

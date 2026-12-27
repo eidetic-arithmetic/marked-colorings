@@ -1,5 +1,7 @@
 # Exact losses on a product by taking diagonals
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 A two-mark site carries both a marked pair and an ordinary triple.
 Choosing one triple **as a function of the pair** can preserve every
 disjointness constraint between pairs. Averaging such choices gives

@@ -1,5 +1,7 @@
 # Fitting the changes on active edges by trimming graphs
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Graph trimming](Stable-Trimming.md) · [Fixed sublists](Active-Fitting.md) · [Local assignments](Local-Transfers.md)
 
 ## A bound using both endpoint multiplicities

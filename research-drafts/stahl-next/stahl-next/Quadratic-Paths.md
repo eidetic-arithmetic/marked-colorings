@@ -1,5 +1,7 @@
 # Monochromatic tight paths for binary quadratic colorings
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A path for each possible endpoint parity
 
 Color the $m$-sets of $2m$ points by $h$ with values in $\mathbb F_2$.

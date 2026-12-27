@@ -1,5 +1,7 @@
 # Pricing the exceptions after replacement by stars
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Proposition
 
 At eleven points a first improvement below 27 uses **at most two

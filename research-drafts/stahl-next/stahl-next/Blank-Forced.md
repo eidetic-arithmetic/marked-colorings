@@ -1,5 +1,7 @@
 # A whole missing middle set or errors of both signs
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Displacements](Rainbow-Transfers.md#two-errors-on-a-single-exchange) ·
 [The switching identity](Interlace-Switches.md#a-formula-in-complementary-middle-layers)
 

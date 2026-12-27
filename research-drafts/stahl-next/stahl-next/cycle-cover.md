@@ -1,5 +1,7 @@
 # How many sites can a cycle avoid at thirteen?
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Given $a$ five-sets and $q$ four-sets on thirteen points, there

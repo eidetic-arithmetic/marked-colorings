@@ -1,5 +1,7 @@
 # A full layer even with inactive exchanges
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A component that has a crossing
 
 Under the [two active conditions](Closed-Swaps.md#a-sharp-bound-without-active-privacy),

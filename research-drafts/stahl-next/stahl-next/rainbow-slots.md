@@ -1,5 +1,7 @@
 # Extra points on the two sides at order 26
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In a least-order saving at order 26 with weights supported on

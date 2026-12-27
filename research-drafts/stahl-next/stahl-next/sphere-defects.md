@@ -1,5 +1,7 @@
 # Localizing the asymmetric sphere correction
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Formula for any collection in the parity test
 
 Fix a three-name list and a collection $Z$ to which the

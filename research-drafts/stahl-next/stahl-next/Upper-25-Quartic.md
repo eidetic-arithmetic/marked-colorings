@@ -1,5 +1,7 @@
 # Four or more opposite prescriptions at small residual weight
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Take a minimum-mass first failure on 17 through 25 points. At a

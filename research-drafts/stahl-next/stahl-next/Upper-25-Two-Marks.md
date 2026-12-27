@@ -1,5 +1,7 @@
 # Two units with four prescribed rows
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On $l\ge14$ points put two units of weight, at $x,y$ or both at

@@ -1,5 +1,7 @@
 # Dyadic intervals in the marked comparison
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Endpoint estimates](Endpoint-Log-Range.md) · [Directional estimates](Directional-Residuals.md) · [Symmetric correction](Full-Log-Range.md#a-symmetric-correction-of-the-product)
 
 ## The bound

@@ -1,5 +1,7 @@
 # Bipartite choices for two errors at the same pair
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [The two-intermediate bound](Opposite-Intermediates.md) · [Correcting all pairs](Correct-All.md)
 
 ## A dichotomy for each pair of extras

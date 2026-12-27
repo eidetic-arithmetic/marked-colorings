@@ -1,5 +1,7 @@
 # Two surplus centers at fourteen points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In a [first rank-five failure](five.md#theorems) at order 14 the

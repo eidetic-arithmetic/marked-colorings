@@ -1,5 +1,7 @@
 # Coupling consecutive spheres and the eleven-set theorem
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Two results
 
 1. **Every antipodal two-coloring of the eleven-sets on 22 points

@@ -1,5 +1,7 @@
 # Three linear factors in every rank
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The theorem
 
 Suppose the binary coloring of the $m$-sets of $2m$ points is

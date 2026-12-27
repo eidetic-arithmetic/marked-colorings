@@ -1,5 +1,7 @@
 # Using connected neighborhoods instead of an extra index
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Three residual colors](Three-Residual-Colors.md#initial-ranks) ·
 [Two thresholds](Opposite-Slices.md)
 

@@ -1,5 +1,7 @@
 # Local equations for the six-cube replay
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 A solution of the [matching cube tests](Matching-Squares.md#an-exact-projection)

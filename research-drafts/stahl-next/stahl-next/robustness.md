@@ -1,5 +1,7 @@
 # The distance to a cheaper marked cover
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A finite theorem for all ranks
 
 Fix $k\ge2$, $0\le r<k$, put $d=k-r$ and give each $k$-set demand $d+e(S)$ for nonnegative integral point weights. This includes every fold $kq-r$ by adding $q-1$ to every point. Write $R(n,e)$ for the minimum number of individual incidences one must delete to cover the remaining demand with

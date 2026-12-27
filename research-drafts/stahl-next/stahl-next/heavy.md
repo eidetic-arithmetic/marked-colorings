@@ -1,5 +1,7 @@
 # A largest mark of at most six
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 If Stahl's formula fails at rank five, it fails at **fold 31** at

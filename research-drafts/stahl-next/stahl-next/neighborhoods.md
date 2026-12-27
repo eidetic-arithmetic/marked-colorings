@@ -1,5 +1,7 @@
 # Local palettes with no bound on the number of colors
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On twelve points with point weights supported at at most two points, the exact price of $1+e(S)$ on five-sets is $4+\sum e_i$, for **all** sizes of these weights. This excludes the entire one- and two-point support cases in the first open single-demand order, including in arbitrary covers with stars.

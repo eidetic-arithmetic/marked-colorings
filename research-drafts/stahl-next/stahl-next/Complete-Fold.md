@@ -1,5 +1,7 @@
 # A complete fold at one matched pair
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Reversible folds](Reversible-Folds.md#a-single-pair) · [Common clocks](Clock-Folds.md)
 
 ## All moving errors can be folded at once

@@ -1,5 +1,7 @@
 # Three arbitrary weights at order $O(k^2/\log k)$
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 For every sufficiently large $k$ and every

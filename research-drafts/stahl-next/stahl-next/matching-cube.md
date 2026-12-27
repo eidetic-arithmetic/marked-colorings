@@ -1,5 +1,7 @@
 # The marked price after forbidding a perfect matching
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Pair the $2k+2$ ground points arbitrarily. Keep just the $k$-sets

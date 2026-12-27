@@ -1,5 +1,7 @@
 # Keeping the same color through six outstanding pairs
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A crossing between complementary transversals
 
 On $2r$ points in $r$ pairs, color the $r$-sets with two colors.

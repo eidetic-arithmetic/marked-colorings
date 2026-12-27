@@ -1,5 +1,7 @@
 # A five-extension choice or two four-extension choices
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a minimum-mass first failure on sixteen points take maximal

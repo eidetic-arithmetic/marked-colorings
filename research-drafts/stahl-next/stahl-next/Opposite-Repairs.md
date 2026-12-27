@@ -1,5 +1,7 @@
 # Repairs on opposite sides of a deletion
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## At least three classes at sixteen
 
 In a minimum-mass first failure at sixteen, **at least three classes

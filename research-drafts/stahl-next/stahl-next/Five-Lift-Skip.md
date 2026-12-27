@@ -1,5 +1,7 @@
 # Three more small classes besides the three rows
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a minimum-mass first failure on sixteen points call a class

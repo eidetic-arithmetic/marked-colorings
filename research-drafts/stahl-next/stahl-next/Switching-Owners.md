@@ -1,5 +1,7 @@
 # Many moving errors in an antipodal palette
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Sharpness of three estimates
 
 The entropy bound for accurate owners can be sharp even for a

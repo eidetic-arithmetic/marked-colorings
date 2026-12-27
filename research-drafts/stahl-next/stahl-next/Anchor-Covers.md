@@ -1,5 +1,7 @@
 # Two covers in the anchored lists
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A weaker hypothesis for changing anchors
 
 Use the setting and notation of the [criterion with varying

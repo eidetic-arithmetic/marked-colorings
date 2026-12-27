@@ -1,5 +1,7 @@
 # Seven or eight small classes with unit marks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 This is an independent check of part of [the no-surplus proof](filled-units.md#result).

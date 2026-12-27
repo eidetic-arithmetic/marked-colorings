@@ -1,5 +1,7 @@
 # When can a restriction exceed triangle size?
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $12\le m<n\le36$. Write

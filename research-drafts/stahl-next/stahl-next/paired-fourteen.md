@@ -1,5 +1,7 @@
 # Cycles completing seven pairs
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On fourteen points a cyclic order makes all of $a$ prescribed

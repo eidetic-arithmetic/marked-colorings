@@ -1,5 +1,7 @@
 # A sharp distance for three kinds of classes
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Take $n\ge8$ and $n-7$ intersecting families of four-sets with no marks. Suppose each family either has a point belonging to all but at most three members, or takes only sets containing at least two points of some fixed triple. Then **at least 27 four-sets are missed**. Equality is possible at every $n\ge10$. On ten points take three disjoint triples and their three majority classes. The uncovered sets choose one from each triple and the remaining point. Add full stars at all extra points.
 
 The first kind consists of families of diversity at most three, including stars and all Hilton–Milner families. The result also applies if each of the available families can be enlarged to one of the indicated kinds. The [checker](triangle_radius.py) uses only exact arithmetic.

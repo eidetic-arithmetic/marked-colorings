@@ -1,5 +1,7 @@
 # Eliminating ordinary points from symmetric sphere parity
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Work over $\mathbb F_2$ on any finite set $U$ with at least

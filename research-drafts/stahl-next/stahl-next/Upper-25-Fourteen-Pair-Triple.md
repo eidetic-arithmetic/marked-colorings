@@ -1,5 +1,7 @@
 # A pair and a triple on fourteen points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Put unit weights at distinct $x,y$ on fourteen points, leaving

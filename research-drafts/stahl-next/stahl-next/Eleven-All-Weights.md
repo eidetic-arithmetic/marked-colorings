@@ -1,5 +1,7 @@
 # The eleven-point overlap with all four columns marked
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 The following profile is impossible for **arbitrary nonnegative

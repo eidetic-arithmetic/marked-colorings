@@ -1,5 +1,7 @@
 # Keeping prescribed colors on a matching cube
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A checkerboard geodesic of bad starts
 
 In [the spiral example](Spiral-Starts.md#linear-cost-along-a-prescribed-geodesic)

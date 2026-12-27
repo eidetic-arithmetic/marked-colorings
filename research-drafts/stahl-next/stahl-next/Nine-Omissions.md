@@ -1,5 +1,7 @@
 # Charging the same incoming loss at two switches
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A nine-omission bound at 53
 
 Let $D$ be a multiset of 53 five-sets on twelve points. Suppose

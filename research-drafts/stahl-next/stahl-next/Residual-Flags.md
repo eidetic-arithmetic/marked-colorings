@@ -1,5 +1,7 @@
 # A constant bound on the sum of the two first thresholds
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Residual errors](Residual-Entropy.md#a-matched-cube-and-its-possible-errors) ·
 [Two thresholds](Opposite-Slices.md#two-distances) ·
 [Opposite faces](Two-Separated-Sets.md)

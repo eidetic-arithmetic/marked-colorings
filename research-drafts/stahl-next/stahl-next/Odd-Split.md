@@ -1,5 +1,7 @@
 # One split of the ground suffices
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A sharp loss on a single layer
 
 Split twelve points into odd blocks $U,T$ of sizes $2s+1,2r+1$

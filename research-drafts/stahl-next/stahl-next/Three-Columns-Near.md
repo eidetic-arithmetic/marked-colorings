@@ -1,5 +1,7 @@
 # Three arbitrary weights at the next two orders
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 For every $k\ge4$ and $n\in\{2k+2,2k+3\}$, demand $1+e(S)$
 on the $k$-sets with weights of arbitrary total $W$ supported
 on at most three points costs exactly $n-2k+2+W$ names.

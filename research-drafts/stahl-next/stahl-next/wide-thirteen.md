@@ -1,5 +1,7 @@
 # A common pair down to 378 members
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $F$ be any intersecting family of at least 378 five-sets on

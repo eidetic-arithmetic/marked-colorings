@@ -1,5 +1,7 @@
 # The exchanges at an opposite pair with all witnesses
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## At least ninety-six misses
 
 Partially color the five-sets of twelve points with three colors,

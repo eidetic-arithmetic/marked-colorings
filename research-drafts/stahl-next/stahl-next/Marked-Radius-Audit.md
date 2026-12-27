@@ -1,5 +1,7 @@
 # The rank-four loss bound with one or two mark units
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 The marked all-point use of `separated(n,w,0)` in the original reduction gives zero credit to forced memberships on a nonindependent site. When the site has multiple units of demand, distinct forced colors can supply more than the first unit. The ordinary-point use of the calculation is valid, because the chosen sites have demand one. Here we keep that use and close the resulting one- and two-unit branches of the 27-loss theorem. The argument uses the exact two-saving bound of 70 with arbitrary marks. The third-saving bound of 126 gives an independent route to that two-saving result. The rank-five all-point certificate already credits every forced membership at its baseline price. [Original pair price](radius-core.md#residue-three) · [Two savings](two-savings.md#theorem) · [Three savings](Multiple-Loss.md#theorem) · [Rank-five pair price](five.md#single-demand-certificates)
 
 ## Original and retained orders

@@ -1,5 +1,7 @@
 # Reaching an antipode with one change of sign
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On $2k+2$ points retain only the $k$-sets taking at most one point

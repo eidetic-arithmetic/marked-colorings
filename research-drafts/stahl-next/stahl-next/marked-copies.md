@@ -1,5 +1,7 @@
 # Counting copies at marked Hilton–Milner centers
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In a [minimum-mass first failure](heavy.md#theorem) on $n\ge16$

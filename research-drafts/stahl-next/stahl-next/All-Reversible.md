@@ -1,5 +1,7 @@
 # All the edge budgets survive the reversible folds
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [One-pair construction](Reversible-Folds.md#a-single-pair) · [Adaptive path theorem](Predictable-Paths.md#the-adaptive-path-theorem)
 
 ## Averaging the earlier axes without discarding them

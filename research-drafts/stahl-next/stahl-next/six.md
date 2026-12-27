@@ -1,5 +1,7 @@
 # The cost of sharing a triple
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 **Three arbitrary intersecting families on ten points miss at least 27 four-sets.** This is sharp. At nine points two families miss at least 30, also sharply. The later proofs give [30 at nine](marked-nine.md#theorem) and [27 at ten](marked-ten.md#theorem) for arbitrary marks. The [full result](distance.md#theorem) gives 27 at every order from ten onwards and every weighting.
 
 Run `bash replay27.sh` in this directory for the computer-assisted nine- and ten-point proofs. This uses Python 3.10 or later and GNU C++17 with assertions. The script checks the finite statements. The reductions and external extremal results are mathematical inputs.

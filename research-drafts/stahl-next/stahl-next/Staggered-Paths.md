@@ -1,5 +1,7 @@
 # Staggered paths on the weighted directions
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Fix a perfect matching on $2k+2$ points, $k\ge2$, and retain the

@@ -1,5 +1,7 @@
 # Compressing three unmarked points while preserving the price
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A reduction in rank
 
 Let $m\ge3$. Give $2m$ points nonnegative integral weights $e_i$

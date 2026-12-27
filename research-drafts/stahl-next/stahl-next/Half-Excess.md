@@ -1,5 +1,7 @@
 # A three-unit witness within half the diameter
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [The shortest interval](First-Excess.md)
 
 In the [same setting](First-Excess.md#a-witness-within-half-the-diameter-plus-one)

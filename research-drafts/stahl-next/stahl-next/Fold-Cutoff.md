@@ -1,5 +1,7 @@
 # How many copies of each point must be tested?
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A uniform cutoff with prescribed losses
 
 Let $k\ge2$, $n\ge2k$, $0\le r<k$ and take positive integral

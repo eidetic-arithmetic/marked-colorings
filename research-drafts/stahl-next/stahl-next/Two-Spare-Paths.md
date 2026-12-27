@@ -1,5 +1,7 @@
 # Two prescribed common points and a prescribed omission
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A tight-path version
 
 For $m=k+1$ the [antipodal one-change question](Cut-Paths.md#relation-to-instability-in-consensus)

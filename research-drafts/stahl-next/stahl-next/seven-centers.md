@@ -1,5 +1,7 @@
 # Moving centers among seven marks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In a minimum-mass saving for $1+e(S)$ on $n\ge15$ points

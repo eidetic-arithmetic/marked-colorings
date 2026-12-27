@@ -1,5 +1,7 @@
 # Simultaneous repair at several units
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 On $k$-sets with $k\ge2$ take intersecting classes and a set $I$ of unit

@@ -1,5 +1,7 @@
 # The marked quadratic range with every logarithmic exponent below a half
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Masking and restriction](Masked-Speeds.md) · [Centered comparison](Centered-Comparison.md#sampling-and-centering) · [Winding test](Mixed-Winding.md#a-test-allowing-zeros)
 
 ## The bound

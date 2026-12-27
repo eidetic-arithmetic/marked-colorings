@@ -1,5 +1,7 @@
 # Removing closed systems of swaps and crossings
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A sharp bound without active privacy
 
 Partially color five-sets on twelve points, using three colors

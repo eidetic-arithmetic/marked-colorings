@@ -1,5 +1,7 @@
 # Growth of the palette under point addition
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a coloring of the five-sets of $N\ge12$ points giving disjoint

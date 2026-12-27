@@ -1,5 +1,7 @@
 # One spare name per marked pair
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $G$ be a connected graph with an odd cycle. Take five points

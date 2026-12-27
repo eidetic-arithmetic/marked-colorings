@@ -1,5 +1,7 @@
 # A class with widely separated four-sets
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a [minimum-mass first failure](heavy.md#theorem) at order sixteen,

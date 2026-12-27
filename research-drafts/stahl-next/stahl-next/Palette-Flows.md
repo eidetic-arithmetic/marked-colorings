@@ -1,5 +1,7 @@
 # Short flows in the graph of corrected palette values
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Two frequent labels at a corner](Frequent-Corners.md#keeping-a-small-support-at-the-charged-endpoint) · [Corrected signs](Palette-Waist.md#the-estimate)
 
 ## Intrinsic paths

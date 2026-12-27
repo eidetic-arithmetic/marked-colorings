@@ -1,5 +1,7 @@
 # Pair-transversal bounds survive arbitrary restrictions
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $F$ be a maximal intersecting family of four-sets on a finite

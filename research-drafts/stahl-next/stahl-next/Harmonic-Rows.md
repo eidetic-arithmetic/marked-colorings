@@ -1,5 +1,7 @@
 # Coupling every radius of the same centered row
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## What has to be realized together
 
 Suppose an antipodal two-coloring $h$ of the $m$-subsets of

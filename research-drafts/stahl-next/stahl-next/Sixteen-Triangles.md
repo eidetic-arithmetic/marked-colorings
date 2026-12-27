@@ -1,5 +1,7 @@
 # Simultaneous triangle losses at sixteen
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 **A minimum-mass first failure at sixteen cannot have ten unit marks.**
 We count the classes of size at most 936 among the seventeen maximal classes.
 We use the classification and choice of maximal classes of [the link argument](link.md).

@@ -1,5 +1,7 @@
 # Prescribing the number of names lost at every point
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Exact feasibility
 
 Let $k\ge5$, $N\ge2k$, and let $t,s$ be integers with

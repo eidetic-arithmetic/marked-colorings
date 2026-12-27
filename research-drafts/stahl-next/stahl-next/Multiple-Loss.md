@@ -1,5 +1,7 @@
 # Saving three or more colors on four-sets
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $n\ge2k$, give the points nonnegative integral weights of sum

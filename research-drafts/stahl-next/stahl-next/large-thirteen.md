@@ -1,5 +1,7 @@
 # A short list of mark profiles at thirteen points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 The [collision theorem](thirteen.md#theorem) now eliminates all six profiles below.

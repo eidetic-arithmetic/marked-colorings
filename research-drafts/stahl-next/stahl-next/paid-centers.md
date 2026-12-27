@@ -1,5 +1,7 @@
 # Removing a center with the classes that paid for it
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In a [minimum-mass first failure](heavy.md#theorem) of the last

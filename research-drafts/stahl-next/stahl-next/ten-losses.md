@@ -1,5 +1,7 @@
 # The exact price of one saving on a matching
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Pair the twelve points arbitrarily and retain the 192 five-sets

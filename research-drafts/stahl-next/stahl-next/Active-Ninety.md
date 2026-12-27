@@ -1,5 +1,7 @@
 # Ninety misses with a private face at each active miss
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The sharp bound
 
 Partially color the five-sets of twelve points with three colors,

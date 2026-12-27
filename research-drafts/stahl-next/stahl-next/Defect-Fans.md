@@ -1,5 +1,7 @@
 # A whole family of deficient exchanges near one clique
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Edge deficit](Edge-Deficit.md) · [Component tree](Local-Deficit.md#the-component-tree)
 
 ## The alternatives

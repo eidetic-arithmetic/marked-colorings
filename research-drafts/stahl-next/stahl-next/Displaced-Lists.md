@@ -1,5 +1,7 @@
 # Choosing one side of the deficient sites
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [The displacement test](Rainbow-Transfers.md#two-errors-on-a-single-exchange) ·
 [Forcing a blank split](Blank-Forced.md#the-concentration-theorem)
 

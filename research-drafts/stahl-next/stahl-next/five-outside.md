@@ -1,5 +1,7 @@
 # A pair with no common point in its extensions
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In the [one-mark local problem](six-outside.md#theorem), suppose $m\ge13$,

@@ -1,5 +1,7 @@
 # A fixed pair of ordinary points can be forbidden
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $k\ge4$, $m=n-3\ge2k$, and put $p=m-2k+2$.

@@ -1,5 +1,7 @@
 # A single Hilton–Milner center among seven marks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In a minimum-mass saving for $1+e(S)$ on $n\ge16$ points

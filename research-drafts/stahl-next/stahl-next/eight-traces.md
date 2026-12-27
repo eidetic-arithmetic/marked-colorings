@@ -1,5 +1,7 @@
 # Two repeated names at a pair of outside points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A forbidden pattern for any support
 
 Suppose $5+W$ names supply $1+e(S)$ on the five-sets of fourteen

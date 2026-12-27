@@ -1,5 +1,7 @@
 # Sharp loss with private four-sets
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The result
 
 In a partial proper three-coloring of five-sets on twelve points,

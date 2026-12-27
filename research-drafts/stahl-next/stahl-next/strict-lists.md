@@ -1,5 +1,7 @@
 # Two surplus points must both have weight one
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a [minimum-mass first failure](heavy.md#theorem) at fifteen

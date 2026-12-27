@@ -1,5 +1,7 @@
 # The first four-unit interval leaves nearly a first three-unit interval outside it
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Two thresholds](Opposite-Slices.md) · [Endpoint lists](Three-Residual-Colors.md#the-lists-and-four-remaining-names)
 
 ## Result

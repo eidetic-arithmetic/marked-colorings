@@ -1,5 +1,7 @@
 # Interlacing when the misses have private faces
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The theorem in every rank
 
 Let $r\ge1$. On $2r+4$ points color some $(r+1)$-sets with three

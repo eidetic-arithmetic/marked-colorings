@@ -1,5 +1,7 @@
 # Three units in every rank from four onwards
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $k\ge4$ and $n\ge2k$. Give the points nonnegative integral

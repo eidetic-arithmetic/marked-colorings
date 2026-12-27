@@ -1,5 +1,7 @@
 # Charging triangles in the ordinary graph
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Order 34 cannot be a first failure of the rank-five residue-four

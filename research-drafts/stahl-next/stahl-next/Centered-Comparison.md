@@ -1,5 +1,7 @@
 # A centered comparison with an integral joint phase
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Product estimate](Anchored-Products.md#paying-for-the-far-corner) · [Winding test](Mixed-Winding.md#a-test-allowing-zeros) · [Finite checks](centered_comparison.py)
 
 ## The price

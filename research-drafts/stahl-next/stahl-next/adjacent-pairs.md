@@ -1,5 +1,7 @@
 # Comparing exceptional pairs at nine block points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Use the [five-point complement setting](five-outside.md#result).

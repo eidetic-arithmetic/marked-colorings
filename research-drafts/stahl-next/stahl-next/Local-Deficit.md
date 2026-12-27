@@ -1,5 +1,7 @@
 # Every marked saving forces a deficit at distance one or two
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Signed intervals](Signed-Intervals.md#separation-by-the-departing-and-arriving-points) ·
 [Johnson walk reduction](Johnson-Descent.md#a-tree-on-the-clean-vertices)
 

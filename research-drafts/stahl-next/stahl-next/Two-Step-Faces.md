@@ -1,5 +1,7 @@
 # A negative excess within two of the three-unit distance
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Three-step faces](Three-Step-Faces.md) ·
 [Arrays at three units](Signed-Intervals.md#an-additive-array-of-exterior-distances)
 

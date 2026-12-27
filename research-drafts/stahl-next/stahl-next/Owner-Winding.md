@@ -1,5 +1,7 @@
 # Paying for winding at a single corner
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The bound
 
 Let $m\ge2$ and suppose $N=2ms+\Delta$ binary labels on the $m$-sets of $2m$ points are opposite at complements. Suppose $s$ is a nonnegative integer and on every exchange their Hamming distance satisfies

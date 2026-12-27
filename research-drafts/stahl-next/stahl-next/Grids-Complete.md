@@ -1,5 +1,7 @@
 # A sharp 90 for disjoint transversal pairs
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The theorem
 
 On twelve points let green, red and blue be three intersecting

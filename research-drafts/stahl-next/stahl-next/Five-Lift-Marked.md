@@ -1,5 +1,7 @@
 # Three middle pairs in the first column
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Use the [eleven-point profile](Five-Lift-Direct.md#theorem), with

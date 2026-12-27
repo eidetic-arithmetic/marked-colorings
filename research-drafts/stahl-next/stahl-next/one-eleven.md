@@ -1,5 +1,7 @@
 # A single mark on eleven points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 If one point $z$ is marked once, five intersecting four-families on

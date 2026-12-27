@@ -1,5 +1,7 @@
 # Disjoint misses with a common point among the opposite misses
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The bounds
 
 Partially color the five-sets of twelve points with three colors,

@@ -1,5 +1,7 @@
 # Extra payments on independent four-sets
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Order 33 cannot be a first failure of the rank-five residue-four

@@ -1,5 +1,7 @@
 # Rainbow fans on eleven points and a sharp product bound
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A condition on the missed five-sets
 
 Take three intersecting families of five-sets on twelve points.

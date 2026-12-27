@@ -1,5 +1,7 @@
 # One balanced rainbow four-set forces ninety of each color
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The theorem
 
 Take a proper four-coloring of five-sets on twelve points.

@@ -1,5 +1,7 @@
 # A sharp twelvefold cover from the cycles of a five-clique
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The exact progression
 
 Write $N(h)$ for the minimum size, with repetitions allowed,

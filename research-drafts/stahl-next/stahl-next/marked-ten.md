@@ -1,5 +1,7 @@
 # The exact loss on ten points with arbitrary marks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $e_i$ be nonnegative integers on ten points, $W=\sum_i e_i$,

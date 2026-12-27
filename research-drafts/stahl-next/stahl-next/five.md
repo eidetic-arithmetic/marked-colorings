@@ -1,5 +1,7 @@
 # Five-subsets, excess demand and deletions
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorems
 
 **[The all-orders proof](Stahl-Five.md#theorem)** gives

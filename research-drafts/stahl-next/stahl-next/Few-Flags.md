@@ -1,5 +1,7 @@
 # An extra unit per opposite flag gives thirty-one
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The coloring result
 
 Partially color the five-sets of twelve points by three colors,

@@ -1,5 +1,7 @@
 # Opposite flags at low total cost
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Two cube bounds
 
 In the [matching cube tests](Matching-Squares.md#an-exact-projection)

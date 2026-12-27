@@ -1,5 +1,7 @@
 # Four arbitrary weights in every rank at quadratic order
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $k\ge 5$ and $n\ge(k-1)^2$. Give four designated points

@@ -1,5 +1,7 @@
 # An even crossing number from four-set witnesses
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Use [five weighted points](five-blocks.md#theorem) with $W+3$

@@ -1,5 +1,7 @@
 # Give a discount for each forced opposite pair
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Twenty-six marks on the six-cube
 
 In the [matching cube tests](Matching-Squares.md#an-exact-projection)

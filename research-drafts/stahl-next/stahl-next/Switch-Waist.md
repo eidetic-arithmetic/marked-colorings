@@ -1,5 +1,7 @@
 # Width from a bounded number of switches
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Pair flag coincidence](Pair-Flags.md#the-diagonal-and-the-swap) · [Planar estimates](Palette-Waist.md)
 
 ## A discrete waist estimate

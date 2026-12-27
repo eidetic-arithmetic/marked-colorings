@@ -1,5 +1,7 @@
 # Coarsening pilot advice without losing prediction
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Pilot transfers](Pilot-Transfers.md) · [Coding on advice cells](Advice-Cells.md)
 
 ## Agreement on matched input bits

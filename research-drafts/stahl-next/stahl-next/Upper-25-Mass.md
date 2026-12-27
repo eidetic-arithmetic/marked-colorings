@@ -1,5 +1,7 @@
 # Five-extension conflicts at large mass
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Take a minimum-mass first failure at any order $17\le n\le25$,

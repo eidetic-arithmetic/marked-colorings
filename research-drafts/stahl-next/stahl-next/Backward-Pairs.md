@@ -1,5 +1,7 @@
 # A first saving forces an order on the pairs
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A smaller quadratic bound
 
 Write $w_x=1+e_x$ for positive integral point weights and

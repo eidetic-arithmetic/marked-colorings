@@ -1,5 +1,7 @@
 # Choosing only part of an anchor and leaving some points uncovered
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Variable anchors
 
 Use the [three-column anchor theorem](Three-Columns-Anchors.md#a-criterion-with-varying-ranks).

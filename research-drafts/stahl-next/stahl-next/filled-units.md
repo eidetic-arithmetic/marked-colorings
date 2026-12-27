@@ -1,5 +1,7 @@
 # A surplus point is necessary at fifteen
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In a [minimum-mass first failure](heavy.md#theorem) on fifteen

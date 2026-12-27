@@ -1,5 +1,7 @@
 # Charging an ordinary edge at the marked triples
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a [minimal improvement below 27](two-loss.md#theorem) with one

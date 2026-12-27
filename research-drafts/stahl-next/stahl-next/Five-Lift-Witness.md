@@ -1,5 +1,7 @@
 # Singleton centers force four points of the support
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Take the [eleven-point profile](Five-Lift-Eleven.md#theorem)

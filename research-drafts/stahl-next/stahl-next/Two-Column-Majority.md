@@ -1,5 +1,7 @@
 # Two marks and any number of forbidden four-sets
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Take $n\ge12$ points, including distinct marks $v,w$. Specify

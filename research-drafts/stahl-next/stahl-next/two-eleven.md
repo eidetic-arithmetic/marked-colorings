@@ -1,5 +1,7 @@
 # Exact loss at eleven points with all marks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On eleven points give every four-set $S$ demand $1+e(S)$ for

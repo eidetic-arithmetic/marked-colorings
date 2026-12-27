@@ -1,5 +1,7 @@
 # Deficient four-sets at sixteen
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On sixteen points $V$ with arbitrary nonnegative integer weights

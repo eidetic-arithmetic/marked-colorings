@@ -1,5 +1,7 @@
 # Splitting a rainbow component by its exchanged points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The reduction
 
 On $2r+3$ points $U$ take a nonempty family $\mathcal R$ of

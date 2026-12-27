@@ -1,5 +1,7 @@
 # Hitting triples with a shared point
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let green, red and blue be three intersecting families of five-sets

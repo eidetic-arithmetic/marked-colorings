@@ -1,5 +1,7 @@
 # One change for an arbitrary coloring on a fixed matching
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Three conclusions
 
 Color the $m$-sets of $2m$ points with two colors. Call a start

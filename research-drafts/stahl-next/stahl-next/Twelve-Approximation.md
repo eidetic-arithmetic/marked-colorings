@@ -1,5 +1,7 @@
 # Twelve-sets and approximation by low degrees
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Price at rank eleven
 
 On $KG(24,11)$ at fold $11q-r>0$, $0\le r<11$, and with arbitrary

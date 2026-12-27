@@ -1,5 +1,7 @@
 # Two unrestricted directions among affine cube edges
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The theorem
 
 Color the edges of a hypercube by red and blue so that antipodal

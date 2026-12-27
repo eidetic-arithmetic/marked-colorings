@@ -1,5 +1,7 @@
 # The full price using only sites meeting both groups
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Split thirteen points into $V$ of size eight and $T$ of size

@@ -1,5 +1,7 @@
 # Varying one of eight odd representatives
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A common quadratic on fourteen sections
 
 Index eight odd blocks of points by $\mathbb F_2^3$. Take one

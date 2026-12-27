@@ -1,5 +1,7 @@
 # What goes wrong at five disjoint partners
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The only shape at the threshold
 
 Take the [test on labeled pairs](Unrestricted-Rows.md#a-test-on-labeled-pairs)

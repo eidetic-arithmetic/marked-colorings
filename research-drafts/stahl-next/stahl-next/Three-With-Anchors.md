@@ -1,5 +1,7 @@
 # Three checkerboard directions and two fixed exchanges
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A local crossing
 
 Use three pairs of points and, outside them, disjoint two-sets

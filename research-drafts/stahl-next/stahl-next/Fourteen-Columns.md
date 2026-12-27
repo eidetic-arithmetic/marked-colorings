@@ -1,5 +1,7 @@
 # Four columns on nine points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The bound
 
 Take a minimum-mass first failure with six, seven or eight unit marks at any order from 16 through 27. Suppose there is a [block](Unit-Blocks.md#finding-a-block) D of six marks with common palette L. A marked HM center suffices. In fact if any six names are common on the six facets, even with further names present, use those six as L.

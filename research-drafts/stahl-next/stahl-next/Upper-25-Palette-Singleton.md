@@ -1,5 +1,7 @@
 # A singleton projection on thirteen ordinary points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On thirteen ordinary points take one distinguished point $y$ and

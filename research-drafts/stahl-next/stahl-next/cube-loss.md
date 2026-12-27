@@ -1,5 +1,7 @@
 # Four losses on every matching
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On twelve points, take any nonnegative integer weights of sum $W$ and

@@ -1,5 +1,7 @@
 # Three extra bits on a single matching
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Correcting all errors](Correct-All.md) · [Two-bit intermediates](Opposite-Intermediates.md) · [Full-layer descent](Johnson-Descent.md)
 
 ## The matching obstruction

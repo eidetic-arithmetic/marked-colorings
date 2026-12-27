@@ -1,5 +1,7 @@
 # Correcting errors through the links of the Johnson graph
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## An exact bound from descent
 
 On the $n$-subsets of $2n$ points take $N$ binary labels, all

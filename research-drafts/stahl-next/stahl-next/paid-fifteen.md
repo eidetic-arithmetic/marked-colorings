@@ -1,5 +1,7 @@
 # At least one unpaid mark on fifteen points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Consider a [minimum-mass first failure](heavy.md#theorem) on

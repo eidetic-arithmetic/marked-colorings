@@ -1,5 +1,7 @@
 # Forcing a payment by reserving four rows
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a minimum-mass first failure at rank five, take a deficient

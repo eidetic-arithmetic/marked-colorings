@@ -1,5 +1,7 @@
 # A sphere bound for predictable exchanges
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Fixed matching paths](Local-Transfers.md#a-path-bound-with-fixed-pairs) · [Reversible folds](Reversible-Folds.md)
 
 ## The adaptive path theorem

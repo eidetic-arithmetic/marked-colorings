@@ -1,5 +1,7 @@
 # A different witness for each disjoint pair
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The result
 
 Partially color the five-sets of twelve points with three colors,

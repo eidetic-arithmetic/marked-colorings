@@ -1,5 +1,7 @@
 # Splitting the exterior rank of a link
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a minimum-mass first failure on $17\le n\le25$ points take maximal

@@ -1,5 +1,7 @@
 # Two arbitrary directions in an antipodal edge coloring
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The theorem
 
 Color the edges of a binary cube by red and blue, with antipodal

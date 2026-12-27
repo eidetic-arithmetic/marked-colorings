@@ -1,5 +1,7 @@
 # The top obstruction lies inside one row
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Consider the [eleven-point profile](Five-Lift-Eleven.md#theorem)

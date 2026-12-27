@@ -1,5 +1,7 @@
 # At least 54 marked deficits
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The two restrictions
 
 Give twelve points nonnegative integral weights of sum $W$.

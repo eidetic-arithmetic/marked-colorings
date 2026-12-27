@@ -1,5 +1,7 @@
 # At most one mark unit suffices
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 If a palette of $n-7+W$ intersecting four-families on $n\ge8$

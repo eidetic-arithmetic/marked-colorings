@@ -1,5 +1,7 @@
 # A cube with one weighted column
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $U=Y\sqcup\{c,d,x\}$. Give each five-set a name and each

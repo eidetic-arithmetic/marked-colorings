@@ -1,5 +1,7 @@
 # A discrete collision theorem by cancelling mixed areas
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Work on the $n$-sets of $2n$ points. Suppose a palette of binary

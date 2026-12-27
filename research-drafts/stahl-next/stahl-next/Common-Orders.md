@@ -1,5 +1,7 @@
 # Two simultaneous parity prescriptions from one start
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The theorem
 
 Let $V$ be symmetric over $\mathbb F_2$ with zero diagonal,

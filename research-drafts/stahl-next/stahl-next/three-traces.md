@@ -1,5 +1,7 @@
 # Three marks with missing columns at specified ordinary traces
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Take $m\ge14$ ordinary points and three marked points $T$ of

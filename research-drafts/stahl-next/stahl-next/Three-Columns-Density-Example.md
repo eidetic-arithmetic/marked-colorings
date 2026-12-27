@@ -1,5 +1,7 @@
 # The order of the ordinary palette bound is sharp
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A coloring with no cores and full support
 
 For sufficiently large $k$ put

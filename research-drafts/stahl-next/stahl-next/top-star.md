@@ -1,5 +1,7 @@
 # A star of top losses and three further sites
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On five-sets take three marked points $T$ of arbitrary nonnegative

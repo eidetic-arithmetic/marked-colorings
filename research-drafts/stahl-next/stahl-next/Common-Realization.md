@@ -1,5 +1,7 @@
 # Arithmetic of common realization
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Exact decoding
 
 Trim to exact demands. A name is a binary word on sites indicating

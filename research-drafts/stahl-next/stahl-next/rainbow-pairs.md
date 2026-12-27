@@ -1,5 +1,7 @@
 # Alternating pairs from local bounds on colors
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Color the five-sets of $m\ge12$ points, giving disjoint sets different

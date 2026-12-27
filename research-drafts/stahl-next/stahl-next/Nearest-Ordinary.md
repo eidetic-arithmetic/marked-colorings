@@ -1,5 +1,7 @@
 # Ordinary readings across the last two steps
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [The one-step bound](One-Step-Faces.md) ·
 [The two path coordinates](Three-Step-Faces.md#two-face-coordinates)
 

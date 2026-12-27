@@ -1,5 +1,7 @@
 # When several colors share a transversal
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Continue [the exact extension rule](six.md#what-remains-at-higher-orders).
 Fix the outer classes and a pair a,b. Suppose k colors have no outer members.
 Fix legal uses of every other color, including on the two single-endpoint

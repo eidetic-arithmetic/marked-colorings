@@ -1,5 +1,7 @@
 # Anchoring signed chains at three weighted points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $k\ge4$, $n\ge2k$ and give three designated points nonnegative

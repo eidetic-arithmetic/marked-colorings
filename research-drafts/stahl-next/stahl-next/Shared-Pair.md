@@ -1,5 +1,7 @@
 # Two colors meeting the same triple
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A sharp 105 on twelve points
 
 Let green, red and blue be three intersecting families of five-sets

@@ -1,5 +1,7 @@
 # A four-unit interval cannot be the middle obstruction
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Opposite slices](Opposite-Slices.md) · [The three-unit bound](Odd-First.md)
 
 ## The first gap at the next boundary

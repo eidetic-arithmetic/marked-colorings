@@ -1,5 +1,7 @@
 # The largest class containing all the forced block choices
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On sixteen points take disjoint blocks $K_i$ of sizes $g_i\ge2$

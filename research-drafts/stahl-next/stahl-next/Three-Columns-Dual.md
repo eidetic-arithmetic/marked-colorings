@@ -1,5 +1,7 @@
 # A second family of chains for overlapping covers
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A test on common losses
 
 Use the [anchored criterion](Three-Columns-Anchors.md#a-criterion-with-varying-ranks),

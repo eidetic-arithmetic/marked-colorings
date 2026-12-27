@@ -1,5 +1,7 @@
 # Pooling outside points in a Kneser coloring
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $k\ge2$, $|D|=d\ge 2k-2$, and prescribe any linear forest on

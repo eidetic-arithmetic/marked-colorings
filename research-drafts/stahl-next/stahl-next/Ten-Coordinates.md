@@ -1,5 +1,7 @@
 # Ten coordinates for the first two thresholds
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Single-error test](Error-Selectors.md#two-errors-are-impossible) ·
 [Matched choices](Residual-Entropy.md#a-matched-cube-and-its-possible-errors)
 

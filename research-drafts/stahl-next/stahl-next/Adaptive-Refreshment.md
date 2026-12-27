@@ -1,5 +1,7 @@
 # Refreshment with a selector that sees the whole block
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Exterior selectors](Block-Refreshment.md) · [Pilot lists](Pilot-Selectors.md) · [Simultaneous expansion](Palette-Expansion.md)
 
 ## An entropy allowance for the selection

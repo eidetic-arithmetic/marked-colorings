@@ -1,5 +1,7 @@
 # The only possible improvement at eleven points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [The three-class inequality](Eleven-Sharp.md#a-three-class-inequality) completes this reduction.
 
 ## Reduction

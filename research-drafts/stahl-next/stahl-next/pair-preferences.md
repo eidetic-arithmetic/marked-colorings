@@ -1,5 +1,7 @@
 # Opposite preferences at pairs with one outside name
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The lists and the graph
 
 Use the [five marked points](five-palettes.md#theorem) $T$,

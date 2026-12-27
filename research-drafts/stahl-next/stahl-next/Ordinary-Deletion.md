@@ -1,5 +1,7 @@
 # Two marks and a separate ordinary prescription
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Take $l\ge14$ points with two distinct marks $v,w$. Take one

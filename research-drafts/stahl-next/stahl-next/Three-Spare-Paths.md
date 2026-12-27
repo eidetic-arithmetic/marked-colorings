@@ -1,5 +1,7 @@
 # Three unexchanged pairs on the middle layer
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Nine parallel paths
 
 On $2m$ points put $k=m-1$, with $m\ge4$. Suppose $W+2d+1$ names suffice for

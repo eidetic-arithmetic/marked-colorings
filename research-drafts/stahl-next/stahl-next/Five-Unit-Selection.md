@@ -1,5 +1,7 @@
 # Paying for two more centers with five unpaid marks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In a minimum-mass first failure at sixteen with five unit marks, **ten

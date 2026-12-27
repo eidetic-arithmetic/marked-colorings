@@ -1,5 +1,7 @@
 # Four weighted columns on a cube
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $U$ consist of ten ordinary points. Let $X$ consist of four

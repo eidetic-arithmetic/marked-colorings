@@ -1,5 +1,7 @@
 # A shortest three-unit interval with ordinary internal ends
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Boundary case at three](Adjacent-Three.md) ·
 [Nearest ordinary readings](Nearest-Ordinary.md) ·
 [Six coordinates](One-Step-Faces.md#six-coordinates)

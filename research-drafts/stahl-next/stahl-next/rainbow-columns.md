@@ -1,5 +1,7 @@
 # Keeping a common name at a damaged column
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Take a [minimum-mass first failure](heavy.md#theorem) on five-sets

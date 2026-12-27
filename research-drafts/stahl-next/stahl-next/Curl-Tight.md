@@ -1,5 +1,7 @@
 # The last repair unit at twenty-three marks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In the [matching cube tests](Matching-Squares.md#an-exact-projection),

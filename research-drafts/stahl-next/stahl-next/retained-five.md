@@ -1,5 +1,7 @@
 # Pair counts after restricting a five-family
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $F$ be a maximal intersecting family of five-sets with no

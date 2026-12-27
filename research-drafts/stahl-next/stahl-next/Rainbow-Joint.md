@@ -1,5 +1,7 @@
 # Keeping both sides of a rainbow pair
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 A first failure with five unit marks is impossible at orders 25 and 26.

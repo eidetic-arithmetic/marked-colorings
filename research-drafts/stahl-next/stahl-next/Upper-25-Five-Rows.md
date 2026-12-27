@@ -1,5 +1,7 @@
 # Four units and five rows on fifteen points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In the [opposite restriction after singleton deletion](Upper-25-Adaptive.md#theorem),

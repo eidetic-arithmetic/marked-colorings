@@ -1,5 +1,7 @@
 # Symplectic rank forced by an odd interlacing count
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The result in every rank
 
 Let $\mathcal M$ be a family of $k$-sets on a finite ordered

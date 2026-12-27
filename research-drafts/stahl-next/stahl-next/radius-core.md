@@ -1,5 +1,7 @@
 # A rank-independent finite problem for the leading coefficient
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Fix residue $r\ge1$, write $s=r+1$ and allow any rank $k\ge s$. Use the [distance convention](robustness.md) with $n-2r-1+\sum e_i$ names. The following optimization uses **only rank $s$**. The order of its search and its constraints are independent of $k$.
 
 On $m\ge2s$ points take nonnegative integral marks $f$ fitting below the input marks under an injection. Put $W=\sum f_i$ and $b=m-2s+1+W$. Take $b$ intersecting families of $s$-sets. Say a family accepts $T$ of size at most $s$ if it contains every $s$-extension of $T$. Write $c(T)$ for the number accepting. Require

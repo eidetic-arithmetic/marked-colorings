@@ -1,5 +1,7 @@
 # A product coloring at the first two thresholds
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Two distances](Opposite-Slices.md#two-distances) ·
 [The long interval](Three-Neighbor-Colors.md#one-more-unit) ·
 [Two-point descent](Odd-Split.md#a-random-embedding)

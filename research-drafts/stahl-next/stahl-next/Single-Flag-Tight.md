@@ -1,5 +1,7 @@
 # Thirty-two marks with exactly one flag
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In the [six-cube matching tests](Matching-Squares.md#an-exact-projection),

@@ -1,5 +1,7 @@
 # The exact threshold for gaining one name
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $k\ge5$ and $N\ge(k-1)(k-2)$. Color the $k$-subsets of an

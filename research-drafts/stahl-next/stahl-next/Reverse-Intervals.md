@@ -1,5 +1,7 @@
 # A consecutive obstruction in the reverse order
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Two prescribed points](Two-Spare-Paths.md) ·
 [First thresholds](Opposite-Slices.md#two-distances) ·
 [Three changes](Three-Spare-Paths.md#paths-with-three-changes)

@@ -1,5 +1,7 @@
 # Paying a whole marked center in a six-point block
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a minimum-mass saving on five-sets at $n\ge14$ with six

@@ -1,5 +1,7 @@
 # One color separated in the complements of active misses
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The bound
 
 On $2k+2$ points, $k\ge2$, partially color the $k$-sets with

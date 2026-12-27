@@ -1,5 +1,7 @@
 # A matching criterion for checkerboard diagonals
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## One coordinate can decide each square
 
 In the [antipodal path problem](monochromatic-steps.md#a-path-problem)

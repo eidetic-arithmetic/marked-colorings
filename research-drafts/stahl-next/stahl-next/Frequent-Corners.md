@@ -1,5 +1,7 @@
 # Two frequent labels per corner carry the residual potential
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Square fitting](Square-Fitting.md#the-score-of-an-incident-edge) · [Pointwise separation](Residual-Potentials.md#pointwise-separation-without-consistent-assignments)
 
 ## Keeping a small support at the charged endpoint

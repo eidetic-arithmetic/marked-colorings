@@ -1,5 +1,7 @@
 # Partial exchange lists without a degree bound
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## One color for all partial lists
 
 Use the [two active conditions](Closed-Swaps.md#a-sharp-bound-without-active-privacy)

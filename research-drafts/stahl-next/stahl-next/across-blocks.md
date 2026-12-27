@@ -1,5 +1,7 @@
 # Using a unit shared by two blocks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The shared point
 
 In a minimum-mass saving for $1+e(S)$ on five-sets choose

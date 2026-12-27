@@ -1,5 +1,7 @@
 # Two marked points at fourteen
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On fourteen points with arbitrary nonnegative integer weights

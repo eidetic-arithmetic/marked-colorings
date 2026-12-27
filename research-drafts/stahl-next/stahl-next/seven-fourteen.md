@@ -1,5 +1,7 @@
 # A seven-point obstruction at fourteen
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The local problem
 
 Color the five-subsets of a thirteen-point set $U$, with disjoint sets

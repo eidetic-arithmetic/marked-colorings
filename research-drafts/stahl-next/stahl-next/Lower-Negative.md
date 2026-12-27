@@ -1,5 +1,7 @@
 # Two large cores with a negative entry
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Setup
 
 Consider a deficient four-set $X$ in a cover on sixteen points by

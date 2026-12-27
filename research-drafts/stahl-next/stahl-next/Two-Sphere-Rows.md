@@ -1,5 +1,7 @@
 # Comparing both cliques of a sphere step
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The bound
 
 Color the $m$-subsets of $2m$ points with two colors, arbitrarily.

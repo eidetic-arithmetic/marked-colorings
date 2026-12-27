@@ -1,5 +1,7 @@
 # Three arbitrary weights at order 2k + 4
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 For $k\ge4$ and $n=2k+4$ the price on the $k$-sets of demand

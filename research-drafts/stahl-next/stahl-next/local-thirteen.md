@@ -1,5 +1,7 @@
 # Two marks at thirteen points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A local alternative with arbitrarily many colors
 
 In any coloring of the five-sets of eleven points in which disjoint

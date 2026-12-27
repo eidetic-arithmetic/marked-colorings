@@ -1,5 +1,7 @@
 # Four repair lists on twelve points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Take sixteen points with arbitrary nonnegative integer weights $e_i$

@@ -1,5 +1,7 @@
 # One bit left at the first odd boundary
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Two excess thresholds](Opposite-Slices.md#two-distances) ·
 [Signed interval rigidity](Signed-Intervals.md#rigidity-on-all-proper-intermediates)
 

@@ -1,5 +1,7 @@
 # Antipodal walks on odd-degree forests
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Two walks for every antipodal coloring
 
 Color the $m$-subsets of $[2m]$ in two colors, with opposite colors

@@ -1,5 +1,7 @@
 # Two exceptions at a unit
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Consider a minimum-mass saving for demand $1+e(S)$ on five-sets

@@ -1,5 +1,7 @@
 # Restricting tricolored stars to diameter four
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Sufficient cube tests
 
 In the [private active setting](Exclusive-Flags.md#three-sufficient-cube-inequalities),

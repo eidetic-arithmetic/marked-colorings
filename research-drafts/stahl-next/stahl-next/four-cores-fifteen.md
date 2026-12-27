@@ -1,5 +1,7 @@
 # Four lists at two unit marks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a [minimum-mass first failure](heavy.md#theorem) on fifteen

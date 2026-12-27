@@ -1,5 +1,7 @@
 # A deficit within five of the first three-unit threshold
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Ten coordinates](Ten-Coordinates.md) ·
 [Error counts](Residual-Entropy.md#a-matched-cube-and-its-possible-errors)
 

@@ -1,5 +1,7 @@
 # An antipodal potential from local assignments
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Local fitting](Local-Transfers.md#the-local-estimate) · [Cube operators](Free-Squares.md#a-directional-cofill-with-two-norms)
 
 ## Pointwise separation without consistent assignments

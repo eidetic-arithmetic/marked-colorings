@@ -1,5 +1,7 @@
 # Stable trimming of a graph to bounded degree
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Application to moving errors](Trimmed-Fitting.md)
 
 ## Fractional weights

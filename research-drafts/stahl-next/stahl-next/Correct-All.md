@@ -1,5 +1,7 @@
 # Correct every erroneous pair before reading the extras
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Moving the errors](Correcting-Owners.md) · [Transfers](Pilot-Transfers.md)
 
 ## An exact bound on one matching

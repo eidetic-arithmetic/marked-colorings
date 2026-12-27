@@ -1,5 +1,7 @@
 # Three marked centers with four common leaves
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On $n\ge16$ points mark six distinct points with weight one.

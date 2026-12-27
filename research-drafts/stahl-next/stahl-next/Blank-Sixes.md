@@ -1,5 +1,7 @@
 # Assigning colors at blank six-sets
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A replacement for local coverage
 
 Take a partial proper three-coloring of five-sets on twelve

@@ -1,5 +1,7 @@
 # Two complementary pairs on the same tree
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Use [active traces on five marked points](five-blocks.md#theorem)

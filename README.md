@@ -1,5 +1,9 @@
 # Marked colorings
 
+**Recent research drafts: Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
+The latest draft collections carry the named research-program credit in standalone manuscripts. Each revised collection records attribution-only changes and the exact previous source snapshot in CREDIT-EDITION.tsv. Earlier papers and formal verification artifacts are unchanged.
+
 ## Stronger marked and ordinary losses — 27 December 2026 UTC
 
 The [forty-fourth research draft](research-drafts/stahl-next/README.md) reports unconditional lower bounds 57 marked deficits and 82 ordinary missed five-sets for the specified twelve-point problems, with a 90-miss construction. Under the two active conditions a single active layer forces 90. These remain research drafts supported by source-reported checks; the consolidated 82 replay is still underway. Full higher Stahl remains open. Earlier status below is historical.

@@ -1,5 +1,7 @@
 # Three marks and complementary traces
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 On $2k+2$ points put arbitrary positive masses $e_i$ on three points, with sum $W$. Suppose $W+3$ colors suffice for demand $1+e(S)$. Write $U$ for the $2k-1$ unmarked points. Fix a color $c$. Mark a $(k-1)$-trace $A$ if the unmarked set $U\setminus A$ receives $c$. Keep all memberships, including extras.
 
 **On each $(2k-2)$-subset $X$ of $U$, the complementary pairs with both traces marked can be oriented so their chosen sides intersect pairwise in at least two points** (for $k\ge3$). At rank five this allows at most 17 such pairs. Thus each color occurs on at most 52 of the 70 unmarked sets through any fixed unmarked point, and at most 93 of the 126 unmarked sets overall. These are necessary conditions. The [final section](#exact-price-for-three-marked-points) proves the three-mark price at rank five.

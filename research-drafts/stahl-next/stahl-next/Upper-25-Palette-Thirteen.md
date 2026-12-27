@@ -1,5 +1,7 @@
 # A short projection on thirteen ordinary points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On thirteen ordinary points and three reserved points, use the

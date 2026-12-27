@@ -1,5 +1,7 @@
 # Two unpaid marks at fifteen are impossible
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 A [minimum-mass first failure](heavy.md#theorem) at fifteen

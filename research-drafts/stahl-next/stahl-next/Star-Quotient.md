@@ -1,5 +1,7 @@
 # Removing stars and recognizing colors from overlaps
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Proofs for the [breakthrough questions](Common-Realization-Handoff.md#wild-bets-for-a-breakthrough).
 The first reduction forgets any number of full layers while keeping the price,
 the residue and, when desired, an exact fold constraint. The second

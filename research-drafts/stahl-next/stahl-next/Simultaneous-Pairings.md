@@ -1,5 +1,7 @@
 # Re-pairing all six coordinates at once
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A cutoff at twenty
 
 For **every** multiset of at most 89 five-sets on twelve points

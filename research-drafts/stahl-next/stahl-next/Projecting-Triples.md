@@ -1,5 +1,7 @@
 # A triangle on three unmarked points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Ninety losses at twelve points
 
 Let twelve points carry nonnegative integer weights of sum $W$. Use

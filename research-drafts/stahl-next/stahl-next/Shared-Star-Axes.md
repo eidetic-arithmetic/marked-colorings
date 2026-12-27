@@ -1,5 +1,7 @@
 # Projecting an edge between full stars
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A four-unit saving on the axis
 
 Use the [six-dimensional matching cube](Matching-Squares.md#an-exact-projection)

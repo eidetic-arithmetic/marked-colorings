@@ -1,5 +1,7 @@
 # Coupling the diagonals in a five-cube
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Price at rank twelve
 
 On $KG(26,12)$ at every fold $12q-r>0$, $0\le r<12$, and with

@@ -1,5 +1,7 @@
 # Four marks with two complementary pairs omitted
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On $m+4$ points, $m\ge10$, distinguish four points $1,2,3,4$

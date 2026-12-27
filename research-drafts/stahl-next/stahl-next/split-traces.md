@@ -1,5 +1,7 @@
 # Four common leaves at a mark in a pure exception
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Take maximal classes in a [minimum-mass first failure](heavy.md#theorem)

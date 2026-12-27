@@ -1,5 +1,9 @@
 # Marked losses and higher uniformity — research drafts
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
+Attribution-only edition: manuscript credit lines and corresponding PDF metadata have been added. Mathematical text and verification artifacts are unchanged. [CREDIT-EDITION.tsv](CREDIT-EDITION.tsv) maps original public file hashes to credited files; the pre-credit [exact public snapshot](https://github.com/eidetic-arithmetic/marked-colorings/tree/fd4478d39657b22de73f3971ec36f0325034c421/research-drafts/stahl-next) and its SOURCE-BLOBS.tsv retain original source identity. PDF credit lines use blank margin space without reflow; previous title and acknowledgments remain intact. [Checksums](SHA256SUMS) cover the current credited edition. Standalone TeX source title credit is updated; historical input fragments and checkers are unchanged.
+
 **Forty-fourth public edition — 27 December 2026 UTC.** Nick Etz and Jason Gray. Source snapshot `efda039a7376c42c8fdf0dda249317fec3a9b50c` (04:42:12 UTC). [Previous edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/1ef704a9a91607cc9b93270a5d440d80f25d7803/research-drafts/stahl-next) remains preserved.
 
 - [57 marked deficits](stahl-next/Fifty-Seven.md): arbitrary nonnegative integral point marks with the stated demand. The two source-reported passes (2,885,338,833 and 47,013,694,144 nodes) covered 27,813 slack and 12,378 equality lists.

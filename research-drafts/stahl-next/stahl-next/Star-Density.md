@@ -1,5 +1,7 @@
 # The weighted cube bound for seven or more stars
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In the [weighted matching-cube setting](Exclusive-Flags.md#three-sufficient-cube-inequalities),

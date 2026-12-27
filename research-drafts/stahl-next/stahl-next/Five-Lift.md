@@ -1,5 +1,7 @@
 # Overlapping rows on a ten-point support
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a minimum-mass first failure at sixteen, let $X$ be a deficient

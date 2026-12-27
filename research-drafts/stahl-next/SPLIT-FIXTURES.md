@@ -1,5 +1,7 @@
 # Exact transport of the largest three-mark certificate
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 The private proof fixture `research/marked-coloring-costs/stahl-next/local-certificates/three-fourteen-43.txt.xz` at Math `731d6799238ce9200c9ef36699f79dbd593d4e6e` is an ordinary 14,009,448-byte xz file (Git blob `2e8ebd899c84567db3a7cb64966861290be205d6`; SHA-256 `370e282c02c49196fc05193d7ec25af1412d73fb7f1b23e2ed302fe7010bf518`). It has been split strictly by byte offset into these two public files to fit the transfer limit:
 
 | Path relative to this draft | Byte range (half-open) | Git blob | SHA-256 |

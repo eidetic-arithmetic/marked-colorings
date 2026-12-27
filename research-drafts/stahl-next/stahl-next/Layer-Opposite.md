@@ -1,5 +1,7 @@
 # The other ordinary class at an active layer
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The lemma
 
 Use the [two active conditions](Closed-Swaps.md#a-sharp-bound-without-active-privacy)

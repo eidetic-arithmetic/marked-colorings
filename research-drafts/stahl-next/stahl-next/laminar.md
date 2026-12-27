@@ -1,5 +1,7 @@
 # Nested exceptions at a marked point
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In the [minimum-mass first failure](heavy.md#theorem) for the last

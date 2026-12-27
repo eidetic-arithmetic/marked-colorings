@@ -1,5 +1,7 @@
 # Choosing the fourth class before the last deletion
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 At fifteen points in a [minimum-mass first failure](heavy.md#theorem)

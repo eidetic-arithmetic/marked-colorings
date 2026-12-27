@@ -1,5 +1,7 @@
 # Separating a single color locally
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The theorem
 
 Partially color the five-sets on twelve points with three

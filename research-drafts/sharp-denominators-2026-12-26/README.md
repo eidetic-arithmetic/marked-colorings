@@ -1,5 +1,9 @@
 # Sharp denominators and prescribed fractions — research draft, 26 December 2026 UTC
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
+Attribution-only edition: manuscript credit lines and corresponding PDF metadata have been added. Mathematical text and verification artifacts are unchanged. [CREDIT-EDITION.tsv](CREDIT-EDITION.tsv) maps original public file hashes to credited files; the pre-credit [exact public snapshot](https://github.com/eidetic-arithmetic/marked-colorings/tree/fd4478d39657b22de73f3971ec36f0325034c421/research-drafts/sharp-denominators-2026-12-26) and its SOURCE-BLOBS.tsv retain original source identity. PDF credit lines use blank margin space without reflow; previous title and acknowledgments remain intact. [Checksums](SHA256SUMS) cover the current credited edition. Standalone TeX source title credit is updated; historical input fragments and checkers are unchanged.
+
 Nick Etz and Jason Gray. Source checkpoint `720b58f06531e043173edf2e2488b271d00bea23` (22:44:47 UTC). [Prior public edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/24b07d589b8761536bed9d6555d6296a98cc01eb/research-drafts/sharp-denominators-2026-12-26) remains in history.
 
 ## Further sharp results

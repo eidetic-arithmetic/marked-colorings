@@ -1,5 +1,7 @@
 # The graph of obstructions on a common core
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Designate four points of nonnegative integer weights of total $W$

@@ -1,5 +1,7 @@
 # A common palette on an exchange of triples
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Use the [active family on five marks](five-blocks.md#theorem). The

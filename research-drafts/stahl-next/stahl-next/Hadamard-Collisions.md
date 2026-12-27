@@ -1,5 +1,7 @@
 # Few weighted directions via an orthogonal array
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 For a perfect matching on $2k+2$ points, $k\ge2$, retain the

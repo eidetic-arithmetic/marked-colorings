@@ -1,5 +1,7 @@
 # Repeated traces and a double mark at 37 points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Order 37 cannot be the first failure of the rank-five residue-four

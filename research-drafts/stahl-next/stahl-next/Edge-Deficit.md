@@ -1,5 +1,7 @@
 # A saving forces a deficit on a single exchange
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Local alternatives and component tree](Local-Deficit.md) · [Strict localization](Strict-Half.md)
 
 ## Result

@@ -1,5 +1,7 @@
 # Omitting two whole sites at an ordinary pair
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On $m+4$ points, $m\ge10$, give four marked points $1,2,3,4$

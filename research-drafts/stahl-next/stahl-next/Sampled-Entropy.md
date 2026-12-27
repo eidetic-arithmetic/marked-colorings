@@ -1,5 +1,7 @@
 # Entropy from flows on the sampled image
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Block refreshment](Block-Refreshment.md) · [Flows on corrected values](Palette-Flows.md) · [Directional cofill](Free-Squares.md)
 
 ## A coding estimate with unclean steps

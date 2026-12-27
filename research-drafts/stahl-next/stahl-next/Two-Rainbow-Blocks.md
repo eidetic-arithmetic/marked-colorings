@@ -1,5 +1,7 @@
 # Splitting the four rainbow colors into two pairs
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The test
 
 On twelve points consider the partial proper three-coloring

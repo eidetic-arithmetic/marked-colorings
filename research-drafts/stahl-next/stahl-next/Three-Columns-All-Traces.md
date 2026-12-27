@@ -1,5 +1,7 @@
 # A common center across ordinary and marked sites
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A restriction of a first failure
 
 Fix $k\ge2$, $1\le d\le k$ and any number $z$ of designated

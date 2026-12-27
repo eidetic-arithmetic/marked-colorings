@@ -1,5 +1,7 @@
 # Charging the cost of removing whole classes
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Order 29 cannot be a first failure of the rank-five residue-four

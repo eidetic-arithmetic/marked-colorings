@@ -1,5 +1,7 @@
 # Five exchanges and one change on twenty points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 **Every antipodal two-coloring of the ten-sets on twenty points has

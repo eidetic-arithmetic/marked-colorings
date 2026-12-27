@@ -1,5 +1,7 @@
 # Six units on three marked points in every rank from four onwards
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $k\ge4$, $n\ge2k$. On the $k$-sets give one name plus

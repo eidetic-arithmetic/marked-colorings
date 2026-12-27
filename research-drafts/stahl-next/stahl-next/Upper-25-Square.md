@@ -1,5 +1,7 @@
 # One exceptional face of the six-cube
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A matching with a marked pair
 
 Pair twelve ordinary points and distinguish one of them, $u$. Add

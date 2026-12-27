@@ -1,5 +1,7 @@
 # Two possible singleton colors near a balanced member
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The result
 
 Use the proper four-coloring of five-sets on twelve points

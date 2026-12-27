@@ -1,5 +1,7 @@
 # No cardinality limit on the paid list
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Free collision estimate
 
 Consider the middle layer of $2n$ points with an arbitrary finite

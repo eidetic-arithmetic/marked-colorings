@@ -1,5 +1,7 @@
 # Three marked points at order thirteen
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 For five-sets on thirteen points and arbitrary nonnegative integer

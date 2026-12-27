@@ -1,5 +1,7 @@
 # An extra saving in the rare direction of a repeated change
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Application](Full-Log-Range.md) · [Masked matching arrays](Masked-Speeds.md#the-square-estimate)
 
 ## Setup

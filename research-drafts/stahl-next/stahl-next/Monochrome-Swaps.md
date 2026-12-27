@@ -1,5 +1,7 @@
 # A sharp bound from monochromatic swaps
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The theorem
 
 In a partial proper three-coloring of the five-sets of twelve

@@ -1,5 +1,7 @@
 # Three marks with extra names opposite each shortfall
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Take $m\ge13$ ordinary points $U$, three marked points $1,2,3$

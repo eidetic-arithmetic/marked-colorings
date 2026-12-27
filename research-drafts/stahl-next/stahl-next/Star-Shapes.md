@@ -1,5 +1,7 @@
 # Checking fixed full-star configurations
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 The refined weighted bound holds for every four- or

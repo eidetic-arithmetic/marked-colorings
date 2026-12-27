@@ -1,5 +1,7 @@
 # Excluding a three-block and a five-block
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Use the [single empty core notation](Lower-Single-Empty.md#theorem).

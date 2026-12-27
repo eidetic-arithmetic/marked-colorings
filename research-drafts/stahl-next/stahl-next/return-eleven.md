@@ -1,5 +1,7 @@
 # The last six pairs on eleven retained points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 A [minimal improvement below 27](two-loss.md#theorem) has **at least

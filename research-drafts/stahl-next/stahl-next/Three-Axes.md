@@ -1,5 +1,7 @@
 # Odd walks and the three-coordinate case
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A minimum cube using three coordinates
 
 Partially color the five-sets on twelve points with three colors,

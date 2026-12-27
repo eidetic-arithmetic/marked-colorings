@@ -1,5 +1,7 @@
 # Residual order versus the number of prescriptions
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In the [opposite-prescription setting](Upper-25-Overlap.md#result),

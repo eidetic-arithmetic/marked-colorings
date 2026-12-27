@@ -1,5 +1,7 @@
 # Four ordinary centers force a loss or an edge
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Charging a site to four classes
 
 Consider $n\ge12$ points with arbitrary nonnegative integral marks

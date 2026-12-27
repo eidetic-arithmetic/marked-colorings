@@ -1,5 +1,7 @@
 # Buying pairs at 39 points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 A first failure of the rank-five residue-four price cannot be at

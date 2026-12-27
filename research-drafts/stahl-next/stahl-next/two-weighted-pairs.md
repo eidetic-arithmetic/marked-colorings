@@ -1,5 +1,7 @@
 # Two weighted pairs in every rank
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Pair the $2k+2$ points, $k\ge2$, and retain the $k$-sets taking

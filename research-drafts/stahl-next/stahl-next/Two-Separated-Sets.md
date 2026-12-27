@@ -1,5 +1,7 @@
 # Avoiding one of two separated sets on a Johnson layer
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The connected family theorem
 
 Let $I,J$ be disjoint sets of the same odd size $r=2p+1\ge5$.

@@ -1,5 +1,7 @@
 # No reversal on the three remaining names
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Use the active family, weights on five marked points and $W+3$

@@ -1,5 +1,7 @@
 # Sharp loss in the mean palette on biased faces
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Separation on faces](Residual-Faces.md#two-bounds-for-product-means) · [Switching owners](Switching-Owners.md#construction)
 
 ## An obstruction for arbitrary laws near one corner

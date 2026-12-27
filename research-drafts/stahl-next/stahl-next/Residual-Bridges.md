@@ -1,5 +1,7 @@
 # A path identity for the residual at arbitrary biases
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Residual on faces](Residual-Faces.md#two-bounds-for-product-means) · [Sharp biased loss](Biased-Faces.md#an-obstruction-for-arbitrary-laws-near-one-corner)
 
 ## Coupling two samples

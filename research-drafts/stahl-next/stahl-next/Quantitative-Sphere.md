@@ -1,5 +1,7 @@
 # Quantitative antipodal collisions from almost exact products
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Qualitative version](Gaussian-Collision.md#rank-one-and-a-neighborhood-of-a-collision)
 
 ## A finite estimate

@@ -1,5 +1,7 @@
 # Pricing all cheap deletions at once
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Suppose $b=n-9+W$ intersecting families of five-sets cover demand

@@ -1,5 +1,7 @@
 # Changing anchors with four weighted points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The result
 
 For all sufficiently large $k$, four designated points of arbitrary

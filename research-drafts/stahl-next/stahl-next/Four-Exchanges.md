@@ -1,5 +1,7 @@
 # Four exchanges and rank ten on twenty-two points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The price
 
 At every fold $10q-r>0$, $0\le r<10$, and with arbitrary

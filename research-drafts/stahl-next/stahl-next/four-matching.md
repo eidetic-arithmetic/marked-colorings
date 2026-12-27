@@ -1,5 +1,7 @@
 # Four marked columns on one fixed matching
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $U$ consist of ten ordinary points and $X$ of four further

@@ -1,5 +1,7 @@
 # Five missing incidences at every fold, without SAT
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Take $n\ge8$, positive integer $q$, $0\le r<4$ and arbitrary nonnegative integral point marks $e_i$. Put $E=\sum e_i$, $b=qn+E-7$ and

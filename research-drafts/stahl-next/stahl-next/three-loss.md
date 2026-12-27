@@ -1,5 +1,7 @@
 # Two mark units suffice for the loss problem
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 If loss below 27 is possible for intersecting four-families, it is

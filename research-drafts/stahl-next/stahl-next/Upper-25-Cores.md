@@ -1,5 +1,7 @@
 # Transversal counts on every shorter trace
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a [minimum-mass first failure](heavy.md#theorem) at any order

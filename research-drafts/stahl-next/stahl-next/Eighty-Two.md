@@ -1,5 +1,7 @@
 # At least 82 uncovered five-sets
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Three intersecting families of five-sets on twelve points

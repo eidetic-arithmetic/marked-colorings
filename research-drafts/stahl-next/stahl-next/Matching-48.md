@@ -1,5 +1,7 @@
 # A layer forces 49 losses and every saving costs at least 48
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The bound
 
 On the five-sets of twelve points take demand $1+e(S)$ with

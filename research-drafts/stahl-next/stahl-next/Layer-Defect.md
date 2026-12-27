@@ -1,5 +1,7 @@
 # One additional loss on the nine-by-three split
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Take $U,T$ of sizes nine and three with arbitrary marks of total
 weight $W$ on $U$ alone. A site on the $(4,1)$ layer is written
 $A+i$, with $A$ a four-set of $U$ and $i\in T$.

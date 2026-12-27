@@ -1,5 +1,7 @@
 # A column and its complementary sites
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Take four marked points $1,2,3,4$ of arbitrary nonnegative

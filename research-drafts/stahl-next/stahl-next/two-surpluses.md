@@ -1,5 +1,7 @@
 # The two surplus points must both be marked
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Take a [minimum-mass first failure](heavy.md#theorem) at fifteen.

@@ -1,5 +1,7 @@
 # Moving the owner errors to other labels
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A criterion in terms of uncancelled changes
 
 Let $N=2ms+\Delta$ binary labels on the middle slice of $2m$

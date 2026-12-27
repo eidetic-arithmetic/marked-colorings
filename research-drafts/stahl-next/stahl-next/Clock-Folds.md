@@ -1,5 +1,7 @@
 # Common clocks preserve antipodes through a fold
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Fractional folds](Fractional-Folds.md#the-contraction) · [Local fitting](Local-Transfers.md#the-local-estimate)
 
 ## The coupled contraction

@@ -1,5 +1,7 @@
 # Recovering every matching count from the first two conditional means
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A bound for thirteenfold covers
 
 For every $t\ge0$, meeting every perfect matching of twelve

@@ -1,5 +1,7 @@
 # The price of a full grid at two disjoint transversal pairs
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let three intersecting families of five-sets on twelve unmarked

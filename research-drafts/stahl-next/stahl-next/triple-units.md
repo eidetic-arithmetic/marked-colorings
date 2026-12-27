@@ -1,5 +1,7 @@
 # A triple mark and the remaining units
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In a [minimum-mass first failure](heavy.md#theorem) of the

@@ -1,5 +1,7 @@
 # One marked point at fourteen
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In every coloring of the five-sets of thirteen points with different

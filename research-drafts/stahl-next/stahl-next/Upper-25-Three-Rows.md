@@ -1,5 +1,7 @@
 # Three rows opposite a deficient four-set
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $n\ge16$. Suppose $n-9+W$ maximal intersecting five-families

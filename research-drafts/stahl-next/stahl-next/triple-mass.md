@@ -1,5 +1,7 @@
 # The mass left by a triple mark
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In a [minimum-mass first failure](heavy.md#theorem) of the last

@@ -1,5 +1,7 @@
 # What six marks would force on the one-mark columns
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In any remaining minimum-mass first failure at sixteen with six

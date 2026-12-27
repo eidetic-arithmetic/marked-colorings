@@ -1,5 +1,7 @@
 # Restoring two real colors in the four-mark argument
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On $m+4$ points with $m\ge10$ let $p=m-8$. Give four designated

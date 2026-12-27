@@ -1,5 +1,7 @@
 # Six-sets with small transversals after a pair of deletions
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $d\ge10$. Label all six-sets on $d$ points with exactly

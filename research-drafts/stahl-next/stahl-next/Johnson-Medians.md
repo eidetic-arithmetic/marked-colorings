@@ -1,5 +1,7 @@
 # Protecting specified coordinates in Johnson walks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Reduction to the marked ground and one extra coordinate
 
 Let $1\le r\le m$. In an antipodally two-colored Johnson graph of

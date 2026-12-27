@@ -1,5 +1,7 @@
 # Four comparisons around a ten-loss layer
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Two bounds at 58
 
 Let $D$ be a multiset of five-sets on twelve points. A matching

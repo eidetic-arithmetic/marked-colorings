@@ -1,5 +1,7 @@
 # Excluding nine points in the two repeated blocks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In the [five-point complement problem](five-outside.md#result),

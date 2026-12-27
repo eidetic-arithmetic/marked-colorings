@@ -1,5 +1,7 @@
 # Seventeen misses on a minimum cube
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Three intersecting families of five-sets on twelve points leave

@@ -1,5 +1,7 @@
 # The sharp cube bound at girth five
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The theorem
 
 Use the [binary cube interaction equations](Sparse-Interactions.md#the-theorem)

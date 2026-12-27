@@ -1,5 +1,7 @@
 # A two-dimensional waist for the corrected palette
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Winding on the cube](Cube-Winding.md#winding-on-the-squares) · [Square fitting](Square-Fitting.md)
 
 ## The estimate

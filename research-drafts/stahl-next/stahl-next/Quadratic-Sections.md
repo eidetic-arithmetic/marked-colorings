@@ -1,5 +1,7 @@
 # One section on two blocks suffices
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Quadratic paths](Quadratic-Paths.md) ·
 [The tight-path formulation](Two-Spare-Paths.md#a-tight-path-version)
 

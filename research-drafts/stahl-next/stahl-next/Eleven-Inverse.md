@@ -1,5 +1,7 @@
 # Every equality pair at eleven points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The classification
 
 Two intersecting five-families covering **362** sites on eleven

@@ -1,5 +1,7 @@
 # Only unit marks at fifteen points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 A [minimum-mass first failure](heavy.md#theorem) at order

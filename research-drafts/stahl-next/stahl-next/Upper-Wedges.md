@@ -1,5 +1,7 @@
 # Costs of closing many wedges
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A sharp two-list inequality
 
 Let $P$ be at least five distinct pairs on $N\ge16$ points.

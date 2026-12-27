@@ -1,5 +1,7 @@
 # Fixing all changed names after a two-exchange deficit
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [First intervals](First-Excess.md) · [Odd boundary](One-Bit-Slice.md) · [Tree collision](Four-Residual.md#why-disjointness-is-impossible)
 
 ## Hypotheses and conclusions

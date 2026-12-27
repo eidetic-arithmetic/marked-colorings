@@ -1,5 +1,7 @@
 # A prescribed triple beside five lists
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 On twelve points take any triple and $t\le5$ distinct four-sets.

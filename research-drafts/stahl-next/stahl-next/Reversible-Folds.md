@@ -1,5 +1,7 @@
 # Reversible folds and predictable motion
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Common clocks](Clock-Folds.md) · [Weighted lists](Joint-Folds.md#successive-blocks-with-new-comparisons) · [Adaptive path estimate](Predictable-Paths.md#the-adaptive-path-theorem)
 
 ## A single pair

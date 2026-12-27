@@ -1,5 +1,7 @@
 # Seven alternating points with a single mark
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Take $n\ge13$ points, of which one, $v$, is marked. Prescribe

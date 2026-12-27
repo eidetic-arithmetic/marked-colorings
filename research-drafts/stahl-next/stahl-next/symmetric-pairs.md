@@ -1,5 +1,7 @@
 # Exchanging two pairs with three possible extensions
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Use the [interlacing test](pair-parity.md#result). For any

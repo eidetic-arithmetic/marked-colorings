@@ -1,5 +1,7 @@
 # Stahl at five and the problem of common realization
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 *Research handoff, 26 December 2026 · [Proof index](README.md) · [Working guide](HANDOFF.md) · [Wider program](../README.md)*
 
 **Subsequent results on 26 December.** The [joint center selection](Distinct-Leaf-Centers.md#result)

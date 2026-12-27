@@ -1,5 +1,7 @@
 # The sharp cube bound at girth eight
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The theorem
 
 Use the [cube support conditions](Axis-Star.md#the-cube-theorem).

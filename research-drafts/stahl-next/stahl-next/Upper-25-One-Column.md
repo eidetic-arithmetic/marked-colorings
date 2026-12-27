@@ -1,5 +1,7 @@
 # A single marked column with disjoint forbidden blocks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Take $n\ge13$ points. Set aside a mark $v$ and take pairwise

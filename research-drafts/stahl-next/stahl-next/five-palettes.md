@@ -1,5 +1,7 @@
 # Looking outward from the site of five marks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $T$ be five designated points with arbitrary nonnegative integer

@@ -1,5 +1,7 @@
 # Forced colors on shorter traces at sixteen
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $V$ have sixteen points with nonnegative integer weights $e_i$ of

@@ -1,5 +1,7 @@
 # A matching cut for profile 5111
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The result
 
 In a proper four-coloring of the five-sets of twelve points

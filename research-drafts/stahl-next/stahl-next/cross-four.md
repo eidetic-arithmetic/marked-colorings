@@ -1,5 +1,7 @@
 # A sharp sum after the two-set extremizer
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $\mathcal U,\mathcal V$ be two families of four-sets on $n\ge12$

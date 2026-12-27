@@ -1,5 +1,7 @@
 # Charging active rows without private faces
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The extension of the fourth weighted test
 
 Partially color the five-sets of a twelve-point set $U$ with

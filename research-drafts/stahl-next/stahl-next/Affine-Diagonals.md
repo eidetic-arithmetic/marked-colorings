@@ -1,5 +1,7 @@
 # Arbitrary parity tests for checkerboard squares
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Take the [antipodal path problem](monochromatic-steps.md#a-path-problem)

@@ -1,5 +1,7 @@
 # Removing the paid coordinates by comparing endpoints
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The reduction
 
 Let $N=2ms+\Delta$ binary labels on the $m$-sets of $2m$ points

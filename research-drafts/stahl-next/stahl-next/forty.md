@@ -1,5 +1,7 @@
 # Counting a second incidence on four-sets
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 Forty points cannot be the **first** failure of the rank-five

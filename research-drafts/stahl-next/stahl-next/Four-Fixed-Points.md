@@ -1,5 +1,7 @@
 # Two points in and two out
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Quadratic paths](Quadratic-Paths.md#a-path-for-each-possible-endpoint-parity) ·
 [Six choices of two points](Reverse-Intervals.md#a-version-using-signs-alone)
 

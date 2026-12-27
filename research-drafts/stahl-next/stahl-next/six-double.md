@@ -1,5 +1,7 @@
 # A double needs at least two unfilled units
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In a [minimum-mass first failure](heavy.md#theorem) at fifteen

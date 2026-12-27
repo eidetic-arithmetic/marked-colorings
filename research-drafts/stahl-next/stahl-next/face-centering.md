@@ -1,5 +1,7 @@
 # Centering the derivatives on random faces
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Fix a perfect matching of $2k+2$ points, $k\ge2$, and keep only the

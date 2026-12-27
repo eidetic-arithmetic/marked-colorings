@@ -1,5 +1,7 @@
 # Antipodal near-collisions from small circulations
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Application to the marked price](Beyond-Square-Root.md#the-price-consequence) · [The one-corner estimate](Owner-Winding.md#moving-a-square-charge-to-one-corner)
 
 ## A cube theorem without antipodality of the labels

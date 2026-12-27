@@ -1,5 +1,7 @@
 # Compressing a union of interaction components
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A dimension reduction
 
 Use the [cube equations](Matching-Squares.md#an-exact-projection)

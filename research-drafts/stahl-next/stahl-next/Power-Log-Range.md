@@ -1,5 +1,7 @@
 # A logarithmic power gain for marked prices
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The bound
 
 All logarithms are natural unless marked otherwise.

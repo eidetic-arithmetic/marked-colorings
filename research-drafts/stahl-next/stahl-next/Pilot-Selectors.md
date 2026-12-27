@@ -1,5 +1,7 @@
 # Predicting unclean directions from a short message
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Sampled entropy](Sampled-Entropy.md) · [Block refreshment](Block-Refreshment.md)
 
 ## The gain on the unclean count

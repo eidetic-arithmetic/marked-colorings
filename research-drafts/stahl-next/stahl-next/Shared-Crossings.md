@@ -1,5 +1,7 @@
 # What a collection of local edge counts can spend
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A single inequality on every layer
 
 Work in a minimum-order, minimum-mass rank-five saving as in [the reduction](heavy.md). Let $B$ be the marked points and $V$ the ordinary points. Use maximal colors. Write $e_C$ for the number of ordinary transversal edges of color $C$ and $E=\sum e_C$. These edges are simple by deletion.

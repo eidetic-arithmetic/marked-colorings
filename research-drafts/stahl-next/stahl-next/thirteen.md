@@ -1,5 +1,7 @@
 # A collision of centers at thirteen points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 For every vector of nonnegative integer marks of sum $W$ on thirteen

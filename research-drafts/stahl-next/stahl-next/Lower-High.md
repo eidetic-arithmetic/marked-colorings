@@ -1,5 +1,7 @@
 # Four columns opposite three disjoint rows
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Use the [deficient four-set notation](Lower-Active.md#assigning-just-the-necessary-incidences)

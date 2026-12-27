@@ -1,5 +1,7 @@
 # Two disjoint exceptional pairs are necessary
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Three marks without the top layer
 
 Take $12\le m\le21$ ordinary points and three unit marks. On sites having at most two marks suppose $m-3$ intersecting families supply demand one plus the number of marks. Choose any one available name on each ordinary site. Put $p=m-8$ and write $P(A)$ for the names chosen on ordinary sites avoiding $A$. Call a pair $E$ bad when $|P(E)|>p+1$.

@@ -1,5 +1,7 @@
 # Paying units before counting overlaps
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In the [opposite-prescription setting](Upper-25-Quartic.md#result),

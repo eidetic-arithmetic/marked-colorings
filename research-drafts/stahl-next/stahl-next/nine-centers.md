@@ -1,5 +1,7 @@
 # A shortened column and nine positive points
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a minimum-mass first failure at $n\ge16$ with **nine positive

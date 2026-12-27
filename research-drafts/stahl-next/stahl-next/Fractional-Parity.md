@@ -1,5 +1,7 @@
 # The real sign inequality has a sharp exponent
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Write $I$ for total influence, $J(H)=\sum_i\|T_i H\|_1$.
 The [square-root tests](Square-Root-Threshold.md#tests-for-one-sign)
 give

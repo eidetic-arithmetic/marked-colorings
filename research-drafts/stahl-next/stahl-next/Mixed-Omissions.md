@@ -1,5 +1,7 @@
 # A tight matching with several omissions and no layer
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The restriction at 52
 
 Let $D$ consist of 52 five-sets on twelve points, allowing

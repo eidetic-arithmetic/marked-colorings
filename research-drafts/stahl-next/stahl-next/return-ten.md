@@ -1,5 +1,7 @@
 # An eleventh point for the ten-point restriction
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 In a [minimal improvement below 27](two-loss.md#theorem) the

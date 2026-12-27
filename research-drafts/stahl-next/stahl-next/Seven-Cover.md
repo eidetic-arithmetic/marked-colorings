@@ -1,5 +1,7 @@
 # A sevenfold cover from two parity tests
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The result
 
 On twelve points assign arbitrary **signed integer weights**

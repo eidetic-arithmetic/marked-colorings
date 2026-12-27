@@ -1,5 +1,7 @@
 # Two marked points at every order
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Let $n\ge10$. Give the five-sets demand $1+e(S)$ with nonnegative

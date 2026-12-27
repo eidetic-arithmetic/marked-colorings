@@ -1,5 +1,7 @@
 # Paths when every mixed corner is uniform
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [Predictable switches](Predictable-Paths.md) · [Block switches](Block-Paths.md)
 
 ## A coupling criterion with no inspection order

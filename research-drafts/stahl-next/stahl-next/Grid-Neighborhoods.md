@@ -1,5 +1,7 @@
 # Missing colors in the disjoint-pair grids
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Monochromatic grids need both colors
 
 Suppose three intersecting families of five-sets on twelve

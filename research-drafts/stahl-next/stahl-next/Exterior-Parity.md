@@ -1,5 +1,7 @@
 # A deficit of two forces a wide gap between the first excess thresholds
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [First excess](First-Excess.md) · [Two thresholds](Opposite-Slices.md) ·
 [The next boundary](Double-Boundary.md)
 

@@ -1,5 +1,7 @@
 # A unit Hilton–Milner center at six marks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Result
 
 In a [minimum-mass first failure](heavy.md#theorem) with

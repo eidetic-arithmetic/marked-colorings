@@ -1,5 +1,7 @@
 # Planar graphs of arbitrary girth at degree three
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Fix an integer $D\ge1$. Set $t=2D+1$, $r=3D+1$, $b=2+1/r$.
 Replace each vertex of a nonempty graph $G$ of maximum degree
 four by a ladder. There are $6D+1$ rungs, numbered from zero. The

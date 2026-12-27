@@ -1,5 +1,7 @@
 # Two shadows of an active component
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## What a missing swap costs
 
 Assume the [two active conditions](Closed-Swaps.md#a-sharp-bound-without-active-privacy).

@@ -1,5 +1,7 @@
 # Covering missed edges by squares
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Theorem
 
 Keep the five-sets on twelve points that take at most one point
