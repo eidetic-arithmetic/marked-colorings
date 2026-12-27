@@ -1,0 +1,173 @@
+\section{Degree spent on the marks at the transition}\label{sec:transitionmarks}
+
+The graph and the dictionary of readings compete for the same
+edges. There is a further restriction at degree four. A reading
+with two indispensable endpoints requires a neighborhood in which
+neither endpoint can be freed by successively deleting vertices
+of degree at most two.
+
+\begin{thm}[A lower bound at the transition]\label{thm:transitionmarks}
+Fix $\Delta\ge4$. Set $a=(\Delta-2)/2$, $b=5/2$ if $\Delta=4$
+and $b=1$ otherwise. Put $H=\log_2 Q$ and $N=M_\Delta(s,Q)$.
+For $s/(\sqrt Q\,H)\to\lambda\in(0,\infty)$ we have
+\[
+ \liminf_{Q\to\infty}\frac{N}{\sqrt Q}\ \ge\
+ \min_{0<x\le\sqrt2}
+   \max\left\{ b x,\ \frac{x+2\lambda\log_2(2/x^2)}{a}\right\}.
+\]
+If $s/(\sqrt Q\,H)\to\infty$ then the lower bound is $b\sqrt2$.
+Also, uniformly in $s$ and $Q\ge2$,
+\[
+ a N\log_2 N\ \ge\
+ s\left[\log_2\!\left(\frac{Q(\log_2 N)^2}{s^2}\right)
+            +1+2\log_2\!\left(\frac{e\ln 2}{2}\right)\right]
+                       - O_\Delta(N+\log_2(1+H)).
+\]
+These bounds use price three and include the single joins.
+They require only that every optimum give the prescribed vector.
+\end{thm}
+
+\subsection{When both vertices matter}\label{sec:essentialmarks}
+
+Fix a graph and $A$. Use subsets of a nonatomic palette of
+measure three, with adjacent vertices receiving disjoint subsets.
+Use measure one at every vertex, which we may do by trimming.
+Write $P_v$ for these sets and $J$ for the union at $A$.
+Each such assignment gives an optimum on a graph of price three.
+For a potential mark $uv$ count only values in $(0,1)$ of
+\[
+                       |J\cap(P_u\cup P_v)|
+\]
+that are fixed throughout the optimal face. We may ignore values
+$|J\cap P_w|$ for single vertices $w$ in one chosen assignment.
+These, together with zero and one, cost at most $N+2$ values.
+
+Only components meeting $A$ are needed. If both endpoints lie
+outside them, move all exterior palettes together. Their union
+at the two vertices has measure between one and two, as does
+$J$, so its intersection with $J$ can vary. With just $v$
+outside, vary $P_v$ against $J\setminus P_u$. That set has
+positive measure for a reading below one, since $|J|\ge1$.
+Its measure is at most two. Again the reading can vary.
+The moves are simultaneous measure-preserving rearrangements,
+possible by splitting the finitely many color atoms. Any unit
+assignment on the retained components extends by a fixed unit
+assignment on all the others. Hence we may use a single
+assignment determined just by the retained graph, even when
+its own price is smaller.
+
+Discard pairs with an endpoint within distance six of $A$
+or at distance at most six from each other. They contribute
+$O_\Delta(N)$ more possible values. Every remaining endpoint
+has degree at most $\Delta-2$ by the join test. For $\Delta>4$
+we simply take all such endpoints as our dictionary, of size
+$L\le N$. We prove $L\le 2N/5$ at degree four, allowing the
+identification of vertices with identical palettes.
+
+Suppose $uv$ is a remaining pair. Delete vertices other than
+$A,u,v$ in any order in which their current degrees are at most
+two. If $v$ now has degree at most one we may give it any
+unit subset of an allowed set of measure at least two, keeping
+all undeleted vertices other than $v$ fixed at the chosen
+assignment. Restore the deletions in reverse order. Each restored
+vertex has at most two already assigned neighbors, so this is
+always possible. The amount that $v$ contributes beyond $u$
+is its intersection with $J\setminus P_u$. If constant over
+all these choices, this intersection has measure zero or one.
+The former gives a discarded single reading, and the latter
+a reading at least one. Consequently $v$ must keep two neighbors
+under every such deletion. Already in the original assignment
+their palettes must be disjoint, since otherwise $v$ can vary
+within a set of measure greater than one. In particular equal
+neighbor pairs give identical palettes.
+
+\subsection{Counting the neighbors at degree four}\label{sec:twoneighbors}
+
+Take one representative for each distinct neighbor pair among
+the remaining endpoints and write $Y$ for this set, $L=|Y|$.
+Each $v\in Y$ has its own witnessing partner $u$ at distance
+greater than six. All deletions used below are within distance
+four of $v$, so never require removing $u$ or an anchor.
+The two neighbors of $v$ have degree at least three, since
+otherwise either could be deleted. In particular $Y$ is
+independent. No vertex has more than two neighbors in $Y$.
+Indeed, we could retain one of them as $v$, delete the others,
+and then delete the vertex itself. A vertex with two such
+neighbors must have degree four by the same argument.
+
+Partition the vertices outside $Y$ into $D,B,Z$ according as
+they have two, one or zero neighbors in $Y$. For $d\in D$
+write $S_d$ for its pair of neighbors in $Y$.
+Two different $d,d'$ cannot have $S_d=S_{d'}$, since the two
+members would then have identical neighbor pairs. We claim
+\[
+     D\ \text{is independent},\qquad
+     \text{each member of }B\text{ has at most one neighbor in }D.
+\]
+For the first assertion suppose $d,d'$ adjacent. Retain
+$v\in S_d\setminus S_{d'}$. Delete the other member of $S_d$
+and both members of $S_{d'}$, without repetition. Now delete
+$d'$ and then $d$, a contradiction.
+For the second assertion let $w\in B$ have neighbors $d,d'\in D$.
+The symmetric difference of $S_d,S_{d'}$ has at least two
+members, so choose one other than the sole neighbor of $w$
+in $Y$. Say it is $v\in S_d\setminus S_{d'}$. Make the same
+deletions in $Y$, also deleting that sole neighbor. We may
+now delete $d'$, then $w$, then $d$. This too is impossible.
+
+Writing lower case letters for the three sizes, with $b'$ for
+$|B|$, we have
+\[
+                 2L=2d+b',\qquad 2d\le b'+4z .
+\]
+The second inequality counts the two neighbors of each $d\in D$
+outside $Y$. Hence $N\ge L+d+b'+z\ge 5L/2$ as claimed.
+
+\subsection{Counting with the same dictionary}\label{sec:samedictionary}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transitionmarks}]
+The retained graph has at most two components. Specify $A$ and
+the $L$ representatives by $O(N)$ bits in the traversal numbering
+of Section~\ref{sec:listcount}. At each marked representative
+we save two in the degree sum. With $n\le N$ retained vertices,
+there are at most $an-L+2$ edges beyond the spanning forest.
+Thus the argument of (Z) gives the following bound for the
+number of descriptions, before choosing the output pairs,
+\begin{equation}\label{eq:markcode}
+                     2^{(aN-L)\log_2 N+O_\Delta(N)} .
+\end{equation}
+Indeed for $k=O_\Delta(N)$ additional edges the cost is at
+most $k\log_2 N+k\log_2(eN/k)$ bits for $k>0$, and the second
+term is $O(N)$ from above.
+
+Each description gives a set of at most $L^2/2+C_\Delta N$
+candidate readings. For this assertion evaluate everything
+in the chosen unit assignment. A pair of identical representatives
+gives a single reading. All the discarded exceptional pairs and
+singles are included in the linear term. We may also cap the
+number of readings by $Q+1$ since the targets are on that grid.
+At least $Q^s/(1+H)$ ordered vectors have common reduced
+denominator $Q$, by the coprimality count following (Z).
+Sum over $L$ and take the largest term. For some $0\le L\le N/b$,
+\[
+ (aN-L)\log_2 N + O_\Delta(N+\log_2(1+H))
+ \ \ge\
+ s\log_2\frac{Q}{\min\{Q+1,L^2/2+C_\Delta N\}} .             \tag{AF}
+\]
+
+For the transition bounds pass to any subsequence with
+$N/\sqrt Q\to c<\infty$ and $L/\sqrt Q\to x$. As
+$\log_2 N\le H/2+O(1)$, dividing (AF) by $\sqrt Q\,H$
+rules out $x=0$. We have $c\ge bx$. If $x\ge\sqrt2$ this
+suffices. Otherwise the right side after division tends to
+$\lambda\log_2(2/x^2)$ for finite $\lambda$ and diverges
+in the remaining case, proving both bounds.
+
+Finally put $y=L+\sqrt{2C_\Delta N}$. Replacing the denominator
+on the right of (AF) by $y^2/2$ and $L$ on the left by $y$
+costs at most $O_\Delta(N)$ in the error. Minimize
+\[
+                    y\log_2 N+s\log_2(2Q/y^2)
+\]
+at $y=2s/\ln N$ to obtain the uniform bound.
+\end{proof}

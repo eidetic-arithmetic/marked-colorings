@@ -1,3 +1,11 @@
+# Sharp denominators and prescribed fractions — research draft
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
+**27 December 2026 UTC continuation.** [The degree-four transition](transition-marks.tex) adds a new lower bound for the worst simultaneous list cost through the square-root transition. At fixed maximum degree four and price three, when the list length divided by $\sqrt Q\log_2 Q$ tends to infinity, the lower bound is $(5/\sqrt2-o(1))\sqrt Q$ vertices. The sharper dictionary bound $L\le2N/5$ uses two indispensable, far-separated endpoints and counts the degrees consumed by their marks. The theorem also gives a variational lower bound for list lengths on the transition scale, for every fixed degree limit from four upward; no matching upper bound at the transition is asserted here. The exact [main TeX source](cost.tex) already credits both authors and includes the new section. Source pin `25748f58a23ec076830c06a9d3981af0fd1a87bb` (06:42:18 UTC); [preceding credited edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/ca89ed515287ff1fc282d00de77a3d34e0998488/research-drafts/sharp-denominators-2026-12-26) remains intact. Exact source file identities recorded, no fresh proof audit, Lean or TeX rebuild.
+
+## Previous edition (historical)
+
 # Sharp denominators and prescribed fractions — research draft, 26 December 2026 UTC
 
 **Jason Gray and Nick Etz — Eidetic Arithmetic research programme**

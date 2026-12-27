@@ -1,3 +1,7 @@
+# Verification — 27 December 2026 UTC
+
+Two exact source files at 25748f58a23ec076830c06a9d3981af0fd1a87bb transferred and checked by Git blob identity, size and SHA-256; all explicit TeX inputs in the combined package exist. No new proof verification or build. Existing author credit, historical files and previous pinned source versions remain.
+
 # Verification — further edition, 26 December 2026 UTC
 
 Ten new or changed mathematical originals are pinned to Math source `720b58f06531e043173edf2e2488b271d00bea23`. Source/destination Git blob SHA-1, byte count and independently computed SHA-256 were checked. Original standalone Python replays, assertions enabled, no bytecode:
