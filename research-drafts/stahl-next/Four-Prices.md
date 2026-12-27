@@ -439,10 +439,254 @@ gives the matching upper bound and forces the entire first block.
 The general decision theorem is unconditional. Universal success
 at four is open here. The eight-letter obstruction explains why
 the literal path argument fails. The shared-center route would
-settle every monoid at once if visibility holds through 35 for
-oversized lists. A different route is to exclude reduced failures
+settle every monoid at once if visibility holds at k = 14 for
+oversized lists, by the three-column argument below. A different route is to exclude reduced failures
 on P directly. In that approach the range inequality costs only
 one unit per varying class, while the full-incidence estimate
 charges a class solely for its size deficit. The next question
 is how much simultaneous variation a collection of almost-full
 classes can cancel on all coordinate exchanges.
+
+## The three columns force the entire split
+
+There is a stronger, reversible reduction. It removes the unbounded
+star multiplicities and the search over candidate palettes from the
+visibility problem.
+
+Use the notation of the common-center test, permitting oversized lists.
+At every selected A the three lists $F(A+z)$, $z\in Z$, each need
+at least k names in R. The pinned column has a common k-set. The
+other two columns avoid it by the disjoint partner rule. Along every
+edge of Q their opposite entries are complementary in the remaining
+2k names. Even walks therefore make each column constant. We have
+a partition
+$$
+ R=\bigsqcup_{z\in Z}P_z,\qquad |P_z|=k.
+$$
+Moreover for each A there is **equality of sets**
+$$
+ F(A+z)=P_z\ \sqcup\ (D\setminus G(V\setminus A)).
+ \tag{1}
+$$
+Indeed the second summand has size at most $t-k$ and the list can
+use no other names. This also forces all these lists to have size t.
+
+Charge names supported through a point to one such point, fixing
+choices independently of the test. A charged name in $P_z$ must be
+charged to z, since it occurs on both ends of a disjoint pair with
+z appended. Conversely a name charged to z cannot lie in D: it
+would be absent in $V\setminus A$ and required in every other column
+by (1). Thus R contains **exactly** the charges on Z among charged
+names. All charges on A occur on A+z, and all charges on
+$V\setminus A$ are witnessed there, again by (1). This includes
+partial stars with arbitrarily many missing incidences.
+
+## A finite incidence problem independent of the fold
+
+Here is an exact equivalent of universal visibility at four. Set
+$h_i=k-s_i$ as before, let C be the residual names and $m=|C|$.
+Write $B_E\subseteq C$ for the residual list on a four-set E.
+It suffices and is necessary to consider the following abstract data.
+
+* $0\le m\le14$, nonnegative integral $h_i$ with sum $m+6$.
+* The support of each residual name is nonempty, intersecting and
+  has empty total intersection.
+* On every four-set E,
+  $$
+    0\le o_E=|B_E|-h(E)+3\le3.
+  $$
+  For each i in E specify $a_{Ei}\ge0$ integral with
+  $\sum_{i\in E}a_{Ei}\le o_E$.
+
+The lower inequality follows by counting charges. For the upper one,
+partition the other eight points into two four-sets. Their residual
+lists are disjoint from each other and from $B_E$, and together
+require at least $m-h(E)$ names. Take $a_{Ei}$ to count charges
+at i absent on E. The cap on m was proved above.
+
+**Test on the data.** Choose three letters Z. For any triple A in
+the remaining nine letters V put $S=V\setminus A$,
+$B(S)=\bigcup_{E\subset S,\,|E|=4}B_E$. Keep A only if
+
+1. $o_{A+z}=0$ for all three z, and for every i in S some four-set
+   E in S through i has $a_{Ei}=0$.
+2. With $J_A=\bigcap_{z\in Z} B_{A+z}$, the three differences
+   $T_z=B_{A+z}\setminus J_A$ are pairwise disjoint of respective
+   sizes $h_z$.
+3. $B(S)$ contains $C\setminus(J_A\cup\bigcup_z T_z)$.
+
+Group the retained A by the ordered triple of sets $(T_z)_{z\in Z}$
+in increasing letter order. Require that some group for some Z
+contain an odd cycle of disjointness.
+
+**Equivalence.** A successful test lifts to the original lists.
+Use the charges on Z and the three $T_z$ for R. The common part
+has size $h(A)-3$. All charges on S are witnessed there by rule 1.
+Together with rule 3 this gives at least
+$$
+ 6k-h(S)+m-(h(A)-3)-h(Z)=6k-3
+$$
+names of D there. Rule 1 forces all charges present in each column,
+so the pin holds by rule 2.
+
+For the other implication start with arbitrary abstract data.
+Realize them with $k'=3+\max_i h_i$ and $k'-h_i$ charges at i.
+Order the charges at each point once, and on E omit precisely the
+**first** $a_{Ei}$ charges at i. Add the lists $B_E$. These lists
+are disjoint on disjoint sites and meet demand. They use a palette
+of size $12k'-6$. The scalar theorem ensures no name is unused.
+If visibility holds here, (1) gives rules 2 and 3, and forces
+$o_{A+z}=0$ since all charges there are required and the list is
+exact. At each i in S its first charge is witnessed in S, giving
+rule 1. This nested omission construction explains why it suffices
+to remember counts, even though unrelated omission patterns are
+permitted in the original coloring.
+
+In particular universal visibility is equivalent to visibility for
+**one value $k=14$** with oversized lists. Indeed, among the 165
+sites through i each nonstar occurs at most 130 times: it must meet
+a fixed witness off i, excluding 35 triples. Summing the residual
+lower demands through i gives
+$$
+ 120h_i+45m-225\le130m,\qquad h_i\le11.
+$$
+Thus all abstract data can be realized directly at 14. Equivalently,
+one can pad a smaller failure with full stars, using (1) to strip
+them back from any putative successful test.
+
+This reduces a sufficient route for all monoids to a single finite
+assertion. A failed datum would refute universal visibility alone.
+
+## The third deletion may leak twice
+
+Here is a robust version that does not depend on the number of
+names in the original support of the third group.
+
+Use nine letters V, three letters Z, a chosen z in Z, and D of
+size $9k-6$. Within V let D consist of $k-1$ names per letter
+supported through that letter on V, and three further names. Assume
+
+* on all four-sets in V together at most two incidences lie
+  outside D, counting repetitions of the same name, and
+* the portions outside D on all A+z together use at most k names.
+
+Then the center passes. In particular one can make two exact
+successive deletions followed by a third on which k designated
+names have at most two occurrences left in V, provided the
+remaining D has the specified reserves. Use the last deleted
+letter as z. Names lost in the first two deletions cannot occur
+in that row.
+
+For the proof, pad the two losses to a multiset of size two on
+four-sets of V. On a four-set E of multiplicity b the three further
+names must pay at least $1-b$ incidences, or at least $2-b$ if a
+reserve through a letter of E is absent. If A fails to see
+$6k-3$ names of D off A, one further name is absent or a reserve
+at j is absent throughout the six letters. In the latter case
+the stronger demand holds simultaneously at all sites through j
+there.
+
+The [five finite checks](four_losses.py) exclude a bipartition as
+in the ordinary nine-letter argument. The loss sites are classified
+by intersection size 0 through 4, including a repeated site. On
+four-sets the bits 3 and 4 encode multiplicities at least one and
+at least two. On triples these same indices label the two parts.
+The first-appearance order of the three further names is free even
+after fixing the losses. The five UNSAT runs took respectively
+129166, 83563, 109355, 153374 and 93637 conflicts in CaDiCaL 1.9.5.
+This gives Q and the second hypothesis pins the row.
+
+## A single test fold at every rank
+
+Here is the general form of the incidence reduction. Let $d\ge2$
+and assume the scalar prices at $t=dk-d+1$ on both $n=3d$ and
+$n=3d-1$ equal $nk-2d+2$ for all k. Set
+$$
+ L=\binom{3d-1}{d-1},\quad
+ B=\binom{3d-2}{d-2},\quad
+ J=\binom{2d-1}{d-1},\quad
+ M_*=\left\lfloor\frac{(d-1)L}{J-1}\right\rfloor .
+$$
+Then universal visibility on $3d$ letters is equivalent to visibility
+at the single index
+$$
+ k_*=d-1+
+ \left\lfloor\frac{(d-1)(L-2B)+(L-J-B)M_*}{L-B}\right\rfloor .
+$$
+
+Indeed the two scalar assumptions guarantee no unused name and
+$s_i\le k$. Charge every name supported through a point to one
+such point. Each remaining name has at most $L-J+1$ sites by
+Hilton–Milner. Comparing total incidences with $3Lt$ gives
+$m\le M_*$. The residual demand at E is $h(E)-(d-1)$ with
+$\sum_i h_i=m+2(d-1)$. A nonstar has at most $L-J$ sites through i,
+by a witness off i. Thus
+$$
+ (L-B)h_i+B(m+2(d-1))-(d-1)L\le (L-J)m .
+$$
+Here $L-J-B\ge0$ by Pascal's identity. This bounds every $h_i$ by
+$k_*-(d-1)$. Partitioning the complement of E into two d-sets
+bounds the residual list on E by $h(E)$ as before, so each
+omission count is at most $d-1$.
+
+Realize the same residual lists with ordered reserves at $k_*$,
+omitting initial segments of the recorded lengths. Any successful
+witness has the split (1). For each selected A it uses every
+reserve on A and z in the corresponding list, and sees the first
+reserve of every point of $V\setminus A$ on that ground.
+Consequently the same residual split lifts to the original coloring:
+use all its Z charges in R, with the three residual column portions.
+There are no omissions through A or z on the column sites, and
+all reserves on the test ground are seen since each point there
+has a site with zero omissions. The residual lists did not change.
+This proves the single-index assertion. The resulting indices for
+ranks two through five are 2, 6, 14 and 32 respectively. This theorem reduces the
+compatibility question separately from the scalar price problem.
+
+## Persistence on adjacent copies
+
+Every successful visibility test freezes all selected A+z sites for
+**one step**, without a star hypothesis. Indeed in a cross-disjoint
+neighbor the sites on $V\setminus A$ in the original coloring force
+at least k outside names. A disjoint partner B of A, with each of the
+other two outside letters appended, excludes the other two portions.
+Equality (1) forces the entire list. Iterating this argument in general
+would require the exclusions from $V\setminus A$ again.
+
+For the block family that defeated eight-letter extraction, the
+following larger collection persists along **arbitrary paths**.
+Keep just the following sites on $3d$ letters partitioned into
+three outside letters and $d-1$ leaf triples.
+
+* A leaf transversal plus one outside letter has its outside color.
+* A leaf transversal plus a second leaf of triple j has leaf color j.
+
+Use $k-1$ further private colors per point on every retained site
+through it, all distinct and different from the indicated colors.
+The hypothesis is only that these lists occur at the retained sites
+of the initial copy. The rest of the coloring is arbitrary.
+
+For each retained site E and each other indicated color there is
+a disjoint retained site of that color. For another outside color take
+a surviving transversal and that outside letter. For a different
+leaf color take both remaining leaves of its triple and one available
+leaf elsewhere in each other triple. Also every point off E occurs
+at a disjoint retained site: choose an outside letter off E and
+a surviving transversal, including the specified point in the
+appropriate role. Hence every name outside the list of E is excluded
+by retained sites alone. This proves equality at all retained sites
+in the next copy, and induction proves persistence. Transversals
+witness the test as before. In particular, none of the colors is
+required to be a global star. At four the center color of a block
+can also be allowed on its three leaves with any fourth point.
+These extra sites intersect the retained sites of that color.
+
+The [incidence checker](four_incidence.py) takes one abstract datum
+as JSON, checks all hypotheses, and returns a witnessed odd cycle or
+null. Its search groups all triples by their three column differences.
+Run it without arguments for both block priorities, the seven-cycle
+example with five charged centers, and a six-nonstar example with
+overlapping residual classes and omitted reserves. The last example
+uses the nonempty column differences even though no residual name
+is supported through a single point. These are checks of individual
+data, not an enumeration of the finite problem.

@@ -1,3 +1,9 @@
+# Verification — 27 December 2026 UTC (12:42 source)
+
+78 mathematical notes and checkers were selected from Math `4c989cf17f095dfa4f5caf850b7fc9fbb03e8486`. Each exact UTF-8 byte stream was hashed independently (SHA-256 and Git blob SHA-1 including the Git blob framing). All source IDs matched the connector and all uploaded objects matched those IDs. The new mathematical notes already credit both Jason Gray and Nick Etz; no credit-only derivative was needed. The earlier credit-only Seven-Point-Traces edition is preserved at the preceding public commit; the replacement includes actual new source mathematics and both authors' names. Internal handoff and private staging/tripling sources were intentionally omitted.
+
+Six fresh, assertion-enabled diagnostics passed: four_incidence (4 fixtures), merged_pair (65,536 traces, 121 graphs), ordered_faces (259 maps and 1,607,058 pairs), tree_polygons (120 and 5,040 arcs), tree_radius_orders (105 matching values in the finite sample), tree_radius_signs (3, 15, 105, and 945 matching values plus three explicit rank-six words). [Transcript](REPLAY-FORTY-EIGHTH.txt). These are not a replay of the expensive C++ or SAT jobs, an enumeration of all four-price incidence data, a Lean run, or an independent full proof audit. The five-subset theorem's source is unchanged.
+
 # Verification — 27 December 2026 UTC (10:42 source)
 
 82 scoped source files retrieved at pinned Math snapshot `528505190a3273b96715814a7986933d5d4a7eae`. Original Git blob identity, source SHA-256 and byte counts are recorded. Public blobs are exact source identities except for documented attribution-only Markdown header additions. Source-reported finite replay counts are reproduced in the guide; no fresh exhaustive replay, Lean check or full independent mathematical audit is claimed. Prior editions remain in Git history.

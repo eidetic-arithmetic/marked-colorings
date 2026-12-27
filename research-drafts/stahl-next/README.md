@@ -2,6 +2,23 @@
 
 **Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
 
+**48th public edition — 27 December 2026 UTC.** Source snapshot `4c989cf17f095dfa4f5caf850b7fc9fbb03e8486` (12:42 UTC). [Previous public edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/00e697f1fa96b6ea1dc3d16268ea7adff8e1daaf/research-drafts/stahl-next).
+
+- [First excess three within square-root distance](stahl-next/Growing-Faces.md) gives $r\ll\sqrt n$ uniformly in the weights for every equalized complementary marked extension of a hypothetical marked saving with the stated edge bound. [Four extra labels](stahl-next/Four-Extra-Distance.md) has the analogous square-root bound at excess four, but is a separate label-count hypothesis.
+- [The second distance](stahl-next/Projected-Deficits.md) is $q\ll\sqrt{n\log(2n)}$ for hypothetical marked savings with three extra labels. [Deficit thresholds](stahl-next/Deficit-Thresholds.md) give a sublinear fifth-unit scale when the number of labels is subexponential. [Propagation of three lost units](stahl-next/Saturated-Propagation.md) gives the weight-independent fifth-unit bound under a polynomial density of three-unit deficits; otherwise the abundant short deficits must largely be exactly two. This is not an existence result for an actual marked saving or a resolution of arbitrary-rank Stahl.
+- [Merged-pair stability](stahl-next/Merged-Pair.md) and [near equality outside a pair](stahl-next/Pair-Near.md) give new conditions forcing the sharp ordinary 90-miss bound. A merged union of at least 360 sites forces a full original family with intersecting seven-point traces; a strict improvement with a transversal pair requires at least 14 double extensions, with additional requirements for wholly missed rows. [One arbitrary row on a transversal triple](stahl-next/Extra-Triple.md) extends the 90-miss case. The general ordinary bound 82 and general marked bound 61 are unchanged.
+- [Four consecutive prices](Four-Prices.md) now reduces universal visibility at d=4 to one fold $k=14$, with finite incidence data and a single-index theorem at each rank **assuming both scalar prices** on $3d$ and $3d-1$ letters at all folds. The indices at ranks 2–5 are 2, 6, 14, 32. A witnessed visibility freezes its selected sites across one adjacent Kneser copy; a special block family persists on arbitrary paths. This reduces a sufficient route to general monoid realization to a finite test, not a proof that it always succeeds. [Exact incidence checker](four_incidence.py) passes four examples, not the exhaustive test. The two earlier realized monoids remain the established cases in this construction.
+- [Tree polygons](stahl-next/Tree-Polygon-Contractions.md) contract each minimal indexed slide loop under the declared cells; [sphere homotopies](stahl-next/Tree-Sphere-Homotopies.md) give individual relative degree one. These are limitations on the winding/degree tests, not a forced monochromatic-row theorem.
+- The [published five-subset proof draft](stahl-next/Stahl-Five.md) is unchanged in this edition. It is distinct from the open general-rank Stahl problem.
+
+**Verification scope.** Six fresh exact Python diagnostic replays passed in memory (see [replay transcript](REPLAY-FORTY-EIGHTH.txt)); the expensive SAT/C++ runs remain source-reported. No fresh Lean certification or comprehensive independent proof audit is claimed. All 78 selected mathematical sources and checkers match original Git blobs; authorship in their new mathematical note headings is already explicit. Historical references in Four-Prices to the private staging companion and tripling note remain as provenance; neither private dependency nor internal handoff is exported. Earlier source and credit editions remain in Git history.
+
+## Previous edition (historical)
+
+# Marked losses and higher uniformity — research drafts
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 **47th public edition — 27 December 2026 UTC.** Pinned source `528505190a3273b96715814a7986933d5d4a7eae` (10:42 UTC). The previous edition remains in public Git history.
 
 - [Sixty-one marked deficits on twelve points](stahl-next/Sixty-One.md) is unconditional for nonnegative integral marks. Its exact templates and price tables are included (`twelve_one.py`, `twelve_one.txt`, `twelve_sixty.py`). Retention ten or eleven gives at least 62 under the separate earlier theorem.

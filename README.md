@@ -4,6 +4,10 @@
 
 The latest draft collections carry the named research-program credit in standalone manuscripts. Each revised collection records attribution-only changes and the exact previous source snapshot in CREDIT-EDITION.tsv. Earlier papers and formal verification artifacts are unchanged.
 
+## Square-root excess distances and a single-index visibility test — 27 December 2026 UTC
+
+The [48th research draft](research-drafts/stahl-next/README.md) gives square-root first excess distance, a second threshold of order $\sqrt{n\log n}$ for hypothetical three-label savings, a single-index visibility test at fold 14 for rank four, and new sharp conditional 90-miss inverse cases. General marked/ordinary lower bounds 61/82 are unchanged, as is the complete five-subset draft. Arbitrary-rank Stahl and universal monoid realization remain open. Six fresh exact diagnostic scripts passed; see the [scope and replay record](research-drafts/stahl-next/VERIFICATION.md).
+
 ## Stronger marked and ordinary losses — 27 December 2026 UTC
 
 The [forty-fourth research draft](research-drafts/stahl-next/README.md) reports unconditional lower bounds 57 marked deficits and 82 ordinary missed five-sets for the specified twelve-point problems, with a 90-miss construction. Under the two active conditions a single active layer forces 90. These remain research drafts supported by source-reported checks; the consolidated 82 replay is still underway. Full higher Stahl remains open. Earlier status below is historical.

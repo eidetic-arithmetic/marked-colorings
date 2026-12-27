@@ -1,0 +1,45 @@
+Forty-eighth edition — source-exact Python replay, 27 December 2026 UTC
+Math source: 4c989cf17f095dfa4f5caf850b7fc9fbb03e8486
+Each script was executed in a fresh Python process with assertions enabled and its exact pinned UTF-8 source compiled in memory. The radius-signs dependency tree_radius_orders.py was loaded at the same pin. No solver package is installed in this replay environment; four_losses.py and all expensive C++/SAT jobs were not rerun.
+
+merged_pair.py: exit 0
+four-traces, five-traces, exceptions: 32768 32768 960
+connected residual graphs: 121
+
+
+ordered_faces.py: exit 0
+259 maps, 1607058 pairs
+
+
+tree_polygons.py: exit 0
+2 120 360 360 660
+3 5040 25200 50400 83160
+
+
+four_incidence.py: exit 0
+{'Z': [0, 4, 8], 'T': [[], [], []], 'cycle': [[3, 7, 11], [1, 5, 9], [2, 6, 10]]}
+{'Z': [0, 4, 8], 'T': [[], [], []], 'cycle': [[3, 7, 11], [1, 5, 9], [2, 6, 10]]}
+{'Z': [0, 1, 2], 'T': [[], [], []], 'cycle': [[7, 8, 11], [5, 6, 9], [7, 10, 11], [5, 8, 9], [6, 10, 11], [7, 8, 9], [5, 6, 10]]}
+{'Z': [0, 4, 8], 'T': [[0], [2], [4]], 'cycle': [[3, 7, 11], [1, 5, 9], [2, 6, 10]]}
+
+
+tree_radius_orders.py: exit 0
+00112233 -784
+01230123 -688
+01233210 -688
+0011223344 62720
+0123401234 29120
+0123443210 29760
+105 Counter({-720: 24, -688: 24, -736: 20, -704: 18, -752: 12, -768: 6, -784: 1}) -720
+
+
+tree_radius_signs.py: exit 0
+2 3 -2 -2
+3 15 24 24
+4 105 -784 -688
+5 945 29120 62720
+001122334455 -12023808
+012345012345 504192
+012345543210 -43008
+
+

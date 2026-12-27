@@ -1,7 +1,5 @@
 # Three colors when one family has intersecting traces on seven points
 
-Jason Gray and Nick Etz · Eidetic Arithmetic research draft (27 December 2026 UTC; attribution header added for public edition).
-
 **Nick Etz and Jason Gray**
 Mathematical investigation and drafting assisted by OpenAI models.
 
@@ -90,7 +88,7 @@ same-color neighbors are exactly the same-color neighbors of $x$,
 since $x\in D$ and every child has a subset of those conflicts.
 The other neighbors are precisely the surviving opposite copies
 of $D$. These are the two branches of `possible` in the
-[checker](support_seven.cpp).
+[shared checker](shift_graph.hpp) used by the [enumeration](support_seven.cpp).
 
 The implementation precomputes the opposite copies of **all**
 descendants, even those outside the current subgraph. Here

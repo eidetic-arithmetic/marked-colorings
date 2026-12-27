@@ -1,160 +1,19 @@
 // Nick Etz and Jason Gray, with OpenAI assistance.
 // g++ -std=c++17 -O3 -march=native support_seven.cpp -o /tmp/support_seven
 // Run with assertions enabled. See Seven-Point-Traces.md.
-#ifdef NDEBUG
-#error Assertions are required
-#endif
-#include <algorithm>
-#include <array>
-#include <bitset>
-#include <cassert>
+#include "shift_graph.hpp"
 #include <cstdint>
 #include <iostream>
 #include <numeric>
 #include <unordered_set>
-#include <vector>
 using namespace std;
 
 namespace {
-constexpr int N = 2 * 792;
-using Set = bitset<N>;
-using Matching = array<short, N>;
 using Mask = uint64_t;
-#define MEMBERS(x,S) for (int x = (S)._Find_first(); x < N; x = (S)._Find_next(x))
-
-int n, goal;
-long long nodes, largest;
+using shift_graph::weight;
+shift_graph::Checker<2 * 792> graph;
+long long largest;
 int games;
-Set conflict[N], downset[N], upset[N], drop[N];
-int opposite(int x) { return x < n ? x+n : x-n; }
-int weight(int x) { return __builtin_popcount(x); }
-
-// Produce a matching of two copies of S. Its value is checked separately.
-// A successful alternating search augments the matching. On failure return
-// the vertices reached on the starting side minus those on the other side.
-Set search_matching(const Set& S, Matching& match, int target) {
-    Set freeX = S, freeY = S;
-    Matching mate;
-    MEMBERS(y, S) {
-        int x = match[y];
-        if (x >= 0 && S[x]) {
-            freeX.reset(x);
-            freeY.reset(y);
-            mate[x] = y;
-        } else {
-            match[y] = -1;
-        }
-    }
-    MEMBERS(y, freeY) {
-        int x = (conflict[y] & freeX)._Find_first();
-        if (x < N) {
-            match[y] = x;
-            mate[x] = y;
-            freeX.reset(x);
-            freeY.reset(y);
-        }
-    }
-    int bound = 2*target - int(S.count());
-    int next[N], queue[N];
-    while (int(freeX.count()) >= bound && freeY.any()) {
-        Set unusedX = S;
-        int head = 0, tail = 0;
-        MEMBERS(y, freeY) queue[tail++] = y;
-        bool success = false;
-        while (head < tail) {
-            int y = queue[head++];
-            Set hit = unusedX & conflict[y];
-            int s = (hit & freeX)._Find_first();
-            if (s < N) {
-                freeX.reset(s);
-                next[s] = y;
-                while (true) {
-                    int t = next[s];
-                    mate[s] = t;
-                    if (freeY[t]) {
-                        freeY.reset(t);
-                        match[t] = s;
-                        break;
-                    }
-                    int q = match[t];
-                    match[t] = s;
-                    s = q;
-                }
-                success = true;
-                break;
-            }
-            unusedX ^= hit;
-            MEMBERS(x, hit) {
-                next[x] = y;
-                assert(tail < N);
-                queue[tail++] = mate[x];
-            }
-        }
-        if (!success) {
-            Set reached;
-            for (int j = 0; j < tail; ++j) reached.set(queue[j]);
-            return reached & unusedX;
-        }
-    }
-    return {};
-}
-
-// Does the remaining induced graph admit a sufficiently large independent set?
-bool possible(Set S, int target, Matching mat) {
-    ++nodes;
-    int size = S.count();
-    if (target <= 0) return true;
-    if (size < target) return false;
-    Set take = search_matching(S, mat, target);
-
-    // Check the matching on the double cover. Each vertex outside an independent set
-    // can count at most twice toward the matched endpoints.
-    Set matched;
-    MEMBERS(y, S) {
-        int x = mat[y];
-        if (x < 0) continue;
-        assert(x < N && S[x] && conflict[y][x] && !matched[x]);
-        matched.set(x);
-    }
-    if (2*size - int(matched.count()) < 2*target) return false;
-
-    // Check the independent set "take" and the injection of its neighbors
-    // into "take". Then there is an optimum containing every vertex in it.
-    if (take.any()) {
-        assert((take & ~S).none());
-        Set neighbors, witnesses;
-        MEMBERS(x, take) {
-            neighbors |= conflict[x];
-            if (mat[x] >= 0) {
-                assert(!witnesses[mat[x]]);
-                witnesses.set(mat[x]);
-            }
-        }
-        neighbors &= S;
-        assert((take & neighbors).none() && witnesses == neighbors);
-        S &= ~(take | neighbors);
-        target -= int(take.count());
-        if (target <= 0) return true;
-        if (int(S.count()) < target) return false;
-    }
-
-    int pivot = -1;
-    long long best = -1000000000;
-    MEMBERS(x, S) {
-        // Heuristic only. Favor a large reduction on both branches.
-        int a = (upset[x] & S).count();
-        int b = int((drop[x] & S).count()) - 2*int((downset[x] & S).count());
-        long long score = (a+4LL)*(b+5);
-        if (score > best) {
-            pivot = x;
-            best = score;
-        }
-    }
-    assert(pivot >= 0);
-    int gain = (downset[pivot] & S).count();
-    return possible(S & ~drop[pivot], target-gain, mat) ||
-           possible(S & ~upset[pivot], target, mat);
-}
 
 // Transpositions preserving the sites outside green.
 vector<vector<int>> groups(const vector<int>& Q, const array<int,128>& green) {
@@ -188,47 +47,9 @@ void check_game(const array<int,128>& green) {
     for (int i = 0; i < 4096; ++i)
         if (weight(i) == 5 && !green[i&127]) Q.push_back(i);
     auto parts = groups(Q, green);
-    n = Q.size();
-    assert(2*n <= N);
-    goal = n-89;
-    Set S;
-    for (int base : {0,n}) {
-        Set side;
-        for (int i = base; i < base+n; ++i) side.set(i);
-        for (int i = base; i < base+n; ++i)
-            conflict[i] = downset[i] = upset[i] = side;
-        for (auto part : parts) {
-            if (base) reverse(part.begin(),part.end());
-            int prefix = 0;
-            for (int b : part) {
-                prefix |= b;
-                Set ge[13], le[13];
-                int w = weight(prefix);
-                for (int i = base; i < base+n; ++i)
-                    ge[weight(prefix & Q[i-base])].set(i);
-                for (int j = 0; j <= w; ++j)
-                    le[j] = ge[j] | (j ? le[j-1] : Set());
-                for (int j = w-1; j >= 0; --j) ge[j] |= ge[j+1];
-                for (int i = base; i < base+n; ++i) {
-                    int d = weight(prefix & Q[i-base]);
-                    conflict[i] &= le[w-d];
-                    downset[i] &= ge[d];
-                    upset[i] &= le[d];
-                }
-            }
-        }
-        for (int i = base; i < base+n; ++i) {
-            if (!conflict[i][i]) S.set(i);
-            conflict[i].set(opposite(i));
-            drop[i] = conflict[i] | downset[i];
-            MEMBERS(j, downset[i]) drop[i].set(opposite(j));
-        }
-    }
-    Matching mat;
-    mat.fill(-1);
-    long long start = nodes;
-    assert(!possible(S, goal, mat));
-    largest = max(largest, nodes-start);
+    long long start = graph.nodes;
+    assert(!graph.possible(Q, parts, int(Q.size())-89));
+    largest = max(largest, graph.nodes-start);
     ++games;
 }
 
@@ -308,7 +129,7 @@ void enumerate(const vector<int>& pairs) {
 int main() {
     cout << "pairs labeled representatives nodes largest" << endl;
     for (int e = -2; e <= 6; ++e) {
-        games = nodes = largest = 0;
+        games = graph.nodes = largest = 0;
         if (e == -2) {
             cout << "singleton 1 ";
             array<int,128> green{};
@@ -323,6 +144,6 @@ int main() {
             for (int j = 1; j <= e; ++j) pairs.push_back(1+(1<<j));
             enumerate(pairs);
         }
-        cout << games << ' ' << nodes << ' ' << largest << endl;
+        cout << games << ' ' << graph.nodes << ' ' << largest << endl;
     }
 }
