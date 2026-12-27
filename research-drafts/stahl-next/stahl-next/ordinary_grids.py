@@ -25,7 +25,7 @@ def grids(x, y):
             if active == 1 and mask >> j & 1:
                 g[w] = (1, arrivals[1-j])
             elif active == 2 and mask >> i & 1:
-                g[w] = (2, departures[1-i])
+                g[w] = (2, departures[i])
             else:
                 g[w] = (3, 0)
         yield g

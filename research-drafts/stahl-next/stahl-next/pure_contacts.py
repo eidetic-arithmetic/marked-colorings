@@ -10,6 +10,29 @@ def paired_contact(x, a, y, b):
     return a == b == (3, 0) and distance(x, y) == 2
 
 
+def two_surpluses(left, right):
+    """Test the complementary positions at a two-surplus contact."""
+    for x, (h, a) in left.items():
+        for y, (k, b) in right.items():
+            if h == k or distance(x, y) != 2 or not (a & y and b & x):
+                continue
+            u, v = o.TOP ^ y, o.TOP ^ x
+            if o.can_add(u, h, left, right) or o.can_add(v, k, right, left):
+                continue
+            # Otherwise try all surplus locations at the two empty readings.
+            def options(w, side):
+                if w in side:
+                    return
+                for mark in o.bits(o.TOP ^ w):
+                    if all(o.compatible(w, (0, mark), z, r, False)
+                           for z, r in side.items()):
+                        yield (0, mark)
+            if not any(o.compatible(u, r, v, s, True)
+                       for r, s in product(options(u, left), options(v, right))):
+                return False
+    return True
+
+
 def paired_test(left, right):
     matches = []
     for x, a in left.items():
@@ -27,12 +50,14 @@ def paired_test(left, right):
             return 1
     if not o.extends(left, right) or not o.extends(right, left):
         return 2
-    return 3
+    if not two_surpluses(left, right):
+        return 3
+    return 4
 
 
 def paired_check():
     x, y = 7, 25
-    counts = [0] * 4
+    counts = [0] * 5
     for i, j in product(o.TRIPLES, repeat=2):
         if distance(i, j) != 2 or distance(x, i) > 1 or distance(y, j) > 1:
             continue

@@ -79,9 +79,40 @@ since only endpoints are inserted. Finally apply the old
 from erroneous cells to clean middle readings. These
 also insert only endpoints.
 
-Among 33,800 choices the initial comparisons keep 8,500,
-the pure-contact insertions keep 324 and the forced
-extensions keep none. This proves the required
+We add one more test for two erroneous cells at
+different endpoint readings, across the sides at
+distance two of actual triples. Suppose each surplus
+point is present in the other triple. The two errors
+are distinct and cancel two changes, giving excess
+zero. Thus both steps to the complementary positions
+are full, with the two original marks unmoved. This
+case can occur only in the singleton normalization:
+for two pair endpoints only $PQ$ can have an omission.
+
+In the ordinary band the two erroneous singletons
+must be $L,R$. Both targets have offset zero. On
+each side, if clean the target has the original
+singleton reading: correcting the old surplus uses
+the extra loss. If erroneous it must read the empty
+set with a surplus. Indeed the only other possibility
+at offset zero is $PQ$ with an omission. But this
+would require two residual gains while even with
+the omission there are at least $s-1$ natural gains
+and the gain capacity is $s$. The surplus must be
+on a free point, since it is either the original
+surplus or on the departing list. Test the two
+possible clean insertions as before. If neither
+works, try every pair of free surplus locations at
+empty readings, checking them against the entries on
+their own respective sides and against one another.
+Equal surplus locations can be charged zero in the
+last comparison since only nonnegative excess is
+required there.
+
+Among 80,000 choices the initial comparisons keep 17,328,
+the pure-contact insertions keep 1,016 and the first
+forced extensions keep eight. The two-surplus test
+keeps none. This proves the required
 proper-subface assertion. For $r\ge4$ the
 [remaining cancellation argument](Adjacent-Ordinary.md#the-six-coordinates)
 now applies unchanged.

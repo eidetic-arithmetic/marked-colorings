@@ -324,8 +324,10 @@ first endpoint gains an extra name on the list of
 the other arrival. This gain set is determined by
 the arrival alone, giving the same reading and surplus
 point on the whole column. Likewise reading $2$
-with a surplus gives an entire row, marked on the
-other departure. Consequently there are just seven
+with a surplus gives an entire row. Explicitly if
+the first endpoint is $x$ and the cell is $x-i+j$,
+the surplus at $2$ is on $i$, the unused arrival
+from the second endpoint. Consequently there are just seven
 patterns: clean, or a nonempty set of rows or of columns.
 
 ### A forced extension
@@ -403,7 +405,7 @@ only the within-side upper test since the actual
 charge is nonnegative there and complementary triples
 cannot have the same surplus point.
 
-There are 316 choices after these comparisons and
+There are 984 choices after these comparisons and
 the matching restriction at ordinary readings. None
 allows all the forced extensions, even testing each
 separately against the originally chosen vertices.

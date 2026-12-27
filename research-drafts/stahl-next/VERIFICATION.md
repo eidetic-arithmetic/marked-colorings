@@ -1,3 +1,7 @@
+# Verification — 27 December 2026 UTC (06:42 source)
+
+79 original files fetched from the exact Math snapshot `25748f58a23ec076830c06a9d3981af0fd1a87bb`; source Git blob IDs, byte lengths and SHA-256 hashes recorded. Unaltered destinations match source blob identity; byline-only Markdown editions have separate current Git blob IDs and SHA-256 hashes. Earlier public credit and source editions are preserved. Direct relative mathematical-note/checker references among the new notes resolve against the combined inventory. The computer-assisted statements are source-reported, not a fresh exhaustive search or independent mathematical audit in this sync; no new Lean, LaTeX, or full numerical replay claimed.
+
 # Verification — 27 December 2026 UTC (04:42 source)
 
 74 exact pinned source files added or replaced from `efda039a7376c42c8fdf0dda249317fec3a9b50c`. Each source/destination Git blob identity and decoded byte length is checked; SHA-256 manifests regenerated. Earlier public editions stay in Git history. The source reports all slack/equality tests for 57, the completed three-pass 82 exclusion, and the independent 3,2 / 4,1 opposite-class correction replays (56,061 and 1,051,468 RUP inferences). The single combined 82 replay remains in progress. No fresh exhaustive search, proof audit, Lean or manuscript replay was performed in this transfer. Read the exact notes and all prerequisite assumptions.

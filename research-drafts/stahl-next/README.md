@@ -2,6 +2,21 @@
 
 **Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
 
+**Forty-fifth public edition — 27 December 2026 UTC.** Source snapshot `25748f58a23ec076830c06a9d3981af0fd1a87bb` (06:42:18 UTC). [Prior credited edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/bd5ca9441827ef4411c172eb679734365762b9f9/research-drafts/stahl-next) remains intact. New or updated Markdown proofs carry both authors' names; exact original source blobs and credit-only hashes are recorded separately.
+
+- [One change on twenty-eight points](stahl-next/Fourteen-Signs.md): every antipodal two-coloring of the fourteen-sets of 28 points admits a shortest path from some set to its complement changing color only once. The computer-assisted comparison of [upper](stahl-next/Fourteen-Upper.md) and [lower](stahl-next/fourteen_lower.py) certificates separates bounds $3/10^6$ and $2171597/10^{10}$. It yields the full marked formula on KG(28,13) at all folds, and price $W+2d+2$ for $KG(2k+2,k)$ with demand $d+e(S)$, $1\le d\le k$, if $k\le13$ or the weight support has at most 27 points. Source reports separate proof and code review. This is not a general proof of Stahl at order 13 (other ground-set sizes are not covered).
+- [90 misses under the two active conditions](stahl-next/Terminal-Accounting.md): removes the previous extra one-active-layer hypothesis. The stated exterior extension and common omitted-color constraints remain. [Component payments](stahl-next/Component-Certificate.md) account across components; source reports 20,343,979 inactive rows, minimum final surplus 59, and 434,071 RUP inferences for isolated type 322. The unrestricted ordinary bound remains [82](stahl-next/Eighty-Two.md).
+- [57 marked deficits force minimum retention thirteen](stahl-next/Twelve-At-57.md). Some tight matching has at most nine omissions on any one edge. The 57 unconditional bound remains; excluding the remaining tight lists at signed price at most 81 would yield 58. [Prices](stahl-next/twelve_prices.py) exclude 60 mixed and 31 pure cases, source-reported; the separate ORIENTED_NINE run remains in progress.
+- [Sparse cubic blocks](stahl-next/Sparse-Cubic-Blocks.md), [divided powers](stahl-next/Cubic-Divided-Powers.md), [cubic support](stahl-next/Cubic-Support.md), and [deficient exchanges](stahl-next/Defect-Columns.md) give restricted higher-rank/common-realization advances. No unrestricted higher Stahl conjecture solution is claimed.
+
+[Verification](VERIFICATION.md) · [Exact source manifest](SOURCE-BLOBS.tsv) · [Credit editions](CREDIT-EDITION.tsv) · [Checksums](SHA256SUMS). 79 original notes/checker/data paths updated.
+
+## Previous edition (historical)
+
+# Marked losses and higher uniformity — research drafts
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Attribution-only edition: manuscript credit lines and corresponding PDF metadata have been added. Mathematical text and verification artifacts are unchanged. [CREDIT-EDITION.tsv](CREDIT-EDITION.tsv) maps original public file hashes to credited files; the pre-credit [exact public snapshot](https://github.com/eidetic-arithmetic/marked-colorings/tree/fd4478d39657b22de73f3971ec36f0325034c421/research-drafts/stahl-next) and its SOURCE-BLOBS.tsv retain original source identity. PDF credit lines use blank margin space without reflow; previous title and acknowledgments remain intact. [Checksums](SHA256SUMS) cover the current credited edition. Standalone TeX source title credit is updated; historical input fragments and checkers are unchanged.
 
 **Forty-fourth public edition — 27 December 2026 UTC.** Nick Etz and Jason Gray. Source snapshot `efda039a7376c42c8fdf0dda249317fec3a9b50c` (04:42:12 UTC). [Previous edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/1ef704a9a91607cc9b93270a5d440d80f25d7803/research-drafts/stahl-next) remains preserved.

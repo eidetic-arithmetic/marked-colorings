@@ -232,8 +232,16 @@ normalization.
   the table. This is impossible.
 
 With none of the four vertices exceptional the old
-calculation applies verbatim. This verifies every use
-of the extension, so the same finite check still rules
+calculation applies verbatim.
+
+For the [two-surplus test](Impure-Contact.md#lower-faces-and-the-six-point-grids),
+if either initial surplus is exceptional, its opposite
+is clean at the other endpoint by the first bullet
+above. This gives one of the two clean insertions of
+that test. Otherwise its argument is unchanged since
+the targets have offset zero and cannot be exceptional.
+
+This verifies both extensions, so the same finite check still rules
 out proper subfaces with all three readings on both
 sides. The [six-coordinate argument](Adjacent-Ordinary.md#the-six-coordinates)
 now gives the contradiction as before.

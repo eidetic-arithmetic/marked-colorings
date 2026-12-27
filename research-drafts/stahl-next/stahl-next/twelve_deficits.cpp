@@ -12,7 +12,13 @@ constexpr int R = 12;
 #include "loss_search.hpp"
 #include "ten_spread.hpp"
 
-#ifdef ORIENTED_TWELVE
+#ifdef ORIENTED_NINE
+// Complement the equality run of Fifty-Seven.md with the other
+// maximum omissions, retaining the orientations in both parts.
+#define ORIENTED_TWELVE
+static_assert(R == 12, "ORIENTED_NINE is the equality pass");
+constexpr int omissionLimit = 9, oneDirection = 2;
+#elif defined(ORIENTED_TWELVE)
 constexpr int omissionLimit = 12, oneDirection = 1;
 #elif defined(STRUCTURAL_TWELVE)
 constexpr int omissionLimit = 9, priceLimit = 168, oneDirection = 2;
@@ -130,7 +136,7 @@ long long affordable, small, survivors;
 int sites12[6][32];
 void emit(const Signature &a, const Vec &counts) {
     int k = *max_element(counts.begin(), counts.end());
-    if (R == 12 && k < 10) return;
+    if (k > omissionLimit || (R == 12 && omissionLimit == 12 && k < 10)) return;
     ++small;
     int W = 0, S = 0;
     for (int i = 0; i < 15; ++i) W += abs(a[i]);
@@ -435,7 +441,7 @@ void magnitude(int start, int left, int t) {
     if (gapLimit >= 0 && room >= 2) {
         assert(t <= 3);
         ++number[t];
-#ifdef ORIENTED_TWELVE
+#if defined(ORIENTED_TWELVE) && !defined(ORIENTED_NINE)
         // At equality at least ten losses in one direction require
         // total capacity at least ten there. The slack pass is unrestricted.
         int cap = 0;
