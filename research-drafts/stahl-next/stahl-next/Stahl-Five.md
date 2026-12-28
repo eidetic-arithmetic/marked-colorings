@@ -28,6 +28,11 @@ links below are part of the proof. In particular the numerical
 arguments use the structural hypotheses proved in the linked
 sections.
 
+The [later reconstruction](Rank-Five-Audit.md#verdict) checks the
+finite dependencies, including the [additional smaller-order
+tests](Rank-Five-Supplement.md#checked-runs) and [two repairs at
+fifteen](Fifteen-Repairs.md). Those repairs are in the linked proofs.
+
 ## One demand suffices
 
 A site of demand $b$ can use a subset of any longer list.

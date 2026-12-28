@@ -2,6 +2,12 @@
 
 **Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
 
+### Completed size-five proof reconstruction — 28 December 2026 UTC
+
+Authors: Jason Gray and Nick Etz. Source snapshot `60400a70c04b884dabd0b4114d6925f041e2684a` (02:42:11 UTC); [previous public edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/f096e87fa149d72b62e20b52ae3f11c22c6cc76b/research-drafts/stahl-next) is preserved. The [completed audit](stahl-next/Rank-Five-Audit.md#verdict) reports the reconstruction of [the theorem](stahl-next/Stahl-Five.md#theorem), including two corrections at order fifteen: [short-list length restriction and protected point in Hall deletion](stahl-next/Fifteen-Repairs.md). Published exact checker sources and [fingerprints](stahl-next/rank-five-audit/fingerprints.tsv) accompany the seven original, three bridge and four supplemental groups. See [verification and reproduction instructions](VERIFICATION.md) and [new edition mapping](RANK-FIVE-EDITION-2026-12-28-COMPLETE.tsv). No claim of end-to-end Lean proof, external validation, or unrestricted Stahl.
+
+Related research continuations: [balanced row graphs](stahl-next/Balanced-Row-Graphs.md), [six exchange paths](stahl-next/Six-Exchange-Paths.md), [exchange wheels](stahl-next/Exchange-Wheels.md), [weighted branches](stahl-next/Weighted-Branches.md), [three-row propagation](stahl-next/Three-Row-Propagation.md), [cyclic optima](stahl-next/Cyclic-Optimum.md), [paired crossings](stahl-next/Paired-Crossings.md), [vertex exchanges](stahl-next/Vertex-Exchange.md), [signed interval cone](stahl-next/Signed-Intervals-Cone.md), and [beyond intervals](stahl-next/Beyond-Intervals.md). These develop routes, exact restricted statements and obstructions, not a general-rank resolution.
+
 ### Verification update: expanded size-five proof replay — 28 December 2026 UTC
 
 **Jason Gray and Nick Etz — Eidetic Arithmetic research programme.** Source change `52a99edf0b9691afa05540c1785fdddbbfa2d29b` (00:38:29 UTC), inspected source snapshot `55fb20610cce520c7b7141df00b94623eafa17eb`. [Previous edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/b73c3f94b16057cefe7a305206cc780acb8e18d2/research-drafts/stahl-next) remains intact.

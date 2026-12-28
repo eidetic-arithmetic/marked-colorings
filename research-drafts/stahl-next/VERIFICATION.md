@@ -1,3 +1,32 @@
+# Verification update — 28 December 2026 UTC (02:42 source)
+
+The dated source snapshot is `60400a70c04b884dabd0b4114d6925f041e2684a`; the original public edition at `f096e87fa149d72b62e20b52ae3f11c22c6cc76b` remains accessible. [Rank-Five-Audit](stahl-next/Rank-Five-Audit.md) records the source investigators' complete computer-assisted proof reconstruction through `402650484`, with two order-fifteen repairs and all seven original, three bridge and four supplemental replay groups successful. The independent source-reported RUP checker verified 27 archived streams (1,311,231 input clauses and 224,228 additions) and 1,041 regenerated formula streams (186,240,668 input clauses and 6,797,317 additions); 892 explicit empty clauses, one immediate input contradiction, and 148 conditional streams with 3,279 activation conflicts. The source reports the 1,273-orbit ten-loss enumeration, 206,640 protected-deletion tests, and 248,535 orientation regression configurations as successful.
+
+In this publication pass the 1,041 distinct fingerprint records were independently parsed and summed, confirming the clause/addition counts and activation totals above; the complete fingerprint file SHA-256 is `a85cd3e1eebc09ccb019cdc9295036e87f4221eccaaa95f9898c19ee2e0a5e99`. The eleven original archived-certificate legality scripts match the current source Git blobs. The largest archived certificate remains split into the two exact byte pieces described in [SPLIT-FIXTURES.md](SPLIT-FIXTURES.md). Their public Git blobs match the transport manifest. No fresh SAT, numerical checker, or Lean run was performed during this publication sync. The source investigators' proof-level audit is distinct from the present checksum and manifest verification, and external specialist review is still desirable. The theorem concerns five-subsets, all orders and folds, including nonnegative integral point markings; unrestricted Stahl is open.
+
+## Reproduce the source checks
+
+Use a disposable checkout with Python 3.12, NumPy, `python-sat==1.9.dev27`, Bash and C++17 compiler. Source commands use the optional `leancap-run` resource queue; plain Bash/Python commands work without that private queue wrapper. From this draft directory verify `sha256sum -c SHA256SUMS` first, then [reassemble the split certificate](SPLIT-FIXTURES.md). The new archive driver globs `*.txt.*`, so move the two transport parts out of the certificate directory after reassembly and checksum verification (in the disposable checkout only), before running:
+
+```sh
+cd stahl-next
+mkdir -p /tmp/stahl-parts
+mv local-certificates/three-fourteen-43.txt.xz.part0[01] /tmp/stahl-parts/
+bash replay-rank-five.sh
+bash replay-rank-five-supplement.sh
+bash replay-rank-five-bridges.sh
+python3 -B rank_five_frontier.py
+python3 -B comparison_orientations.py
+python3 -B rank-five-audit/test-rup.py
+python3 -B rank-five-audit/archived-rup.py
+python3 -B rank-five-audit/replay-rup.py --fingerprints > /tmp/stahl-fingerprints.tsv
+awk -F '\t' 'NF == 11' /tmp/stahl-fingerprints.tsv | diff -u rank-five-audit/fingerprints.tsv -
+```
+
+Fingerprints can depend on solver and clause ordering; a differing fingerprint is not itself a failed propagation proof. The source report explains the mathematical reduction obligations separate from SAT validity. Exact originals of the five presentation-edited notes are preserved under [source-snapshots/rank-five-complete-2026-12-28/](source-snapshots/rank-five-complete-2026-12-28/); all source and presentation identities are in the [edition map](RANK-FIVE-EDITION-2026-12-28-COMPLETE.tsv).
+
+---
+
 # Verification — 28 December 2026 UTC (00:38 source)
 
 Five scoped source files from `52a99edf0b9691afa05540c1785fdddbbfa2d29b`, inspected at `55fb20610cce520c7b7141df00b94623eafa17eb`: two exact Bash runners and three Markdown notes. The three note originals are also preserved under `source-snapshots/rank-five-audit-2026-12-28/`; the active replay and supplement have only the author byline added, and the active audit redirects two links to the already published size-four audit. [Edition mapping](RANK-FIVE-EDITION.tsv) preserves both original and presented identities. The authors are Jason Gray and Nick Etz, with existing AI acknowledgment unchanged.

@@ -226,15 +226,17 @@ On thirteen points take six prescriptions, at least four
 pairs and the rest triples. In the multigraph of pairs suppose
 all degrees are at most two and at most two points have degree
 two. **One point deletion and a matching hit at least five
-prescriptions**. A hit uses the deleted point or contains a
+prescriptions**. We may forbid deletion of any one point $v$
+outside all the pairs. A hit uses the deleted point or contains a
 matching edge, and the matching on the remaining points can
-be completed arbitrarily.
+be completed arbitrarily. The matching may use $v$.
 
 With six pairs delete a vertex of degree two if necessary
 and ignore at most one remaining collision. With five pairs,
 delete a point to hit all pairs unless there are two separate
 two-edge paths. With four pairs already compatible, hit a
-triple by deletion. Repeated equal pairs are compatible and
+triple by deleting one of its points different from $v$.
+Repeated equal pairs are compatible and
 their endpoints have no further edges.
 
 For five pairs with two separate paths, if the triple meets
@@ -248,10 +250,21 @@ For four pairs with a collision and two disjoint triples,
 delete a degree-two point involved in a collision. Take any
 one remaining pair and hit both triples, using the two points
 off that pair if needed. For intersecting triples, delete a
-common point whenever that leaves at most one collision.
-Thus it suffices to consider two degree-two points. The
-pairs then form a three-edge path and a separate edge, or
-two separate two-edge paths.
+common point different from $v$ whenever that leaves at most
+one collision.
+
+Suppose there is just one collision and the triples meet only
+at $v$. Delete the middle of the two-edge path and match the
+two isolated pairs. If neither triple can also be hit, each
+must take exactly one point from each isolated pair alongside
+$v$. Thus the pairs can be written $p_1p_2,q_1q_2$ and the
+triples $vp_1q_1,vp_2q_2$. Delete $p_1$ instead. Match
+$vp_2,q_1q_2$ and one edge of the path. This hits both triples
+and three pairs.
+
+It remains to consider two degree-two points involved in
+collisions. The pairs then form a three-edge path and a
+separate edge, or two separate two-edge paths.
 
 * For the three-edge path, if either triple meets an internal
   vertex, delete that vertex and hit all four pairs. Otherwise
@@ -283,7 +296,10 @@ room bound. Delete both points. The triangles leave opposite
 pairs on full points, with at most two vertices repeated
 and none used three times. Use the matching just proved,
 with a triple for each nontriangle and an arbitrary triple
-if its trace disappeared. Delete the chosen third point and
+if its trace disappeared. Forbid deletion of the unavailable
+point of $D$, which is outside all the pairs. See the
+[independent check](Fifteen-Repairs.md#keeping-the-unavailable-point).
+Delete the chosen third point and
 the five classes with hit prescriptions. Only one large list
 can have been deleted, costing at most five on the matching,
 and there are at most four outliers. This is impossible.

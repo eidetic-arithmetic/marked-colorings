@@ -4,6 +4,10 @@
 
 The latest draft collections carry the named research-program credit in standalone manuscripts. Each revised collection records attribution-only changes and the exact previous source snapshot in CREDIT-EDITION.tsv. Earlier papers and formal verification artifacts are unchanged.
 
+## Completed reconstruction of the size-five proof — 28 December 2026 UTC
+
+The [dated draft collection](research-drafts/stahl-next/README.md) now includes the [completed audit](research-drafts/stahl-next/stahl-next/Rank-Five-Audit.md), [two order-fifteen repairs](research-drafts/stahl-next/stahl-next/Fifteen-Repairs.md), an independent RUP checker and a [1,041-formula fingerprint manifest](research-drafts/stahl-next/stahl-next/rank-five-audit/fingerprints.tsv). The source reports a successful computer-assisted proof reconstruction for all size-five orders, folds and integral point marks; see the [verification scope](research-drafts/stahl-next/VERIFICATION.md). General higher-rank Stahl remains open. This is a dated research draft and is not an end-to-end Lean proof or external referee report.
+
 ## Expanded size-five replay map — 28 December 2026 UTC
 
 The [dated audit continuation](research-drafts/stahl-next/README.md) now includes the [independent reconstruction](research-drafts/stahl-next/stahl-next/Rank-Five-Audit.md), the [supplement](research-drafts/stahl-next/stahl-next/Rank-Five-Supplement.md) and [upper-order replay runner](research-drafts/stahl-next/stahl-next/replay-rank-five-bridges.sh). This improves auditability of the claimed computer-assisted all-orders, all-folds size-five formula; the theorem source has not changed. Prior arithmetic/SAT replays are source-reported, additional runs and full independent proof review remain open, and unrestricted higher-rank Stahl is not solved.

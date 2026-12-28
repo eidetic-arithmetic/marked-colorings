@@ -154,6 +154,16 @@ By the extra charge column only $j=5$ with exactly one class
 outside the medium range remains.
 
 Each complementary pair has a member outside this last class.
+If one of the four medium classes is a triangle or has at most
+three exceptions at its marked center, the four medium and
+seven large classes together meet at most
+$$
+                   3+3\cdot23+7\cdot7=121<126
+$$
+pairs. We may thus assume every medium class has at least
+four exceptions. This is needed for the zero-outlier clause
+at charge at most 281 in the [size bound](wide-fifteen.md#theorem).
+See the [short-list example and check](Fifteen-Repairs.md#short-lists-at-a-marked-center).
 Each triple accounts for 21 pairs containing it on one side.
 Two triples account for at least six common pairs if they
 coincide, meet in two points or are disjoint. In the disjoint

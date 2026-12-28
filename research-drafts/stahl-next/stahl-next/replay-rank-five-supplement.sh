@@ -92,6 +92,7 @@ PY
             run_python trace_bound.py
             run_python three_thirteen.py
             run_python paired_thirteen.py
+            run_python fifteen_repairs.py
             run_python hexagon.py
             run_python triple_fourteen.py
             for source in five_losses six_losses six_centers square_cover \
@@ -109,13 +110,38 @@ PY
             "$work/check"
             ;;
         traces)
+            python3 -B - <<'PY'
+from math import comb
+
+def choose(n, k):
+    return comb(n, k) if 0 <= k <= n else 0
+
+for m in range(12, 24):
+    for a in range(2, m - 1):
+        for b in range(2, a + 1):
+            for shared in range(b + 1):
+                neighbors = a + b - shared
+                for joined in (0, 1):
+                    edges = a + b + joined
+                    if neighbors > m - 2 or edges > m:
+                        continue
+                    covers = (choose(m - 2, 2) + choose(m - 2 - a, 3 - a)
+                              + choose(m - 2 - b, 3 - b)
+                              + (1 - joined) * choose(m - 2 - neighbors, 4 - neighbors))
+                    assert covers + edges <= choose(m, 2) or edges <= 4
+print("Two-vertex tail bounds checked for orders sixteen through twenty-seven.")
+PY
             run_python triangle_boundary.py
             run_python trace_selection.py
             run_python trace_completion.py
-            run_python trace-audit/arithmetic.py
-            run_python trace-audit/selection.py
+            for check in arithmetic selection; do
+                printf '>>> python3 -B trace-audit/%s.py\n' "$check"
+                python3 -B "trace-audit/$check.py" | tee "$work/$check.log"
+                diff -u "trace-audit/$check.log" "$work/$check.log"
+            done
             run_cpp trace-audit/pools.cpp
-            "$work/check"
+            "$work/check" | tee "$work/pools.log"
+            diff -u trace-audit/pools.log "$work/pools.log"
             run_python opposite_eight.py
             run_python matching44.py
             ;;
@@ -124,14 +150,26 @@ PY
                           lower16_six_columns lower16_six_block three_pencils size_369; do
                 run_python "$script.py"
             done
+            python3 -B - <<'PY'
+from lower16_unit_profiles import rows
+
+for weight, small_limit in ((5, 11), (6, 10), (7, 8)):
+    survivors = [row for row in rows(weight, weight) if row[-1] >= 0]
+    assert max(row[0] for row in survivors) == small_limit
+    if weight == 7:
+        assert all(row[2] >= 1 for row in survivors)
+print("Unit profile limits checked, including a marked Hilton–Milner center at seven.")
+PY
             run_cpp lower16_800.cpp
             "$work/check"
             run_python distinct_leaf_centers.py --five
-            run_python distinct_leaf_centers.py --selection 7 8 9
+            run_python distinct_leaf_centers.py --selection 7 8 9 | tee "$work/selection.log"
+            diff -u <(printf 'Decorated systems after orientation: %s\n' 22 696 752) \
+                <(sed -n '/^Decorated systems after orientation: /p' "$work/selection.log")
             ;;
         lift)
             for script in lower16_cores lower16_extension lower16_surplus lower16_split \
-                          Five-Lift-Witness; do
+                          exterior_links Five-Lift-Witness; do
                 run_python "$script.py"
             done
             ;;
