@@ -567,3 +567,8 @@ The earlier [shared-transversal matching formula](stahl-next/layers.md) and [min
 These are research-draft written and computer-assisted arguments. The [verification record](VERIFICATION.md) distinguishes fresh checkers and exact clause replays from the source-reported expensive searches; no complete new Lean certification or independent specialist proof review is claimed. Exact source and certificate identities are in [SOURCE-BLOBS.tsv](SOURCE-BLOBS.tsv) and [SHA256SUMS](SHA256SUMS). The prior handoff remains available in the pinned eighth edition; the current handoff is a source-exact mathematical frontier. The [sixth edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/b79de8bdd1d6edbeac3f8161dac8633172709dd1/research-drafts/stahl-next) and all earlier commits remain available.
 
 All sibling proof dependencies remain unchanged from the public all-orders edition. See [the dependency guide](stahl-four/README.md) and the separate [independent audit](../stahl-four-all-orders/independent-audit-2026-12-23/AUDIT.md).
+
+
+## Higher-rank exchange and contraction continuation — 28 December 2026 UTC
+
+The [dated continuation and source manifest](EXCHANGE-CONTINUATION-2026-12-28.md) gives simultaneous all-pair contraction obstructions, new central comparison and signing estimates, and common-payment and linear-defect results. The all-pair construction uses one more name than a hypothetical saving; unrestricted Stahl is not settled. Exact proof sources and finite checkers are provided.

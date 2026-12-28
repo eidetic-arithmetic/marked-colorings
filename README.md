@@ -161,3 +161,8 @@ The thirty-first [Stahl research draft](research-drafts/stahl-next/README.md), r
 The thirty-second [Stahl research draft](research-drafts/stahl-next/README.md), released 26 December UTC, excludes six unit marks at sixteen under the minimum-mass first-failure hypotheses, leaving just five units. The spectral arithmetic bound 111 versus 126 forces at least fifteen eleven-point overlap profiles; an independent arithmetic translation reproduces 111. Order sixteen and the nine further sufficient tests at 17–25 remain open; no full new Lean, SAT, or written-proof audit is claimed.
 
 The thirty-third [Stahl research draft](research-drafts/stahl-next/README.md), released 26 December UTC, adds the written proofs at rank five for all folds and arbitrary nonnegative integer point weights at orders sixteen, seventeen and eighteen. The remaining joint tests are the eleventh fold, price 3n−8, at orders 19–25; eight residual profiles remain. Fresh targeted parity, matching and payment enumerations are recorded, not a complete new independent proof or Lean audit.
+
+
+## Higher-rank exchange and contraction continuation — 28 December 2026 UTC
+
+The [dated continuation and source manifest](research-drafts/stahl-next/EXCHANGE-CONTINUATION-2026-12-28.md) gives simultaneous all-pair contraction obstructions, new central comparison and signing estimates, and common-payment and linear-defect results. The all-pair construction uses one more name than a hypothetical saving; unrestricted Stahl is not settled. Exact proof sources and finite checkers are provided.

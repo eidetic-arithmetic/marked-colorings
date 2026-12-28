@@ -141,3 +141,143 @@ For a marked start $h$, the assigned names are absent at the face omitting $i_h$
 For a step $j\le t$ the net coefficient of $e_j$ in the upper estimate is the indicator of a temporary departure less that of an ordinary arrival. For $j>t$ it is the indicator of a temporary start less that of an ordinary departure. Either way it is $r_j-1$. Comparing with (9) gives (8) after dropping nonnegative size corrections. When $a=0$, the subtraction of $\tau_t$ in (9) is paid by the ordinary arrival at $t$ if $t>0$, and by ordinary slot zero if $t=0$.
 
 For an isolated temporary interval $[h,b)$ with no others, the right side is the sum of forward charges through the chosen time and backward charges afterward. One can minimize over all $h\le t<b$. In particular a necessary condition is some $j\le j'$ in the interval's interior with positive forward excess at $j$ and positive backward excess at $j'$.
+
+## At excess one all same-color transverse charges can be removed
+
+Suppose the high path has length $m$ and ends meeting at $p$, with sole temporary interval $[h,b)$ and tracked point $i=i_h$. Put $Z_j=U_j-i$ for $h<j<b$. Then each threshold $h\le t<b$ satisfies the stronger bound
+$$
+  1+\sum_{j\notin [h,b]}e_j
+   \ \le\ \sum_{\substack{h<j<b\\ Z_j\text{ low}}}
+                          e(X_{j-[j\le t]},Z_j).                  \tag{10}
+$$
+In particular there exist $h<j\le j'<b$ such that $Z_j,Z_{j'}$ are both low and the forward excess at $j$ and backward excess at $j'$ are positive.
+
+To prove this, at every internal step with $Z_j$ high replace $X_{j-1},X_j$ by $X_{j-1},Z_j,X_j$. The first new step exchanges $i$ for $y_j$ and the second exchanges $x_j$ for $i$. The point $y_j$ enters permanently and $x_j$ was present from the beginning, because no other temporary index existed. Thus $i$'s old interval is split into two, possibly with an interval consisting of a single high entry. This can be done at all the indicated steps simultaneously. The new temporary intervals do not overlap, and no step both ends and starts such an interval. Applying (8) at the original entry $X_t$ removes all the indicated transverse charges. All ordinary steps outside the interval remain ordinary. This proves (10). For the final assertion take the first positive forward position and the last positive backward position. If the former were later than the latter, the threshold after the latter would give zero.
+
+### A reading on the odd graph with one point deleted
+
+Fix a point $i$. On the $k$-sets $K$ avoiding it write
+$$
+   M_i(K)=P_{K+i}\setminus P_K,\qquad
+   \rho_K=|P_K|-(ks+1).
+$$
+For disjoint $K,T$ on the other $2k+1$ points let $Y=K+i$ and $Z=\overline{T+i}$. Then
+$$
+\begin{aligned}
+ e(Y,Z)&=\rho_K+|M_i(K)\setminus M_i(T)|,\\
+ |M_i(K)\mathbin\triangle M_i(T)|
+    &=\sigma_{YZ}+[h(K+i)\ne h(T+i)]-\rho_K-\rho_T .             \tag{11}
+\end{aligned}
+$$
+Indeed $P_Y\cap P_{T+i}$ equals $M_i(K)\cap M_i(T)$ by disjointness on $K,T+i$ and $T,K+i$. Subtract this intersection from $|P_Y|$ for the first formula. Sum the two orientations for the second formula using complementary palettes. In particular the distance on the left is the same if the other omitted point is used in place of $i$.
+
+For a term of (10), put $T_j=\overline{Z_j}-i$ and $K_l=X_l-i$ inside the run. Then $K_{j-1},T_j,K_j$ is a two-edge walk of disjoint $k$-sets on $2k+1$ points. All three become high on adjoining $i$. The excesses on its two directed edges toward $T_j$ are exactly the two options in (10). The full transverse test at excess one thus sees only pairs of high entries meeting in one point. It also counts only the part of the difference in (11) lost in the specified direction, in addition to the single site slack.
+
+## Two endpoint points and an extra slot
+
+All of (8) and (10) hold if $X_0\cap X_L=\{p,q\}$, using excess $g=L+2-m$ and the following convention. As before track $p$ from the start, and each point upon entry. A track is temporary if the point disappears, or if it lasts to the end and is the track of $q$. In the latter case set $b_h=L+1$. Thus $m-1$ start indices are permanent, covering the final points other than $q$, and precisely $g$ are temporary. Only actual steps $1\le j\le L$ contribute $e_j$ in the formulas.
+
+To see this, keep $F_t$ and all the slots used for (8), and add the final slot $L+1$ tracking $q$ backwards. A name in use on the entire path must be absent at one of $P_{X_0-p},P_{X_L-q}$ because these sites are disjoint. Assign it to the corresponding endpoint slot. The final slot is marked exactly when some temporary interval ends at $L+1$. It costs at most $s-\tau_L$ if ordinary. If marked, the reverse moving-face proof applies to it just as the forward one applies to slot zero. There are $L+2$ slots, $g+a$ of them marked, still leaving $m-a$ ordinary. All other charges and cancellations in (8) are unchanged.
+
+For $g=1$ the detours of (10) apply verbatim, including if $b=L+1$. Every internal step removes a point present since the start and inserts a permanent point. Hence splitting at any high $Z_j$ creates no overlap of temporary intervals and no step simultaneously starting and ending one. In particular (10) holds at every time inside the sole temporary interval. Either orientation of the endpoint labels $p,q$ may be used.
+
+## The exact circle seen at excess one
+
+A high path of length $m$ whose endpoints meet once gives an odd circle of size $2m-1$ in the following precise sense. Close it by one step to the complement of its start, giving a projective walk of length $m+1$. Every point moves an odd number of times. Exactly one point $i$ moves three times, and all other points move once.
+
+Read every middle vertex by its representative containing $i$ and delete $i$ to get a $k$-set in the remaining $2k+1$ points. A step involving $i$ now gives two disjoint $k$-sets. Any other step gives two $k$-sets meeting in $k-1$ points. Insert their unique common disjoint $k$-set between them. This gives a closed walk of disjointness steps of length $3+2(m-2)=2k+1$.
+
+In fact this is a minimum odd cycle and the sets are consecutive $k$-windows in a cyclic order, read with stride $k$. Every point belongs to at most $k$ vertices of this walk and the total number of incidences forces equality. Hence each point misses both ends of exactly one edge, and each edge omits just one point. These omitted labels determine all vertices by alternation. The usual $k$-windows on a $2k+1$ circle read with stride $k$ have exactly this property, so a relabeling identifies the two descriptions. The same incidence bound $k(2r+1)\le (2k+1)r$ for any odd walk of length $2r+1$ proves minimality.
+
+Let $a_j$ be the high indication of $K_j+i$ in disjointness order. For any division of the circle's edges into single steps and consecutive pairs, a single step costs $[a_j=a_{j+1}]$ and a pair costs $[a_j\ne a_{j+2}]$. Indeed a single step passes between opposite representatives and a pair between like ones. There are an odd number of singles, so the walk lifts to one ending at the complement. In particular the original path gives three singles at total cost one. Conversely any such division with three singles and cost one recovers a high path of length $m$ whose ends meet once, rotating the single color change to the end and choosing the high initial lift.
+
+One single and $k$ pairs always give a geodesic. In ordinary window order these are exactly the walks on $k+1$ successive windows closed by a complementary step. For a block with $c$ changes in its $k$ ordinary steps the cost is $c+[c\text{ even}]$. Thus unless a one-change geodesic already exists, **every** block of $k+1$ successive windows in this circle has at least two changes. Equivalently any two consecutive maximal constant runs have total length at most $k$, with the constant circle excluded. The statement about one single holds for every choice of $i$ and circle, without a high path hypothesis.
+
+## Using the losses to pay for other common names
+
+Here is a way to test several starting lists jointly. It does not require any price hypothesis. For a name $f$ active at a high $X$, call $i\in X$ a missing direction if $f(X-i)=0$, and let $r_X(f)$ count these directions. For a name absent at $X$ set $r_X(f)=0$. Put
+$$
+ D_X=\int (r_X(f)-1)_+\,df,\qquad
+ b_X=1+(m-1)\tau_X+\sum_{i\in X}\rho_{X-i}.
+$$
+Integration here means summation against the masses of names. Counting the missing faces gives the exact identity
+$$
+                         |L_X|=b_X+D_X .                            \tag{12}
+$$
+Indeed $|L_X|-D_X=|P_X|-\sum_i(|P_X|-|P_{X-i}|)$.
+
+For highs $X,T$ meeting precisely in $i,j$, a name in $L_X\cap P_T$ has **both** directions $i,j$ missing at $T$. This follows by disjointness of $X-i$ and $T-j$ and of $X-j$ and $T-i$. More precisely one always has
+$$
+         P_X\cap P_T\subseteq M_i(X-i)\cup M_j(T-j),              \tag{13}
+$$
+as well as the reversed choice of $i,j$. If $D(P_X,P_{\bar T})=4s+1$ equality holds in both inclusions with disjoint unions. In fact the left side has size $2s-(\tau_X+\tau_T)/2$ in that case, while the right has size at most $2s-\tau_X-\tau_T$. This forces both caps tight. Thus at equality the missing directions over $i,j$ at $X$ and $T$ total exactly two for every name active at both. Such equality holds whenever the distance-two comparison lies on a cost-three complementary geodesic.
+
+Choose a directed graph on the highs with arcs only between sets meeting in two points. Choose weights $w_X\ge0$. For each $T$ impose the following inequalities for all nonempty $B\subseteq T$,
+$$
+                 \sum_{X\to T:\ X\cap T\subseteq B} w_X
+                           \le (|B|-1)w_T .                        \tag{14}
+$$
+With unit weights this means precisely that at each target the pairs on its incoming arcs form a forest, counting repetitions. Then
+$$
+  \sum_X w_X\left|L_X\setminus\bigcup_{X\to T}P_T\right|
+                        \ge \sum_X w_X b_X .                      \tag{15}
+$$
+For each name $f$ active at $T$, apply (14) to its missing directions there. Any arc from an $X$ with $f\in L_X$ has its pair inside this set. The total charge to $T$ is therefore at most $w_T(r_T(f)-1)_+$, also if the set is empty. Integrate and sum over $T$. Subtract this upper bound from (12) summed with weights to obtain (15).
+
+For example, to exclude a saving one may test every positive-weight $X$ by starting a closure argument with the facets of $X$ **and all the complements of its outgoing targets**. If every such start is impossible using common equality comparisons, (15) gives the contradiction even if a common name at each $X$ separately was possible. One can also choose the arcs separately for each surviving pattern, since the bound using (14) was pointwise. In that version the left side of (15) counts the names not charged along their own chosen arcs.
+
+## Each temporary interval needs only its endpoint comparison
+
+The time-slice test has a stronger form that allows rerouting far from the given high path. Keep either of the one- and two-point endpoint conventions above. For $i\in X$ write $N_i(X)=M_i(X-i)$, and put
+$$
+                  d_i(X,Y)=|N_i(X)\setminus N_i(Y)|
+                         \qquad(i\in X\cap Y).
+$$
+The arguments of $d_i$ are middle sets. It satisfies the directed triangle inequality. For a temporary interval $[h,b)$ tracking $i$, define
+$$
+ C_{h,t}=
+ \begin{cases}
+    d_i(X_h,X_{b-1}), & b\le t,\\
+    d_i(X_{b-1},X_h), & h>t,\\
+    d_i(X_h,X_t)+d_i(X_{b-1},X_t), & h\le t<b .
+ \end{cases}
+$$
+In the two-point convention $X_{b-1}=X_L$ when $b=L+1$. The stronger inequality is
+$$
+       1+\sum_{r_j=0} e_j\ \le\ \sum_{r_j=2} e_j+
+                                        \sum_{h\in I} C_{h,t}.     \tag{16}
+$$
+
+Indeed a name assigned to a marked start $h$ is in $N_i(X_h)$. If $b\le t$, it stays present across the departure step. If still in $N_i(X_{b-1})$, it is paid for by the departure excess $e_b$ as before. All others together cost at most $d_i(X_h,X_{b-1})$. If $h\le t<b$, membership in $F_t$ guarantees that it is outside $N_i(X_t)$, giving the first part of the last line. Marked departures are the same argument backwards. All ordinary slots and cancellations are unchanged. No first appearance in the moving face has to be charged separately.
+
+For an adjacent step $X,Y$ sharing $i$, a name counted by $d_i(X,Y)$ either is absent from $P_Y$ or belongs to the moving face $P_{Y-i}$. Thus $d_i(X,Y)$ itself need not be bounded by the old transverse excess. In (16) one only counts assigned names, all present at both endpoints of their segment. One may independently choose either the old first-appearance bound or the new bound for each segment. One may also subdivide a segment, since the assigned names remain active throughout, and make this choice separately on each piece.
+
+### Rerouting through a graph of pairs meeting only at the tracked point
+
+Use the graph on all middle sets containing $i$, with edges between $X,T$ meeting exactly at $i$. Its vertices after deleting $i$ are the odd graph on the $k$-sets of $2k+1$ points. On an oriented edge the first formula in (11) reads
+$$
+                   d_i(X,T)=e(X,\bar T)-\rho_{X-i}.              \tag{17}
+$$
+Consequently any walk in this graph gives an upper bound on $d_i$ by summing (17). There is **no** requirement that its internal vertices be on the original high path, or even high. When $X,T$ are both high one can instead bound the directed edge cost by $\sigma_{X,\bar T}$. In particular every connected component using only high vertices and protected comparisons has a single common set $N_i$ up to null mass. A protected comparison here means one known to have zero Hamming slack, for instance by occurrence on a price-three complementary geodesic.
+
+As a result, a high path with endpoints meeting in one or two points and no step simultaneously starting and ending temporary intervals cannot have the following property in a saving. For each temporary interval the two endpoint entries $X_h,X_{b-1}$ belong to the same protected component for its tracked point. Indeed take $t=L$ in (16). This component test imposes **no condition on the intermediate entries** of any temporary run. It includes long excursions with arbitrary overlaps.
+
+More generally apply the weighted comparison bound (4) using one routed walk of high vertices for each required directed distance. For a given threshold include any positive longitudinal terms $r_j=2$ as in (8). All directed costs in (17) are bounded by their oriented excesses, so opposite orientations of a projective edge can still use the larger of the two aggregate loads. One may optimize the routing jointly or split any charge among several routes.
+
+## A transfer between two temporary points costs nothing
+
+In fact **all positive longitudinal terms can be dropped** from (8) and (16). For either endpoint convention and every time $t$ one has
+$$
+             1+\sum_{j:r_j=0} e_j\ \le\ \sum_{h\in I} C_{h,t},     \tag{18}
+$$
+and the corresponding version with the transverse sum from (8). One may use the segment choices described after (16).
+
+Keep exactly the assignment of names in (8). Link $h$ to $b_h$ if the departure step $b_h$ itself starts another temporary interval. This partitions the temporary intervals into chains. At a link $j=b_h$ the departing tracked point is $i_h$ and the arriving one is $i_j$. The two moving faces are **the very same site**,
+$$
+                      X_{j-1}-i_h=X_j-i_j .
+$$
+For starts on the left of time $t$, follow the assigned names forward as in (16). Those still missing at the departure, when $j\le t$ is a link, can simply be passed to the next interval. They are then active at $X_j$ and absent at $X_j-i_j$. Combine them with the assigned names beginning at $j$, all of which have the same property. These sets of names are disjoint by the original slot assignment. Thus on each interval the indicated distance bounds the whole charge once, including all names passed into it. The same observation applies to first-appearance charges. At an unlinked departure $j\le t$ the remaining names still charge $e_j$, paid by the ordinary arrival at $j$.
+
+For the departures to the right of $t$ run the same procedure backwards. At a link $j>t$ any name still absent at $X_j-i_j$ is active on both sides of the step, so it can be passed to the earlier interval. At the time slice the condition defining $F_t$ ends propagation in either direction. Thus no link incurs a longitudinal charge, while all ordinary slots and all unlinked endpoints have their previous estimates. This proves (18).
+
+Consequently the endpoint-component exclusion following (17) works for **every high path**. There is no restriction on overlaps of temporary intervals or on simultaneous departures and entries.
