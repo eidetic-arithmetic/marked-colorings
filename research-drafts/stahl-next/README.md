@@ -2,6 +2,10 @@
 
 **Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
 
+### Checked higher-rank continuation — 28 December 2026 UTC
+
+[Checked continuation and verification scope](CHECKED-CONTINUATION-2026-12-28.md) · [Exact source blob manifest](CHECKED-CONTINUATION-2026-12-28.tsv). Full-trace contraction at every width, sharp benchmark two-lift obstruction, order-ten and order-seven restricted width-two theorems, and compatible four-site laws whose global extension fails. The rank-five replay note documents the source's complete fingerprint match. Unrestricted Stahl remains open.
+
 ### Higher-rank comparison systems — 28 December 2026 UTC
 
 [New research drafts and verification scope](HIGHER-RANK-SIGNED-COMPARISONS-2026-12-28.md) · [Source and SHA-256 manifest](HIGHER-RANK-SOURCE-2026-12-28.tsv). The minimum nongeodesic support and exact four-dimensional cone classification are distinct from the size-five theorem; unrestricted Stahl remains open.

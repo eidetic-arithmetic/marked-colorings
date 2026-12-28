@@ -4,6 +4,10 @@
 
 The latest draft collections carry the named research-program credit in standalone manuscripts. Each revised collection records attribution-only changes and the exact previous source snapshot in CREDIT-EDITION.tsv. Earlier papers and formal verification artifacts are unchanged.
 
+## Checked higher-rank continuation — 28 December 2026 UTC
+
+[Full-trace contraction, sharp two-lift obstruction, four-site saving laws and repaired size-five replay](research-drafts/stahl-next/CHECKED-CONTINUATION-2026-12-28.md). The finite four-site data were independently translated and checked on 5,467 membership types, including the rank-seven PSD test. These are research drafts with explicit bounded-order and trace hypotheses; unrestricted Stahl is open, and later unreviewed working notes remain private.
+
 ## Completed reconstruction of the size-five proof — 28 December 2026 UTC
 
 The [dated draft collection](research-drafts/stahl-next/README.md) now includes the [completed audit](research-drafts/stahl-next/stahl-next/Rank-Five-Audit.md), [two order-fifteen repairs](research-drafts/stahl-next/stahl-next/Fifteen-Repairs.md), an independent RUP checker and a [1,041-formula fingerprint manifest](research-drafts/stahl-next/stahl-next/rank-five-audit/fingerprints.tsv). The source reports a successful computer-assisted proof reconstruction for all size-five orders, folds and integral point marks; see the [verification scope](research-drafts/stahl-next/VERIFICATION.md). General higher-rank Stahl remains open. This is a dated research draft and is not an end-to-end Lean proof or external referee report.
