@@ -170,3 +170,7 @@ The [dated continuation and source manifest](research-drafts/stahl-next/EXCHANGE
 ## Four-site exchange gap, actual width-two rank descent and residual clauses — 28 December 2026 UTC
 
 [Research-draft guide, exact source and verification scope](research-drafts/stahl-next/continuation-0849/README.md). Earlier editions are preserved; no external referee or new kernel certification is implied.
+
+## Four-price graph realizability: single-edge arithmetic exclusion — 28 December 2026 UTC
+
+[Scoped research manuscript and exact check-source guide](research-drafts/four-price-2026-12-28/README.md). The passing-edge implication covers all admissible monoids, but the universal passing-edge step and unrestricted four-price realization remain open.
