@@ -2,6 +2,10 @@
 
 **Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
 
+### Higher-rank comparison systems — 28 December 2026 UTC
+
+[New research drafts and verification scope](HIGHER-RANK-SIGNED-COMPARISONS-2026-12-28.md) · [Source and SHA-256 manifest](HIGHER-RANK-SOURCE-2026-12-28.tsv). The minimum nongeodesic support and exact four-dimensional cone classification are distinct from the size-five theorem; unrestricted Stahl remains open.
+
 ### Completed size-five proof reconstruction — 28 December 2026 UTC
 
 Authors: Jason Gray and Nick Etz. Source snapshot `60400a70c04b884dabd0b4114d6925f041e2684a` (02:42:11 UTC); [previous public edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/f096e87fa149d72b62e20b52ae3f11c22c6cc76b/research-drafts/stahl-next) is preserved. The [completed audit](stahl-next/Rank-Five-Audit.md#verdict) reports the reconstruction of [the theorem](stahl-next/Stahl-Five.md#theorem), including two corrections at order fifteen: [short-list length restriction and protected point in Hall deletion](stahl-next/Fifteen-Repairs.md). Published exact checker sources and [fingerprints](stahl-next/rank-five-audit/fingerprints.tsv) accompany the seven original, three bridge and four supplemental groups. See [verification and reproduction instructions](VERIFICATION.md) and [new edition mapping](RANK-FIVE-EDITION-2026-12-28-COMPLETE.tsv). No claim of end-to-end Lean proof, external validation, or unrestricted Stahl.
