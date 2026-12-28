@@ -174,3 +174,8 @@ The [dated continuation and source manifest](research-drafts/stahl-next/EXCHANGE
 ## Four-price graph realizability: single-edge arithmetic exclusion — 28 December 2026 UTC
 
 [Scoped research manuscript and exact check-source guide](research-drafts/four-price-2026-12-28/README.md). The passing-edge implication covers all admissible monoids, but the universal passing-edge step and unrestricted four-price realization remain open.
+
+## Research draft updates — December 28, 2026
+
+- [Pivot transfer with arbitrary deleted weights](research-drafts/stahl-next/continuation-1049/README.md)
+- [Four-price realizability: two and three exceptional weights](research-drafts/four-price-2026-12-28/continuation-1049/README.md)
