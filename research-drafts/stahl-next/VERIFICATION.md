@@ -1,3 +1,9 @@
+# Verification — 28 December 2026 UTC (00:38 source)
+
+Five scoped source files from `52a99edf0b9691afa05540c1785fdddbbfa2d29b`, inspected at `55fb20610cce520c7b7141df00b94623eafa17eb`: two exact Bash runners and three Markdown notes. The three note originals are also preserved under `source-snapshots/rank-five-audit-2026-12-28/`; the active replay and supplement have only the author byline added, and the active audit redirects two links to the already published size-four audit. [Edition mapping](RANK-FIVE-EDITION.tsv) preserves both original and presented identities. The authors are Jason Gray and Nick Etz, with existing AI acknowledgment unchanged.
+
+The 60 direct new-runner check targets match Git blobs at this source snapshot; 28 additional statically identified local helper/header files and one explicit data file (`order28.txt`) also match. No new numerical script was executed in this publication pass. The source reports exact 236-line arithmetic agreement and 1,273 ten-loss orbits, 606,828,866 nodes, 195,879 sums and 126,042,743 allocations. Historical seven-group results (225 nonempty final refutations, 91,636 checked additions) remain source-reported. Further runs and written completeness checks are in progress. This is neither a new proof of full Stahl nor end-to-end Lean verification.
+
 # Verification — 27 December 2026 UTC (13:26 source)
 
 21 changed notes and checkers were selected from Math `52a29c14fca93c0aeaef5ff135ef8358aecc6e00`. All 21 Git blob identities matched exact UTF-8 source bytes after upload. All 17 new mathematical notes carry both Jason Gray and Nick Etz on the first page/heading; existing author acknowledgments are preserved. The 26 direct supporting-file dependencies (including shift_graph.hpp) match the source pin or their recorded public credit-only editions. Private handoffs and navigation journals were not exported. Earlier public versions remain pinned.

@@ -2,6 +2,16 @@
 
 **Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
 
+### Verification update: expanded size-five proof replay — 28 December 2026 UTC
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.** Source change `52a99edf0b9691afa05540c1785fdddbbfa2d29b` (00:38:29 UTC), inspected source snapshot `55fb20610cce520c7b7141df00b94623eafa17eb`. [Previous edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/b73c3f94b16057cefe7a305206cc780acb8e18d2/research-drafts/stahl-next) remains intact.
+
+The [all-orders size-five theorem](stahl-next/Stahl-Five.md) is unchanged. This edition publishes the [independent reconstruction in progress](stahl-next/Rank-Five-Audit.md), the expanded [rank-five replay map](stahl-next/Rank-Five-Replay.md), the [smaller-order supplement](stahl-next/Rank-Five-Supplement.md), and two additional executable replay entry points: [supplement](stahl-next/replay-rank-five-supplement.sh) (small, traces, weights, lift) and [upper-order bridges](stahl-next/replay-rank-five-bridges.sh) (prices, conflicts, rows). These restore previously ungrouped checks needed by the written reductions, including the 27 smaller-order shadow charges, trace selection, distinct core masses and the four unprojected ten-point lift cases.
+
+The source reports the 236-line grouped arithmetic transcript reproduced at `6eefe3779`, and a ten-loss check of 1,273 orbits and 606,828,866 nodes. The historical seven groups report 225 final nonempty SAT refutations and 91,636 checked additions. Additional reconstructions and runs remain **in progress**; neither the completeness of the full written reduction nor fresh end-to-end Lean certification is claimed. This export confirms identical Git blobs for 60 direct new-runner targets and 29 additional directly referenced helper/data paths already public; it does not rerun the numerical programs. General Stahl (all uniformities) is open.
+
+[Public verification note](VERIFICATION.md) · [Exact original notes](source-snapshots/rank-five-audit-2026-12-28/) · [Source provenance](SOURCE-BLOBS.tsv) · [Credit-only changes](CREDIT-EDITION.tsv) · [Public edition changes](RANK-FIVE-EDITION.tsv) · [SHA-256 checksums](SHA256SUMS). The presentation notes preserve the mathematics: two bylines added; two relative links in the audit redirected to the already public size-four audit. Exact note sources remain at the archive link above.
+
 **49th public edition — 27 December 2026 UTC.** Source snapshot `52a29c14fca93c0aeaef5ff135ef8358aecc6e00` (13:26 UTC). [Previous public edition](https://github.com/eidetic-arithmetic/marked-colorings/tree/469408807589b31f29503b1cfc71dfc38a366d4e/research-drafts/stahl-next).
 
 ### New results and bounds

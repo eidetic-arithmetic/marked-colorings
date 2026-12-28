@@ -4,6 +4,10 @@
 
 The latest draft collections carry the named research-program credit in standalone manuscripts. Each revised collection records attribution-only changes and the exact previous source snapshot in CREDIT-EDITION.tsv. Earlier papers and formal verification artifacts are unchanged.
 
+## Expanded size-five replay map — 28 December 2026 UTC
+
+The [dated audit continuation](research-drafts/stahl-next/README.md) now includes the [independent reconstruction](research-drafts/stahl-next/stahl-next/Rank-Five-Audit.md), the [supplement](research-drafts/stahl-next/stahl-next/Rank-Five-Supplement.md) and [upper-order replay runner](research-drafts/stahl-next/stahl-next/replay-rank-five-bridges.sh). This improves auditability of the claimed computer-assisted all-orders, all-folds size-five formula; the theorem source has not changed. Prior arithmetic/SAT replays are source-reported, additional runs and full independent proof review remain open, and unrestricted higher-rank Stahl is not solved.
+
 ## Square-root excess distances and a single-index visibility test — 27 December 2026 UTC
 
 The [48th research draft](research-drafts/stahl-next/README.md) gives square-root first excess distance, a second threshold of order $\sqrt{n\log n}$ for hypothetical three-label savings, a single-index visibility test at fold 14 for rank four, and new sharp conditional 90-miss inverse cases. General marked/ordinary lower bounds 61/82 are unchanged, as is the complete five-subset draft. Arbitrary-rank Stahl and universal monoid realization remain open. Six fresh exact diagnostic scripts passed; see the [scope and replay record](research-drafts/stahl-next/VERIFICATION.md).

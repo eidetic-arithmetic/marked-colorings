@@ -52,4 +52,9 @@ The final palette scripts generate and replay refutations by reverse unit propag
 
 ## Scope
 
+For the later reconstruction, run the [additional groups](Rank-Five-Audit.md#scope-and-protocol)
+as well. They include the [orders through sixteen](Rank-Five-Supplement.md),
+the other mass-dependent conflict bounds and the separate
+[`Five-Lift.py --upper` test](Upper-25-Three-Rows.md#ten-points-and-three-or-four-empty-cores).
+
 The proof starts from the [minimum-mass first failure](heavy.md#theorem). The replay uses the combined arithmetic plus the subsidiary groups listed above. The smaller orders have additional finite checks, including [ten losses on a matching](ten-losses.md#theorem) and the [unit-mark reduction at fifteen](unit-fifteen.md#replaying-the-reduction), whose commands are in the linked proofs. The order-16 stage covers the indicated bills, matching tables and last lift. For the other order-16 checks, see the [six-mark selections](Distinct-Leaf-Centers.md#matching-two-further-excesses) and the [mass-nine selection argument](Opposite-Repairs.md#choosing-the-traces-together). The [first-failure proof](Stahl-Five.md#from-the-original-colors-to-one-list-of-rows) and [final two-unit and two-short-row arguments](Stahl-Five.md#excluding-the-last-fifteen-profiles) supply the mathematical reductions between these finite checks.
