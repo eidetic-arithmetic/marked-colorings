@@ -166,3 +166,7 @@ The thirty-third [Stahl research draft](research-drafts/stahl-next/README.md), r
 ## Higher-rank exchange and contraction continuation — 28 December 2026 UTC
 
 The [dated continuation and source manifest](research-drafts/stahl-next/EXCHANGE-CONTINUATION-2026-12-28.md) gives simultaneous all-pair contraction obstructions, new central comparison and signing estimates, and common-payment and linear-defect results. The all-pair construction uses one more name than a hypothetical saving; unrestricted Stahl is not settled. Exact proof sources and finite checkers are provided.
+
+## Four-site exchange gap, actual width-two rank descent and residual clauses — 28 December 2026 UTC
+
+[Research-draft guide, exact source and verification scope](research-drafts/stahl-next/continuation-0849/README.md). Earlier editions are preserved; no external referee or new kernel certification is implied.
