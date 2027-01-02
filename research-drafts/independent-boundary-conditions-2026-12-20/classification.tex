@@ -1,0 +1,304 @@
+\section{Exactly which folds can be chosen?}\label{sec:classify}
+
+The two necessary inequalities of Section~\ref{sec:rounded}
+suffice at every rational ceiling above two.
+The point is to choose a different lower threshold for
+each fold.
+
+\begin{mainthm}[Independent tables at a fixed ceiling]\label{classify}
+Let $P>2D>0$ with $\gcd(P,D)=1$, and put
+\[
+              f(s)=\ceil{Ps/D},\qquad b_s=Df(s)-Ps .
+\]
+The price $f$ admits independent tables on $E$ if and only
+if every $t\in E$ satisfies
+\begin{equation}\label{lowtest}
+  1\le t\le D,\qquad b_t<P-2D,\qquad
+  b_t<b_i\quad(0<i<t).
+\end{equation}
+Equivalently, require $f(t+1)\ge f(t)+3$ and
+$f(i)+f(t-i)>f(t)$ for $0<i<t$ at each test.
+The first tight fold $D$ is always available.
+\end{mainthm}
+
+\begin{proof}
+The arithmetic of Proposition~\ref{residual} holds at every
+slope. We have $b_i+b_{t-i}=b_t$ or $b_t+D$, with the
+second alternative precisely when $b_i>b_t$. Thus strict
+subadditivity is the record condition. Comparing $P(t+1)$
+with $D(f(t)+2)$ gives the other inequality from descent.
+The first positive index with residual zero is $D$.
+
+Fix $t$ satisfying~\eqref{lowtest} and write $n=f(t)$.
+We seek $q,h$ such that
+\[
+          2<q/h<P/D,\qquad h\ge1,\qquad hn=qt+1 .
+\]
+If $n=2t+1$, take $h=t+1$ and $q=2h+1$.
+The required strict inequality is just $f(t+1)\ge2t+4$.
+
+Otherwise $n\ge2t+2$. If $t=1$ take $h=1$ and $q=n-1$,
+which works since $n\ge4$ and $n-1<P/D$.
+Now let $t>1$.
+Each earlier positive fold $i$ has $f(i)/i>n/t$, since
+$b_i>b_t\ge0$. Hence $n,t$ are coprime. Indeed if
+$g>1$ divided both, $f(t/g)\le n/g$ would contradict this
+strict inequality. Choose $0<h<t$ with $hn=qt+1$.
+Here $hn\ge2ht+2h$ gives $q>2h$.
+Now $f(h)t>nh=qt+1$, so $f(h)>q$, giving $Ph>Dq$.
+
+In all cases the new fraction is reduced and $f$ is strictly
+above its line everywhere at positive folds. Theorem~\ref{threshold}
+gives the single test at $t$. By Theorem~\ref{scalar} all
+such tests can be used simultaneously.
+\end{proof}
+
+\begin{cor}[The entire initial interval]\label{ceilinterval}
+Write $P=cD+r$ with $0<r<D$. For $L\ge1$,
+$f$ admits independent tables through $L$ exactly when
+\[
+                       rL\le D,\qquad 3D<P+r .
+\]
+Above three the largest possible number of loose tests at
+fixed $D>1$ is $D-1$, attained precisely for $r=1$.
+At an integral price only fold one is available.
+\end{cor}
+\begin{proof}
+The second inequality is the test at fold one, since
+$b_1=D-r$. By strict subadditivity each increment after
+the first is at most $f(1)-1=c$, so $f(L)\le cL+1$ and
+$rL\le D$. Conversely the latter condition gives
+$b_t=D-rt$ through $L$. Thus the first test suffices.
+For $c\ge3$ the second inequality is automatic. To attain
+$D-1$ loose tests requires the whole prefix through $D-1$.
+Since $r<D$, the condition $r(D-1)\le D$ is then equivalent
+to $r=1$. For $D=1$ use Theorem~\ref{classify} directly.
+\end{proof}
+
+\subsection{How many records can occur below three?}
+
+For the remainder of this section assume $2D<P<3D$.
+Write $a=P-2D$. In the lattice
+\[
+                at+b\equiv0\pmod D
+\]
+read the points $0<t\le D$, $0\le b<D$ from left to right.
+Keep each new low below $a$. Call the retained indices
+\emph{eligible}. Figure~\ref{fig:records} illustrates how
+a long arithmetic progression can leave room for further tests.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=.25cm,y=.084cm]
+  \foreach \t/\b in {1/43,5/35,9/27,13/19,17/11,21/3} {
+    \draw[ink!12] (\t,0) -- (\t,\b) -- (0,\b);
+    \node[below] at (\t,0) {\t};
+    \node[left] at (0,\b) {\b};}
+  \draw[ink,-{Stealth}] (0,0) -- (23,0) node[right] {$t$};
+  \draw[ink,-{Stealth}] (0,0) -- (0,47) node[above] {$b_t$};
+  \draw[sea,very thick] (1,43) -- (21,3);
+  \foreach \t in {1,3,...,21}
+    \fill[sea] (\t,{45-2*\t}) circle (2.25pt);
+  \node[ink] at (15,36) {$4t+2b_t=90$};
+\end{scope}
+\begin{scope}[shift={(7.45cm,0)},x=1.44cm,y=1.08cm]
+  \foreach \i/\t/\b in {0/21/3,1/44/2,2/67/1,3/90/0} {
+    \draw[ink!12] (\i,0) -- (\i,\b) -- (-.37,\b);
+    \node[below] at (\i,0) {\t};
+    \node[left] at (-.37,\b) {\b};}
+  \draw[ink,-{Stealth}] (-.37,0) -- (3.42,0) node[right] {$t$};
+  \draw[ink,-{Stealth}] (-.37,0) -- (-.37,3.66) node[above] {$b_t$};
+  \draw[rust,very thick] (0,3) -- (3,0);
+  \fill[sea] (0,3) circle (2.25pt);
+  \fill[rust] (1,2) circle (2.25pt);
+  \fill[rust] (2,1) circle (2.25pt);
+  \draw[fill=white,ink,thick] (3,0) circle (2.25pt);
+  \node[ink] at (2.12,2.89) {$t+23b_t=90$};
+\end{scope}
+\end{tikzpicture}
+\caption{At $P/D=227/90$ there are thirteen eligible loose folds.
+The left panel has eleven. The right panel repeats the last
+point on a different scale, then adds folds 44 and 67.
+The open circle is the first tight fold.}\label{fig:records}
+\end{figure}
+
+\begin{mainthm}[Maximum at each denominator]\label{maxloose}
+Fix $D\ge2$. Among all reduced $P/D$ strictly between two
+and three the largest number $M(D)$ of independent loose
+tests is given by the first applicable row below.
+Brackets denote indicators, with all remainders least nonnegative.
+\[
+\begin{array}{@{}ll@{}}
+\toprule
+\text{Condition}&M(D)\\
+\midrule
+2\nmid D & \floo{D/2}\\
+3\nmid D & \floo{D/3}\\
+4\mid D & D/4\\
+5\nmid D & \floo{D/5}+[D\bmod5=3]\\
+7\nmid D,\ D\ne90 & \floo{D/7}+[D\bmod7=4]+2[D\bmod7=5]\\
+\text{Otherwise} & \floo{D/8}+1+[D\bmod8=2]\\
+\bottomrule
+\end{array}
+\]
+Every smaller nonnegative count is attainable as well.
+One may always include $D$ as a further test.
+\end{mainthm}
+
+In particular $M(D)\ge\floo{D/8}$. The denominators
+$D=420k+210$ show the limiting proportion $1/8$ is sharp.
+
+\subsection{A line containing almost all the records}
+
+We prove Theorem~\ref{maxloose}. Each eligible point has
+$b_t<D/2$, since $b_t<a$ and $b_t\le b_1=D-a$.
+Also $a(t+1)>D$ since $at+b_t$ is a positive multiple of $D$.
+Two consecutive indices cannot both be eligible. After a
+residual below $a$, the next residual increases by $D-a$.
+
+Write $B$ for the divisor in the applicable row, so that
+$B\in\{2,3,4,5,7,8\}$.
+
+\begin{lem}[Short step]\label{shortstep}
+If there are more than $\floo{D/B}$ eligible loose folds, then
+\[
+   ar=cD+j,\quad 0<c<r,\quad \gcd(c,r)=1,\quad
+   j\ge1,\quad r+2j<2B .
+\]
+\end{lem}
+\begin{proof}
+Include the point $(D,0)$. Over the resulting list the
+integer $t-2b_t$ increases through a span strictly below
+$2D$. Two successive entries differ by less than $2B$.
+Write $(r,-j)$ for the difference of their lattice points.
+Then $ar-j=cD$ with $0<c<r$ since $j<a<D$.
+Divide $r,c,j$ by the common divisor of $r,c$.
+\end{proof}
+
+\begin{lem}[Progression and exceptions]\label{progressionbound}
+Suppose $ar=cD+j$ with $0<c<r$, $\gcd(c,r)=1$, $j>0$,
+and $rj<D$. Let $0<u<r$ satisfy $r\mid cu+1$. Write
+\[
+             D=ju+r(mj+\ell),\qquad 0\le\ell<j.
+\]
+Then $(u+ir,(m-i)j+\ell)$ for $0\le i\le m$ are successive
+eligible points. The number of eligible loose folds is at most
+\[
+ m+\ell+[cu+1\ne r]\floo{(u-1)/2}
+ \ \le\ \floo{\frac{D-1}{rj}}+\floo{\frac{r-2}{2}}+j-1 .
+\]
+\end{lem}
+\begin{proof}
+The division is possible since $ju\equiv D\bmod r$ and
+$ju<D$. On the lattice the positive value $jt+rb$
+at a positive index with nonnegative error is a multiple of $D$.
+The displayed points lie in the lattice, since $r\mid ct+1$
+there and
+\[
+              r(at+b)=D(ct+1)
+                   \qquad\text{on } jt+rb=D.
+\]
+They are strict record lows, since an earlier point with
+at most the same error would give a smaller positive multiple.
+Their errors are below $a$ by $ra=cD+j$.
+
+Between two of these points any new record would give
+$jt+rb<D+rj<2D$. Hence it would be on the same line and
+again satisfy $r\mid ct+1$. This is impossible between
+successive indices in the indicated residue class.
+
+Up to and including the last point there are $m$ loose points
+of the progression and possibly the last point itself. The
+last point and all later loose points together contribute at
+most $\ell$, by strict decrease of positive errors. Before $u$
+there are at most $\floo{(u-1)/2}$ eligible indices by
+separation. If $cu+1=r$, we have $au<D$ since $ju<D$,
+so $a(t+1)>D$ rules out every earlier test. Finally $mrj<D$
+and $u\le r-1$ give the second bound.
+\end{proof}
+
+\subsection{The six rows}
+
+\begin{proof}[Proof of Theorem~\ref{maxloose}]
+The case $D=2$ has no loose test by Proposition~\ref{residual}.
+For $D=6,30,90$ the upper bounds $1,4,13$ follow directly
+by the following finite calculation. For each $0<a<D$
+coprime to $D$ start with $b=a$ and a counter at zero.
+For $t=1,\ldots,D-1$ compute $x=[-at]_D$. If $x<b$ replace
+$b$ by $x$ and advance the counter by one. The three maxima
+are attained respectively at $a=5,11,47$. The check uses
+only integer remainders and comparisons.
+
+Consider any remaining denominator and suppose the proposed
+bound is exceeded. Apply Lemma~\ref{shortstep}.
+We first eliminate $rj>B$. Put $z=\floo{(r-2)/2}+j-1$.
+For $D\ge L$ the inequalities
+\[
+             rj<L,\qquad Brjz\le L(rj-B)
+\]
+give $rj<D$ and $(D-1)/(rj)+z\le D/B$.
+The following table gives the finite arithmetic for this
+step. A dash in the first column of bounds means no pair
+needs checking.
+\[
+\begin{array}{@{}crl@{}}
+\toprule
+ B&L&\text{Remaining }D<L\\
+\midrule
+ 2,3&\text{---}&\varnothing\\
+ 4&20&12\\
+ 5&60&18,42,54\\
+ 7&168&150\\
+ 8&216&210\\
+\bottomrule
+\end{array}
+\]
+For reproducibility, loop over $2\le r<2B$, $1\le j<B$,
+retaining $r+2j<2B$ and $rj>B$. Substitution gives both
+displayed inequalities at the listed $L$. For each entry in
+the last column the same loop gives $rj<D$ and
+$\floo{(D-1)/(rj)}+z$ at most the proposed bound.
+Lemma~\ref{progressionbound} excludes all these pairs.
+
+It remains to consider $rj\le B<D$. Each prime dividing
+$D$ divides $r$ precisely when it divides $j$, since
+$\gcd(a,D)=1$. When $D\equiv2\bmod4$, the pair $r=j=2$
+would give even $a$. Using these two observations with
+$r\ge2$ and $j\le4$ leaves just the following cases.
+\begin{itemize}
+\item $r=B$ prime and $j=1$. We have $u=D\bmod B$,
+$m=\floo{D/B}$ and $\ell=0$. For $B=5$ the prefix can
+contribute one only at $u=3$. For $B=7$ it contributes
+at most one at $u=4$, at most two at $u=5$, and zero
+elsewhere. Indeed at $u=3,6$ for $B=7$, and at $u=4$
+for $B=5$, we have $cu+1=r$.
+\item $B=4$ and $r=j=2$. Here $u=1$, $\ell=1$ and
+$m+1=D/4$.
+\item $B=8$ and $(r,j)=(2,4)$ or $(4,2)$. In the former
+case $u=1$ and $m+\ell=\floo{D/8}+1+[D\bmod8=2]$.
+In the latter $u=1$ or $3$, and $u=3$ forces $c=1$.
+Thus the prefix is empty and $m+\ell\le\floo{D/8}+1$.
+\end{itemize}
+Lemma~\ref{progressionbound} gives the desired contradiction.
+
+\smallskip\noindent
+\emph{Attainment.}
+For prime $B<D$ choose $0<c<B$ with $cD\equiv-1\bmod B$
+and set $a=(cD+1)/B$. The progression with $j=1$ gives
+$\floo{D/B}$ loose tests. When an extra test at one is
+counted we have $2a>D$. For $B=7$, $u=5$ we have $7a=4D+1$,
+so $b_3=2D-3a<b_1,b_2$ and three gives the second extra test.
+
+For $B=4$ use $a=D/2+1$, and for $B=8$ use $a=D/2+2$.
+In either case $a$ is odd and coprime to $D$.
+Use the progression with $r=2$ and $j=2$ or $4$ respectively.
+Only $B=8$ with $D=8k+2$ needs further points. The last
+error is then three. The errors two and one occur at $4k$
+and $6k+1$, respectively. Both are records, since the
+positive errors are distinct before $D$ and zero first
+occurs at $D$. This includes $D=90$.
+
+Theorem~\ref{classify} allows every subset of the resulting
+loose tests together with $D$.
+\end{proof}

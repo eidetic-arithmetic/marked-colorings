@@ -1,0 +1,251 @@
+\section{Finite prefixes and the order of graph prices}\label{sec:splice}
+
+Order the graph prices pointwise. The upper bound $h$ in the
+next theorem can have strictly larger fractional price than $f$.
+In particular, even the entire sequence of prices in a long
+finite experiment can overstate the eventual rate.
+
+\begin{mainthm}[Preserving a prefix]\label{splice}
+Let $f\le h$ be graph prices with $f(1)\ge3$. For any $L$ there
+is a graph price $u$ satisfying
+\[
+ f\le u\le h,\qquad
+ u(s)=h(s)\quad(s\le L),\qquad
+ u(s)=f(s)\quad(s\ \text{sufficiently large}).
+\]
+The prices $u$ for successive $L$ can be chosen increasing in
+the weak sense. If $f\le h$ is assumed only through $L$, the
+conclusion still holds with upper bound $\max(f,h)$.
+\end{mainthm}
+
+The proof uses shift graphs of Erd\H{o}s and Hajnal~\cite{EH}.
+For their independent sets see Erd\H{o}s, Hajnal, and
+Szemer\'edi~\cite{EHS} and Arman, R\"odl, and Sales~\cite{ARS}.
+We give the short arguments for both coloring bounds, since
+we need the same auxiliary graph for all large folds.
+
+\begin{lem}[A cheap factor]\label{cheap}
+For any $M$ and any graph price $f$ with $f(1)\ge3$, there
+exists a graph $Z$ with $\chi_1(Z)>M$ and $\chi_s(Z)\le f(s)$
+for all sufficiently large $s$.
+\end{lem}
+\begin{proof}
+The fractional price of $f$ is strictly above two. Indeed it
+is attained, and at a positive fold with at most twice as many
+names as the fold, membership of one fixed name would give a
+bipartition along every edge. Take $k$ so that $2+1/k$ is
+strictly below this fractional price.
+
+The vertices of $Z$ are increasing tuples of length $2k+1$
+from a sufficiently long linearly ordered set. Join consecutive
+windows of a tuple one element longer. A proper coloring with
+$m$ colors gives a proper coloring of the tuples one element
+shorter with at most $2^m$ colors. Label each shorter tuple by
+the set of colors of its extensions on the right. Along a shift
+the color of the combined tuple is in the first set and cannot
+be in the second. At length one the graph is complete, proving
+the ordinary lower bound for a sufficiently large ground set.
+
+Use all permutations of the ground set as names. A window
+takes a permutation if the least letter in the new order
+has odd index, numbering from zero. Adjacent windows taking
+the same permutation would have their minima in the common
+part. Those minima must coincide, but the index changes parity.
+By symmetry each window takes exactly $k/(2k+1)$ of all names.
+Repeat this coloring as often as possible, using separate
+names at every vertex for the bounded remainder. The strict
+inequality of the rates absorbs the remainder.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{splice}]
+Take $H$ with price $h$, say on $b$ vertices. Put
+$M=2^{Lb^2}$ and use Lemma~\ref{cheap}. The product
+$H\times Z$ costs at most $h$ everywhere and at most $f$
+eventually, by the two projections.
+
+It still costs exactly $h(s)$ through $L$. Indeed in a minimum
+coloring at $s\le L$ there are at most $Lb$ names. Label each
+vertex of $Z$ with the tuple of all $b$ lists above it. At most
+$M$ labels occur. An edge of $Z$ with identical labels gives a
+coloring of $H$ by that tuple.
+
+Take the maximum with $f$. To obtain an increasing sequence
+of approximations take successive finite maxima. For the last
+assertion apply the result to $f,\max(f,h)$.
+\end{proof}
+
+\subsection{Keeping every possible increase}
+
+Keeping the values through $L$ need not keep the implications
+of the other budgets. For instance, a later tight budget may
+force a particular value by descent. To keep the implications
+we make the splices in two stages.
+
+\begin{thm}[All increases on a finite interval]\label{allchanges}
+Let $f\le h$ be graph prices with $f(1)\ge3$.
+For each $L$ the price $u$ of Theorem~\ref{splice} can be
+chosen so that for \emph{every} $a:\N\to\N$ supported on
+$[0,L]$,
+\[
+        h+a\text{ is a graph price}
+        \quad\Longleftrightarrow\quad
+        u+a\text{ is a graph price}.
+\]
+In particular the sets of independent tests through $L$
+are identical. If $f\le h$ only through $L$, the forward
+implication holds with $u\le\max(f,h)$.
+\end{thm}
+\begin{proof}
+Only finitely many $a$ can work at $h$, since a coloring
+at fold $L+1$ can be trimmed to any smaller fold and hence
+$h(s)+a(s)\le h(L+1)$ there. For each feasible $a$ splice
+$h+a$ to $f$ preserving the prefix through $L$. Call the
+result $v_a$. Choose $B\ge L$ large enough that all $v_a$
+equal $f$ beyond $B$.
+
+Now splice $h$ to $f$, preserving $h$ through $B$.
+For this $u$ the maximum of $u$ and $v_a$ is $u+a$.
+Through $L$ the two initial segments give the answer.
+From $L+1$ through $B$ we have $v_a\le h=u$, and beyond
+$B$ we have $v_a=f\le u$. Conversely the maximum of $h$
+and $u+a$ is $h+a$. This proves the equivalence by disjoint
+union. Apply Theorem~\ref{scalar} for the assertion on tests.
+For the last statement first replace $h$ by $\max(f,h)$.
+Each feasible increase survives this maximum because $f\le h$
+on its support.
+\end{proof}
+
+\subsection{Intervals on one vertex set}
+
+The geometry used below will be uniform in the following
+sense. For some constants $d,A>0$ and $B\ge2$, one can take
+any integer $g\ge0$ and any order $N\ge AB^g$. The graphs
+will be connected, have degree at most $d$, and have girth at
+least $g+1$. In particular the girth can grow logarithmically
+with the order.
+
+\begin{lem}[Nested graphs]\label{ramp}
+For graph prices $f\le h$ with $f(1)\ge3$, there exist
+connected spanning graphs $T\subseteq U$ with prices $f,h$
+and the uniform geometry above.
+\end{lem}
+\begin{proof}
+By Theorem~\ref{scalar} with no active folds, either price can
+be realized on a connected graph of any sufficiently large
+order with the indicated bounds. Identify one vertex of an
+$f$ graph with one vertex of an $h$ graph. This takes the
+maximum of their prices since one list can always be aligned
+by permuting names. Replacing the second graph by a spanning
+tree takes the maximum of $f(s)$ and $2s$, hence gives $f$.
+All cycles stay in one piece. Degrees at the common vertex
+add, and the order is the sum of the orders less one. Taking
+$B$ the larger of the two bases and $A$ the sum of the two
+constants permits any order in the stated range.
+\end{proof}
+
+Say that $h$ \emph{covers} $f$ if $f<h$ and no graph price
+lies strictly between them.
+
+\begin{mainthm}[Minimal changes]\label{cover}
+If $f(1)\ge3$, every strict interval $f<h$ begins with a cover
+of $f$ below or equal to $h$. When $f,h$ differ infinitely
+often there is an infinite chain of successive covers beginning
+at $f$ and staying strictly below $h$.
+
+If $h$ covers $f$, the two prices differ on a finite set,
+by one at each difference. One actual edge realizes the entire
+change, with the uniform geometry of Lemma~\ref{ramp} even
+after insertion. If a tight fold of $f$ changes, the entire
+change is $h=f+e_t$ for one atom $t$ of its tight monoid.
+\end{mainthm}
+\begin{proof}
+Splice at a prefix containing a difference. The price $u$ of
+Theorem~\ref{splice} exceeds $f$ somewhere, and there are only
+finitely many integer sequences between $f$ and $u$. A minimal
+strict increase in this interval is a cover. In particular
+if $h$ itself covers $f$, then $u=h$. This proves finiteness
+of the set of changes. If infinitely many differences remain,
+repeat the first step. No finite number of covers can exhaust
+those differences.
+
+When $h$ covers $f$, pass from $T$ to $U$ of Lemma~\ref{ramp}
+one edge at a time. The first change gives the required pair
+$G,G+xy$. For each $s>0$ choose $g\ge2s$. Then $x,y$ are at
+distance at least $2s$ in $G$, and Lemma~\ref{vacancy} moves
+any overlap to zero with one new name. Hence $h(s)\le f(s)+1$.
+
+Finally let $t$ be the least tight fold of $f$ with $h(t)>f(t)$.
+A decomposition into two positive tight folds would contradict
+subadditivity of $h$ by minimality of $t$. Thus $t$ is an atom,
+and Corollary~\ref{survival} places $f+e_t$ in the interval.
+\end{proof}
+
+\begin{cor}[Moving a cover]\label{movecover}
+Suppose $v$ covers $h$, with $h(1)\ge3$. For every
+rational $\mu$ strictly between two and the fractional price
+of $h$ there are graph prices $u,z$ such that $z$ covers $u$,
+\[
+ z-u=v-h,\qquad u(s)=z(s)=\ceil{\mu s}
+                  \quad\text{for all sufficiently large }s .
+\]
+All changed folds are loose. The two new prices can agree
+with $h,v$, respectively, through any prescribed finite fold.
+\end{cor}
+\begin{proof}
+Take $L$ containing all differences and the prescribed prefix.
+Apply Theorem~\ref{allchanges} to $f(s)=\ceil{\mu s}$ and $h$,
+and set $z=u+(v-h)$. Any intermediate price would be $u+a$
+for $0\le a\le v-h$. The equivalence would give the same
+intermediate increase at $h$. Every changed fold is positive
+and its old price strictly exceeds $\mu s$, as required.
+\end{proof}
+
+\subsection{An infinite progression at one edge}
+
+For an infinite change it can be better to preserve the last
+successful budget anywhere on a progression than to select
+an edge at one specified fold.
+
+\begin{mainthm}[One progression]\label{progression}
+Let $f,h$ be graph prices with $f(1)\ge3$. Suppose that for
+positive integers $r,p$ with $p\notin P=r+p\N$,
+\[
+      h(s)=f(s)+\ind{s\in P},\qquad
+      f(r+jp)=f(r)+jf(p)\quad(j\in\N).
+\]
+Then some connected $G$ with nonedge $xy$ satisfies, for an
+integer $b\ge0$,
+\[
+   \chi_s(G+xy)=h(s),\qquad
+   \chi_s(G)=h(s)-\ind{s\in r+bp+p\N}.
+\]
+One has the uniform geometry of Lemma~\ref{ramp} also after
+insertion. The onset $b$ may depend on the graph.
+
+In particular take $0<a<p$, $2a\ne p$, and $r=p+a$.
+One can take $f=W_p$ of~\eqref{background}. Both graphs then
+have fractional price $8p+6$ and tight folds exactly $p\N$.
+\end{mainthm}
+\begin{proof}
+In Lemma~\ref{ramp} take a maximal spanning subgraph $G$ between
+$T$ and $U$ admitting an $s$-fold coloring on $f(s)$ names for
+\emph{some} $s\in P$. Such a graph exists because $T$ qualifies,
+and $U$ fails at every $s\in P$. Add any one of the remaining
+edges $xy$ of $U$. The resulting price is exactly $h$ since it
+lies between $f$ and $h$ and exceeds $f$ on all of $P$.
+
+Before insertion, success at $r+jp$ implies success at
+$r+(j+1)p$. Indeed $G$ is a subgraph of $U$, so we can add
+a $p$-fold coloring on $h(p)=f(p)$ names. The successful
+indices are therefore a nonempty final segment.
+
+For the last assertion, Proposition~\ref{unit} supplies both
+prices, and on $P$ the formula for $W_p$ reduces to
+$(8p+6)s+2p$. The two claimed fractional prices and tight
+sets follow by comparison with $f$ and $h$.
+\end{proof}
+
+The conclusion leaves the onset free for a reason. Addition
+moves a successful coloring forward along the progression.
+It gives no reverse implication from an arbitrarily late
+success to success at $r$.

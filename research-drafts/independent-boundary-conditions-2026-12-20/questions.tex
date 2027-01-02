@@ -1,0 +1,198 @@
+\section{Further questions and formal statements}\label{sec:questions}
+
+At $ct+c-1$ does every implication between Kneser
+budgets above the line $cs$ still come from addition,
+padding, and two-name descent? For $c\ge4$ a sum at $t$
+could now spend $c-1$ spare names, and a sum at $t+1$
+could spend one. For $c=3$ a tight sum at $t+2$ is also
+available. Already in the square calculation the number
+of excess charges is now enough to leave only one
+minimizing line in a direction. What can replace the
+single-column comparison of Lemma~\ref{wholeextra}?
+For $n=3s$ and $t=qs-r$, $0\le r<s$, the first remaining
+case beyond Corollary~\ref{wholestahl} is $r=3$.
+
+Can one describe the maps themselves at $ct+2$?
+The extra column can carry two names, and distinct upper sets of
+size $t+2$ can share several lower neighbors. The lift used
+in Lemma~\ref{lift} no longer follows from the union bound.
+For the rational projection of Theorem~\ref{farey} the
+corresponding question is what happens for $nD-Pt>1$.
+
+What happens to Corollary~\ref{oddfamily} at $P/D=5/2$,
+when there can be tight even folds? Addition of a tight
+fold now forces the set of odd folds to contain a translate
+of itself.
+
+How small can the graphs be? The number of rows of an invariant
+table can already be very large. Our construction spends a vertex
+for every possible column over the allowed rows before making the
+graph sparse. Even the unmarked problem of a single edge, with an
+arbitrary prescribed subset of the first $L$ folds, asks for a
+more efficient construction. For one exceptional fold without a
+prescribed baseline, sharp order bounds are available
+in~\cite[Theorem AL]{EG}.
+
+Theorems~\ref{fixed} and~\ref{sets} give two different kinds of
+uniformity. In the first we retain the girth and degree bounds,
+but choose tables at only finitely many folds. In the second the
+same nonedge works along a whole arithmetic tail.
+Theorem~\ref{progression} produces a sparse example with an
+unspecified onset. Can one prescribe the onset independently of
+the girth, and can one prescribe several residues at once?
+
+By Theorem~\ref{cover}, a cover changing any tight fold changes
+only that fold. Can a cover change several loose folds?
+By Corollary~\ref{highercover} the first discrepancy must
+be at least $c-1$ names above the line $cs$ whenever the lower
+price dominates this line. Equivalently, can a strict interval have no single-fold
+increase of its lower endpoint within it? By
+Corollary~\ref{movecover} it suffices to consider rates
+arbitrarily close to two, with both endpoints eventually
+equal to the same ceiling.
+
+Can one pass from Theorem~\ref{triple} to four consecutive
+prices? At $n=12$ the corresponding target is
+\[
+ \chi_{4k-r}=12k-2r+\ind{k\notin M}
+       \qquad(0\le r\le3,\ k\ge1)
+\]
+for every nonzero additive submonoid $M$. Already the
+unperturbed last descent uses the first remaining case of
+Stahl's formula above. For the two and three consecutive
+prices the sharp cost at bounded degree is known for
+$M=q\N$. What is the joint cost for many generators?
+
+\subsection*{Formal statements}
+
+{\raggedright The proof map accompanying this article lists the Lean statements
+for every numbered result. All names below are in the namespace
+\texttt{FracDenom}. Theorem~\ref{fixed} uses
+\texttt{IntegerLine.Window.matching} and
+\texttt{IntegerLine.Window.values}. The special construction
+at five uses \texttt{Farey.Window.matching} and
+\texttt{Farey.linear}. For Theorem~\ref{farey} see
+\texttt{Stars.project} and \texttt{Stars.enlarged}.
+Its three-position lemma is \texttt{Stars.adjacent}, and
+the common-star theorem is \texttt{Stars.rigid}.
+The matching statement is an equivalence. Its realization
+predicate includes the quantifier over orders and the extension
+rule on all larger palettes.
+Theorem~\ref{scalar} is \texttt{Low.criterion} together with
+\texttt{Low.all\_subsets}. Theorem~\ref{decide} is
+\texttt{Low.recognize}, with \texttt{Erasure.largest} for
+the extremal price and \texttt{Erasure.squeeze} for the single
+increment.
+Theorems on the independent folds and their sharp onset use
+\texttt{IntegerLine.classify}, \texttt{IntegerLine.range\_iff},
+and \texttt{Interpolation.Universal.tight}.
+The proof of Lemma~\ref{local} is
+\texttt{Interpolation.near\_rigid}.\par}
+
+{\raggedright For Theorem~\ref{two} see \texttt{Changes.classify},
+\texttt{Changes.Schedule.build}, and \texttt{Changes.Exact.scales}.
+For Theorem~\ref{sets} see \texttt{Swing.classify},
+\texttt{Changes.strict\_iff}, and \texttt{Changes.insertion\_iff}.
+Theorem~\ref{project} uses \texttt{Selection.uniform\_host}
+and \texttt{Selection.Counts.project}. For Theorem~\ref{far} see
+\texttt{Distance.classify}, \texttt{Distance.exact\_iff},
+and \texttt{Distance.Plan.build}. The allowance for any
+number of spare names is \texttt{Distance.move}.
+The single-fold theorem uses \texttt{Descent.FreeAt.full}
+and \texttt{Descent.FreeAt.all}. The mixed characterization uses
+\texttt{Mixed.classify} and \texttt{Mixed.matching}.
+The tight price criterion is \texttt{Mixed.edit\_iff} with
+\texttt{Mixed.atom}.
+Theorem~\ref{splice} uses \texttt{Splice.splice} and
+\texttt{Splice.increase}. Simultaneous transfer uses
+\texttt{Transfer.preserve}, \texttt{Transfer.Same.covers},
+and \texttt{Transfer.move}. For Theorem~\ref{cover} see
+\texttt{Splice.exists\_cover}, \texttt{Splice.long}, and
+the statements under \texttt{Splice.Covers}. Theorem~\ref{progression}
+uses \texttt{Tail.Window.every} and \texttt{Tail.progression}.
+Theorem~\ref{rounded} is \texttt{CeilingTests.exact\_ceiling}
+with \texttt{CeilingTests.Exact.matching},
+\texttt{CeilingTests.Exact.values}, and \texttt{CeilingTests.price}.
+For Theorem~\ref{pentagon} see \texttt{Pentagon.independent},
+\texttt{Pentagon.classify}, and \texttt{Pentagon.sharp}.
+The transversal and projection are \texttt{Pentagon.Transversal.star}
+and \texttt{Pentagon.projection}. The two corollaries use
+\texttt{Pentagon.implication} and \texttt{Pentagon.matching}.
+For Theorem~\ref{clock} see \texttt{OddPal.independent},
+\texttt{OddPal.classify}, and \texttt{OddPal.sharp}.
+The product theorem is \texttt{OddPal.transversal\_iff}
+and \texttt{OddPal.projection}. The timing lemma is
+\texttt{OddPal.Walk.tight}. The finite and fixed-price
+consequences are \texttt{OddPal.implication} and
+\texttt{OddPal.matching}.
+For Theorem~\ref{threshold} see \texttt{IntegerLine.implication},
+\texttt{IntegerLine.independent}, and \texttt{Orbit.strict\_prices}.
+The two construction results use \texttt{Orbit.projection}
+and \texttt{Orbit.bank\_price}.
+The extra-column and tree arguments are
+\texttt{Median.Board.factor} and \texttt{Median.Track.separate}.
+Theorems~\ref{median} and~\ref{eliminate} are
+\texttt{Median.factor} and \texttt{IntegerLine.eliminate}.
+The product bound is \texttt{Flags.lower} using
+\texttt{Flags.Odd.tucker}. For Theorem~\ref{classify} see
+\texttt{AllCeilings.classify} and \texttt{AllCeilings.exact\_subsets}.
+For Theorem~\ref{maxloose} see \texttt{StepCount.upper\_tests},
+\texttt{StepCount.sharp}, and \texttt{StepCount.all\_counts}.
+For Theorem~\ref{trade} see \texttt{Transfer.trade},
+\texttt{Transfer.achieve}, \texttt{Transfer.extremal}, and
+\texttt{Transfer.Model.values}.
+Theorem~\ref{blocks} uses \texttt{Blocks.implication} and
+\texttt{Blocks.product}. The cube identity is
+\texttt{Blocks.Cube.sharp}. The two examples use
+\texttt{Levels.two} and \texttt{Levels.three}.
+Theorems~\ref{increases} and~\ref{fullstrip} use
+\texttt{Levels.Edit.iff}, \texttt{Levels.charges}, and
+\texttt{Levels.sharp}. See also \texttt{Levels.independent}
+and \texttt{Levels.Family.matching} for the tables.
+Theorem~\ref{onepair} is \texttt{Majority.table}, the two
+directions being \texttt{Majority.Cube.weights} and the two
+constructions \texttt{Majority.constant} and
+\texttt{Majority.exceptional}. For Theorem~\ref{layers}
+see \texttt{Majority.Cube.classify} and
+\texttt{Majority.Pattern.ball}.
+Theorem~\ref{witness} uses \texttt{Witness.Fan.classify}
+and \texttt{Witness.Fan.bound}. For Theorem~\ref{merger}
+see \texttt{Merger.System.upper},
+\texttt{Merger.System.single\_loss}, and
+\texttt{Merger.System.groups}. The correction is in
+\texttt{Merger.System.zero\_one}.
+Theorem~\ref{controller} is \texttt{Controller.table}.
+The free matching is \texttt{Controller.merge}, and
+\texttt{Controller.Design.amount} reads the variable weight.
+For Theorem~\ref{edgesplits} see \texttt{TwoBlock.classify}
+and \texttt{TwoBlock.peak}. The weighted count culminates
+in \texttt{EdgeGrid.Cover.ceiling}, the residual description
+in \texttt{EdgeGrid.Cover.classify}. For Theorem~\ref{whole}
+see \texttt{Whole.implication} and \texttt{Whole.product},
+with \texttt{Whole.sole} for the global restriction and
+\texttt{Whole.zero} for the extra letters.
+Corollary~\ref{wholestahl} is \texttt{Whole.truncated},
+\texttt{Whole.price}, and \texttt{Whole.three}.
+Theorem~\ref{higher} uses \texttt{Higher.Band.iff},
+and the independent tables use \texttt{Higher.independent}.
+The two alternatives of Theorem~\ref{higherleast} are
+\texttt{Higher.Band.exists\_least} and
+\texttt{Higher.Band.no\_min}. The prefix formula is
+\texttt{Higher.Band.path} and the alternating example is
+\texttt{Higher.odd\_prefix}.
+The two-fold transfer in Theorem~\ref{double} is
+\texttt{Doubling.pair} and \texttt{Doubling.prices}.
+The three common lists are used in \texttt{Doubling.Rule.read}.
+Theorem~\ref{doublecost} uses \texttt{Doubling.strict},
+\texttt{Doubling.periodic}, and \texttt{Doubling.PrefixAt.bound}.
+For Theorem~\ref{sixletters} see \texttt{PaletteCore.Data.anchor}
+and \texttt{PaletteCore.Anchor.relay}. The covering argument
+uses \texttt{Triples.Full.classify}, \texttt{OpenPaths.Cover.eight},
+\texttt{TripleLoad.Load.options}, and \texttt{FourPairs.read}.
+Theorem~\ref{triple} is \texttt{Tripling.triple}.
+For the prices and Theorem~\ref{triplecost} see
+\texttt{Tripling.classify}, \texttt{Tripling.Miss.cost},
+\texttt{Tripling.strict}, and \texttt{Tripling.periodic}.
+The formal proofs use only propositional extensionality, classical choice, and quotient
+soundness. Historical comparisons, illustrations, and the open
+questions are outside the formal statements.\par}

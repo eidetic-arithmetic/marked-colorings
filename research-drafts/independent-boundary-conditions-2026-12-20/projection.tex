@@ -1,0 +1,164 @@
+\section{Integral projection over every alphabet}\label{sec:projection}
+
+Let $R$ have maximum degree at most $D$. Replace each vertex
+$v$ by a fiber of $n$ vertices and each edge by some links
+between the corresponding fibers. Write $H$ for the graph of
+links and $\pi:H\to R$ for the projection. Fix a finite alphabet
+$\Omega$. Along each ordered edge $vw$ of $R$ prescribe a relation
+$C_{vw}\subseteq\Omega^2$ of forbidden pairs, with
+$C_{wv}=C_{vw}^{\mathsf T}$. Fix an integer $r\ge1$. Assume that each letter in either
+position occurs in at most $r$ pairs of the relation. Equality
+of letters gives ordinary disjointness. A matching of letters
+along an edge gives the correspondence version.
+
+An assignment on $R$ gives $v$ a set $F_v\subseteq\Omega$. It
+is \emph{compatible} when $F_v\times F_w$ misses $C_{vw}$ for
+each edge. Upstairs use the same relation on every link over $vw$.
+The sets at different copies of a vertex may initially be different.
+
+\begin{mainthm}[Integral projection]\label{project}
+For every $D,r$ there is a constant $d$ with the following
+property. For every $R$ as above and every $g\ge1$, one can
+choose $H$ of girth at least $g$ and maximum degree at most
+$d$, with
+\[
+                 n=8q(d+1)^g,\qquad q=(Dr)^2+Dr+2.
+\]
+If $R$ is connected with at least two vertices, $H$ is connected.
+For every finite alphabet, every choice of the indicated relations,
+and every compatible assignment $U$ on $H$, there is a compatible
+assignment $F$ on $R$ with
+\begin{align}
+        \bigcap_{\pi(x)=v}U_x &\ \subseteq\ F_v\
+                         \subseteq\ \bigcup_{\pi(x)=v}U_x,
+                    \label{contain}\\
+        |F_v|&\ \ge\ \floo{\frac1n\sum_{\pi(x)=v}|U_x|}.
+                    \label{floor}
+\end{align}
+The conclusion holds simultaneously for all spanning subgraphs
+of $R$ on retaining just their links.
+\end{mainthm}
+
+This rounds the sum of all letter multiplicities only once at
+each vertex. A particular color need never be rounded in the
+direction of its own majority. For example, many letters may be
+rare, yet together account for most of the required list size.
+
+\subsection{The cut condition}
+
+We recall the sparse links lemma of~\cite[Lemma 14.1]{EG}.
+For each $q\ge2$ there is a number $M_q$ depending only on $q$.
+With $d=DM_q$ and any integer $h\ge1$, the geometric assertions
+of Theorem~\ref{project} hold with $n=8qh(d+1)^g$. For every
+ordered edge, suppose $A$ in its first fiber is nonempty and
+$B$ in its second fiber has no link to $A$. Then
+\begin{equation}\label{cut}
+                m|B|\ge n\quad\Longrightarrow\quad
+                m|A|< n-|B|,\qquad m=2q.
+\end{equation}
+These conclusions hold with the same links for all spanning
+subgraphs. We use $h=1$ here. We will occasionally enlarge $h$
+to keep specified sites far apart. No bound on the alphabet
+enters the choice of links.
+
+For a letter $a$, let $u_v(a)$ be its number of occurrences
+in the fiber at $v$. A forbidden pair $(a,b)\in C_{vw}$ implies
+\begin{equation}\label{countcut}
+ u_v(a)>0,\quad m u_w(b)\ge n\quad\Longrightarrow\quad
+                      m u_v(a)< n-u_w(b).
+\end{equation}
+The entire rounding argument uses just these inequalities.
+
+\begin{lem}[Selection from counts]\label{select}
+Let $n\ge1$, $K=Dr$, and $m\ge K^2+K+1$. Suppose integer
+counts $0\le u_v(a)\le n$ satisfy~\eqref{countcut}. There is
+a compatible $F$ containing every letter of count $n$, omitting
+every letter of count zero, and satisfying
+$|F_v|\ge\lfloor\sum_a u_v(a)/n\rfloor$.
+\end{lem}
+
+\begin{proof}
+Call a letter large at $v$ if $m u_v(a)\ge n$, and put
+\[
+ \begin{aligned}
+   L_v&=\{a:m u_v(a)\ge n\},&
+   J_v&=\sum_{a\in L_v}(n-u_v(a)),\\
+   T_v&=\sum_{a\notin L_v}u_v(a),&
+   k_v&=\floo{T_v/n}.
+ \end{aligned}
+\]
+All the large sets $L_v$ are compatible by~\eqref{countcut}.
+We shall add $k_v$ small letters and delete at most $J_v/n$
+large ones. The order of the operations will matter.
+
+A small letter of positive count at $v$ is eligible unless
+it conflicts with a large letter at some neighbor $w$ for which
+\[
+                            J_w<K n k_v.
+\]
+To bound the weight excluded by such a neighbor, charge each
+letter it excludes to one large letter $b$ forbidding it.
+There are at most $r$ charges to $b$. In the units $m u_v(a)$
+the weight of each charge is at most $n-u_w(b)$
+by~\eqref{countcut}. Thus this neighbor excludes weight at
+most $rJ_w$. Even counting repetitions, all neighbors together
+exclude at most $K^2 n k_v$. The eligible letters have weight
+at least
+\[
+                   mT_v-K^2 n k_v\ \ge\ (K+1)n k_v .
+\]
+Each weighs at most $n$. There are at least $(K+1)k_v$ choices.
+
+Process the vertices in nondecreasing order of $k_v$. At $v$
+choose $k_v$ eligible letters compatible with all prior choices
+of small letters. At most $Dr k_v=Kk_v$ candidates are forbidden
+by those choices, so the process succeeds.
+
+Finally delete from each $L_w$ the letters in conflict with
+chosen small letters. If $K=0$ no deletion is needed. Otherwise
+each contributing neighbor $v$ costs at most $r k_v$ deletions,
+and $K n k_v\le J_w$ by eligibility. There are at most $D$
+such neighbors. At most $J_w/n$ large letters are lost, and a
+letter present everywhere in its fiber cannot be lost
+by~\eqref{countcut}. The resulting sets are compatible and have
+sizes at least
+\[
+ |L_w|+\floo{T_w/n}-\floo{J_w/n}
+       \ \ge\ \floo{|L_w|+(T_w-J_w)/n}.
+\]
+The quantity inside the last floor is the mean size required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{project}]
+Apply the sparse links lemma with the stated $q$.
+Equation~\eqref{cut} gives~\eqref{countcut} by considering the
+two occurrence sets, and $2q\ge K^2+K+1$. Apply
+Lemma~\ref{select} and count incidences in each fiber. An edge
+of $R$ can be ignored by setting its forbidden relation empty.
+\end{proof}
+
+\begin{cor}[Names, demands, and prices]\label{lists}
+Allow lists of required and permitted letters and an exact
+demand at every base vertex. With these data pulled up by
+$\pi$, feasibility is the same upstairs and downstairs. If the
+lists on selected vertices are prescribed in full on their
+entire fibers, the same holds with any joint predicate on these
+assigned sets. In particular $\chi_s(H)=\chi_s(R)$ at every
+fold, with equality of fractional prices and of tight folds.
+\end{cor}
+
+\begin{proof}
+Copy a base assignment in one direction. In the other, keep
+the required letters and trim the projected lists down to the
+demands. This is possible by~\eqref{contain} and~\eqref{floor}.
+A full prescription on a fiber leaves only the prescribed set
+as a possible projection. For the last assertion take equality
+of letters as the forbidden relation, which has width one.
+\end{proof}
+
+There is a distinction between prescribing a whole fiber and
+prescribing one representative of it. The corollary concerns
+the first operation. For a representative we can copy a
+prescription in one direction, but an arbitrary projection might
+change its list. The proof below uses projection only to certify
+an unmarked lower bound.

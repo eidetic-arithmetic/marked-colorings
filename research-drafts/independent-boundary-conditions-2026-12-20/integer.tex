@@ -1,0 +1,384 @@
+\section{One spare name above an integer line}\label{sec:integer}
+
+When the threshold is an integer $c$, its circular clique is
+just a clique. The cyclic order which let us follow one letter
+has disappeared. Instead we use a small rectangular array.
+The extra column detects an entire alphabet. When there is
+no such alphabet, the lists can be lifted to a tree.
+
+Call a graph \emph{$c$-covered} if every vertex and every edge
+lies in a clique of size $c$. Throughout this section $c\ge3$
+and the folds $s,t$ are positive. We allow $\chi_0=0$ in a
+remainder.
+
+\begin{thm}[Deleting one strict factor]\label{median}
+Let $Y$ be connected, nonempty, and $c$-covered, and let
+$n\ge cs+1$. Then
+\[
+ Y\times\KG(n,s)\longrightarrow\KG(ct+1,t)
+\]
+if and only if at least one of the following holds.
+\begin{enumerate}
+\item $Y\longrightarrow\KG(ct+1,t)$.
+\item $n=cs+1$, $s\le t$, and $\chi_{t-s}(Y)\le c(t-s)$.
+\end{enumerate}
+\end{thm}
+
+The converse is immediate by projection or by adjoining the
+$s$ names from the second factor to the lists on $Y$.
+The two alternatives need not be disjoint.
+For the forward implication write $F_y(X)$ for the output list
+at $(y,X)$ and $\Omega$ for the $ct+1$ output names. For
+$|H|=s-1$ and a disjoint $(c+1)$-set $A$, call
+\[
+                     (F_y(H+x):x\in A)
+\]
+a row, writing $H+x=H\cup\{x\}$. A row is \emph{large} if
+its union contains more than $t+1$ names.
+
+\subsection{What a large row determines}
+
+\begin{lem}[The extra column]\label{column}
+If a large row occurs, there is an injection $j:[n]\to\Omega$
+and there are sets $B_y\subseteq\Omega\setminus j([n])$ with
+\[
+                  F_y(X)=B_y\cup j(X)
+\]
+for every $y,X$. The $B_y$ are disjoint on edges.
+\end{lem}
+
+\begin{proof}
+Take a $c$-clique $y_1,\ldots,y_c$ in $Y$. Use disjoint
+$(s-1)$-sets $H_i$ and one common alphabet $A$ of $c+1$
+additional letters. This takes $cs+1$ input letters.
+Any given row can be included. In the resulting array
+$F_{y_i}(H_i+x)$, two cells in different rows and different
+columns are disjoint. Thus all occurrences of each output
+name lie in one row or one column. Assign the name to such
+a line, making an arbitrary choice in case of ambiguity or
+nonuse. If the least row and column counts are $r,b$,
+the intersection of two minimizing lines gives
+\[
+                r+b\ge t,\qquad cr+(c+1)b\le ct+1 .
+\]
+Consequently $r+b=t$ and $b\le1$.
+
+If $b=0$, the names assigned to the other $c-1$ rows leave
+at most $t+1$ names for any one row. If $b=1$, all counts
+are exact. Each cell takes its row's $t-1$ names and its
+column's single name. In particular all rows are large.
+
+Fix $y,H$ giving a large row. Changing one letter of $A$
+leaves $c$ lists with union of size $t-1+c>t+1$.
+All choices of $A$ therefore give the second case, by single
+exchanges. The fixed part is the intersection of any two lists
+in a row, so these parts agree along the exchanges. The whole
+row on $[n]\setminus H$ has a fixed core and reads its extra
+letter injectively.
+
+For adjacent $y,z$ and disjoint backgrounds $H,J$, the two
+rows can be compared on any $c+1$ further letters by
+completing the array. If one is large so is the other, and
+their names agree on every letter outside both backgrounds.
+For any two backgrounds at $y$, choose a third at a neighbor
+disjoint from both. We may also avoid any one prescribed
+letter, since $n\ge cs+1$. This propagates largeness to every
+background at $y$ and removes the dependence of each letter's
+name on the background. Connectivity does the same for the
+vertex. Any two letters are alternatives in some row, so the
+resulting global map $j$ is injective.
+
+In particular $j(X)\subseteq F_y(X)$. The difference is
+unchanged under a single exchange in $X$, by the fixed core
+description. It is therefore a set $B_y$ independent of $X$.
+No name $j(x)$ can occur there. Choose an input avoiding $x$
+at $y$ and a disjoint input containing $x$ at a neighbor.
+The same disjointness requirement gives $B_y\cap B_z=\varnothing$
+on every edge.
+\end{proof}
+
+Thus $s\le t$ and a $c$-clique gives
+$ct+1\ge n+c(t-s)$. We obtain $n=cs+1$ and the second
+alternative of Theorem~\ref{median}.
+
+\subsection{Small rows and walks in a tree}
+
+Suppose now that no row is large. Fix a set $W$ of $2s+1$
+input letters. Only $s$-subsets of $W$ will be used at the
+two ends of an edge. We give the details of the lift, since
+the centers must be chosen at the vertices before we know
+which edge will be tested. For related uses of walks and
+trees in graph products see Wrochna~\cite{W} and
+Tardif and Wrochna~\cite{TW}.
+
+For each $y$ the following two collections of inputs have
+output union of size at most $t+1$.
+\begin{enumerate}
+\item All $s$-sets in $W$ containing a given $(s-1)$-set.
+Three lists would suffice to witness failure, by choosing
+a first list and witnesses for two further names. Their
+extra letters fit in a row on the full input alphabet.
+\item All $s$-sets in a given $(s+1)$-subset of $W$.
+Use the complement of that subset in $W$ at a neighbor
+in a $c$-clique through $y$. Give the remaining $c-2$
+vertices disjoint $s$-sets outside $W$. The $c-1$ fixed
+lists leave just $t+1$ names.
+\end{enumerate}
+Call two inputs neighbors under exchange if they differ in
+one letter. Their output lists are equal or are joined through
+their union in the incidence graph of the $t$- and
+$(t+1)$-subsets of $\Omega$. Each edge of the incidence graph
+is labeled by the name added or removed.
+
+\begin{lem}[Consistent lift]\label{lift}
+At each $y$ one can lift the lists to the tree of walks
+without immediate reversal in the incidence graph so that
+every exchange lifts to the indicated path, staying still
+for equal lists.
+\end{lem}
+
+\begin{proof}
+Root the tree at one list. From a walk, following an edge
+appends it or deletes the last edge if they are reverses.
+There is a unique walk back to the root without reversal,
+obtained by successive deletions. The projection to the
+endpoint gives exactly one neighbor above each allowed step.
+Any triangle of exchanges in either collection above is
+consistent. Its lists lie under a common upper set, so
+the walk round it cancels in pairs.
+
+For an explicit induction require all inputs to contain a
+fixed $H\subseteq W$, starting at $|H|=s$ and descending.
+One may lift the first list to any chosen preimage.
+For $|H|<s$ choose $a\in W\setminus H$ in the first
+input. First lift the inputs
+containing $H+a$. For each remaining $X$ containing $H$,
+use any already lifted input inside $X+a$ to lift $X$.
+There is such an input because $X\setminus H$ is nonempty.
+All the choices and $X$ lie in the second collection, so
+the result is independent of the choice and respects every
+exchange to an old input. Finally, two neighboring new inputs
+share an $(s-1)$-set $J$ containing $H$. Together with
+$J+a$ they lie in the first collection. The two previously
+checked exchanges give the last one by cancellation.
+\end{proof}
+
+Choose a cyclic order on $W$ and take the $2s+1$ intervals
+$X_i$ of length $s$ in the order of starts $0,s,2s,\ldots$
+modulo $2s+1$. Then $X_i\cap X_{i+1}=\varnothing$ cyclically.
+At each $y$ take a median of the lifted lists of this sample,
+minimizing the sum of the distances to them, with multiplicity.
+The median belongs to the finite subtree spanned by the sample,
+since moving toward that subtree from outside decreases all
+distances. At most $s$ sample points can be in any one branch
+from the median. Otherwise a step into that branch decreases
+the sum. Write $M_y$ for its projected set, of size $t$ or $t+1$.
+
+\begin{lem}[Comparing the centers]\label{centers}
+For every edge $yz$ of $Y$, $M_y\cap M_z=\varnothing$.
+\end{lem}
+
+\begin{proof}
+Keep $y,z$ free in a $c$-clique and put disjoint inputs
+outside $W$ at the remaining $c-2$ vertices. The names left
+form a set $R$ of size $2t+1$. All lists used at $y,z$ are
+in $R$, and for disjoint inputs $X,Z\subseteq W$ we have
+\[
+                     F_y(X)\subset R\setminus F_z(Z).
+\]
+Read the lists at $z$ by complementing them in $R$. We check
+that their lifts fit in the same tree as the lifts at $y$,
+with each indicated inclusion giving a single edge.
+
+Fix $Z$. The possible $X$ lie in $W\setminus Z$, of size
+$s+1$. Any two are neighbors under exchange. The lifts of
+their lists have a common upper neighbor over
+$R\setminus F_z(Z)$. Indeed two distinct lists already
+determine this upper set, and the lift respects every
+exchange. If all lists agree, take the unique neighbor
+over the specified upper set. This defines the lift at $Z$.
+For neighboring $Z,Z'$ the resulting upper vertices are
+joined through the lift at $W\setminus(Z\cup Z')$.
+If the upper sets coincide so do their lifts, and otherwise
+this is exactly the complemented exchange path.
+
+To see that this comparison carries the originally chosen
+median, note that exchange paths connect all the inputs.
+Their lifts and the paths between them lie over sets in $R$,
+since each intermediate set is a union of lists in $R$.
+Project any path from one fixed lift, complement its sets,
+and lift it again from the corresponding upper vertex.
+Complementing preserves the edge labels and all cancellations.
+Thus the spanned subtrees are isometric and the projected
+median at $z$ becomes $R\setminus M_z$.
+
+If the two medians coincide, the assertion follows.
+Otherwise exclude at each median the branch toward the other.
+On each side at least $s+1$ of the $2s+1$ sample points
+remain. Pair $X_i$ at $y$ with $X_{i+1}$ at $z$.
+At least one pair remains on both sides. Its two lifts
+are adjacent, but their path passes through both distinct
+medians. The lifts must therefore be the medians themselves,
+in the order giving $M_y\subset R\setminus M_z$.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{median}]
+Lemma~\ref{column} handles a large row. Otherwise choose
+any $t$ names from each $M_y$. Lemma~\ref{centers} makes
+these choices a $t$-fold coloring of $Y$.
+\end{proof}
+
+\subsection{Eliminating every strict premise}
+
+For a finite set $H$ of pairs $(s,n)$ with $s>0$, write
+$H\models(t,m)$ if every graph satisfying $\chi_s\le n$
+for all $(s,n)\in H$ also satisfies $\chi_t\le m$.
+We call $(s,n)$ tight relative to $c$ if $n=cs$.
+
+\begin{thm}[One spare name]\label{eliminate}
+Suppose $n\ge cs$ for all $(s,n)\in H$. Let $H_0$ consist
+of its tight pairs and let $M$ be the additive monoid generated
+by their folds, including zero. Then
+\begin{align*}
+ H\models(t,ct+1)\quad\Longleftrightarrow\quad&
+ H_0\models(t,ct+1)\\
+ &\text{or}\quad
+ \exists(s,cs+1)\in H,\quad s\le t,\quad t-s\in M .
+\end{align*}
+\end{thm}
+
+\begin{proof}
+Addition gives sufficiency. For necessity use induction on
+the number of strict premises. Remove one such pair $(s,n)$.
+Let $Y$ be the product of the Kneser graphs of the remaining
+premises. This product satisfies those premises, and every
+graph satisfying them maps to it, as in
+Proposition~\ref{largest}. It is connected by the same
+exchange argument. In every coordinate a disjoint pair of
+input sets extends to $c$ disjoint sets, so the product is
+$c$-covered. If no premises remain, instead take a complete
+graph on more than $ct+1$ vertices.
+
+The product $Y\times\KG(n,s)$ satisfies all the premises.
+Apply Theorem~\ref{median}. If $Y$ admits the target coloring,
+the removed premise was unnecessary and induction applies.
+This is impossible for the auxiliary complete graph.
+Otherwise $n=cs+1$, $s\le t$, and $Y$ admits a coloring
+at the tight budget for $t-s$. For a nonempty product
+the tight factorization of~\cite[Theorem 16.1]{EG} expresses
+that fold as a sum of folds of tight factors. Indeed every
+copy of a factor in the factorization contributes its
+whole fold, and a strict factor contributes no copies.
+For the complete graph the remainder must be zero.
+\end{proof}
+
+In particular an arbitrary number of strict premises can help
+only by contributing one summand, whose cost uses up the
+entire spare name. To extract an explicit criterion below
+the first tight premise we recall the following product bound.
+
+\begin{lem}[Kneser product bound]\label{kneserproduct}
+Let $m\ge0$. In a finite nonempty product of $\KG(n_i,s_i)$
+with $s_i\ge1$ and $n_i\ge 2s_i+m$, every $t$-fold coloring
+requires at least $2t+m$ names.
+\end{lem}
+
+This is the ordinary product bound followed by two-name
+descent. For the product results see
+Simonyi, Tardif, and Zsb\'an~\cite{STZ} and
+Alishahi and Hajiabolhassan~\cite{AH}. We give a
+self-contained argument using one sign sequence for
+all factors. Compare Matou\v{s}ek~\cite{Mat} for the
+combinatorial method for Kneser's conjecture.
+
+\begin{proof}
+Recall the octahedral form of Tucker's lemma. Label the
+nonzero sign vectors in $\{0,+,-\}^N$ by signed integers
+of absolute value at most $b$, reversing labels on negation.
+If filling zero entries never produces the opposite label,
+then $b\ge N$.
+
+Here is a parity verification. Regard a sign vector as a set
+of signed coordinates, called a face, with no opposite pair.
+Use the same convention for the target letters. Sum modulo
+two. For a function $f$ on faces write
+\[
+           \partial f(X)=\sum_{x\in X}f(X\setminus\{x\}).
+\]
+Then $\partial^2=0$. Start with $f_0(\varnothing)=1$.
+On target faces of size $i+1$ set $f_{i+1}=\partial f_i$
+on one member of each antipodal pair and zero on the other.
+Inductively $\partial f_i$ is invariant under sign reversal,
+by applying $\partial$ to the previous identity
+\[
+            f_{i+1}(X)+f_{i+1}(-X)=\partial f_i(X).
+\]
+
+On a source face of size $i$ let $g_i$ sum $f_i$ over the
+sets of labels of maximal flags of nonempty subfaces,
+discarding flags with repeated labels. The labels cannot
+contain an opposite pair. The same identity holds for $g_i$.
+Indeed, in the sum of $\partial f_i$ over flags of length
+$i+1$, flags with a repetition would contribute zero even
+if included with one label deleted at a time. Only a single
+duplicated pair can survive a deletion, and then it contributes
+twice. Deleting an intermediate label leaves two choices
+for the omitted face, interchanging two successive insertions.
+Only deletion of the last label remains, giving $\partial g_i$.
+
+Sum $g_i$ on all sign choices on the first $i$ coordinates.
+This sum starts at one and is unchanged at the next step.
+Pair each face with positive new coordinate with its negative
+and apply the identity. Deletions of an old coordinate cancel
+in pairs and deleting the new coordinate gives the preceding
+sum. Thus some full flag uses $N$ distinct absolute labels,
+as asserted.
+
+Now suppose a coloring by $m+1$ ordinary colors exists.
+Put $D=\max_i s_i$ and $N=m+2D$. For a nonzero vector
+take the sign of the first nonzero entry. Delete zeros and
+count the runs of constant sign. If there are fewer than
+$2D-1$ runs, use the count as absolute label. Otherwise
+select the first coordinate of each run. In the first
+$m+2s_i$ positions at least $2s_i-1$ selections remain.
+Thus at least $s_i$ have the chosen sign. Take the first
+$s_i$ such coordinates as the input in factor $i$. Use the
+color of the resulting tuple plus $2D-2$ as absolute label,
+numbering the colors from one.
+
+This labeling reverses on negation and has absolute values
+at most $N-1$. A change of initial sign on filling zeros
+increases the number of runs, since the old alternating
+subsequence is still present. In the large case opposite
+initial signs give disjoint inputs in every factor, since
+the original nonzero entries are fixed. Thus comparable
+faces never have opposite labels. This contradicts Tucker's
+lemma. Finally, any $t$-fold coloring on at most $2t+m-1$
+names could be padded to that size and descended $t-1$
+times, giving an ordinary coloring on $m+1$ names.
+\end{proof}
+
+\begin{cor}[Before the first tight premise]\label{early}
+In Theorem~\ref{eliminate} suppose every tight premise has
+fold greater than $t$. Then $H\models(t,ct+1)$ if and only
+if $(t,ct+1)\in H$ or
+\[
+                   c=3,\qquad (t+1,3(t+1))\in H.
+\]
+\end{cor}
+\begin{proof}
+The additional case suffices by descent. Otherwise every
+tight premise has $(c-2)s\ge(c-2)t+2$. If the tight part
+is nonempty, Lemma~\ref{kneserproduct} gives a cost of
+at least $ct+2$ on its product. The empty set of premises
+also fails, by a large clique. In the remaining alternative
+of Theorem~\ref{eliminate} the additive remainder $t-s$
+must be zero.
+\end{proof}
+
+Taking $H_0$ empty proves the strict implication at
+\emph{every} integer threshold $c\ge3$. At $c=3$ and
+$t=4$, for example, even all the tests on $3s+1$ names
+at other positive folds up to any specified cutoff, together
+with tight tests at any finite list of folds $s\ge6$, fail
+to force a coloring on 13 names at fold four.

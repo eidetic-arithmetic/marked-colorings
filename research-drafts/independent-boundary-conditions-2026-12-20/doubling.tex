@@ -1,0 +1,266 @@
+\section{The cost of alternating prices}\label{sec:doubling}
+
+At $c=3$ the sequence of Corollary~\ref{higherlimit} begins
+\[
+        5,\ 7,\ 11,\ 13,\ 17,\ 19,\ 23,\ 25,\ \ldots .
+\]
+Every second price is as small as it can be above the line.
+The preceding price is then as large as descent permits.
+To compute the cost of a long prefix we will make both prices
+depend on one coloring of a smaller graph.
+
+\begin{customthm}{AF}[Two consecutive folds]\label{double}
+Let $c\ge3$, $b=2c-3$, and
+$A_c=\binom{2c}2(1+\binom{2c}3)$.
+For every nonempty connected graph $Y$ there is a graph $H$
+with $A_c|V(Y)|$ vertices and maximum degree at most
+$A_c(\Delta(Y)+1)-1$ such that, for every $k\ge1$,
+\begin{equation}\label{eq:bothfolds}
+ \chi_{2k-1}(H)=2ck-2
+ \quad\Longleftrightarrow\quad
+ \chi_{2k}(H)=2ck
+ \quad\Longleftrightarrow\quad
+ \chi_k(Y)\le bk.
+\end{equation}
+The first two prices cannot be smaller. If $\chi_k(Y)\le bk+d$
+with $d\ge0$, both are within $d$ of their lower bounds.
+In particular, when $\chi_k(Y)\le bk+1$, put
+$g(k)=\ind{\chi_k(Y)>bk}$. Then
+\begin{equation}\label{eq:doubleprice}
+ \chi_{2k-1}(H)=c(2k-1)+(c-2)+g(k),\qquad
+ \chi_{2k}(H)=c(2k)+g(k).
+\end{equation}
+\end{customthm}
+
+\subsection{Three shared lists}
+
+We use a feature of $\KG(2c,2)$ at exactly the budget of
+Theorem~\ref{whole}. Call the elements of its alphabet
+\emph{letters}. Each vertex is a pair of letters.
+
+\begin{lem}[The exceptional name]\label{doublepair}
+In any $(2k-1)$-fold coloring of $\KG(2c,2)$ on $2ck-2$ names
+the palette splits into disjoint groups $B_i$ indexed by the
+letters, and one further name $\delta$. There is a triple
+$T$ such that
+\[
+             |B_i|=\begin{cases}
+                    k-1 & i\in T,\\ k & i\notin T.
+                   \end{cases}
+\]
+The list at $ij$ can use only $B_i\cup B_j$, with $\delta$
+also allowed if $i,j\in T$. Every pair touching $T$ uses
+all the names allowed to it.
+
+A further list at a pair $e$, disjoint from the original
+lists at all pairs disjoint from $e$, obeys the same restriction.
+\end{lem}
+
+\begin{proof}
+Repeat the lists in $c$ identical rows to form the array of
+Section~\ref{sec:edgegrid}. Charge every unused name to a
+letter. Every other name occurs in all rows and so cannot
+be charged to a row. Thus only complete collections of letter
+stars are removed, two layers at a time.
+Lemma~\ref{edgethree} leaves at most two layers. Since the
+demand is odd, it leaves precisely one.
+Lemma~\ref{edgeone} gives the triple, the exceptional name,
+and the sizes of all the groups. At any pair meeting $T$ the
+allowed set has size exactly $2k-1$.
+
+Suppose the further list at $e$ uses a name from $B_i$
+with $i\notin e$. Choose a letter outside $e$ on the opposite
+side of $T$ from $i$. This is possible since each side has at
+least three letters. The resulting pair with $i$ uses all of
+$B_i$, a contradiction. If $e$ is not contained in $T$, it
+misses some pair in $T$. That pair uses $\delta$, excluding
+it at $e$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=.62cm,font=\small]
+\foreach \x/\lab in {0/{Pairs inside $T$},6.1/{Pairs with letter $4$}}{
+  \node[text=ink] at (\x+2.55,3.48) {\lab};}
+\foreach \y/\pair/\a/\b in {2/12/1/2,1/13/1/3,0/23/2/3}{
+  \node[text=ink] at (.57,\y+.4) {$\pair$};
+  \foreach \x/\i in {1.16/\a,2.3/\b}{
+    \filldraw[rounded corners=2pt,fill=sea!9,draw=sea!55]
+      (\x,\y) rectangle ++(1,.8);
+    \node[text=sea] at (\x+.5,\y+.4) {$B_{\i}$};}
+  \filldraw[rounded corners=2pt,fill=rust!9,draw=rust!55]
+    (3.44,\y) rectangle ++(1,.8);
+  \node[text=rust] at (3.94,\y+.4) {$\delta$};}
+\foreach \y/\i in {2/1,1/2,0/3}{
+  \node[text=ink] at (6.67,\y+.4) {$\i 4$};
+  \filldraw[rounded corners=2pt,fill=sea!9,draw=sea!55]
+    (7.26,\y) rectangle ++(1,.8);
+  \node[text=sea] at (7.76,\y+.4) {$B_{\i}$};
+  \filldraw[rounded corners=2pt,fill=ink!8,draw=ink!55]
+    (8.4,\y) rectangle ++(2.14,.8);
+  \node[text=ink] at (9.47,\y+.4) {$B_4$};}
+\end{tikzpicture}
+\caption{The six forced lists at $T=\{1,2,3\}$ and $k=2$.
+The three lists on the left fix the palette outside their
+union. The same two names from that palette appear in each
+list on the right.}\label{fig:shared}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{double}]
+Use one alphabet of $2c$ letters throughout. Over every vertex
+$x$ of $Y$ place a central copy of $\KG(2c,2)$, and one more
+copy for each triple $U$ of letters. Choose $i_U\notin U$
+once for each triple. Add the following edges.
+\begin{enumerate}
+\item Over $x$, join each pair inside $U$ in copy $U$ to
+every disjoint pair in the central copy.
+\item For each $xy\in E(Y)$, join disjoint pairs in the two
+central copies.
+\item For each such $xy$ and each $U$, join $ai_U$ in copy
+$U$ over $x$ to $a'i_U$ in copy $U$ over $y$ whenever
+$a,a'\in U$ are distinct.
+\end{enumerate}
+All neighbors lie over a closed neighborhood in $Y$, which
+gives the degree bound. Counting copies gives the order.
+
+\emph{Even folds.}
+Suppose we have a $k$-fold coloring of $Y$ on $bk+d$ names.
+Take $2c$ disjoint groups of $k$ names and $d$ more names.
+In every central copy give each pair the two corresponding
+groups. In copy $U$ keep the three groups indexed by $U$.
+The remaining palette has size $bk+d$. Transfer the coloring
+of $Y$ onto it with the same renaming for all $x$. Give
+$i_U$ over $x$ the group specified by the transferred list
+at $x$. Divide the remaining names into $b-1$ groups of $k$
+and $d$ unused names in any way. Again give every pair the
+two groups at its ends. The last edges work because the two
+groups read from $Y$ are disjoint, and each avoids the three
+fixed groups. This proves the even upper bound, and descent
+gives the odd one.
+
+\emph{Odd folds.}
+Take any coloring at the odd budget in~\eqref{eq:bothfolds}.
+Lemma~\ref{doublepair} applies in one central copy. Its
+restriction propagates across each edge of $Y$ to the next
+central copy. The pairs touching $T$ again use everything
+allowed, so the same argument repeats. Connectedness gives
+a common rule. Every group is used at a mixed pair and
+$\delta$ occurs on all three pairs inside $T$. Thus the
+palette cannot be reduced even by one. The even lower bound
+follows from a clique of size $c$.
+
+Now examine the copy indexed by $T$ over each $x$. By the
+first set of edges and the lemma, its three lists on pairs
+in $T$ agree with the central ones. In particular all three
+contain $\delta$. Apply the lemma inside this copy. No letter
+belongs to all three pairs, so $\delta$ must be its exceptional
+name and the exceptional triple must be $T$. Consequently
+the palette outside the three lists is the same set of $bk$
+names for every $x$. The group at $i_T$ consists of $k$ of
+these names, and occurs at all three pairs $ai_T$ with
+$a\in T$ (Figure~\ref{fig:shared}). The last edges make the
+groups at $i_T$ into a $k$-fold coloring of $Y$ on that common
+palette. This proves the odd implication. The even implication
+follows by descent.
+\end{proof}
+
+\subsection{Infinite sequences and finite prefixes}
+
+\begin{cor}[Paired drops]\label{doubleclass}
+Let $M\subseteq\N$ contain zero and put $g(k)=\ind{k\notin M}$.
+The two formulas~\eqref{eq:doubleprice} are the prices of a
+graph at all $k\ge1$ if and only if $M$ is a nonzero additive
+submonoid. The fractional price is then $c$ and the tight
+folds are $2M$. A degree bound depending only on $c$ suffices.
+\end{cor}
+\begin{proof}
+The excess over $cs$ is bounded, giving fractional price $c$.
+The positive folds of excess zero are exactly the doubles
+of the positive members of $M$. They are closed under addition
+and nonempty by attainment.
+Conversely, by~\cite[Corollary 6.1 and the transfer at higher
+bases]{EG} take a connected graph $Y$ of bounded degree
+with $\chi_k(Y)=bk+g(k)$ for every $k\ge1$. Apply
+Theorem~\ref{double}.
+\end{proof}
+
+For the next result write
+\[
+ D(x)=1+\frac{\log(1+x)}{\log(2+\log(1+x))},\qquad
+ h(s)=cs+\begin{cases}
+ 0 & s=0,\\
+ 1 & s>0\text{ even},\\
+ c-1 & s\text{ odd}.
+ \end{cases}
+\]
+
+\begin{lem}[A cost bound from sampled prices]\label{doublesample}
+Let $G$ have $N$ vertices. Suppose that for each
+$s=1,\dots,L$ some positive integer $a_s$ satisfies
+$a_s\nmid\chi_{a_s s}(G)$. Then $(L+1)^2\le N^N$.
+It suffices, in particular, that all the prices at
+$2,4,\dots,2L$ are odd.
+\end{lem}
+\begin{proof}
+If $s$ is tight, then $\chi_{as}=a\chi_s$ by addition
+and the fractional lower bound. So no positive fold through
+$L$ is tight. An optimal fractional coloring has a common
+denominator $q$ satisfying $q^2\le N^N$ by~\cite[Lemma 3.2]{EG}.
+Clearing it gives a tight fold at $q$, hence $q\ge L+1$.
+\end{proof}
+
+\begin{customthm}{AG}[Sharp cost of an alternating prefix]\label{doublecost}
+For every $c\ge3$ and $L\ge1$ the minimum order of a graph
+whose prices agree with $h$ through $2L$ is $\Theta_c(D(L))$.
+The upper bound holds at bounded degree in each of the
+following two settings.
+\begin{enumerate}
+\item The graph dominates $h$ everywhere. Its fractional
+price exceeds $c$ and has denominator at least $2L$.
+\item The fractional price is $c$. One may require
+\eqref{eq:doubleprice} at every fold with
+$g(k)=\ind{q\nmid k}$, where $q=L+1$.
+\end{enumerate}
+In the second setting the whole sequence for any prescribed
+$q\ge1$ costs $\Theta_c(D(q))$ vertices.
+\end{customthm}
+
+\begin{proof}
+All the prescribed even prices are odd, so
+Lemma~\ref{doublesample} gives $N\ge D(L)/8$ by the
+inversion in~\cite[Theorem A$'$]{EG}. This bound requires no
+assumptions on the tail. The same argument through $2q-2$
+gives the lower bound for the whole sequence in the second
+setting.
+
+For the first construction use~\cite[Theorem A$''$]{EG}
+with compulsory overlap one and cutoff $L$. Join its two
+marks. This gives a connected graph of maximum degree four
+on $O(D(L))$ vertices with fractional price strictly above
+three and $\chi_k=3k+1$ through $L$.
+Raise the base to $b=2c-3$ by~\cite[Section 4.2]{EG}.
+For clarity, first join a clique of size $b-3$ to the graph,
+then distribute the edges by the clique construction there.
+Every vertex of the original graph lies in a triangle, a
+property preserved by adding the edge. Thus the transfer
+preserves feasibility at $bk$ in both directions and lifts a
+coloring on $3k+1$ names to one on $bk+1$. For fixed $b$
+this costs a constant factor in order and keeps bounded degree
+and connectedness.
+
+The resulting graph $Y$ has $\chi_k(Y)>bk$ for every $k>0$
+and $\chi_k(Y)=bk+1$ through $L$. Theorem~\ref{double}
+therefore gives the desired prefix. The lower bounds
+and~\eqref{eq:bothfolds} give domination at every fold.
+By attainment the rate must exceed $c$. At fold $2L$ it is
+at most $c+1/(2L)$, proving the denominator assertion.
+
+For the second construction start instead with the graph
+of~\cite[Theorem A$''$]{EG} forcing $1/q$, with cutoff $q$
+and the marks left unjoined. Its prices are
+$3k+\ind{q\nmid k}$ at every positive fold. Raise the base
+as above and apply Theorem~\ref{double}. The resulting prices
+are precisely those in Corollary~\ref{doubleclass} for
+$M=q\N$. The order is $O_c(D(q))$. Taking $q=L+1$ gives the
+claimed prefix at cost $O_c(D(L))$.
+\end{proof}

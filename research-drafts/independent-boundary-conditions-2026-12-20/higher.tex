@@ -1,0 +1,220 @@
+\section{The next price level}\label{sec:higher}
+
+At width $c-1$ above the line $cs$, subadditivity and
+attainment no longer suffice. Theorem~\ref{whole} identifies
+the one missing condition. It also lets us compute the
+least correction when a requested sequence fails the test.
+
+\begin{customthm}{AD}[Increases with descent]\label{higher}
+Let $c\ge3$ be an integer and $f$ a graph price with
+$f(s)\ge cs$ throughout. Suppose
+\begin{equation}\label{eq:higheredit}
+        f(s)\le h(s)\le\max\{f(s),cs+c-1\}\qquad(s\in\N).
+\end{equation}
+Then $h$ is a graph price if and only if
+\begin{enumerate}
+\item $h(0)=0$ and $h$ is subadditive,
+\item $h(s)+2\le h(s+1)$ for every $s$, and
+\item if $f(p)=cp$ for some $p>0$ then $h(q)=cq$ for some $q>0$.
+\end{enumerate}
+The second condition need only be tested at changed entries
+with $h(s)=cs+c-1$. It requires $h(s+1)>c(s+1)$ there.
+The third is automatic for finitely many changes.
+\end{customthm}
+
+\begin{proof}
+Necessity follows by addition, two-name descent, and
+attainment, as in Theorem~\ref{increases}. Indeed a bound
+on $f(s)-cs$ still bounds $h(s)-cs$. At an unchanged
+entry use descent for $f$, and if $h(s)\le cs+c-2$ use
+$h(s+1)\ge c(s+1)$. This proves the restricted test.
+For finitely many changes use a sufficiently large multiple
+of $p$.
+
+For sufficiency the finite determination argument of
+Theorem~\ref{increases} applies without change. If $h$ meets
+the line, use the minima in the residue classes modulo a
+positive fold at which it does so. Otherwise $f$ misses
+the line at all positive folds, so eventually exceeds
+$cs+c-1$. Thus $h$ has the same eventual recurrence.
+Choose $B>0$ such that the first $B$ bounds imply all
+bounds on $h$ by addition. Take
+\[
+          Y=\prod_{i=1}^B\KG(h(i),i).
+\]
+By projection $\chi_s(Y)\le h(s)$ for all $s$. At a changed
+entry $t$, a strict saving would give a coloring of $Y$
+on $h(t)-1=ct+d$ names with $0\le d\le c-2$.
+By Theorems~\ref{blocks} and~\ref{whole} this would yield
+either a sum costing less than $h(t)$ at fold $t$, or a
+sum costing $c(t+1)$ at fold $t+1$ with $d=c-2$.
+The first contradicts subadditivity, the second implies
+$h(t)+2\le h(t+1)\le c(t+1)$, also impossible.
+Take the disjoint union of $Y$ with a graph of price $f$.
+\end{proof}
+
+\begin{cor}[Predecessors of zeros]\label{higherfees}
+For integer $c\ge3$ and $g:\N\to\{0,\ldots,c-1\}$ the
+sequence $cs+g(s)$ is a graph price precisely when $g$ is
+subadditive, vanishes at zero and at some positive fold, and
+\[
+                   g(s+1)=0\quad\Longrightarrow\quad g(s)\le c-2.
+\]
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{higher} to $f(s)=cs$. Subtracting a
+linear function preserves subadditivity, and descent only
+constrains the predecessors of zeros.
+\end{proof}
+
+\begin{cor}[Independent tables through the descent budget]\label{highertests}
+For $c,f$ as in Theorem~\ref{higher}, take any finite
+set $E$ of positive folds with $f(t)\le ct+c-2$ for $t\in E$.
+It admits independent tables, with the matching and geometry
+of Definition~\ref{def:real}, if and only if for each $t\in E$
+\[
+   f(t)<f(a)+f(b)\quad(a+b=t,\ a,b>0),\qquad f(t)+3\le f(t+1).
+\]
+\end{cor}
+\begin{proof}
+Apply the scalar criterion (Theorem~\ref{scalar}).
+For $f+e_t$ the only subadditivity tests at risk are the
+positive splits of $t$, and the only descent test at risk
+is the one from $t+1$. Apply Theorem~\ref{higher}.
+\end{proof}
+
+\begin{cor}[Which entry to raise]\label{highercover}
+Let $f<h$ be graph prices, $f(s)\ge cs$ with $c\ge3$,
+and $t$ their first difference. If $f(t)\le ct+c-2$,
+then one can increase $f$ by one at $t$ or $t+1$ alone,
+staying below or equal to $h$. In the second alternative
+one may require $f(t+1)=c(t+1)$. In particular a cover
+changing several folds must start at $f(t)\ge ct+c-1$.
+\end{cor}
+\begin{proof}
+Every positive split of $t$ is strict for $f$, since both
+parts have their $h$ prices. If $f(t)+3\le f(t+1)$, use
+Corollary~\ref{highertests} and Theorem~\ref{scalar}.
+Otherwise $f(t+1)=f(t)+2=c(t+1)$ and descent for $h$
+forces a change at $t+1$ as well.
+
+Every positive split of $t+1$ is again strict. For a part of
+size one use $f(1)\ge3$. For parts $i+1,j$ with $i,j>0$,
+\[
+     f(t+1)=f(t)+2<f(i)+2+f(j)\le f(i+1)+f(j).
+\]
+Since $t+1$ is tight, Corollary~\ref{strictsplits}
+permits the increase there. This would be strictly between
+$f$ and $h$, since it leaves $t$ unchanged.
+\end{proof}
+
+\subsection{The least correction}
+
+Consider $f,u$ as in~\eqref{eq:higheredit}, with $u$ in
+place of $h$. Suppose only that $u(0)=0$ and $u$ is
+subadditive. Define
+\begin{equation}\label{eq:leastcorrection}
+     w(0)=0,\qquad w(s+1)=\max\{u(s+1),u(s)+2\}.
+\end{equation}
+The right side uses the \emph{original} prescription at both
+entries. Order all prices pointwise.
+
+\begin{customthm}{AE}[Least price or no minimal price]\label{higherleast}
+The function $w$ is the pointwise infimum of all graph
+prices above or equal to $u$. For every $L$ one such graph
+price agrees with $w$ through $L$.
+\begin{enumerate}
+\item If $f$ misses $cs$ at every positive fold or $w$
+meets it at some positive fold, $w$ itself is the least
+graph price above or equal to $u$.
+\item Otherwise there is no minimal graph price above or
+equal to $u$. For every $k>0$ the function
+\[
+            w_k(s)=\max\{w(s),cs+\ceil{s/k}\}
+\]
+is a graph price and agrees with $w$ through $k$.
+These prices decrease weakly, and for every graph price
+$g\ge u$ one has $w_k<g$ for all sufficiently large $k$.
+\end{enumerate}
+\end{customthm}
+
+\begin{proof}
+Every graph price at least $u$ dominates $w$ by descent.
+The correction preserves subadditivity. At $i+1+j$ use
+subadditivity of $u$ on $i+1,j$ for the first term of
+the maximum and
+\[
+                 u(i+j)+2\le u(i)+2+u(j)\le w(i+1)+w(j)
+\]
+for the second. A correction at $s+1$ requires a changed
+entry $s$ since $f$ satisfies descent. Necessarily
+$u(s)=cs+c-1$ and $u(s+1)=c(s+1)$. It raises $s+1$
+to $c(s+1)+1$. This still satisfies the cap and cannot
+require a further increase, since $c\ge3$. Thus
+$w(s)+2\le w(s+1)$ everywhere. Theorem~\ref{higher} proves
+the first case, including every finite edit.
+
+In the remaining case $w$ fails the attainment condition.
+Write $C_k(s)=cs+\ceil{s/k}$. This is the ceiling for the
+rate $(ck+1)/k$, hence a graph price by the circular graph
+construction. Apply Theorem~\ref{higher} with lower price
+$\max(f,C_k)$ and target $w_k$. The lower price misses the
+line at every positive fold. The upper sequence obeys the
+cap at each changed entry, and taking the maximum preserves
+subadditivity and descent. Thus $w_k$ is a graph price.
+Since $w(s)\ge cs+1$ at every positive fold, the first $k$
+entries are unchanged.
+
+Finally fix a graph price $g\ge u$. We have $g\ge w$, so
+$g$ also misses the line. Its fractional price is strictly
+greater than $c$ by attainment. Hence $C_k\le g$ once $k$
+is sufficiently large. At some fold $g$ strictly exceeds
+$w$, since $w$ is not a graph price. As soon as this fold
+is in the preserved prefix we have $w_k<g$.
+\end{proof}
+
+\begin{cor}[The cost of fixing a prefix]\label{highercut}
+Let $f,h$ in Theorem~\ref{higher} both be graph prices.
+For $f(t)\le n\le h(t)$ there is a least graph price above
+or equal to $f$ agreeing with $h$ below $t$ and costing
+at least $n$ at $t$. Apply~\eqref{eq:leastcorrection} to
+the sequence that uses $h$ below $t$, $n$ at $t$, and $f$
+above $t$. The result lies below or equal to $h$.
+
+In particular one can keep $h$ through $t$, pay
+$\max\{f(t+1),h(t)+2\}$ at $t+1$, and revert to $f$
+from $t+2$ on.
+\end{cor}
+\begin{proof}
+The input to the correction satisfies the cap and is
+subadditive by the argument of Corollary~\ref{orderincreases}.
+It changes only finitely many entries. Its correction is
+therefore the least graph price dominating it. This price
+is bounded above by $h$ and so agrees with $h$ below $t$.
+For the last assertion set $n=h(t)$.
+\end{proof}
+
+\begin{cor}[All finite prefixes]\label{higherlimit}
+Under~\eqref{eq:higheredit}, a graph price dominating $h$
+and agreeing with it through $L$ exists for each $L$ if
+and only if $h$ satisfies conditions~1 and~2 of
+Theorem~\ref{higher}. For instance every finite prefix of
+\[
+             h(s)=cs+
+     \begin{cases}
+        0&s=0,\\
+        1&s>0\text{ even},\\
+        c-1&s\text{ odd}
+     \end{cases}
+\]
+is possible, but no single graph price realizes the whole
+sequence.
+\end{cor}
+\begin{proof}
+Any failure of the first two conditions is visible in
+a finite prefix. Conversely take $u=h$ in
+Theorem~\ref{higherleast}. For the example take $f(s)=cs$
+and correct the odd-fold prescription from the proof
+of Theorem~\ref{fullstrip}. This produces the displayed
+sequence, which misses the line at all positive folds.
+\end{proof}

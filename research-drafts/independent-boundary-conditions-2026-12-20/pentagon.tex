@@ -1,0 +1,300 @@
+\section{Every odd denominator attains the bound}\label{sec:pentagon}
+
+A pentagon has five positions, and an independent set occupies
+at most two. At fold $s$ on $n$ names the difference $2n-5s$
+counts the incidences missing from full use of every name.
+The first positive value of this difference already allows
+independent choices at a linear number of folds.
+
+\begin{mainthm}[One missing incidence]\label{pentagon}
+Let $f$ be any graph price with $2f(s)>5s$ for every $s>0$.
+It admits independent tables on any finite set of folds $t$
+satisfying
+\[
+                         2f(t)=5t+1.
+\]
+In particular, for $r\ge1$ put $P=5r+3$ and $D=2r+1$.
+The price $\ceil{Ps/D}$ admits independent tables on $E$
+if and only if
+\[
+                       E\subseteq\{1,3,5,\ldots,D\}.
+\]
+Thus all $r$ loose tests in Proposition~\ref{residual} can be
+used at once, together with the first tight fold.
+\end{mainthm}
+
+For example, at fractional price $13/5$, prescribe arbitrary
+tables at folds $1,3,5$ on $3,8,13$ names. The tables at
+folds two and four on $6,11$ names will always be full.
+If the three prescribed tables are nonempty, even the complete
+price sequence cannot distinguish the prescriptions.
+
+\subsection{A transversal of the pentagons}
+
+Write
+\[
+         N_a=5a+3,\quad K_a=2a+1,\quad
+         P_a=\KG(N_a,K_a) \qquad(a\in\N).
+\]
+In particular $P_0$ is a triangle. A \emph{frame} in a graph
+is a map from $\mathbb Z/5$ taking positions $i,i+2$ to adjacent
+vertices. Repetitions are allowed.
+
+\begin{thm}[Pentagon transversals]\label{transversal}
+Let $H=\prod_{j\in J}P_{a_j}$ for a finite nonempty set $J$.
+An independent set meeting every frame of $H$ has the form
+\[
+                 \{X:x\in X_j\}
+\]
+for some $j$ and some letter $x$ in its alphabet. Conversely,
+every such star meets every frame. Every homomorphism from $H$
+to $P_b$ projects onto one coordinate with $a_j=b$ and
+renames its letters bijectively.
+\end{thm}
+
+The factors may be cheaper or more expensive than $P_b$ in
+fractional price, and both may occur in the same product.
+Already between individual palettes the theorem rules out
+any homomorphism $P_a\to P_b$ for distinct $a,b$.
+
+\begin{proof}
+Fix an independent set $A$ as in the theorem. A frame in the
+product is a tuple of frames, one in each factor. Its
+\emph{trace} is the set of positions whose vertices belong
+to $A$. This is either $\{i\}$ or $\{i,i+1\}$. Write these
+states as $2i$ and $2i+1$ modulo 10, respectively.
+A step changes the vertex at no more than one position. The trace
+then moves by $0$ or $\pm1$ on the cycle in
+Figure~\ref{fig:traces}. Sum these signed displacements as
+integers, calling the result the winding. A closed walk has
+winding divisible by ten. If membership at even one position
+is constant, at least one state is missed and the winding is
+zero, by cutting the cycle at that state.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}{.38\linewidth}
+\centering
+\begin{tikzpicture}[scale=.92]
+\foreach \i in {0,...,9}{
+  \pgfmathsetmacro{\ang}{90-36*\i}
+  \draw[ink!60] (\ang:1.74) -- (\ang-36:1.74);}
+\foreach \i/\s in {0/0,1/01,2/1,3/12,4/2,5/23,6/3,7/34,8/4,9/40}{
+  \node[draw=ink,fill=white,circle,minimum size=6.7mm,inner sep=0pt,
+        font=\small] at (90-36*\i:1.74) {$\s$};}
+\draw[sea,thick,-{Stealth}] (120:.88) arc (120:30:.88);
+\node[sea] at (0,0) {$+1$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.59\linewidth}
+\centering
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}c c c c@{}}
+\toprule
+Site & Time $0$ & Time $1$ & Fixed letters\\
+\midrule
+$0$ & $0,3,5$ & $0,3,5$ & $3,5$\\
+$1$ & $2,5,7$ & $2,5,7$ & $5,7$\\
+$2$ & $2,4,7$ & $2,4,7$ & $4,7$\\
+$3$ & $1,4,6$ & $1,4,6$ & $4,6$\\
+$4$ & $\textcolor{rust}{1},3,6$ & $\textcolor{sea}{0},3,6$ & $3,6$\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\caption{Left, the ten nonempty traces, writing $ij$ for
+$\{i,j\}$. Right, one step in $\KG(8,3)$. Removing the
+fixed letters leaves two proper three-colorings differing at
+just one site.}\label{fig:traces}
+\end{figure}
+
+\smallskip\noindent
+\emph{Two invariances.}
+Consecutive steps in different coordinates commute without
+changing the winding. The four sides of their square have
+total displacement divisible by ten and of absolute value
+at most four.
+
+Two closed walks of equal length also have the same winding
+if at corresponding times their traces differ at no more than two
+positions. Indeed, opposite states differ at three positions.
+Lift the discrepancy between corresponding states to $[-4,4]$.
+It changes by the difference of the steps, unless it wraps
+between $4$ and $-4$. Such a wrap would require both traces
+to move. At distance four the traces have the same parity.
+They must both be singletons, since pairs at that distance
+differ in four positions. After both move they would be pairs,
+impossible at the new distance four. Thus the discrepancies
+telescope.
+
+\smallskip\noindent
+\emph{A rotation.}
+In one factor suppress the subscript on $N,K$. Label the
+letters by $\mathbb Z/N$. At time $z$ write $d$ for the
+least nonnegative residue of $x-z$ modulo $N$. Put letter
+$x$ at the position
+\begin{equation}\label{pentmotion}
+                     -2(z+d) \pmod 5
+\end{equation}
+and also at the following position if $d>0$.
+The first three letters, $d=0,1,2$, cover all five positions
+once between them. The rest give $a$ copies of each consecutive
+pair. Every list therefore has size $K$ and the lists at
+distance two are disjoint.
+
+As $z$ advances by one, only the letters with $d=0,1$ change
+positions. The first gains the preceding position, using
+$2N\equiv1\bmod5$, and the second loses that same position.
+After $N$ steps the new list at $i$ is the old one at $i+1$.
+After $5N$ steps the frame returns.
+
+Advance each factor through its $N$ steps in turn and do this
+for five rounds. Each round moves the trace by $-2$ modulo
+ten. All five rounds have the same integer displacement
+because rotation preserves signed steps. Hence the winding
+is nonzero. Commute the steps until each coordinate makes
+all its moves together. Some coordinate makes a closed walk
+of nonzero winding with the other frames fixed.
+
+\smallskip\noindent
+\emph{Three letters suffice.}
+Work in that coordinate. If $a\ge1$, its winding is unchanged
+by permuting the letters. It suffices to swap $x$ and $x+5$
+since $\gcd(5,N)=1$. When adding five does not wrap the
+residue $d$, the pair starts in~\eqref{pentmotion} coincide,
+with one possible singleton. When it wraps, the second start
+is one position later and the first letter occupies a pair.
+Even if the second letter is a singleton, the two occurrence
+sets differ at no more than two positions. The second invariance
+applies.
+
+Now fix a bin of $a$ letters on each pair $i,i+1$. On the
+three remaining letters run~\eqref{pentmotion} for $P_0$.
+At any given time $z$ this step agrees up to renaming with
+the corresponding full step. Match the three letters with
+$d=0,1,2$ in order and match the fixed bins with the other
+pairs. The match works at \emph{both} ends of the step.
+Consequently, on averaging over all bijections to the
+alphabet of size $N$, the mean displacement at that step
+agrees for the two walks. Use $15N$ steps, a common multiple
+of $15$ and $5N$. The full walk has the same nonzero winding
+for every renaming, so some naming of the three-letter walk
+has nonzero winding. For $a=0$ the original walk itself works.
+
+\smallskip\noindent
+\emph{Propagating a letter.}
+At each position consider which of the three active letters,
+added to the two incident bins, put the resulting vertex in $A$.
+Some choice works at every position, since otherwise membership
+there would stay false along the three-letter walk. At positions
+$i$ and $i+2$ distinct choices give adjacent vertices. Hence
+each position admits the same single letter $q$.
+
+This rule survives changing one position of a frame in any
+other coordinate. It also survives exchanging letters between
+bins starting at $i$ and $i+1$. Such an exchange affects only
+positions $i,i+2$. In either operation every affected position
+has an unaffected neighbor. Only $q$ can work at the affected position. To see
+that it does work, put $q$ there and alternate the other two
+letters along the remaining four-vertex path. The resulting
+frame must meet $A$.
+
+The bin exchanges allow every arrangement of the letters
+outside the active triple. At a fixed position, take a list
+missing $q$. At the neighboring position choose the patch
+with $q$ and with all its $2a$ bin letters outside that list.
+This is possible since $5a-(2a+1)\ge2a$ for $a\ge1$,
+and no bin letters are needed for $a=0$. The patch is in
+$A$, so the given list is excluded. Conversely a list
+containing $q$ can be placed at the given position with $q$
+occurring only there. Rotate and rename the frame at time
+zero. No other position can meet $A$, so this list is accepted.
+
+Finally each other coordinate can be moved by steps to put
+any desired list at position zero. In the triangle this follows
+by the rotation itself. In a larger factor, to interchange
+$x,x+5$ walk to a time when $x$ is the singleton. At this
+time the swap affects just one position. Walk back in the
+new naming. These swaps generate every permutation, so we
+can prescribe all surrounding lists at zero while retaining
+the rule. This proves that $A$ is the whole star of $q$.
+
+\smallskip\noindent
+\emph{Projection.}
+In a frame of $P_b$ each letter occurs at most twice, and
+$5K_b=2N_b-1$. Thus exactly one letter occurs once and all
+the others occur twice. This proves the converse about stars.
+Given a homomorphism to $P_b$, the vertices using any specified
+output letter form an independent set meeting every frame.
+Each output letter therefore reads one letter of one input.
+
+If two output letters read different coordinates, make both
+underlying letters singletons in their coordinates of a common
+frame. The output would have two singletons. The same argument
+excludes two readings of a single letter. Hence the readings
+use distinct letters in one coordinate. If any letter there
+were missed, making it the singleton would leave none in the
+output. The reading is bijective, so the selected index is $b$.
+\end{proof}
+
+\subsection{Which budgets imply an odd coloring?}
+
+\begin{cor}[Finite implications]\label{oddimplication}
+Fix an odd $t>0$. A finite collection of upper bounds
+$\chi_s\le n$ with $2n>5s$ implies $\chi_t\le(5t+1)/2$
+for all graphs if and only if the latter bound is among them.
+\end{cor}
+\begin{proof}
+Suppose it is absent. Take the product of the $P_a$ for odd
+folds $K_a$ up to a sufficiently large cutoff, omitting $t$.
+Take the cutoff larger by at least two than $t$ and all folds
+in the collection. Theorem~\ref{transversal} excludes the
+desired coloring. Projection pays for every other required
+odd $s$ at $(5s+1)/2$. At a positive even $s$ we need
+$5s/2+1$ names. Use two-name descent from $s+1$ unless
+$s+1=t$, in which case add folds $1$ and $s-1$.
+At $t>1$ itself, add folds $1,1,t-2$, giving
+$(5t+1)/2+1$ names. At $t=1$
+descend twice from three. This satisfies even the least
+strictly weaker bound at $t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pentagon}]
+For each proposed $t$ take a step $p>t$ in~\eqref{tail}.
+Apply Corollary~\ref{oddimplication} to all the other
+bounds below $2p$. The resulting graph satisfies the
+remaining bounds by repeatedly adding the fold $p$.
+Lemma~\ref{oneunit} and Theorem~\ref{scalar} prove the
+first assertion.
+
+For $2P=5D+1$, the equality
+$2\ceil{Pt/D}=5t+1$ holds exactly for odd $t\le D$.
+Conversely any independent test lies at or below $D$
+by the residual argument. At a positive even $t=2j<D$
+the residual $D-j$ is at least $P-2D$, violating the
+strict rise condition of Proposition~\ref{residual}.
+\end{proof}
+
+\begin{cor}[Excess one at fixed fractional price]\label{oddfamily}
+Let $P/D>5/2$ be reduced and let $J$ be a finite set of
+switches. Among graphs for which every $\ga$ has fractional
+chromatic number $P/D$, the families
+\[
+          A\longmapsto \{s:2\chi_s(\ga)=5s+1\}
+\]
+are exactly the decreasing families of subsets of
+\[
+               \{s\text{ odd}:(2P-5D)s\le D\}.
+\]
+They can be realized with the geometry of Definition~\ref{def:real}.
+\end{cor}
+\begin{proof}
+At the rounded price the displayed interval of odd folds is
+exactly where twice the price exceeds $5s$ by one. Every graph
+of the given fractional price must pay at least the rounded
+price. Equality at one of these folds is preserved under deletion
+of switches. Conversely apply Theorem~\ref{pentagon} there
+with no marks, admitting the empty tuple precisely on the
+requested sets. All sufficiently large multiples of $D$
+retain their rounded price, so every setting has the required
+fractional price.
+\end{proof}

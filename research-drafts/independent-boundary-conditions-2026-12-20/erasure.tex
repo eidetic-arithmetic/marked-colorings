@@ -1,0 +1,113 @@
+\section{Which prices do the others force?}\label{sec:erasure}
+
+We now make Theorem~\ref{scalar} finite. We need two ingredients.
+The first constructs the largest price sequence consistent with
+a list of upper bounds. The second turns an excess of any size
+at a single fold into an excess of exactly one.
+
+Suppose a sequence $f:\N\to\N$ is presented by $f(0)=0$,
+an integer $p>0$, the values through $2p-1$, and
+\begin{equation}\label{tail}
+                   f(s+p)=f(s)+f(p)\qquad(s\ge p).
+\end{equation}
+By Lemma~\ref{common} every graph price has such a presentation.
+For a set $E\subseteq\{1,\ldots,p-1\}$ write
+\[
+        P(p,E)=\prod_{\substack{1\le s<2p\\s\notin E}}
+                            \KG(f(s),s).
+\]
+The vertices of $\KG(n,s)$ are the $s$-subsets of $[n]$, with
+adjacency given by disjointness. In a product, adjacency must
+hold in every coordinate. A coloring with lists of size $s>0$
+on $n$ names is just a homomorphism to $\KG(n,s)$.
+
+\begin{prop}[Largest price]\label{largest}
+The price sequence of $P(p,E)$ is the pointwise largest graph
+price satisfying the upper bounds $f(s)$ for $s\notin E$.
+If $f$ is a graph price, equality holds at all these folds.
+\end{prop}
+
+\begin{proof}
+Projection onto the $s$th coordinate supplies its budget. For
+$s\ge2p$, add colorings of folds $p$ and $s-p$, both outside
+$E$, and use~\eqref{tail}. Conversely take a graph satisfying
+the bounds and choose one coloring for each factor. Taken
+together these give a homomorphism into $P(p,E)$. Any coloring
+of the product pulls back, even at an omitted fold. In particular
+a graph of prices $f$ gives the asserted lower bounds when it
+exists.
+\end{proof}
+
+If $f$ is a graph price with $f(1)\ge3$, these products are
+connected. Indeed $f(s)>2s$ at every positive fold. Two product
+vertices differing by one name at one coordinate have a common
+neighbor, obtained by avoiding the union in each coordinate.
+A sequence of these changes joins any two vertices.
+
+\begin{lem}[One unit]\label{oneunit}
+Let $f$ be a graph price with $f(1)\ge3$ and let $t>0$.
+Then $f+e_t$ is a graph price if and only if some graph
+satisfies all the other upper bounds $f(s)$ and exceeds $f(t)$.
+\end{lem}
+
+\begin{proof}
+Only sufficiency needs proof. Take a step in~\eqref{tail}
+larger than $t$ by using Lemma~\ref{common} or doubling the
+step repeatedly. By Proposition~\ref{largest} we may take the
+witness to be connected. Replace it by a connected graph of
+girth at least $2t+1$ with the same prices, by
+Theorem~\ref{project}. Starting with a spanning tree, add edges
+until the bound at $t$ first fails. Just before that edge $xy$,
+the ends have distance at least $2t$. Take any coloring on $f(t)$ names.
+Lemma~\ref{vacancy} with one extra name permits overlap zero,
+whatever the starting overlap. Consequently the graph including
+$xy$ has price exactly $f(t)+1$. At the other folds it is still
+a subgraph of the replacement. Disjoint union with a graph of
+prices $f$ restores all the other prices.
+\end{proof}
+
+\begin{mainthm}[Finite tests]\label{decide}
+For a presentation~\eqref{tail} with $f(1)\ge3$, put
+$P=P(p,\varnothing)$, $N=|V(P)|$, and
+$H_N=(2^N+1)\lfloor N^{N/2}\rfloor$, with $0^0=1$.
+\begin{enumerate}
+\item The sequence $f$ is a graph price if and only if
+$\chi_s(P)=f(s)$ for $s\le\max\{4p,H_N\}$.
+\item If it is a graph price, the folds admitting independent
+tables are exactly those positive $t<2p$ for which
+\[
+          P(2p,\{t\})\ \nrightarrow\ \KG(f(t),t).
+\]
+Every subset of these folds can be used simultaneously.
+\end{enumerate}
+\end{mainthm}
+
+\begin{proof}
+A graph of prices $f$ forces equality everywhere by
+Proposition~\ref{largest}. Conversely suppose the finite checks
+pass. Already the check at one shows $P$ is nonempty. The checks
+through $4p$ give $f(x+y)\le f(x)+f(y)$ whenever $x,y<2p$.
+If $x\ge2p$, subtract $p$ from both $x$ and $x+y$ and
+use~\eqref{tail}. The same applies to $y$. Induction proves
+subadditivity everywhere.
+
+By the bounded decomposition of palettes in
+\cite[Theorem D]{EG}, each minimum palette of $P$ splits into
+parts with at most $H_N$ names each. Each part is itself
+minimum at its fold, or we could improve the original coloring.
+The fold of each part is at most its number of names, as $P$ is
+nonempty. Thus every $\chi_s(P)$ is a sum of prices at folds
+covered by the checks. Subadditivity of $f$ now gives
+$\chi_s(P)\ge f(s)$ and the opposite inequality is automatic.
+
+If $t\ge2p$, the budgets at $t-p$ and $p$ already imply
+the budget at $t$. For $t<2p$ use the step $2p$, valid
+by~\eqref{tail} applied twice. Apply Proposition~\ref{largest}
+with this one omission, then Lemma~\ref{oneunit} and
+Theorem~\ref{scalar}.
+\end{proof}
+
+The bound on the number of tests concerns termination.
+Even the explicit product can be very large. The second test,
+when the input is already known to be a graph price, needs
+only the budgets through $4p-1$.

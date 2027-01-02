@@ -1,0 +1,222 @@
+\section{Two changes at a prescribed distance}\label{sec:distance}
+
+How much does separation cost? If $x$ and $y$ are far apart,
+one unused name can change their overlap by much more than one.
+This makes a large price change harder to force. The exact answer
+depends on the parity of the distance.
+
+Fix an integer $D\ge2$ and write
+\[
+ u=\ceil{D/2},\qquad v=\floo{D/2},\qquad
+ M_j(r)=\max\{0,j(r-1)+1\}\quad(j\ge1,\ r\in\N).
+\]
+Thus $M_j(r)$ is the least $z\ge0$ with $\ceil{z/j}\ge r$.
+
+\begin{mainthm}[Distance]\label{far}
+The increases $a_s,b_s$ of Theorem~\ref{two} occur at distance
+at least $D$ on a connected graph if and only if the common
+recurrence~\eqref{rec} holds and
+\begin{equation}\label{fartriangle}
+                       M_u(a_s)+M_v(b_s)\le s
+                           \qquad(s\in\N).
+\end{equation}
+One may require distance exactly $D$. For a given step $q$
+of~\eqref{rec} the same original prices work for all such data,
+and one can arrange tight folds $4q\N$ in all three graphs.
+\end{mainthm}
+
+At $D=2$ this recovers~\eqref{triangle}. Even at arbitrarily large
+distance, both changes can cost one at the same fold $s\ge2$.
+For example, take $a=b=e_s$ and $q>s$. For larger changes each
+further unit consumes $u$ or $v$ places in~\eqref{fartriangle}.
+
+\subsection{Moving a vacancy}
+
+\begin{lem}[Exchange across a distance]\label{vacancy}
+In a coloring on $n\ge2s$ names suppose two vertices at distance
+at least $D$ have overlap $z$. With $e$ more names every integer
+$z'$ in the following interval is achievable.
+\begin{equation}\label{reach}
+                    \max\{0,z-ue\}\le z'\le\min\{s,z+ve\}.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+It suffices to consider one extra name. Say a name is vacant
+to depth $r$ when it is absent at every vertex at distance
+strictly less than $r$ from $x$. Given a vacancy to depth $r+1$,
+replace another name by the vacant one wherever it occurs at
+distance less than $r$. No edge across the boundary can acquire
+a conflict, since a neighbor of a changed vertex is at distance
+at most $r$. The name we replaced is now vacant to depth $r$.
+If $r\le D$ we have left the list at $y$ unchanged.
+
+To decrease the overlap by $k$ with $1\le k\le\min(z,u)$,
+start with a fresh name. At depth $r=2k-1$ trade a common
+name for it at $x$ by the operation above. This loses one
+common name. If another loss is needed, choose a name absent
+at both ends. Such a name exists since we now have $n+1>2s$
+names. Trade it for the new vacancy at depth $r-1$. This
+does not change the list at $x$ and gives a vacancy in a
+name absent at $y$. Repeat, decreasing the depth by one at
+each trade. Every odd trade decreases the overlap by one.
+
+For an increase by $1\le k\le\min(s-z,v)$ start at depth
+$2k$. Trade a name private to $y$ for the vacancy, then a
+name private to $x$ for the resulting vacancy. The second
+trade adds a common name. Repeat with the same decrement
+in depth. There are enough private names until all $k$ gains
+are made. The two starting depths are at most $D$. Iteration
+with further fresh names gives~\eqref{reach}.
+\end{proof}
+
+\begin{proof}[Necessity in Theorem~\ref{far}]
+Choose a minimizing count $z$. The graph has an edge, so
+$n=\chi_s(G)\ge2s$. The lemma gives
+\[
+              a_s\le\ceil{z/u},\qquad b_s\le\ceil{(s-z)/v}.
+\]
+Inverting the ceilings gives~\eqref{fartriangle}. The recurrence
+follows from Theorem~\ref{two}.
+\end{proof}
+
+\subsection{Sharpness at every overlap}
+
+Let $F_p$ be as in~\eqref{fullbase} and put $P_p(s)=F_p(s)+3s$.
+The next result attains the interval in Lemma~\ref{vacancy}
+starting from a whole interval of minimizing counts.
+
+\begin{prop}[Two chains]\label{chains}
+Let nonnegative integer sequences $A,B$ satisfy
+$A_s+B_s\le s$ and the common recurrence~\eqref{rec} with step
+$p$. There is a connected graph with sites at distance $D$
+and prices $P_p$ such that on $P_p(s)+e$ names a pair of
+$s$-sets of overlap $z$ extends precisely when
+\begin{equation}\label{chainlaw}
+                 A_s\le z+ue,\qquad z+B_s\le s+ve .
+\end{equation}
+This holds simultaneously for all $e,s\in\N$.
+\end{prop}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.23cm,y=1cm,font=\small]
+  \draw[sea,very thick] (0,0)--(1,1)--(5,1)--(6,0);
+  \draw[ink,very thick] (0,0)--(1.25,-1)--(4.75,-1);
+  \draw[rust,very thick] (4.75,-1)--(6,0);
+  \foreach \x in {1,3,5}{\fill[sea] (\x,1) circle (2.2pt);}
+  \fill[ink] (1.25,-1) circle (2.2pt);
+  \fill[ink] (3.5,-1) circle (2.2pt);
+  \foreach \x/\y in {0/0,2/1,4/1,2.25/-1,4.75/-1,6/0}{
+    \filldraw[draw=ink,line width=1.1pt,fill=white] (\x,\y) circle (3pt);}
+  \node[left] at (-.06,0) {$X$};
+  \node[right] at (6.06,0) {$Y$};
+  \node[sea] at (1,1.41) {$s-A_s+e$};
+  \node[sea] at (3,1.41) {$e$};
+  \node[sea] at (5,1.41) {$e$};
+  \node[ink] at (1.25,-1.41) {$s-B_s+e$};
+  \node[ink] at (3.5,-1.41) {$e$};
+  \node[rust,anchor=west] at (5.68,-.89) {edge};
+\end{tikzpicture}
+\caption{The two chains for $D=5$. Open circles are the sites of
+the pieces. Labels count exchanges allowed at $P_p(s)+e$.
+Each filled dot represents the common neighbor of a piece.
+Only the shortest paths of the pieces are shown.}\label{fig:chains}
+\end{figure}
+
+\begin{proof}
+Measure how far two $s$-sets $X,Y$ differ by the number
+$|X\setminus Y|=s-|X\cap Y|$ of exchanges needed. For each
+sequence $C$ satisfying the recurrence at $p$ and $0\le C_s\le s$,
+use Theorem~\ref{two} with $a=C$, $b=0$, and its explicit
+baseline $P_p$. Thus the two lists must agree in at least
+$C_s-e$ places. Add a private common neighbor of the two
+sites. This has no effect on extension since $P_p(s)\ge3s$.
+It gives distance exactly two. The exchange allowance of this
+piece is $s-C_s+e$.
+
+Make a chain with one such piece for $C=A$, followed by
+$u-1$ pieces with $C_s=s$. Consecutive pieces meet at one
+site only, and the interiors are disjoint. The exchange
+allowances add. Necessity follows by the triangle inequality,
+and sufficiency by exchanging the names of $X\setminus Y$
+for those of $Y\setminus X$ in successive batches of the
+allowed sizes. This gives the first inequality
+of~\eqref{chainlaw} along a chain of length $2u$.
+
+Make a second chain with $B$ in place of $A$ and $v$ pieces
+in all. Add a single edge at its last site. The list just
+before that edge must avoid the final list $Y$. This requires
+at least $z$ exchanges from $X$, and exactly $z$ suffice by
+replacing $X\cap Y$ with names outside $X\cup Y$. Thus the
+condition is $z\le s-B_s+ve$. This chain has length $2v+1$.
+
+Identify the two initial sites and the two final sites.
+The chains have no other intersection. Their shorter length
+is $D$, and any shortest path between the two sites lies
+in one chain. Both inequalities are now necessary and
+sufficient on the actual sets of names. Each piece requires
+at least $P_p(s)$ names. At this price every count in
+$[A_s,s-B_s]$ works, and this interval is nonempty.
+\end{proof}
+
+\begin{lem}[Rounding the two ends]\label{farround}
+Suppose~\eqref{rec} and~\eqref{fartriangle} hold. Put $p=2q$.
+Define
+\[
+ A_s=\begin{cases}
+           u a_s & p\mid s,\\ M_u(a_s)&p\nmid s,
+       \end{cases}
+ \qquad
+ B_s=\begin{cases}
+           v b_s & p\mid s,\\ M_v(b_s)&p\nmid s.
+       \end{cases}
+\]
+These sequences satisfy the hypotheses of
+Proposition~\ref{chains}, with $\ceil{A_s/u}=a_s$ and
+$\ceil{B_s/v}=b_s$ for all $s$.
+\end{lem}
+\begin{proof}
+On multiples of $q$ the two original sequences are linear.
+Consequently
+\begin{equation}\label{farslope}
+                            u a_q+v b_q\le q.
+\end{equation}
+Indeed, use~\eqref{fartriangle} at $(u+v+1)q$. Rounding
+subtracts at most $u+v-2$ in total, too little to hide even a
+unit violation at $q$. This proves $A_s+B_s\le s$ on multiples
+of $p$. Elsewhere this is the assumption.
+
+If $a_q=0$, then $A$ is periodic from $p$ onward with
+$A_p=0$. Otherwise $a_s>0$ for $s\ge2q$ by the recurrence
+from $s-q$. On each such residue class modulo $p$ the amount
+subtracted from $ua_s$ is therefore constant, either zero or
+$u-1$. This gives the recurrence for $A$. The proof for $B$
+is identical. Both ceiling identities follow immediately.
+\end{proof}
+
+\begin{proof}[Sufficiency in Theorem~\ref{far}]
+Apply Proposition~\ref{chains} with the rounded sequences.
+At $z=0$ the least $e$ is $\ceil{A_s/u}$. At $z=s$ it is
+$\ceil{B_s/v}$. These are precisely the desired increases.
+The prices of the three graphs are $P_p$, $P_p+a$, and
+$P_p+b$. Both increments satisfy the recurrence with step
+$p$, so Lemma~\ref{shift} gives tight folds $2p\N$ for all
+three.
+\end{proof}
+
+\begin{cor}[Fractional triangle]\label{rates}
+The two fractional increases at distance $D$ occur exactly at
+the nonnegative rational points $(\alpha,\beta)$ satisfying
+$u\alpha+v\beta\le1$. Any finite initial segment satisfying
+\eqref{fartriangle} can accompany any such point.
+\end{cor}
+\begin{proof}
+Necessity is~\eqref{farslope} and Theorem~\ref{two}.
+For sufficiency take $a_s=\floo{\alpha s}$ and
+$b_s=\floo{\beta s}$ beyond the prescribed segment.
+The weighted inequality $ua_s+vb_s\le s$ implies
+\eqref{fartriangle} on this tail. A common denominator larger
+than the prescribed segment gives the recurrence. Apply
+Theorem~\ref{far}.
+\end{proof}

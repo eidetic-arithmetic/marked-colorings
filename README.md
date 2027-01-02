@@ -183,3 +183,7 @@ The [dated continuation and source manifest](research-drafts/stahl-next/EXCHANGE
 
 - [Pivot transfer with arbitrary deleted weights](research-drafts/stahl-next/continuation-1049/README.md)
 - [Four-price realizability: two and three exceptional weights](research-drafts/four-price-2026-12-28/continuation-1049/README.md)
+
+## Research companion: independent boundary conditions in graph multicoloring
+
+[Reading copy, source and proof-scope guide](research-drafts/independent-boundary-conditions-2026-12-20/README.md) — Nick Etz and Jason Gray, December 20, 2026 manuscript now mirrored. Independent invariant boundary tables, graph-price classification, projection/descent and sharp edge-change laws. The original manuscript and proof map are exact copies; no fresh full kernel replay or external review is claimed.

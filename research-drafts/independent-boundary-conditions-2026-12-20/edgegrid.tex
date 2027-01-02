@@ -1,0 +1,447 @@
+\section{Exchanging the letters of two blocks}\label{sec:edgegrid}
+
+To pass from a fixed array to an entire Kneser alphabet we
+need to let two positions exchange letters. The object that
+appears is a coloring of $\KG(2c,2)\times K_c$. It will also
+serve to compare two \emph{different} input alphabets.
+
+Take a set $V$ of $2c$ letters, $c\ge3$. For each pair
+$e\in\binom V2$ and row $r\in[c]$ let $F(e,r)$ be a
+$t$-set of names from a palette of size $ct+c-2$. Require
+disjoint lists on disjoint pairs in different rows. We call
+this an \emph{edge array}. Split $V$ into two ordered blocks
+$A,C$ of size $c$. The weight of $A$ is
+\[
+  w(A,C)=\min_{i\in[c]}\bigl|\{\text{names occurring at least
+  twice among }F(A_iC_j,j),\ j\in[c]\}\bigr|.
+\]
+Here $uv$ denotes $\{u,v\}$. The other weight is $w(C,A)$.
+The two squares agree on their diagonal.
+
+\begin{customthm}{AB}[All splits of an edge array]\label{edgesplits}
+Either both weights have one constant value on all ordered
+splits, or there is an integer $\alpha\ge0$ such that the
+weights are $\alpha$ or $\alpha+1$. In the latter case a
+single rule from the following list determines when
+$w(A,C)=\alpha$, simultaneously for every ordered split.
+The letters named in each rule are distinct.
+\begin{enumerate}
+\item $A$ contains at least two of three specified letters.
+\item $A$ contains both of two specified letters.
+\item For specified $p,q,d$ and a row $r$, the block $A$
+contains $p,q$, or it contains $p,d$ and $C_r=q$, or it
+contains $q,d$ and $C_r=p$.
+\end{enumerate}
+The two weights differ by at most one. Their maximum is
+independent of the split. If they differ, the larger weight
+persists under all reorderings within the two blocks.
+\end{customthm}
+
+\subsection{Removing full collections of stars}
+
+A star consists of all cells using a given letter, or all
+cells in a given row. Enlarge the support of a name to a
+containing star when possible, making any choice in case of
+ambiguity, including for unused names. The other names are
+\emph{free}. Remove $\alpha$ complete collections of letter
+stars and $\beta$ complete collections of row stars, as many
+as possible of each. These account for $2\alpha+\beta$
+layers and $c(2\alpha+\beta)$ names. The remaining requirement
+$h=t-2\alpha-\beta$ is therefore nonnegative. Let $P_v,R_r$
+be the remaining star counts at the letters and rows, with
+totals $P,R$. Write $m$ for the number of free names. Then
+\begin{equation}\label{eq:edgeaccount}
+        P+R+m=ch+c-2,\qquad \min_v P_v=\min_r R_r=0.
+\end{equation}
+Every cell still has at least $h$ names. The resulting
+cover may have more than $h$ at some cells.
+
+\begin{lem}[Support bound]\label{edgefree}
+For one free name count occurrences in $w\ge2$ rows
+on the pairs from $z\ge3$ letters. Their number is at most
+$\max(3w,2z+w-4)$. In the full array there are at most
+$4c-3$ occurrences in one row, at most $4c-3$ through
+one letter, and at most $5c-4$ in total.
+\end{lem}
+\begin{proof}
+In the specified rectangle let $T_r$ denote the set of edges
+of the name in row $r$. Every two edges from different rows
+meet. If the union is intersecting it lies in a triangle
+or a star. A triangle gives at most $3w$ occurrences. For a star
+take an occurrence in the full array missing its center. Outside
+the row of this occurrence at most two edges of the star are
+possible per row. This gives at most $z-1+2(w-1)$, bounded by
+the stated maximum.
+
+Otherwise two disjoint edges occur in some $T_r$. The union
+of the other rows in the rectangle lies in the four edges
+joining their endpoints across the two pairs. If there is at
+most one edge in that union, we get at most $2z-3+(w-1)$,
+since comparison with any occurrence outside row $r$ in
+the full array gives $|T_r|\le2z-3$. With two adjacent edges
+and no disjoint ones in the union, $T_r$ lies in the star
+of the common endpoint together with the opposite edge.
+This gives at most $z+2(w-1)$. Both bounds suffice.
+
+If the other rows include disjoint edges, they too are
+in a single row. Each row now has at most four edges.
+A row with four contains a whole four-cycle, and the other
+rows have only its two diagonals available. Thus the total
+is at most $\max(3w,4+2(w-1))=3w$. Taking $z=2c,w=c$
+gives the full bound. The row bound follows by the same
+comparison with another row. For one letter, take an edge
+avoiding it. In that row at most $2c-1$ edges through the
+letter are possible and in each other row at most two.
+\end{proof}
+
+\begin{lem}[Budgets]\label{edgebudget}
+We have
+\[
+                m\le c,\qquad R\le2c-3,\qquad
+                ch\le c-2+R+3m .
+\]
+\end{lem}
+\begin{proof}
+A star has $c(2c-1)$ cells. A free name costs a deficit
+of at least $2(c-1)(c-2)$ from that size. Counting all
+incidences gives
+\[
+     2(c-1)(c-2)m\le(c-2)c(2c-1),
+\]
+whence $m\le c$ by integrality. Count in a row of zero
+star count, and then through a letter of zero star count.
+Lemma~\ref{edgefree} gives, respectively,
+\[
+\begin{aligned}
+     c(2c-1)h &\le (2c-1)P+(4c-3)m,\\
+     c(2c-1)h &\le cP+(2c-1)R+(4c-3)m .
+\end{aligned}
+\]
+Substitute~\eqref{eq:edgeaccount} in the first to get
+$R\le c-2+(2c-2)m/(2c-1)<2c-2$. The second gives
+$ch\le c(c-2)/(c-1)+R+3m$, and $c(c-2)/(c-1)<c-1$.
+\end{proof}
+
+\subsection{A weighted count}
+
+For a free name $a$ let $T_r(a)$ now denote all its edges
+in row $r$. Say that $a$ \emph{repeats on} $e$ if $e$
+occurs in at least two rows for $a$. Every edge of $a$ must
+then meet $e$, by comparison with a row other than its own.
+Write $M_e$ for the number of free names repeating on $e$,
+and $L_{uv}=P_u+P_v+M_{uv}$.
+
+Fix $e=uv$, put $D=2c-3$, and let $N_a(e,r)$ count the
+edges of $T_r(a)$ disjoint from $e$. Define
+\[
+  g_a(e,r)=
+  \begin{cases}
+      N_a(e,r)&e\in T_r(a),\\
+      \max\{0,N_a(e,r)-D\}&e\notin T_r(a).
+  \end{cases}
+\]
+Any occurrence on $e$ outside row $r$ forces $g_a(e,r)=0$.
+
+\begin{lem}[A row and a pair]\label{edgeweighted}
+We have $g_a(e,r)\le D$, with equality possible only
+if $e\in T_r(a)$. At a row with $R_r=0$,
+\begin{equation}\label{eq:edgegain}
+      D\bigl((c-1)(h-L_e)-(c-2)\bigr)
+           \le \sum_a g_a(e,r).
+\end{equation}
+Consequently $L_e\ge h-1$ for every edge and $h\le3$.
+\end{lem}
+\begin{proof}
+If $e\in T_r(a)$, take an occurrence in another row.
+It meets $e$, so at most one of its endpoints lies outside
+$e$. All $N_a$ edges must meet this occurrence, giving
+$N_a\le D$. When $e\notin T_r(a)$ the same comparison
+gives at most $2(2c-2)-3=2D-1$ edges.
+
+Count $e$ with weight $D$ in each row, and the pairs
+disjoint from $e$ in row $r$ with weight one. This is
+$(2c-1)D$ in total. A star at $u$ or $v$ has weight
+$cD$, every other remaining star has weight $D$.
+A free name contributes at most
+\[
+            D+(c-1)D\ind{a\text{ repeats on }e}+g_a(e,r).
+\]
+Summing and using~\eqref{eq:edgeaccount} gives
+\eqref{eq:edgegain}. If $L_e\le h-2$, we need $m=c$
+and every $g_a=D$. All free names on $e$ then occur there
+only in row $r$. Every other row has star count at least
+two, violating $R\le2c-3$.
+
+Choose $b$ with $P_b=0$. For each free name let $q_a$
+count the pairs through $b$ on which it repeats. Comparing
+with any edge avoiding $b$ gives $q_a\le2$. Hence
+\[
+    (2c-1)(h-1)\le P+2m,\qquad (c-1)(h-3)\le m-R.
+\]
+If $h\ge4$ this gives $R\le1$, so $ch\le4c-1$ by
+Lemma~\ref{edgebudget}, a contradiction.
+\end{proof}
+
+\begin{lem}[Two layers suffice]\label{edgethree}
+The residual requirement satisfies $h\le2$.
+\end{lem}
+\begin{proof}
+Suppose $h=3$ and keep $b,q_a$ as above. Call $v\ne b$
+tight if $L_{bv}=2$, and let $B$ count the nontight letters
+other than $b$. Mark row $r$ for name $a$ if
+$g_a(bv,r)>1$ for some $v\ne b$. Let $W_a$ count its
+marked rows and $W(r)$ the names marking row $r$.
+
+We claim $q_a+W_a\le2$. A marked row must contain disjoint
+edges. Indeed if it contains $bv$, positive gain already
+gives a disjoint edge. Otherwise an intersecting family on
+the other $2c-2$ letters has at most $D$ edges. If a
+different row contains disjoint edges too, every edge of
+the marked row belongs to a four-cycle. For $bv$ in the
+cycle at most one edge is opposite it, and when $bv$ is absent
+the gain is at most $4-D\le1$. Thus $W_a\le1$. If $q_a=2$,
+there is only one possible edge avoiding $b$, the edge joining
+the other endpoints of the two repeated pairs. Hence $W_a=0$.
+
+Summing $L_{bv}$ gives $m+R+B\le\sum_a q_a$. Thus
+\begin{equation}\label{eq:edgeroom}
+ B+\sum_r(R_r+W(r))\le m\le c.
+\end{equation}
+In particular there is a tight letter. If $R_r+W(r)=0$,
+then for \emph{every} tight $v$ we need $g_a(bv,r)=1$
+for every free name by~\eqref{eq:edgegain}, since $D\ge c$.
+All repeated pairs through $b$ therefore use nontight letters.
+If every $q_a\le1$, the inequality for their sum gives $B=0$,
+so every $q_a=0$, impossible since $m\ge D$.
+Take a name with $q_a=2$. Now $B\ge2$. For a fixed tight
+$v$ this name has only one possible edge off $b$, so positive
+gain requires $bv$ in row $r$ and forbids it in all others.
+Consequently at most one row has $R_r+W(r)=0$. This
+contradicts~\eqref{eq:edgeroom}.
+
+It follows that $B=0$, $m=c$, and $R_r+W(r)=1$ everywhere.
+Equality holds in each $q_a+W_a\le2$, so each $q_a\ge1$.
+In a row of zero star count take the unique name marking
+it. On a pair $bv$ through $b$ where the name repeats, its
+gain vanishes. The others give at most $c-1<D$ together,
+again contradicting~\eqref{eq:edgegain}.
+\end{proof}
+
+\subsection{Classifying the remaining stars}
+
+Put $Z=\{v:P_v=0\}$ and $Y=\{r:R_r=0\}$, of sizes $z,w$.
+Call their members zero letters and zero rows. In the three
+cases below every positive star count is one. The descriptions
+of the free supports give containing sets. Write $B(pq,r)$
+for all cells on edges meeting $pq$ in row $r$, together
+with the cells on $pq$ in all other rows.
+
+\begin{lem}[One layer]\label{edgeone}
+If $h=1$, then $Z$ has three letters, every row is zero,
+and there is one star at each letter outside $Z$. One free
+name occupies precisely the triangle on $Z$ in all rows.
+\end{lem}
+\begin{proof}
+We have $P\ge2c-z$, so $z\ge m+R+2$. A pair in $Z$ in
+a zero row needs a free name, giving $m\ge1$. If $w=1$,
+then $z\ge m+c+1\ge2m+2$, using $z\le2c$. For each free
+name choose an edge in another row. Two letters of $Z$
+avoid all the chosen edges, leaving their pair uncovered.
+
+Thus $w\ge2$. Put $d=z-2$. Lemma~\ref{edgefree} gives
+\[
+ w\binom z2\le m\max(3w,2d+w),\qquad m\le d,\qquad 2m\le d+w.
+\]
+The last inequality uses $m+R\le d$ and $m\le c\le R+w$.
+For $d\le w$ we obtain $\binom z2\le3(z-2)$, so $z=3$
+or 4, $m=z-2$, and $R=0$. If $z=4$, each of the six
+pairs must have a free name repeating on it since $c>2=m$.
+For a given name the repeated pairs meet one another and
+have maximum degree two, by comparison with an occurrence
+avoiding any specified letter. Three such pairs must form a
+triangle. Two triangles on four letters share a pair.
+
+For $d>w$, substitute $2m\le d+w$ to obtain
+$(w-2)(d^2-w)\le0$. Thus $w=2$ and equality holds in all
+the counts. In particular $m=c$, $z=2c$, and every pair
+is covered exactly once in each zero row. Each name must
+contribute $2z-2$ occurrences there. In the proof of
+Lemma~\ref{edgefree} the only way to attain this for $z\ge6$
+is to use a single edge in one row and all $2z-3$ edges
+meeting it in the other. At least two names have their
+larger set in the same row, giving an overlap.
+
+This leaves $z=3,m=1$. The unique free name must cover
+the triangle in every row. No other edge meets the entire
+triangle. Equation~\eqref{eq:edgeaccount} gives the star
+counts.
+\end{proof}
+
+\begin{lem}[Two layers]\label{edgetwo}
+If $h=2$, there is one star at each letter outside $Z$ and
+one at each row outside $Y$. The free names have one of the
+following descriptions.
+\begin{enumerate}
+\item $Z=\{p,q\}$ and $w\ge2$. For each $r\in Y$ there is
+one free name supported in $B(pq,r)$.
+\item $Z=\{p,q,d\}$ and $Y=\{r\}$. One free name is
+supported in $B(pq,r)$. The other uses only edges through
+$d$ and the edge $pq$ in row $r$, and only $pd,qd$ in
+other rows.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+This time
+\begin{equation}\label{eq:edgeactive}
+          m\le c-R+z-2\le w+z-2.
+\end{equation}
+Call a free name active at $(b,r)\in Z\times Y$ if in row
+$r$ it uses at least three edges through $b$. Then all its
+edges outside $r$ contain $b$. It cannot be active in
+another row, since activity at a different letter there is
+impossible and activity at the same letter would confine the
+whole support to its star. Comparison with any occurrence
+in another row permits at most two active letters.
+
+There is an active name at each $(b,r)$. The free names
+must contribute at least $2(2c-1)-P=c+m+R$ incidences
+through $b$ in row $r$. This exceeds $2m$ unless $m=c$
+and $R=0$. In this last case $z\ge2$. Without activity
+each name would use two edges through $b$ in that row.
+In a different row it could then use at most one edge
+avoiding $b$, the pair of the two other endpoints. But at
+a second zero letter $b'$ the pairs other than $bb'$ need
+at least $2(2c-2)-P=2c-2>c$ free incidences in that row.
+
+For each free name the number of active letters plus the
+number of repeated pairs is at most three. With no activity
+use the intersecting family of maximum degree two from
+Lemma~\ref{edgeone}. With activity at one letter all repeated
+pairs contain it, and with two active letters only their
+pair is possible. Each pair of zero letters needs a repeated
+name by Lemma~\ref{edgeweighted}. Thus
+\[
+             zw+\binom z2\le3m\le3(w+z-2).
+\]
+For $z=1$ we need at least $w$ names for activity, contrary
+to~\eqref{eq:edgeactive}. For $z=2$ we get $m=w$, and a
+single name is active at both letters in each zero row.
+Its occurrences in the other rows are confined to $pq$,
+so its entire support lies in $B(pq,r)$. The pair $pq$
+itself needs two names in a zero row.
+
+For $z\ge3$ we have $\binom z2\le2z-3$ by $w\ge1$.
+Hence $z=3$, $m=w+1$, and all three units per name are
+used. Each zero row needs two active names, so $w=1,m=2$.
+One name is active at two letters $p,q$, the other at the
+remaining $d$. The first can repeat only on $pq$, so the
+second repeats on $pd,qd$. Every edge of the second name
+meets both pairs. Outside $r$ it must also contain $d$ and
+meet $pq$, since both names are needed at $pq$ in row $r$.
+This gives the asserted supports. In both cases equality
+in~\eqref{eq:edgeactive} gives the star counts.
+\end{proof}
+
+\subsection{Reading the two squares}
+
+\begin{proof}[Proof of Theorem~\ref{edgesplits}]
+In the square with columns $A_i$ and rows $(C_j,j)$
+assign each name to a line containing its occurrences.
+We may do so using the enlarged supports, since the
+assignment still contains the original occurrences.
+By Lemma~\ref{repetitions} the column minimum is $w(A,C)$,
+and the two line minima sum to $t$. The complete collections
+already contribute $\alpha$ to each column and
+$\alpha+\beta$ to each row. This settles $h=0$.
+
+In the following counts we give only the additional charges.
+They need to raise the two minima by $h$ in total, so any
+lower bounds summing to $h$ are exact. When $h=1$, if the
+triangle crosses the split, assign its name to the line of
+the isolated letter. The block containing at most one
+special letter gains one at its minimum, and the other gains
+zero. If the triangle stays together the same rule follows
+from the stars alone.
+
+Suppose $h=2$ and the zero letters are $p,q$. If both
+lie in $A$, assign every free name to its specified row
+$r\in Y$. Each row gains two. If both lie in $C$, make
+the same assignments. Each column and row gains at least
+one. Now suppose $p\in A,q\in C$. If there is a free name
+specified at the row of $q$, assign it to that row. Assign
+the remaining free names to the column of $p$. At least
+one remains, and each column and row gains at least one.
+This proves the second rule.
+
+Finally suppose $Z=\{p,q,d\}$. If all three letters are
+on the same side, assign both free names to $r$. If $d$
+is isolated on its side, assign the first free name to $r$
+and the second to the line of $d$. In either case the side
+containing $p,q$ gains zero and the other side gains one.
+
+If $p$ is isolated, restrict to crossing edges and allow
+the two block letters and the row to vary independently.
+The two free supports lie in the balls with centers
+$(p,q,r),(p,d,r)$ in that order of coordinates. There is a
+star at every other value in each coordinate. This is the
+two-ball calculation in the proof of
+Theorem~\ref{onepair}. The coordinate with exceptional
+values $q,d$ gains zero when $p$ is paired with row $r$
+and one otherwise. The coordinate containing $p$ gains
+one. Interchanging $p,q$ finishes the third rule.
+
+Each rule allows at most one lighter side. In the third
+rule a lighter side must contain at least two special
+letters, so the heavier side stays heavy under reordering.
+The first two rules only use membership in the blocks.
+All the assertions follow.
+\end{proof}
+
+\subsection{Testing a fresh letter}
+
+For an ordered split let $e_i=A_iC_i$. Say that a name
+\emph{passes at $i$} if each of its occurrences at $(e,r)$
+with $r\ne i$ satisfies $e\cap e_i\ne\varnothing$.
+A repetition in a new column will force the same name
+to pass at two rows.
+
+\begin{lem}[Exclusion]\label{edgeexclude}
+If $w(A,C)<w(C,A)$, one can reorder $A$ so that no name
+passes at two rows.
+\end{lem}
+\begin{proof}
+Here $h>0$. In either two-layer case arrange that $p,q$
+are in different pairs $e_i$. This takes at most a single
+interchange in $A$. Write $O=V\setminus Z$. Each of $Z,O$
+has at least two letters, $|O|\ge3$, and no $e_i$ contains
+$Z$.
+
+Enlarge each remaining free support to its stated containing
+set. Every cell on an edge between $Z$ and $O$ has exactly
+$h$ names in this residual cover. Indeed the ordinary endpoint
+contributes one, and in the two-layer cases there is either
+a row star or the unique free name for the zero endpoint in
+that row. After restoring the removed collections the cell
+has exactly $t$ names. Hence \emph{every} one of those names
+occurs there in the original list.
+
+Suppose a name passes at distinct $i,j$. For a letter star
+use a row other than $i,j$. Each of $e_i,e_j$ would have
+to meet all edges from its letter to the opposite side of
+$Z,O$. Neither pair contains that whole side, so both must
+contain the letter, which is impossible. For a row star
+one of $i,j$ is outside that row. Its pair cannot meet the
+entire complete bipartite graph. The same argument works
+for a free name in the two-letter case, using its specified
+row.
+
+In the one-layer case all three triangle edges are saturated
+in every row. Each of $e_i,e_j$ would have to contain two
+of the three letters. In the two-layer case with three letters,
+the first free name in row $r$ uses all edges from $p,q$
+to $O$. No pair $e_i$ meets all these edges. The cells on
+$pd,qd$ are also saturated in every row, with the second
+free name present. A pair meeting both without containing
+$p,q$ must contain $d$, so again two disjoint pairs cannot
+pass the test.
+\end{proof}

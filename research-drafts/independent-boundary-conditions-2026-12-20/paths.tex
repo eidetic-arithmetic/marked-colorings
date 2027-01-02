@@ -1,0 +1,235 @@
+\section{Intersecting triples and open paths}\label{sec:paths}
+
+To prove Proposition~\ref{coverread} we need three kinds
+of information about the families. Size bounds limit the
+possible demands. Letter degrees detect small discrepancies.
+Finally, pairs meeting every member let us compare different
+families. This comparison will give the split into threes
+on eight letters.
+
+\subsection{Pairs meeting a full family}
+
+Call a pair meeting every member a \emph{transversal}.
+All triples through a transversal of a full family are present,
+by maximality. The \emph{degree} of a letter in a family is
+the number of its members containing that letter.
+
+The maximum $3w-8$ is the triple case of the
+Hilton--Milner theorem~\cite{HM}. We give the counting
+argument to keep track also of the smaller families.
+
+\begin{lem}\label{triptypes}
+For a full family on $w\ge7$ letters one of the following
+descriptions applies. In the table we select $j$ transversals.
+The last column bounds the number of triples in the family
+containing none of the selected pairs.
+\[
+\begin{array}{lrrr}
+\toprule
+ &\text{size}&j&\text{remaining}\\ \midrule
+ \text{majority}&3w-8&3&0\\
+ \text{one exceptional triple}&3w-8&3&1\\
+ \text{two selected pairs}&2w-2&2&3\\
+ \text{one selected pair}&\le w+4&1&6\\
+ \text{no transversal}&\le10&0&10\\ \bottomrule
+\end{array}
+\]
+In the majority family take all triples meeting a fixed
+triple $T$ at least twice, and select the pairs of $T$.
+In the second family take $T$ and all triples through a
+letter $x\notin T$ meeting $T$, and select the three pairs
+from $x$ to $T$. We call these two types \emph{top}.
+Their degrees are all $3\bmod (w-4)$.
+
+In the third row the degrees are
+$2w-4,w,w,4,4$ and $w-5$ twos. In the fourth row at $w=7$
+and size eleven every degree is at most nine, one degree
+is one, and at most three degrees are divisible by three.
+\end{lem}
+
+\begin{proof}
+For two distinct letters $u,v$ split the family according
+to membership of $u,v$. The triples using just $u$ of the two
+give a family $P$ of pairs off both letters, and those using
+just $v$ another such family $Q$. Every pair of $P$ meets
+every pair of $Q$.
+
+If neither side has a common letter, then $|P|+|Q|\le6$.
+Indeed, an intersecting side with no common letter is a
+triangle, forcing the same triangle on the other side.
+Otherwise each side has two disjoint pairs, putting the
+other side in the four crossing pairs of their endpoints.
+All four crossing pairs leave just the original two pairs
+on the opposite side.
+
+Suppose $uv$ is a transversal. Then $P,Q$ are nonempty and
+each consists of every pair meeting the other side.
+If $P$ is a singleton $\{ab\}$, take $x=v$ and $T=\{u,a,b\}$,
+giving the second row. If $P$ is a star with at least three
+edges, both sides are the full star at its center, giving
+the majority family on the center and $u,v$. Direct counting
+in the first two rows gives degrees among
+$3,w-1,2w-5,3w-9$. If $P$ consists of $za,zb$, the other
+side is the full star at $z$ together with $ab$. Select $uv,vz$.
+The three remaining triples are $uza,uzb,vab$, giving the
+third row and the stated degrees. The argument is symmetric
+between the sides.
+
+If neither side has a common letter, select $uv$. Besides
+the $w-2$ triples through it we have at most six triples.
+At $w=7$ and equality the two degrees at $u,v$ are $7,9$
+in some order or $8,8$. The other five sum to 17 and each
+is at most five. Indeed, in the four crossing pairs case
+both sides are on the same four letters and have maximum
+degree two. In the triangle case they use only three letters.
+Thus at least one of the five degrees is one. If three of
+the five were divisible by three, their sum with the other
+two would be at most $9+1+5<17$.
+
+Finally suppose no transversal exists. Every pair occurs at
+most three times, by taking a member missing the pair. If
+no pair repeats then each letter has degree at most three,
+by a member avoiding it. Counting through any one member
+gives at most nine. Otherwise choose $uv$ of maximum
+multiplicity $d=2$ or $3$. Every member off both endpoints
+contains all $d$ third letters. There are at most $4-d$
+such members, by maximal multiplicity for $d=2$. Both sides
+$P,Q$ are nonempty, since otherwise the opposite endpoint
+and one of the third letters form a transversal.
+
+It remains to bound $|P|+|Q|$ by six when, say, $P$ is a
+star. Each side has maximum degree at most $d$. Two adjacent
+pairs leave on the other side at most $d$ pairs through
+their center and one pair on their leaves. Three star
+edges force all opposite pairs through the center. For a
+singleton at $d=2$ at most four opposite pairs are possible.
+At $d=3$ a singleton meets the unique member off $u,v$.
+A letter of that intersection together with $v$ would be
+a transversal. These bounds give at most $d+(4-d)+6=10$.
+\end{proof}
+
+\subsection{Bounds from total demand}
+
+\begin{lem}\label{demandrange}
+Under the hypotheses of Proposition~\ref{coverread},
+$|M|=w-4+h$. If $h>0$ then either $h=1$ and $w\le9$,
+or $h=2$ and $w=7$.
+\end{lem}
+\begin{proof}
+By Lemma~\ref{triptypes}, counting the cover with multiplicity
+gives
+\[
+ \binom w3+\binom{w-1}2 h\le (3w-8)|M|\le(3w-8)(w-4+h).
+\]
+The coefficient of $h$ on the left is strictly larger than
+on the right. For $w\ge13$ even the constant term on the
+left is larger, by expansion in $w-13$. For the remaining
+values the following are the available surplus and its cost
+per unit of $h$.
+\[
+\begin{array}{c|rrrrrr}
+ w&7&8&9&10&11&12\\ \hline
+ (3w-8)(w-4)-\binom w3 &4&8&11&12&10&4\\
+ \binom{w-1}2-(3w-8)&2&5&9&14&20&27
+\end{array}
+\]
+In particular the surplus never permits the loss of a whole
+family.
+\end{proof}
+
+\subsection{An identity on three letters}
+
+Call a triple \emph{independent} in a graph on the letters if
+it contains no edge. An open path is a pair of incident edges
+whose other ends are nonadjacent. Count it once, in either
+orientation.
+
+\begin{lem}[Counting open paths]\label{openpath}
+In Proposition~\ref{coverread} with $h=0$ we have $w\le8$.
+At $w=8$ there is a split as in that proposition. Every
+mixed triple on the six chosen letters is in precisely one
+family, determined by the side it meets twice.
+\end{lem}
+\begin{proof}
+Take the union of the selected pairs from Lemma~\ref{triptypes}
+as the edges of a graph. Give each edge to one of the families
+selecting it. Let $r$ be the number of edges, $B=\sum_x
+\binom{\deg x}2$, $O$ the number of open paths, and $I$
+the number of independent triples. Counting on triples gives
+\begin{equation}\label{eq:pathidentity}
+       3I=3\binom w3-3r(w-2)+2B+O.
+\end{equation}
+For a triple with $i$ edges, the contribution on the right is
+$3-3i+2\binom i2+\ind{i=2}$.
+
+A family given $j=0,1,2$ edges covers at most $10,6,3$
+independent triples, respectively. Indeed, an independent
+triple avoids all its selected pairs even when some were
+given to another family. Thus three times this contribution
+is at most $30-10j$. For $j=3$ the only possible contribution
+is the exceptional triple of a star. When this triple is
+independent, charge its three units to the three open paths
+through the center of that star. No path can be charged
+twice, since its edges have a unique owner. Hence
+\begin{equation}\label{eq:pathcharge}
+          3I\le30(w-4)-10r+O .
+\end{equation}
+The open paths cancel. Using $\binom d2\ge2d-3$ at each
+letter gives $B\ge4r-3w$, whence
+\[
+             3\binom w3-30(w-4)-6w\le(3w-24)r .
+\]
+For $w\ge9$ substituting $r\le3(w-4)$ leaves the left side
+larger by $3\binom{w-6}3$.
+
+At $w=8$ equality holds throughout. Every degree is two or
+three and every open path has been charged. Suppose a path
+is charged at a center $x$. The three leaves of its star are
+independent and exhaust the neighbors of $x$. Each leaf $a$
+has a neighbor $y\ne x$. The path $x,a,y$ cannot be charged,
+since $xa$ belongs to the star at $x$ and $ay$ does not.
+Thus it is closed. But then $y$ is another leaf adjacent to
+$a$, impossible. There are no open paths.
+
+The components are therefore cliques of order three or four,
+necessarily two fours. The twelve edges use the four families
+to capacity. Each four splits into a triangle and the three
+edges from the remaining letter to it. Indeed, two stars on
+the same four would share an edge, as would two triangles.
+Take the triangles as $S,T$. For a mixed triple, its one edge
+belongs to the majority family on the doubled side. It cannot
+be the exceptional triple of either star. This gives the
+claimed rule and proves the two tests in
+Proposition~\ref{coverread}, since completing a crossing pair
+on opposite sides gives different families.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\a/\b/\c/\d in {0/a/b/c/x,5.25/d/e/f/y}{
+\begin{scope}[shift={(\x,0)}]
+\coordinate (u) at (0,1.58);
+\coordinate (v) at (-1.68,-.94);
+\coordinate (w) at (1.68,-.94);
+\coordinate (o) at (0,-.08);
+\fill[sea!7] (u)--(v)--(w)--cycle;
+\draw[sea,very thick] (u)--(v)--(w)--cycle;
+\draw[rust,thick] (o)--(u) (o)--(v) (o)--(w);
+\foreach \p in {u,v,w}{\fill[sea] (\p) circle (2.7pt);}
+\fill[rust] (o) circle (2.7pt);
+\node[above] at (u) {$\a$};
+\node[below left] at (v) {$\b$};
+\node[below right] at (w) {$\c$};
+\node[right] at (o) {$\d$};
+\end{scope}}
+\node[sea] at (0,-1.65) {$S=\{a,b,c\}$};
+\node[sea] at (5.25,-1.65) {$T=\{d,e,f\}$};
+\end{tikzpicture}
+\caption{The selected pairs on eight letters. Each triangle
+belongs to a majority family and each star to a family with
+one exceptional triple. For example, $abd$ is in the first
+majority family alone, $ade$ in the second alone. The nine
+pairs used for the transfer run between the two triangles.}
+\label{fig:fours}
+\end{figure}

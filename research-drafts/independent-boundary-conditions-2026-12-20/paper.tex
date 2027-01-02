@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,array,tikz,fancyhdr,hyperref}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{ink}{HTML}{153F52}
+\definecolor{sea}{HTML}{087668}
+\definecolor{rust}{HTML}{A44122}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Independent Boundary Conditions in Graph Multicoloring},pdfauthor={Nick Etz and Jason Gray}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Boundary conditions in graph multicoloring}
+\fancyhead[R]{\small Nick Etz and Jason Gray}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\newtheorem{mainthm}{Theorem}\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{innercustomthm}{Theorem}
+\newenvironment{customthm}[1]{\renewcommand\theinnercustomthm{#1}\innercustomthm}{\endinnercustomthm}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}\newtheorem{dfn}[thm]{Definition}
+\newcommand{\cf}{\chi_{\mathrm f}}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\ind}[1]{\mathbf1_{\{#1\}}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floo}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\KG}{\mathrm{KG}}
+\newcommand{\lists}[2]{\binom{[#1]}{#2}}
+\newcommand{\pp}[1]{\textup{(#1)}}
+\newcommand{\ga}{G_A}
+\title{\vspace*{-.6em}\textbf{Independent Boundary Conditions\\in Graph Multicoloring}}
+\author{Nick Etz\footnotemark[1] \and Jason Gray\thanks{Assisted by OpenAI Astra and Anthropic Claude.}}
+\date{}
+\begin{document}
+\maketitle\vspace{-.5em}
+\begin{abstract}\normalsize
+For each $s=1,\ldots,L$, prescribe exactly which tuples of
+$s$-sets on $3s+1$ names extend from marked vertices to a
+coloring. Invariance under renaming suffices. One more name
+admits every tuple. A connected graph of any sufficiently large
+order realizes the tables with bounded degree, logarithmic girth,
+and logarithmic separation. At fractional price three its tight
+folds can be precisely the multiples of $L+2$.
+
+For $L\ge2$ the ordinary comparison price $k$ must be at least
+four. At fixed $k$ the possible fractional prices are exactly the
+rationals in $(2,k-1+1/L]$. We preserve every feasible increase
+on a finite interval while changing the eventual prices.
+At every reduced price $P/D>2$ we determine the independent
+folds for $\ceil{Ps/D}$ by record lows of the rounding errors.
+Below three the maximum number of loose tests at fixed denominator
+is $D/B+O(1)$ for $B\in\{2,3,4,5,7,8\}$, with an exact formula.
+
+For $c\ge3$ a product of Kneser graphs $\KG(n_i,s_i)$,
+$n_i\ge cs_i$, admits a $t$-fold coloring on $ct+d$ names,
+$0\le d\le c-3$, exactly when a sum of projections suffices.
+At $ct+c-2$ the only further possibility is descent
+from a tight sum at $t+1$. This gives Stahl's formula at
+$n=3s$ for $t=qs-r$, $0\le r<s$, $r\le2$.
+We characterize all price sequences in
+$[cs,cs+c-1]$ by subadditivity, descent, and attainment.
+A single correction gives the infimum of all prices
+dominating a subadditive prescription in this range.
+The alternating excesses $c-1,1,c-1,1,\ldots$ through $L$
+cost $\Theta_c(1+\log(1+L)/\log(2+\log(1+L)))$ vertices,
+even at bounded degree. At every $n\ge9$ we realize
+$\chi_{3k-r}=nk-2r+\ind{k\notin M}$ for $0\le r\le2$
+and every nonzero additive submonoid $M$.
+If every finite prefix occurs, one graph gives the entire sequence
+exactly when the best ratio is attained.
+At arbitrary prices we give a finite test, prescribe tight histograms
+alongside loose tables, and use a matching to select decreasing
+families of relations.
+
+We classify the price changes under edge insertion and identification,
+even at prescribed distance. At equal fractional price the disagreement
+sets are exactly the eventually periodic sets avoiding all multiples
+of some positive integer. One edge suffices.
+\end{abstract}
+
+\noindent\textbf{Keywords}\quad Graph multicoloring, precoloring extension,
+fractional chromatic number, Kneser graph, graph homomorphism, girth.
+
+\medskip
+\noindent\textbf{MSC 2020}\quad 05C15, 05C35, 05C60.
+
+\clearpage\begingroup
+\small\setlength{\baselineskip}{11pt}
+\makeatletter
+\renewcommand{\l@section}{\@dottedtocline{1}{0pt}{1.6em}}
+\tableofcontents
+\makeatother
+\endgroup
+
+\bigskip
+\subsection*{Three ways into the paper}
+\noindent\textbf{Given a table.}\quad
+Figure~\ref{fig:request} gives four tests of the same marked
+graph. Definition~\ref{def:real} specifies the behavior between
+tests. Theorem~\ref{scalar} reduces every finite prescription to
+single changes of scalar prices, and Theorem~\ref{decide} gives a
+finite recognition procedure. For the additional structure at
+tight folds see Theorem~\ref{mixed}.
+
+\medskip
+\noindent\textbf{Given an edit.}\quad
+Theorem~\ref{two} describes both price changes at a nonedge.
+Theorem~\ref{far} adds the distance, and Theorem~\ref{sets}
+forgets the amounts and keeps just the disagreement set.
+Theorem~\ref{cover} compares minimal changes in the order
+of all graph prices.
+
+\medskip
+\noindent\textbf{Given a rate.}\quad
+Theorems~\ref{fixed} and~\ref{atoms} use the product calculation
+in Section~\ref{sec:integer}. For a rational ceiling one can go
+directly to the record rule in Theorem~\ref{classify} and the
+example in Figure~\ref{fig:records}. The proof goes back to
+Theorem~\ref{threshold}. Theorem~\ref{trade} gives the sharp
+bound when only the ordinary price and the rate are prescribed.
+For several spare names see Theorems~\ref{blocks}
+and~\ref{whole}. Corollary~\ref{wholestahl} gives the
+consequence for Stahl's conjecture.
+\clearpage
+\input{introduction}
+\input{projection}
+\input{rigidity}
+\input{interpolation}
+\input{schedules}
+\input{residues}
+\input{changes}
+\input{distance}
+\input{erasure}
+\input{mixed}
+\input{splice}
+\input{rounded}
+\input{selection}
+\input{pentagon}
+\input{clock}
+\input{threshold}
+\input{integer}
+\input{classification}
+\input{trade}
+\input{blocks}
+\input{levels}
+\input{balls}
+\input{witness}
+\clearpage
+\input{mergers}
+\input{controller}
+\input{edgegrid}
+\input{whole}
+\input{higher}
+\input{doubling}
+\input{three}
+\input{charges}
+\input{paths}
+\input{seven}
+\input{limits}
+\input{questions}
+\input{references}
+\end{document}

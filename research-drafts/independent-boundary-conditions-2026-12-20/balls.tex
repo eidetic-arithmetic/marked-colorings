@@ -1,0 +1,307 @@
+\section{One exceptional pair}\label{sec:balls}
+
+Theorem~\ref{blocks} stops one name short of the first budget
+at which a descent can create a new implication. What happens
+to the three weights at that budget? They can change. We
+determine all the changes, including their dependence on
+the matchings of the input letters.
+
+Fix $c\ge3$. Take a cube $F(x,y,z)$ as in
+Theorem~\ref{threeweights}, now on $ct+c-2$ names. For a
+permutation $\sigma$ of $[c]$, form the square $F(i,j,\sigma j)$
+with column $i$ and row $j$. Write $a(\sigma)$ for the
+\emph{least number of names repeated in a column}, where a
+name is repeated if it occurs at least twice. Write $b,e$ for
+the corresponding functions obtained by taking the coordinates
+in the orders $y,z,x$ and $z,x,y$.
+
+\begin{mainthm}[One exceptional pair]\label{onepair}
+A triple of functions on the permutations of $[c]$ occurs as
+$(a,b,e)$ at fold $t$ if and only if one of the following holds.
+\begin{enumerate}
+\item The functions are nonnegative integer constants with sum $t$.
+\item After a cyclic permutation of the coordinates, there are
+positive integers $A,B,E$ with $A+B+E=t+1$, and values $y_0,z_0$,
+such that
+\[
+       a(\sigma)=A-\ind{\sigma y_0=z_0},\qquad
+       b(\sigma)=B,\qquad e(\sigma)=E .
+\]
+\end{enumerate}
+In particular the sum is either $t$ or $t+1$, even if the
+three permutations are chosen independently.
+\end{mainthm}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.48cm,y=.69cm,font=\small]
+\foreach \u in {0,4.4}{
+  \foreach \i in {1,2,3}
+    \node[ink] at (\u+\i-.5,3.45) {$\i$};
+  \draw[ink!45] (\u,0) rectangle (\u+3,3);}
+\fill[ink!6] (.01,2.01) rectangle (2.99,2.99);
+\fill[sea!9] (4.41,1.01) rectangle (7.39,2.99);
+\foreach \u in {0,4.4}{
+  \foreach \i in {1,2}{
+    \draw[ink!45] (\u,\i) -- +(3,0);
+    \draw[ink!45] (\u+\i,0) -- +(0,3);}}
+\foreach \j/\k in {1/2,2/1,3/3}{
+  \node[left,ink] at (0,3.5-\j) {$(\j,\j)$};
+  \node[left,ink] at (4.4,3.5-\j) {$(\j,\k)$};}
+\foreach \i in {1,2,3}{
+ \node at (\i-.5,2.5) {$A_1 A_2$};
+ \node at (\i-.5,1.5) {$B_2 C_2$};
+ \node at (\i-.5,.5) {$B_3 C_3$};
+ \node at (3.9+\i,2.5) {$ {\color{sea}A_{\i}} C_2$};
+ \node at (3.9+\i,1.5) {$B_2 {\color{sea}A_{\i}}$};
+ \node at (3.9+\i,.5) {$B_3 C_3$};}
+\node[ink] at (1.5,-.6) {Weight zero};
+\node[sea] at (5.9,-.6) {Weight one};
+\end{tikzpicture}
+\caption{The same cube of two-fold lists on seven names.
+The row labels are the matched pairs $(j,\sigma j)$, with
+$y_0=z_0=1$. Pairing the two special values puts both
+replacement names in one row. Separating them makes $A_i$
+repeat in each column $i$.}
+\label{fig:paired}
+\end{figure}
+
+\subsection{Reading a square}
+
+\begin{lem}[Repetitions]\label{repetitions}
+In any square on $ct+c-2$ names, the minimum number of
+repeated names in a column equals the column weight defined
+by assigning names to containing lines. The analogous rule
+holds for rows.
+\end{lem}
+\begin{proof}
+A row and a column together have $(2c-1)t$ incidences. A
+name occurring more than once repeats on one of the two lines
+and accounts for at most $c-1$ incidences beyond its first.
+If their two repetition counts summed to at most $t-1$,
+the union would require at least $ct+c-1$ names. So the sum
+of the two minima is at least $t$. Repeated names must be
+assigned to the line of repetition, and the two assignment
+minima still sum to $t$ since $c-2<c$. This gives equality.
+\end{proof}
+
+\subsection{The remaining cover}
+
+Call a coordinate plane a \emph{star}. A \emph{ball} about a
+point consists of the points agreeing with it in at least
+two coordinates. Enlarge the support of each name to a
+containing star whenever possible, choosing one in case of
+ambiguity. Include unused names in this step. Call the names
+with no containing star \emph{free}. Remove as many complete
+collections of $c$ stars in each direction as possible. Each
+removes one layer of the cover everywhere. The total number
+of names prevents us from removing more than $t$ layers.
+Let $h$ be the remaining requirement.
+
+\begin{thm}[The remaining layers]\label{layers}
+Either $h=0$, or $h=2$ and after a cyclic permutation the
+remaining names have the following description for some
+$y_0,z_0$ and $X\subseteq[c]$ with $|X|\ge2$.
+\begin{enumerate}
+\item There is one star for each $y\ne y_0$, one for each
+$z\ne z_0$, and one for each $x\notin X$.
+\item There is one free name for each $i\in X$. Its support
+is contained in the ball about $(i,y_0,z_0)$.
+\end{enumerate}
+The assertion holds for every choice of containing stars.
+\end{thm}
+
+\begin{lem}[Free supports]\label{freesupport}
+A free support lies in a ball or has at most four points.
+It has size at most $3c-2$ in total and at most $2c-1$
+in any plane.
+\end{lem}
+\begin{proof}
+Take two points differing twice. Such a pair exists since
+otherwise all points would lie on a line. Say the two are
+$(i,j,k)$ and $(i,v,w)$. Points outside the plane at $i$
+must have last pair $(j,w)$ or $(v,k)$. If only the first
+pair occurs, every point lies in the ball about $(i,j,w)$.
+The other case is symmetric. If both occur they must have
+the same first coordinate, and inside the plane only the
+original two points are possible. The total bound follows.
+For the plane bound take one occurrence outside the plane.
+Every occurrence inside lies in the row or column through
+its projection.
+\end{proof}
+
+Let $P_i,Q_j,R_k$ count the remaining stars at the respective
+values, and let $P,Q,R$ be their three sums. The minimum
+in each direction is zero. Write $m$ for the number of free
+names. Then
+\begin{equation}\label{residualnames}
+                     P+Q+R+m=ch+c-2 .
+\end{equation}
+Count incidences in the entire cube and in a plane with
+$P_i=0$. Lemma~\ref{freesupport} gives
+\[
+  c^3h\le c^2(P+Q+R)+(3c-2)m,\qquad
+  c^2h\le c(Q+R)+(2c-1)m .
+\]
+Substituting~\eqref{residualnames} we find
+\begin{equation}\label{residualbounds}
+        m\le\frac{c^2}{c-1}<c+2,\qquad
+        P\le c-2+(1-1/c)m<2c-2 .
+\end{equation}
+The other directions have the same bounds.
+
+\begin{lem}[Matched lines]\label{matchedlines}
+If $M_{ij}$ counts the free names repeated on $(i,j,*)$ then
+\[
+                   P_i+Q_j+M_{ij}\ge h-1,\qquad
+                   \sum_{i,j}M_{ij}\le m.
+\]
+\end{lem}
+\begin{proof}
+The second inequality holds as in Lemma~\ref{linecounts}.
+For the first choose any permutation $\sigma$ pairing $i$
+with $j$. In the square with cells $(i,\sigma i,k)$ charge
+each free name repeating on a row to that row and the remaining
+ones to their columns, ignoring unused names. Cells in
+different rows and columns are disjoint, so this is possible.
+Write $U_i=P_i+Q_{\sigma i}+M_{i,\sigma i}$ and $V_k$ for
+the number of free names charged to column $k$. Denote their
+sums by $U,V$. Then
+\[
+          U+R+V\le ch+c-2,\qquad
+          h\le U_i+R_k+V_k,\qquad ch\le U+cR_k+2V_k.
+\]
+For the last inequality count along a column. A free name
+charged to it occurs at most twice there by comparison
+with an occurrence outside its plane.
+
+If $U_i\le h-2$, each column total $R_k+V_k$ is at least two.
+Take $k$ with $R_k=0$. Adding the other columns gives
+$U+V_k+c\le ch$. Since $ch\le U+2V_k$, we have $V_k\ge c$
+and $U+2c\le ch$. Summing the last inequality of the display
+over all columns now gives
+\[
+               2c^2\le cR+2V\le c(2c-3)+2(c+1)<2c^2
+\]
+by~\eqref{residualbounds}, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{layers}]
+Apply Lemma~\ref{matchedlines} on the row and column through
+a pair of zero counts, counting the intersection once. Thus
+\[
+           (2c-1)(h-1)\le P+Q+m\le ch+c-2 .
+\]
+This gives $h\le3$. At $h=3$ equality forces $R=0$, and
+similarly $P=Q=0$, contrary to~\eqref{residualnames}
+and~\eqref{residualbounds}. Write $x\ge y\ge z\ge1$ for the
+three numbers of zero counts in decreasing order.
+
+\smallskip\noindent\emph{Two layers.}
+Every pair of zero counts needs its own free name repeating
+on that line. By Lemma~\ref{matchedlines} and~\eqref{residualnames}
+\[
+                        xy\le m\le x+y+z-2 .
+\]
+Hence $(x-1)(y-1)\le z-1$. Either $y=z=1$, or $x=y=z=2$.
+In both cases the bounds are equalities, so every positive
+star count is one.
+
+If $x=y=z=2$, each of the four free names repeats on a
+line through a zero pair in each direction. Two of these
+lines for the same name agree at their common fixed coordinate,
+since otherwise we could choose occurrences differing in all
+three coordinates. Thus each name gives a center in the two
+by two by two box of zero counts. Every occurrence agrees
+twice with the center by comparison with the three lines.
+No two centers agree twice, since each zero pair has
+only one repeating name. A center can then be covered just
+once, a contradiction.
+
+Now take $y=z=1$, rotating the directions to make the largest
+zero set $X$ the first one. Let $y_0,z_0$ be the two other
+zero values. There are $m=x$ free names, each repeated on
+one line $(i,y_0,*)$ and one line $(i',*,z_0)$ with $i,i'\in X$.
+Again $i=i'$. Each occurrence off the plane of $i$ has both
+other coordinates prescribed. There is at least one such
+occurrence. An occurrence in the plane must agree with it
+somewhere, proving containment in the claimed ball. At a
+common zero triple we need two names, so $|X|\ge2$.
+
+\smallskip\noindent\emph{One layer.}
+The box of zero counts of size $x$ by $y$ by $z$ must be
+covered by at most
+\[
+                  m\le x+y+z-c-2\le y+z-2
+\]
+free names. If $z=1$, their supports lie in unions of one
+row and one column through a point, as in
+Lemma~\ref{freesupport}. At most $y-1$ such unions miss a cell.
+
+For $z\ge2$ put $n=y+z-2$. Each free name covers at most
+$x+n$ points of the box. Indeed a ball centered inside has
+this size, and moving an outside coordinate of a center into
+the box retains all the covered points. Thus
+\[
+                 xyz\le m(x+n)\le n(x+n)\le xyz+1 .
+\]
+For the last inequality $xyz-n(x+n)$ increases with $x$.
+At $x=y$ it is $(z-2)(y^2-3y-z+2)$, at least $-1$
+for $y\ge z\ge2$. Hence $m=n$ and $x=c$. If $y=2$ then
+$z=2$ and $4x\le2(x+2)$, contrary to $x\ge3$.
+
+We have $m>z$ and $x+n\ge6$. There is room for at most
+one wasted incidence. Each support has at least five points
+in the box, so lies in a ball. Take the centers inside the
+box. Two of them agree in the last coordinate. Their balls
+share at least two points in that plane, giving a contradiction.
+This excludes $h=1$.
+\end{proof}
+
+\subsection{All triples of functions}
+
+\begin{proof}[Proof of Theorem~\ref{onepair}]
+Apply Theorem~\ref{layers}. In each square assign the stars
+from the complete collections in their own directions.
+Their contributions to the two line minima add up to $t-h$.
+When $h=0$ this accounts for both minima by
+Lemma~\ref{repetitions}.
+
+Suppose $h=2$. First take $x$ as the column index. When
+$y_0$ and $z_0$ are paired all the balls occur only in
+that row. Charge them there. The other rows each have two
+stars, so the row minimum increases by two and the column
+minimum stays fixed. When the pair is separated, charge
+each ball to its own $x$ column. Now every row and column
+gains at least one, so each minimum increases by one.
+
+For the square varying $y$, let $i$ be paired with $z_0$.
+Give this row its $x$ star if $i\notin X$, or its ball if
+$i\in X$. The other rows have their $z$ stars. All remaining
+balls lie in the column $y_0$, and there is at least one.
+Each other column has its $y$ star. Both minima therefore
+increase by one. The argument for $z$ is identical.
+Adding one to each of the three numbers of complete
+collections gives $A,B,E$ in the statement.
+
+For the converse, first realize the varying pattern with
+$A=B=E=1$ and $t=2$. Take names $A_i$ for all $i$, $B_j$
+for $j\ne y_0$, and $C_k$ for $k\ne z_0$. At $(i,j,k)$
+take $B_j,C_k$ when both exist. When just one exists take
+it and $A_i$. When neither exists take $A_1,A_2$.
+Each $A_i$ occurs only in the ball about $(i,y_0,z_0)$,
+so the required disjointness holds. In the first square
+no name repeats in a column when the special values are
+paired. Otherwise $A_i$ repeats in column $i$ and no
+other name does. See Figure~\ref{fig:paired}. By the
+necessity just proved the other two weights are constant
+at one.
+
+To raise any one weight by one, introduce $c$ fresh names and
+append the name indexed by that coordinate to each list.
+It repeats in every column of the corresponding square, while
+in the other two squares none of the new names repeats in a
+column. This realizes all the varying patterns. Starting
+instead with empty lists and $c-2$ unused names realizes all
+the constant patterns by the same operation.
+\end{proof}

@@ -1,0 +1,291 @@
+\section{Three consecutive prices}\label{sec:three}
+
+We now allow nonintegral rates. For $n\ge9$ and $k\ge1$ the
+three folds and their respective budgets are
+\[
+\begin{array}{c|ccc}
+       &3k-2&3k-1&3k\\ \hline
+       &nk-4&nk-2&nk .
+\end{array}
+\]
+At each fold $t$ the budget is $2t+(n-6)k$. We shall make the
+three decisions agree, simultaneously for every $k$, on a
+connected graph. The input decision concerns just $3k$ names
+at fold $k$. For $n=9$ the first budget is already two above
+the line $3t$.
+
+\subsection{The part of a coloring that persists}
+
+Write $W$ for an alphabet of $n$ letters, and $F(E)$ for the
+list assigned to the triple $E$ of letters. Disjoint triples
+receive disjoint lists. Work at the first budget, with
+\[
+          |F(E)|=3k-2,\qquad F(E)\subseteq\Omega,\qquad
+          |\Omega|=nk-4.
+\]
+Two such colorings are \emph{cross-disjoint} if disjoint
+triples taken one from each have disjoint lists.
+
+For six letters $U$ take a collection $J$ of pairs in $U$.
+A triple of $U$ is \emph{active} if it contains a pair of $J$.
+For a set $D$ of names put
+\[
+       I_A = D\cap\!\!\!\bigcap_{A\subset E\in\binom U3}\!\!\! F(E)
+                     \qquad (A\in J).
+\]
+A collection of pairs is \emph{linked} if it is nonempty,
+every pair has a disjoint partner in the collection, and
+any two pairs can be connected by an even number of
+disjointness steps within the collection. Thus the three
+edges of a matching of size three are linked. So are the
+five pairs on a cycle of length five.
+
+\begin{customthm}{AH}[Six letters]\label{sixletters}
+There are $U,J,D$ as above and a group $P_x$ for each
+$x\in W\setminus U$ with the following properties.
+\begin{enumerate}
+\item $J$ contains a linked collection. Every pair of $J$
+has a disjoint partner in $J$, and the complement in $U$ of
+an active triple is active.
+\item $D$ has $6k-4$ names. The lists on complementary
+active triples partition $D$. For $A\in J$ we have
+$|I_A|\le 2k-2$.
+\item The $P_x$ partition $\Omega\setminus D$ into $k$-sets
+and
+\[
+               F(A\cup\{x\})\setminus D=P_x
+                     \qquad(A\in J,\ x\notin U).
+\]
+\end{enumerate}
+Every cross-disjoint coloring satisfies the same conclusions
+with the same choices and the same lists on active triples.
+In particular every name occurs.
+\end{customthm}
+
+We prove existence in Sections~\ref{sec:charges}--\ref{sec:seven}.
+Here are two consequences of the conditions. First, if a
+$(3k-2)$-set $L$ avoids the lists on the triples in $U\setminus A$,
+then
+\begin{equation}\label{eq:coreforce}
+                   L\cap D\subseteq I_A,\qquad |L\setminus D|\ge k.
+\end{equation}
+Indeed, each triple through $A$ has an active complement in
+$U\setminus A$, so $L$ must avoid the other part of each
+partition.
+
+Second, for an active $E$ in $U$, the list $F(U\setminus E)$
+excludes $D\setminus F(E)$ from the new list in a cross-disjoint
+coloring. Choose $A\in J$ in $U\setminus E$. The triples
+$A\cup\{x\}$ exclude all the $P_x$. Hence the new list is
+exactly $F(E)$. In particular the intersections $I_A$ stay
+fixed. For the new list on $A\cup\{x\}$ apply
+\eqref{eq:coreforce} to the original coloring. With a disjoint
+partner of $A$ in place of $A$, every $y\notin U$ other than $x$
+excludes its group. This leaves exactly $P_x$ outside $D$.
+These arguments prove persistence and can be repeated along a
+path of copies. Every name occurs by the partitions and part~3.
+
+\subsection{The transfer}
+
+\begin{customthm}{AI}[Three consecutive folds]\label{triple}
+Let $Y$ be a finite connected graph, $n\ge9$, and put
+\[
+                    B_n=\binom n3+168\binom{n-3}2 .
+\]
+There is a connected graph $H$ on $B_n|V(Y)|$ vertices
+of maximum degree at most $B_n(\Delta(Y)+1)-1$ satisfying,
+for all $k\ge1$ and $0\le r\le2$,
+\begin{align}
+ nk-2r&\le\chi_{3k-r}(H)
+ \le nk-2r+\max\{0,\chi_k(Y)-3k\},\label{eq:threerange}\\
+ \chi_{3k-r}(H)=nk-2r
+     &\quad\Longleftrightarrow\quad\chi_k(Y)\le3k .
+ \label{eq:threeeq}
+\end{align}
+\end{customthm}
+
+\begin{proof}
+Choose a root $o$ of $Y$, and for every other vertex $x$ choose
+a parent closer to $o$. At each $x$ put a central copy of
+$\KG(n,3)$ on $W$. Across each edge of $Y$ join disjoint
+triples of the two central copies.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+box/.style={draw=ink,rounded corners=1.5pt,minimum width=1.65cm,
+minimum height=.57cm,inner sep=3pt}]
+\node[anchor=east] at (-1.2,2.4) {Parent};
+\node[anchor=east] at (-1.2,1.3) {Principal};
+\node[anchor=east] at (-1.2,.2) {Auxiliary};
+\foreach \x/\a in {0/A,2.45/B,4.9/C}
+{\node[box,fill=ink!8] (p\a) at (\x,2.4) {$N$};
+\node at (\x,3.02) {$\a$};}
+\node[box,fill=sea!14] (A) at (0,1.3) {$L_A$};
+\node[box,fill=sea!14] (C) at (4.9,1.3) {$L_C$};
+\node[box,fill=rust!12] (B) at (2.45,.2) {$M_B$};
+\draw[ink!62] (pB.south west) -- (A.north)
+ (pB.south east) -- (C.north)
+ (pA.south east) -- (B.north west)
+ (pC.south west) -- (B.north east);
+\draw[sea,very thick] (A.south) -- (B.west)
+ (C.south) -- (B.east);
+\draw[ink!36] (6.26,-.23) -- (6.26,2.85);
+\node at (8.43,2.64) {$R$};
+\foreach \y/\clr/\txt in {1.93/ink/N,1.20/sea/{L_A=L_C},.47/rust/M_B}
+{\path[draw=ink,fill=\clr!12] (6.95,\y-.365) rectangle (9.91,\y+.365);
+\node at (8.43,\y) {$\txt$};}
+\end{tikzpicture}
+\caption{A two-step passage. Take $A,B,C$ in $Q$ with $B$
+disjoint from both $A$ and $C$. Only the portions in $R$
+are shown. Each line imposes disjointness. The three parts of
+$R$ each have size $k$, so either end of the passage has the
+same complement of $M_B$ in $R\setminus N$.}
+\label{fig:triplerow}
+\end{figure}
+
+Fix nine letters $C\subseteq W$. For each of the 84 triples
+$Z\subseteq C$ fix one key letter $z\in Z$. Over each vertex
+$x$ take two rows, principal and auxiliary, for this $Z$.
+The entries of each row are indexed by the pairs $A$ of
+$W\setminus Z$. Use the following edges.
+\begin{itemize}
+\item Join the principal rows across each edge of $Y$.
+Join the auxiliary row over $x$ to the principal row over $x$
+and, if $x\ne o$, to the principal row over its parent.
+In all these joins use the same $Z$ and join entries exactly
+on disjoint pairs. If the root has a chosen neighbor one
+may also join its auxiliary row to that neighbor's principal
+row on the same rule.
+\item In both rows join entry $A$ over $x$ to the central
+triples over $x$ disjoint from $A\cup Z$. In the principal row
+at $o$ also join it to all central triples there disjoint
+from $A\cup\{z\}$.
+\end{itemize}
+This gives the stated size and degree bounds. Every entry
+meets its center. Any two central triples in the same copy,
+or in neighboring copies, can be reached from one another
+in two steps using a triple avoiding their union.
+
+For the upper bound start with a $k$-fold coloring of $Y$ on
+$3k+d$ names, $d\ge0$. Use $n$ disjoint groups of size $k$
+and $d$ further names. At each center use unions of three
+groups. For each $Z$ transfer the input coloring to the three
+groups of $Z$ and the $d$ further names, taking the list at
+$o$ to the group of $z$. In the principal row over $x$ use
+this list at $x$ together with the two groups of $A$.
+For the auxiliary row use the same two groups and any $k$
+of the $3k+d$ names outside the input lists at the one or two
+vertices it meets. This verifies every edge and gives the
+upper bound for $r=0$. Apply two-name descent for $r=1,2$.
+
+For the reverse implication it suffices to use $r=2$, by the
+same descent. Fewer than $nk-4$ names would allow a coloring
+at this budget with an unused name, contradicting
+Theorem~\ref{sixletters} in the root copy. This argument,
+again by descent, gives the lower bound for all three folds.
+
+At equality choose $U,J,D,P_x$ in the root copy. By
+persistence these choices work at every vertex. Choose
+$Z\subseteq C\setminus U$, possible since $|C|=9$, and
+let $Q\subseteq J$ be linked. Retain the entries indexed by
+$Q$ in the two rows for $Z$. In every such entry at least $k$
+names lie outside $D$ by~\eqref{eq:coreforce}. All of them
+belong to
+\[
+                        R=\bigcup_{a\in Z}P_a .
+\]
+Indeed, for $a\notin U\cup Z$ a disjoint partner of $A$ in
+$J$, taken with $a$, excludes $P_a$ by the local edges.
+The extra edges at $o$ leave just $P_z$ in the principal row.
+
+Suppose the portions outside $D$ in the principal row over
+the parent of $x$ are all the same $k$-set $N$. The two rows
+over $x$ avoid $N$, since every pair in $Q$ has a disjoint
+partner in $Q$. Along a disjointness step the corresponding
+portions in the two rows are disjoint, so each has size $k$
+and they are complementary in $R\setminus N$. Two steps give
+equality within the principal row, as in
+Figure~\ref{fig:triplerow}. Since $Q$ is linked, the
+principal row over $x$ has a common $k$-set too.
+
+Proceeding outwards from $o$ gives one $k$-set over every
+vertex. Across any edge of $Y$, compare the two principal
+rows at disjoint pairs of $Q$. This shows that the two sets
+are disjoint, giving the desired coloring on $3k$ names.
+\end{proof}
+
+\subsection{The entire sequence}
+
+\begin{cor}[Simultaneous drops]\label{tripledrops}
+Let $n\ge9$, $0\in M\subseteq\N$. The prices
+\begin{equation}\label{eq:tripledrop}
+       \chi_{3k-r}=nk-2r+\ind{k\notin M}
+                  \qquad (k\ge1,\ 0\le r\le2)
+\end{equation}
+occur if and only if $M$ is a nonzero additive submonoid.
+The fractional price is $n/3$ and the tight folds are $3M$.
+One can require connectedness and maximum degree at most
+$5B_n-1$.
+\end{cor}
+\begin{proof}
+The prices differ from $nt/3$ by a bounded amount, so the
+rate is $n/3$. Indeed, at any tight fold $t$, comparison of
+the prices at $3t$ and $6t$ forces $\chi_{3t}=nt$. For
+$t=3k-r$ the difference $3\chi_t-nt$ is
+$(n-6)r+3\ind{k\notin M}$. The assertion about tight folds
+follows, giving necessity by addition and attainment.
+Conversely, use a connected degree-four input with
+$\chi_k(Y)=3k+\ind{k\notin M}$ for every $k$,
+by~\cite[Corollary 6.1]{EG}, and apply Theorem~\ref{triple}.
+\end{proof}
+
+For instance on ten letters, when $M$ consists of the even
+integers, the first two triples of prices are $(7,9,11)$ and
+$(16,18,20)$. At nine letters the excess over $3t$ in a
+triple is $(2,1,0)$ or $(3,2,1)$.
+
+\begin{customthm}{AJ}[Sharp cost of the first $L$ triples]\label{triplecost}
+For fixed $n\ge9$ the least order of a graph with
+\[
+              \chi_{3k-r}=nk-2r+1
+                  \qquad (1\le k\le L,\ 0\le r\le2)
+\]
+is $\Theta_n(D(L))$. Both of the following additional
+requirements, taken separately, allow this order with
+connectedness and degree at most $5B_n-1$.
+\begin{enumerate}
+\item The displayed prices are lower bounds for every $k\ge1$.
+Then $\cf>n/3$ and its denominator is at least $L$, or at least
+$3L$ if $3\mid n$.
+\item The entire sequence is \eqref{eq:tripledrop} with
+$M=(L+1)\N$. More generally, prescribing the entire sequence
+with $M=q\N$, $q\ge1$, costs $\Theta_n(D(q))$ vertices.
+\end{enumerate}
+\end{customthm}
+\begin{proof}
+Through $3L$ one has $3\chi_t\ge nt+3$ with equality at
+$3L$. Thus $\chi_t/t>\chi_{3L}/(3L)$ for $0<t<3L$.
+The common denominator bound from Lemma~\ref{doublesample}
+gives $(3L)^2\le N^N$, where $N$ is the order. Even the
+oddness of the prices at $6,12,\ldots,6\floo{L/2}$ suffices
+for the order bound by taking $a_s=6$ there. For the periodic
+prescription the first tight fold is $3q$, giving the same
+bound with $q$ in place of $L$.
+
+In the first case use the connected degree-four input of
+Theorem~\ref{doublecost} at $c=3$, before taking its two-fold
+transfer. It has order $O(D(L))$, fractional price strictly
+above three, and a coloring at each fold $1\le k\le L$ on
+$3k+1$ names. Apply Theorem~\ref{triple}. For any graph
+satisfying the first requirement, attainment and the price
+at $3L$ give
+\[
+                         n<3\cf\le n+1/L .
+\]
+The denominator bounds follow by subtracting $n$ on this
+scale, or $n/3$ on the original scale if $3\mid n$.
+In the second case use the periodic input at three from the
+same proof, of order $O(D(q))$ for each $q$. For $q=L+1$
+we have $D(q)=O(D(L))$.
+\end{proof}

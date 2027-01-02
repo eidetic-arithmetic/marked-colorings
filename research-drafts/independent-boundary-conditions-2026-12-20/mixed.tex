@@ -1,0 +1,260 @@
+\section{All tight tables together with the independent ones}\label{sec:mixed}
+
+Consider a graph price $f$ with $\inf_{s>0} f(s)/s=p/k>2$
+in lowest terms. Write
+\[
+                T=\{s\in\N: kf(s)=ps\}.
+\]
+This is an additive monoid containing a positive integer.
+Call its complement the \emph{loose folds}. We first explain
+why unrestricted extension at the loose budgets can constrain
+the tight tables, even if none of these budgets is itself tight.
+
+\subsection{One observation forces the entire fractional law}
+
+Say a graph is \emph{free at $(s,n)$} if every tuple of $s$-sets
+on $n$ names at the marks extends. We need a version of the
+two-name reduction of Stahl~\cite{Stahl76} that keeps track of
+individual sets.
+
+\begin{lem}[Descent with prescribed rows]\label{descent}
+Let $n\ge s$. Adjoin two new names to a palette of size $n$.
+Enlarge each prescribed $s$-set by either one of the new names,
+chosen separately in each row. If these larger sets extend at
+fold $s+1$, the original sets extend at fold $s$.
+Thus freedom at $(s+r,n+2r)$ implies freedom at $(s,n)$.
+For an independent fold $t$ at $f$ one must have
+\[
+                    f(t+1)\ge f(t)+3.
+\]
+\end{lem}
+
+\begin{proof}
+Order the old names. Erase the two new ones at every vertex.
+A vertex that lost both takes the first old name it lacks.
+A vertex that lost neither drops its first name. A vertex
+that lost just one is finished. If a replacement could cause a
+collision with a neighbor, the latter lost neither. Every name
+earlier than the replacement belonged to the first vertex, so
+the colliding name would have been the first at that neighbor,
+hence dropped. All prescribed rows lost exactly one name.
+Iteration gives the second assertion. Applying descent with
+no marks gives $\chi_{s+1}\ge\chi_s+2$ whenever
+$\chi_{s+1}\ge s+2$. Use this for the graph price
+$f+\ind{s=t}$ at $s=t$.
+\end{proof}
+
+A \emph{record} $(t,z)$ on the line $p/k$ has grade $t\in\N$
+and integer coordinates $z_b\ge0$ indexed by $b\subseteq I$.
+It is \emph{valid} if
+\[
+          \sum_b z_b=pt,\qquad
+          \sum_{b\ni i} z_b=kt\quad(i\in I).
+\]
+Write $W$ for this monoid, with coordinatewise addition.
+A record extends if it is the marked histogram of a coloring
+at $(kt,pt)$. A fractional coloring gives nonnegative weights
+to independent sets, including the empty set, with coverage at
+least one at each vertex. Its joint law is the histogram of
+the intersections of these sets with the marks, now with real
+weights. Let $B_j=\floo{\sqrt{j^j}}$ for $j\ge1$, and $B_0=1$.
+
+\begin{mainthm}[One free fold]\label{observe}
+Fix any reduced $p/k>2$ and a graph with $m$ distinct marks
+and $u$ other vertices. Put $B=B_u$ and $H=B_{m+1}$.
+Suppose the graph is free at a single pair $(s,n)$ with
+\begin{equation}\label{enough}
+   \delta=kn-ps\ge0,\qquad
+   s\ \ge\ H\big(B(\delta+(p-2k)kH)+k\big).
+\end{equation}
+At weight $p/k$, the fractional colorings with coverage
+exactly one everywhere give \emph{every} nonnegative real
+histogram of total $p/k$ with each marked marginal one.
+For every positive-grade record in $W$, some number of
+copies between $1$ and $B$ extends on the line.
+\end{mainthm}
+
+\begin{proof}
+The intended real histograms form a bounded polytope.
+Multiply by $k$, so its $m+1$ equations have integral
+right side $(p,k,\ldots,k)$. At each vertex the columns on
+the support are independent. A square minor and Hadamard's
+inequality give a denominator $t\le H$.
+It suffices by convexity to realize the resulting histograms
+$z/(kt)$, where $(t,z)\in W$ and $1\le t\le H$.
+
+Write $s=qkt+r$ with $0\le r<kt$. By Lemma~\ref{descent}
+we have freedom at $(qkt,qpt+e)$, where
+\[
+          e=n-2r-qpt,\qquad ke=\delta+(p-2k)r\ge0.
+\]
+Crucially $q>eB$. Otherwise
+\[
+  s=qkt+r\le tB\big(\delta+(p-2k)r\big)+r
+          < H\big(B(\delta+(p-2k)kH)+k\big).
+\]
+Prescribe $q$ copies of $z$ with $e$ additional names unused
+at all marks. They extend. The completion theorem
+\cite[Theorem K]{EG} now gives an extension of between
+one and $B$ copies without the additional names. Normalizing
+this coloring gives $z/(kt)$.
+
+For an arbitrary positive grade, its normalized histogram is
+now realized. Multiplication by $kt$ gives a fractional
+completion of its named sets, splitting the weight within each
+word among the corresponding names. Apply the same completion
+theorem again.
+\end{proof}
+
+Thus a missing fractional histogram costs linearly many
+additional names as $s$ grows, by reversing~\eqref{enough}.
+There is no assumption about the graph's minimum price.
+In particular the conclusion holds if all tuples extend at
+$(s,f(s)+1)$ for every $s$. Just take a sufficiently large
+multiple of one positive tight fold, so $\delta=k$.
+
+\subsection{Two kinds of prescription}
+
+Fix a finite set $E$ of loose folds that are independent at
+$f$, as decided by Theorem~\ref{decide}. At each setting $A$
+choose an additive submonoid $D_A\subseteq W$ supported on the
+tight folds, meaning $kt\in T$ for every $(t,z)\in D_A$.
+Choose also tables $R_{s,A}$ for $s\in E$.
+
+\begin{mainthm}[Mixed tables]\label{mixed}
+On $\ga$, require no coloring below $f(s)$, every tuple
+above it, and at $f(s)$ the rule in the following table.
+\[
+\begin{array}{c|l}
+  \text{Fold} &\text{Tuples extending at the comparison price}\\ \hline
+  s=kt\in T &\text{those with histogram }z\text{ satisfying }(t,z)\in D_A\\
+  s\in E & R_{s,A}\\
+  s\notin T\cup E & \text{all}.
+\end{array}
+\]
+Such graphs exist with the geometry of Definition~\ref{def:real}
+if and only if the following conditions hold.
+\begin{enumerate}
+\item The $D_A$ decrease under inclusion of settings, and every
+record of $W$ has some positive multiple in $D_J$.
+\item The tables at each $s\in E$ are invariant under renaming
+and decrease under inclusion of settings.
+\end{enumerate}
+Even a monotone family of arbitrary graphs on the same vertex
+set, with the same marks, requires both conditions.
+\end{mainthm}
+
+\begin{proof}
+Every valid record at a tight fold can be represented by a tuple,
+by giving each name its indicated membership word. Thus inclusion
+of graphs forces both monotonicities. Renaming preserves
+extendibility. Theorem~\ref{observe} at the full setting
+gives the direction condition, since a coloring on the line
+can occur only at a tight fold by the prescribed floor.
+
+For sufficiency we first note a finiteness fact. The monoid
+$W$ is finitely generated by the homogeneous equations, as in
+\cite[Theorem J]{EG}. Taking the product of multipliers for
+a generating set gives $d>0$ with $dW\subseteq D_J$.
+Any submonoid containing $dW$ is finitely generated. Pull back
+under a surjection $\N^\ell\to W$. For each residue vector
+$c$ modulo $d$, with $0\le c_i<d$, take the minimal $q$
+for which $c+dq$ belongs to the preimage. There are finitely
+many by Dickson's lemma. Their corresponding vectors $c+dq$
+and the vectors $d e_i$ generate the preimage. Map forward.
+
+Include both ends of every switch among the observed sites
+and add a dummy site. For a tuple $Y$ on these sites let $A(Y)$
+consist of all switches with disjoint endpoint sets.
+This depends only on the support of its histogram. On the line
+form the enlarged monoid $D$ by admitting a valid record
+precisely when its projection to the original marks belongs to
+$D_{A(Y)}$. Project by summing over words with the same
+restriction. On disjoint palettes we have
+\[
+                     A(Y+Y')=A(Y)\cap A(Y').
+\]
+Both projected records are therefore admitted at the intersection,
+so their sum is admitted there. The zero record belongs to $D$.
+The same $d$ works on all enlarged records since projection
+commutes with scaling and $D_J$ is contained in every $D_A$.
+Hence $D$ is finitely generated by the argument above.
+
+Apply permanent extension \cite[Theorem L(a)]{EG} to this single
+monoid with no switches. We get a graph testing $D$ on the line
+and admitting every tuple at every strictly larger budget.
+At each $s\in E$ impose on the enlarged sites the test that
+the original rows belong to $R_{s,A(Y)}$. This is invariant, so
+Theorem~\ref{scalar} with no switches gives a second graph
+performing these tests with floor $f$ and no other restrictions.
+Identify corresponding sites. The tests intersect, and exactly
+one is active at each prescribed fold.
+
+For clarity, the geometry in this use of permanent extension
+is quantitative. The multiplier fixes the finite horizon in
+its proof before we choose the girth. With the input and
+horizon fixed, the construction of \cite[Theorem J]{EG}
+has bounded degree and order at most $C_1 B_1^g$ for girth
+$g+2$. Indeed each of its finitely many parts uses a constant
+multiple of a power $(D M+1)^{g+2}$ as in
+Section~\ref{sec:projection}. Any two sites are at distance
+at least $g+1$ since adding an edge between them preserves
+girth $g+2$. Both graphs are connected and share the dummy site.
+The pasting, matching, and padding arguments of
+Section~\ref{sec:tables} therefore apply.
+
+Forget the dummy site and install the actual matching.
+At any positive fold and any budget at least $f(s)$, each
+switch pair can be chosen equal or disjoint, so the set
+$A(Y)$ can be chosen to be exactly the requested setting.
+Conversely any extension must have at least that setting
+in $A(Y)$, which suffices by monotonicity. At zero all
+lists are empty and the zero record is allowed.
+\end{proof}
+
+\subsection{Changing the prices at fixed fractional chromatic number}
+
+\begin{cor}[Surviving tight folds]\label{survival}
+For $U\subseteq T$, the function
+\[
+                       f(s)+\ind{s\in T\setminus U}
+\]
+is a graph price if and only if $U$ is an additive submonoid
+containing a positive integer. In particular a positive tight
+fold is independent precisely when it is not a sum of two
+positive tight folds.
+\end{cor}
+
+\begin{proof}
+A bounded change in graph prices preserves the fractional
+price, by taking arbitrarily large multiples of a tight fold
+in each graph. The surviving tight folds must therefore have
+the stated properties. Conversely take all valid records at
+folds in $U$ and none at other grades in Theorem~\ref{mixed},
+with $E$ empty. Any positive element of $U$ works as the
+multiplier. Keeping all records makes the table full, whereas
+an empty table costs exactly one extra name. Removing a
+positive $t\in T$ alone preserves a positive element, for
+instance $2t$, and preserves addition precisely in the
+stated case.
+\end{proof}
+
+\begin{cor}[Coupling unit changes]\label{couple}
+For $A\subseteq J$ suppose $f\le g_A\le f+1$ and $g_A=f$
+outside $T\cup E$. These can be the prices on all settings
+of one matching if and only if they increase under inclusion
+and each is separately a graph price. In that case take the
+geometry of Definition~\ref{def:real}, and any finite set
+of observation sites with every tuple extending at every
+budget at least $g_A(s)$.
+\end{cor}
+
+\begin{proof}
+The conditions are necessary by restriction. In the other
+direction all $g_A$ have the same fractional price. Their
+tight monoids $U_A$ decrease and consist exactly of those
+$s\in T$ where $g_A(s)=f(s)$. Use all records on $U_A$ as
+before, with a common multiplier from $U_J$. At $s\in E$
+use a full or empty table according as $g_A(s)$ equals
+$f(s)$ or $f(s)+1$. Apply Theorem~\ref{mixed}.
+\end{proof}

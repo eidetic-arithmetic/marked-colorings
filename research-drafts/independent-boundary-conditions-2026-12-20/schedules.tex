@@ -1,0 +1,253 @@
+\section{Which folds can be chosen independently?}\label{sec:schedules}
+
+We start with a construction at five, then derive
+Theorem~\ref{fixed} from an exact description at every
+integer price from three on. We first record two consequences
+of constructions from the companion paper~\cite{EG}.
+The marked form of the first will also be needed for
+Theorem~\ref{sets}.
+
+\begin{lem}[Three units and a possible surcharge]\label{three}
+Let $T\subseteq\N$ be an additive submonoid with a positive
+element. There is a connected graph with a marked nonedge such
+that at every $0\le z\le s$ the price for overlap $z$ is
+\[
+                            3s+\ind{z=0,\ s\notin T}.
+\]
+Consequently $3s+\ind{s\notin T}$ is a graph price.
+\end{lem}
+
+\begin{proof}
+This is the single-pair case of~\cite[Theorem AK]{EG}, taking
+the larger monoid to be all of $\N$. For clarity, at $3s$ all
+overlaps are available outside the lost folds. On a lost fold
+the forbidden corners in that theorem are the binary vectors
+with an even number of entries equal to $s$. For one pair
+this excludes exactly zero. The graph with the added edge fits
+at $3s+1$, and the original graph has fractional price three.
+Fold zero is immediate. Adding the edge gives the last assertion.
+\end{proof}
+
+\begin{lem}[Circular prices]\label{circle}
+For integers $a>2b>0$, $\lceil as/b\rceil$ is a graph price.
+\end{lem}
+
+\begin{proof}
+On a cyclically ordered $a$-set take the intervals of length
+$b$, joining disjoint intervals. A name can occur at most $b$
+times by the paired-start argument of Lemma~\ref{rows}.
+Conversely put $m=\lceil as/b\rceil$ names on the positions
+so that position $i$ has
+$\lfloor(i+1)m/a\rfloor-\lfloor im/a\rfloor$ of them,
+$0\le i<a$. The multiplicities extend periodically. Any interval
+of length $b$ contains at least $\lfloor bm/a\rfloor\ge s$
+names. Use any $s$ of these at its vertex.
+\end{proof}
+
+A complete join of two graphs adds their prices. All names used
+on the two sides must be disjoint, and disjoint palettes suffice.
+
+\subsection{Two transfers of complementary slopes}
+
+\begin{lem}[Two charges at a prescribed fold]\label{twice}
+For every $t\ge2$ the function
+\[
+           5s+\ind{t\nmid s}+2\ind{s=t}
+\]
+is a graph price.
+\end{lem}
+\begin{proof}
+Use~\cite[Theorem F]{EG} with the two ratios
+\[
+                 \frac{2t+1}t,\qquad \frac{3t-1}t .
+\]
+Both are reduced and exceed two. In that theorem choose the
+additive monoid $\N\setminus\{1\}$. The graph of slope $a/t$
+has price $\ceil{as/t}+\ind{s=t}$. Indeed the construction
+transfers a graph of price $3u+\ind{u=1}$, available by
+Lemma~\ref{three}. At fold $s=tu$ the transferred graph fits
+in $au$ names precisely when the input fits in $3u$, and
+one more name always suffices. At folds strictly between
+multiples of $t$, the input fits with one extra name and
+the transfer needs only $\ceil{as/t}$.
+
+Join the two transferred graphs. The two ceilings sum to $5s$
+on multiples of $t$. Elsewhere their two arguments have
+complementary nonzero fractional parts and they sum after
+rounding to $5s+1$.
+\end{proof}
+
+\begin{lem}[The first fold]\label{nine}
+The graph $\KG(9,2)$ on pairs from nine points, with disjoint
+pairs adjacent, has ordinary chromatic number seven. For
+$s\ne1$ its price is at most $5s+\ind{s=3}$.
+\end{lem}
+\begin{proof}
+Color each pair meeting the first six points by its first
+such point, and all remaining pairs by a seventh color.
+For the lower bound, a pairwise intersecting family of pairs
+either has a common point or consists of at most three pairs.
+In fact two distinct pairs with a common point and a third
+avoiding that point form a triangle, and no further pair
+meets all three. In a coloring with six colors choose a center
+for each of the $r$ classes with a common point. This leaves
+at least $\binom{9-r}{2}$ pairs for the other $6-r$ classes.
+But $\binom{9-r}{2}>3(6-r)$ for $0\le r\le6$.
+
+The pairs themselves give a two-fold coloring on nine names.
+Consequently $\chi_s\le9s/2$ for $s$ even, and
+$\chi_s\le9(s-1)/2+7$ for $s$ odd. The latter bound is at
+most $5s$ for $s\ge5$ and equals $16$ at three.
+\end{proof}
+
+In the construction at five abbreviate $f_{5,p}$ to $f_p$.
+
+\input{farey}
+
+\begin{prop}[A construction at five]\label{fivecase}
+Let $p>\max\{3,L\}$ be an integer. For each $2\le t\le L$
+suppose that either $t\mid p$, or $\gcd(p,t)=1$ and $2t<p$.
+Then $f_p$ admits independent tables through $L$.
+For $L\ge2$ there is such a prime $p$ with $2L<p\le4L$.
+\end{prop}
+
+\begin{proof}
+The baseline $f_p$ comes from joining an edge to the graph
+of Lemma~\ref{three} with its marked pair made adjacent and
+$T=p\N$. For $2\le t\le L$ with $t\mid p$, take the maximum
+with the price in Lemma~\ref{twice}. Its periodic term is at
+most the corresponding term of $f_p$. At $t$ both transfers
+charge and $f_p$ charges once. For the other $t$ use
+Lemma~\ref{fareytest}. Either way the maximum is $f_p+e_t$.
+At $t=1$ take the maximum with the price in Lemma~\ref{nine}.
+Our assumption $p>3$ covers the possible extra name at three.
+
+Theorem~\ref{scalar} applies. At each setting the price at
+every multiple of $p$ is $5s$. Everywhere else it is $5s+1$
+or $5s+2$. For $L\ge2$, Bertrand's postulate supplies a prime
+$2L<p\le4L$, and the coprimality condition holds at once.
+\end{proof}
+
+\subsection{All independent folds at unit excess}
+
+Let $T$ be any additive submonoid of $\N$ with least positive
+element $d$. An \emph{atom} of $T$ is a positive element that
+cannot be expressed as a sum of two positive elements of $T$.
+Write $\mathcal A(T)$ for the set of atoms. At most one atom
+lies in each residue class modulo $d$, since the difference
+of two in the same class would be a multiple of $d$.
+For an integer $c$ set
+\[
+                 F_{c,T}(s)=cs+\ind{s\notin T}.
+\]
+
+\begin{mainthm}[Independent folds]\label{atoms}
+Let $c\ge3$. Then $F_{c,T}$ admits independent tables on
+a finite set $E$ of positive folds if and only if
+\begin{equation}\label{atomsrule}
+ E\subseteq\mathcal A(T)\cup
+ \{t:1\le t<d,\ (c-2)(d-t)>1\}.
+\end{equation}
+In every realization the fractional price at each setting
+is $c$, and the tight folds are the elements of $T$ except
+those where the table at that setting is empty.
+\end{mainthm}
+
+The second set consists of all positive folds below $d$
+except $d-1$ at price three. We give the proof using a
+product theorem established in Section~\ref{sec:integer}.
+
+\begin{proof}[Proof of Theorem~\ref{atoms}]
+Every active $t$ requires strict subadditivity
+\[
+           f(t)<f(a)+f(b)\qquad(a,b>0,\ a+b=t).
+\]
+Indeed the price $f+e_t$ must be subadditive by
+Theorem~\ref{scalar}. If $t>d$ is outside $T$, so is $t-d$,
+and equality holds for $d+(t-d)$ at $F_{c,T}$. A decomposition
+into positive elements of $T$ likewise gives equality. If
+$c=3$ and $d>1$, an increase at $d-1$ would violate two-name
+descent from $d$ (Lemma~\ref{descent}). This proves necessity.
+
+The baseline $F_{c,T}$ is a graph price by Lemma~\ref{three}
+and a clique of size $c-3$, omitted for $c=3$. At an atom $t$
+the single increment just replaces $T$ by $T\setminus\{t\}$,
+still an additive monoid containing $2d$. For a test $t<d$
+in~\eqref{atomsrule}, Corollary~\ref{early} says that no finite
+list of the other budgets forces this one. As in
+Section~\ref{sec:erasure}, it suffices to impose the other
+budgets up to twice a recurrence step larger than $t$.
+Lemma~\ref{oneunit} gives the single increment.
+
+Theorem~\ref{scalar} proves sufficiency. Every price lies
+between $cs$ and $cs+2$, and arbitrarily large multiples of
+$d$ have price $cs$. The rule of Definition~\ref{def:real}
+now gives the claimed tight folds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fixed}]
+Take $T=p\N$. All positive folds through $L$ are in the
+second set of~\eqref{atomsrule}, and no tight fold is tested.
+At three the fold $p-1$ cannot be tested when $p>1$.
+\end{proof}
+
+For larger $c$ there is also a direct way to supply the
+loose increments. The next lemma gives a bound on their
+duration. It avoids products altogether.
+
+\begin{lem}[A peak followed by a drop]\label{drop}
+Fix $t\ge1$. For $j=2,3$ and $c\ge2+3j$ there is a graph price
+$h$ whose excess $h(s)-cs$ is one for $1\le s<t$ and two at $t$.
+After $t$ it is nonpositive except that it is one at $2t$
+when $j=2$.
+\end{lem}
+\begin{proof}
+Join one circular graph of slope $2+7/(7t-1)$ and $j$ copies
+of a circular graph of slope $3-7/(7t+1)$, then join a clique
+on $c-2-3j$ vertices. Both slopes exceed two. Lemma~\ref{circle}
+gives
+\begin{equation}\label{dropformula}
+            h(s)-cs=\ceil{\frac{7s}{7t-1}}
+                     -j\floo{\frac{7s}{7t+1}}.
+\end{equation}
+Call the floor $n$. For $1\le s\le t$ it is zero and the
+ceiling first reaches two at $t$. When $n=1$, we have
+$t<s\le2t$. The ceiling is two except at $2t$, where it is
+three. Finally, for $n\ge2$,
+\[
+        \frac{7s}{7t-1} < (n+1)\frac{7t+1}{7t-1}
+                   \le \frac43(n+1) \le 2n ,
+\]
+so even two copies suffice.
+\end{proof}
+
+For $t<d$ take the maximum with $F_{c,T}$. The result is
+$F_{c,T}+e_t$ for $j=3$ at $c\ge11$, and already for $j=2$
+at $c\ge8$ if $2t\notin T$.
+
+\begin{cor}[Earliest first tight fold]\label{earliest}
+If a graph price admits independent tables through fold $L$,
+its first positive tight fold $d$ satisfies $2d>L$.
+At any integer fractional price $c\ge4$ this suffices for
+attainment. At three there is just one additional condition,
+namely $L+1<d$ if $d>1$. Thus for $L\ge2$ the least $d$
+is $L+2$ at three and $\floo{L/2}+1$ at every larger integer.
+If all tests must be loose these minima are $L+2$ and $L+1$.
+\end{cor}
+\begin{proof}
+Tightness at $d$ gives $f(2d)=2f(d)$ by subadditivity and
+the fractional lower bound. This precludes an independent
+increase at $2d$. At three and $d>1$ we have
+$f(d-1)\ge3(d-1)+1=f(d)-2$, so descent forbids a test at
+$d-1$ even for an arbitrary schedule.
+
+Conversely take $T=\{0\}\cup\{d,d+1,\ldots\}$. Its atoms
+are exactly $d,\ldots,2d-1$. Apply Theorem~\ref{atoms} and,
+to realize the baseline itself, take all tables full.
+For loose tests alone apply Theorem~\ref{fixed}.
+\end{proof}
+
+For later use write $A_k(s)=\ind{0<s<k}$ and
+$B_k(s)=\ind{k\nmid s}$. Both $3s+A_k(s)$ and $3s+B_k(s)$
+are graph prices by Lemma~\ref{three}, using respectively
+$\{0\}\cup\{k,k+1,\ldots\}$ and $k\N$ for $k>0$.

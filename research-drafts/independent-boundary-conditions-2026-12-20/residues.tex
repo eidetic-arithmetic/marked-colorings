@@ -1,0 +1,171 @@
+\section{Making one edge detect residues}\label{sec:residues}
+
+We turn to the entire sequence of folds. In this section there
+is no girth restriction. The goal is a graph with one marked
+pair and the following property. At certain folds the only
+forbidden pairs in a minimum palette are the disjoint ones,
+and one more name always suffices. The construction can give
+different answers on a finite initial interval and on every
+subsequent repeat of that interval.
+
+\subsection{Separating residues by semicircles}
+
+Write $[x]_m$ for the least nonnegative residue modulo $m$.
+A multiplier $u$ \emph{passes at $s$} if
+\[
+                           0<[us]_m<m/2.
+\]
+For the moment $m>0$ is fixed.
+
+\begin{lem}[Separation]\label{semi}
+Suppose $0<r<m$ and $2r\ne m$. Some multiplier passes at $r$.
+If every multiplier passing at $r$ also passes at $s$, then
+$[s]_m=r$.
+\end{lem}
+
+\begin{proof}
+Put $h=\gcd(r,m)$, $r=ah$, and $m=bh$. Then $b>2$,
+so $0<h<m/2$. Choose $u$ with $[ur]_m=h$ and $0<u<m$.
+In particular $u$ passes at $r$.
+
+If $kr\equiv0\pmod m$, then all $u+ik$, $i\ge0$, pass at
+$r$ and hence at $s$. Their residues after multiplication by
+$s$ stay strictly in the first half. The step $[ks]_m$ must
+be zero. Indeed a positive step at most $m/2$ cannot wrap
+around, and a larger step would have to wrap around every
+time. The residues would be strictly increasing or strictly
+decreasing. Thus
+\[
+             kr\equiv0\pmod m\quad\Longrightarrow\quad
+             ks\equiv0\pmod m .
+\]
+Taking $k=bu$ shows that $v=[us]_m$ is a multiple of $h$.
+Also $0<v<m/2$. If $v\ge2h$, take the least positive $j$
+with $jv\ge m/2$. Then $jv<m$ and $jh<m/2$. The multiplier
+$ju$ passes at $r$ and fails at $s$, a contradiction.
+Therefore $v=h$.
+
+Finally $(au-1)r\equiv0\pmod m$. Applying the implication
+once more gives $s\equiv aus\equiv ah=r\pmod m$.
+\end{proof}
+
+\begin{lem}[A price peaking on one residue]\label{peak}
+Under the hypotheses of Lemma~\ref{semi} there is a graph price
+$8ms+P_r(s)$ with
+\[
+  0\le P_r(s)\le2m,\qquad
+  P_r(s)=0\ \text{if }m\mid s,\qquad
+  P_r(s)=2m\ \Longleftrightarrow\ [s]_m=r.
+\]
+\end{lem}
+
+\begin{proof}
+For $0<u<m$ join two circular graphs of slope $2+u/m$ and
+one of slope $4-2u/m$. Lemma~\ref{circle} gives price
+\[
+           8s+2\ceil{us/m}-\floo{2us/m}.
+\]
+The excess is zero when $m\mid us$, two when $u$ passes,
+and one otherwise, including $[us]_m=m/2$. List all passing
+multipliers at $r$ in $\{1,\ldots,m-1\}$ and fill the list
+to length $m$ by repetitions. The complete join over this list
+has the stated properties by Lemma~\ref{semi}.
+\end{proof}
+
+\subsection{Sums and maxima with marked vertices}
+
+We use two operations with a marked nonedge $xy$. For fixed
+$s,z$ write $k_s(z)$ for the price with that overlap, as before.
+
+\begin{lem}[Joining and identifying]\label{cost}
+Joining an unmarked graph of prices $c(s)$ completely to a marked
+graph replaces $k_s(z)$ by $k_s(z)+c(s)$. Identifying corresponding
+ends of two marked nonedges in otherwise disjoint graphs takes
+the pointwise maximum of their two functions $k_s(z)$.
+Both operations preserve connectivity when the marked graphs
+are connected.
+\end{lem}
+
+\begin{proof}
+In the join, names used in one part cannot be used in the other.
+For identification the lower bound follows by restriction.
+At the larger of the prices, extend each palette by unused names
+as needed. Permute its names to give the prescribed ordered
+pair on the common vertices, using equality of all four region
+sizes. The two assignments then fit together. Connectivity and
+absence of the marked edge are preserved.
+\end{proof}
+
+In particular, any designated overlap in any larger palette is
+possible for the exact ordered pair requested, as long as its
+minimum cost is paid.
+
+\subsection{The first block and the tail}
+
+Put
+\begin{equation}\label{background}
+          W_m(s)=(8m+6)s+2m B_m(s)+A_m(s).
+\end{equation}
+Say that $U\subseteq\N$ fits $m$ if no member has residue zero
+or $m/2$ and, for $s\ge m$,
+\[
+                        s\in U\ \Longleftrightarrow\
+                        m+[s]_m\in U .
+\]
+The restriction at $m/2$ has content only for even $m$.
+
+\begin{prop}[One edge, one unit]\label{unit}
+If $U$ fits $m$, there is a connected graph with a marked
+nonedge such that
+\[
+            k_s(z)=W_m(s)+\ind{z=0,\ s\in U}
+                        \qquad(0\le z\le s).
+\]
+Before and after insertion the fractional price is $8m+6$ and
+the tight folds are $m\N$.
+\end{prop}
+
+\begin{proof}
+First make a constant cost in $z$ equal to $W_m(s)$. Use a free
+marked pair at $3s$ from Lemma~\ref{three} with $T=\N$. Join a
+graph of price $3s+A_m(s)$ and $2m$ graphs of price
+$4s+B_m(s)$ to it and to one another. The latter graphs
+use $T=m\N$ and an additional universal vertex.
+
+For a residue $r$ as in Lemma~\ref{semi}, there are two more
+marked costs available. The table shows the excess over
+$(8m+6)s$.
+\[
+\begin{array}{c|l}
+\text{Role}&\text{Excess at overlap }z\\ \hline
+\text{Baseline}&2m B_m(s)+A_m(s)\\
+\text{First block}&P_r(s)+A_m(s)+\ind{z=0}A_m(s)\\
+\text{Tail}&P_r(s)+\ind{z=0}B_m(s)
+\end{array}
+\]
+For the first block use the graph of Lemma~\ref{peak}, an
+unmarked summand $3s+A_m(s)$, and the marked graph of
+Lemma~\ref{three} with $T=\{0\}\cup[m,\infty)$. For the tail
+use the same peak, a triangle, and the marked graph with
+$T=m\N$. Each row is obtained by complete joins.
+
+Take the maximum of the baseline and the first-block rows
+for $r\in U$, $0<r<m$. Also include the tail rows for
+$m+r\in U$. In a first-block row only $s=r$ can give a charge,
+since $P_r$ must peak and $A_m(s)$ must be one. In a tail row
+the $A_m$ of the baseline absorbs the charge for $s<m$.
+Thereafter it occurs just at residue $r$. In both cases only
+$z=0$ pays. All the excesses vanish on multiples of $m$.
+
+For every positive $s$, $z=s$ attains the baseline. Insertion
+requires $z=0$. Directly from~\eqref{background}, both prices
+equal $(8m+6)s$ on multiples of $m$ and exceed it elsewhere.
+\end{proof}
+
+Every eventually periodic $U$ omitting the multiples of some
+positive integer fits some $m$. Take $m$ twice a sufficiently
+large common multiple of that integer and an eventual period.
+Both excluded residues are then absent, even in the initial
+block. This proves the construction for equal fractional prices
+in Theorem~\ref{sets}. In the next section we use the same
+$W_m$ for many different sets at once.

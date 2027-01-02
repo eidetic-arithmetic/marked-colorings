@@ -1,0 +1,104 @@
+\subsection{Selecting values without inspecting the output}
+
+The common-star argument uses the occurrence of individual
+names. With slightly more space one can select whole values
+from maps to \emph{any} set. In the next two statements a move
+again acts in every coordinate. Two rows are disjoint if they
+are disjoint in every coordinate.
+
+\begin{lem}[Four windows]\label{four}
+In Theorem~\ref{farey} suppose $P>3n$, $P\ge 2D+4$, and $D\ge4$.
+Fix $u$ in $H$, and write $c(X)$ for the output list at $(u,X)$.
+Let $X_0,X_1,X_2,X_3$ be obtained by three successive moves
+involving six distinct letters in each coordinate. Then
+\[
+           c(X_0)=c(X_1)\quad\text{or}\quad c(X_2)=c(X_3).
+\]
+\end{lem}
+\begin{proof}
+Use the floor map of Lemma~\ref{separatedmoves}, now constant
+on the first four positions. In each factor put the three
+departing letters first in the $D$-window, then the remaining
+$D-3$ fixed letters, then the three entering letters in order.
+The extra $s_i$ fixed letters can be chosen from the
+$D+s_i-3$ common ones. The permutations therefore realize
+all four rows on the circle. If there were changes at both
+the first and last steps, the argument in Lemma~\ref{pulse}
+would give $i\equiv2n+i'\pmod P$ with $i,i'\in[0,n]$,
+impossible since $P>3n$.
+\end{proof}
+
+\begin{prop}[Compatible selections]\label{representative}
+Let $k_i\ge4$ and $p_i\ge2k_i+4$ in the row space of
+Theorem~\ref{star}. From every map $c$ to an arbitrary set
+satisfying the rule of Lemma~\ref{four}, one can select a value
+$v(c)$ so that for any two maps $c,c'$ the selected values
+occur on disjoint rows.
+\end{prop}
+\begin{proof}
+Use vectors of letters $a,b,\ldots$, one letter per coordinate.
+Write $R+a$ for adjoining $a_i$ in each coordinate $i$.
+For vectors $a,b$ differing everywhere, a context $R$ consists
+of $(k_i-1)$-sets avoiding $a_i,b_i$. Call it sensitive if
+$c(R+a)\ne c(R+b)$. Contexts are connected by moves. A
+one-coordinate change takes two moves, using a common neighbor
+in the changing coordinate and moving out and back elsewhere.
+The same holds for the rows, even with one excluded letter per
+coordinate.
+
+If $R$ is sensitive, $c(S+b)$ is constant over all neighboring
+contexts $S$, and likewise for $a$. Indeed, after the move
+$R+a\to R+b$, make two separated exchanges on the context in
+either order. Their common successor has the same value on
+adjoining $b$ as either of the two intermediate rows. For two
+moves that are not separated, compare both with a third,
+separated from each. There are at least three choices of
+departure and at least three fresh letters per coordinate.
+
+Two neighboring sensitive contexts make the pair $a,b$
+\emph{persistent}, meaning sensitive everywhere. The neighbors
+of either are sensitive by the preceding constancy, and this
+propagates along paths. In this case each of the two values
+is constant across all contexts, since neighboring contexts
+have a common neighbor.
+
+Suppose first that $a,b$ is persistent. For any $d$ avoiding
+$a,b$ in every coordinate, at least one of $a,d$ and $b,d$
+is persistent. Use three pairwise neighboring contexts
+avoiding all three vectors, built by adjoining three different
+choices to a common row of $(k_i-2)$-sets. At each one, the
+value for $d$ differs from that for $a$ or $b$, so one pair
+differs twice. Two persistent pairs with four distinct letters
+in every coordinate are impossible. Holding one choice fixed
+in the first pair fixes the output while varying the second.
+
+After interchanging $a,b$ if necessary, we now have persistent
+pairs $a,b$ and $a,d$. For any $x$ avoiding all three in
+every coordinate, $b,x$ cannot be persistent, so $a,x$ is.
+On all rows avoiding $a$ the value is fixed. Indeed neighboring
+such rows have at least three common letters per coordinate,
+so they contain a common $x$ of this kind. Select that value.
+
+Otherwise, at each row $X$ there is a value $v_X$ attained on
+all neighbors obtained by avoiding one exceptional departure
+and one exceptional arrival per coordinate. If a move changes
+the value, use its letters as exceptions and apply the
+constancy around a sensitive context. If none does, take
+$c(X)$. At neighbors $R+a,R+b$ choose a departure from $R$
+and two fresh arrivals outside $R+a+b$, avoiding the exceptions
+on both sides in each coordinate. The two new contexts are
+neighbors. If $v_{R+a}\ne v_{R+b}$ they would both be
+sensitive. Thus $v_X$ is constant. Select this value.
+
+For two maps take disjoint rows avoiding the respective
+excluded vectors in the persistent cases. On each side of
+the second kind make an allowed move using fresh letters
+outside both current rows. There are at least four arrivals
+per coordinate before the exception. The rows stay disjoint
+and attain the selected values.
+\end{proof}
+
+In particular, if two outputs are required to satisfy a relation
+whenever the input rows are disjoint, the selections satisfy
+that relation. This gives a second projection proof in the
+range of Lemma~\ref{four}.

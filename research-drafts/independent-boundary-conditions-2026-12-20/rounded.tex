@@ -1,0 +1,137 @@
+\section{Independent tables at the rounding bound}\label{sec:rounded}
+
+Can the least number of names permitted by the fractional price
+already support many unrelated boundary conditions? At a tight
+fold, adding two colorings imposes the monoid restriction of
+Theorem~\ref{mixed}. We will use only loose folds, while charging
+the rounding bound at \emph{every} fold.
+
+\begin{mainthm}[Independent loose folds]\label{rounded}
+Let $r,h\ge1$. There are a reduced fraction $P/D$ and a set $E$
+of $h$ positive integers such that
+\[
+  2<\frac{P}{D}<2+\frac1r,\qquad
+  D\le4^h r,\qquad \min E=r,\qquad \max E<D,
+\]
+and the function $f(s)=\ceil{Ps/D}$ admits independent tables
+on $E$. In every setting the fractional price is $P/D$,
+the tight folds are $D\N$, and the price at $s$ is $f(s)$
+unless the table there is empty, in which case it is $f(s)+1$.
+For $r\ge2$ every setting is three-chromatic.
+\end{mainthm}
+
+With no empty tables the entire sequence of prices is identical
+to that of a circular graph. For instance, at $r=2$ the first
+three pairs $(P,D)$ in the construction below are $(12,5)$,
+$(46,19)$, and $(172,71)$. At fraction $172/71$ we can choose
+tables independently at folds $2,7,26$ on $5,17,63$ names,
+respectively. The price sequence alone cannot distinguish
+these choices.
+
+\begin{lem}[An isolated increase]\label{ceilingpeak}
+Under~\eqref{fareygap} the function
+\[
+                     \ceil{Ps/D}+\ind{s=t}
+\]
+is a graph price.
+\end{lem}
+\begin{proof}
+Write $f(s)=\ceil{Ps/D}$. The determinant condition gives
+\begin{equation}\label{sameceil}
+               f(u)=\ceil{nu/t}\qquad(0\le u<D).
+\end{equation}
+Indeed the two arguments differ by $u/(tD)<1/t$, with the
+larger one a multiple of $1/t$. In particular $f(t)=n$.
+
+Let $H$ be the product of price $\ceil{ns/t}+\ind{s=t}$
+used in the proof of Lemma~\ref{fareytest}. Its construction
+requires only that $n/t$ be reduced and above two.
+Form
+\[
+                 G=H\times\KG(P,D)\times\KG(P+n,D+t).
+\]
+By Theorem~\ref{farey}, $G$ still needs $n+1$ names at $t$.
+The last factor pays for a block of length $D+t$. Without
+that block a calculation using only the other two factors
+would charge the extra name again at $D+t$.
+
+Write $s=qD+u$, $0\le u<D$. If $u\ne t$, use $q$ copies
+of the $D$-fold coloring on $P$ names and the coloring from
+$H$ for $u$. By~\eqref{sameceil} this costs $qP+f(u)=f(s)$.
+For $u=t$ and $q>0$, use one $(D+t)$-block and $q-1$ ordinary
+blocks, again costing exactly $f(s)$. Thus $\chi_s(G)\le f(s)$
+off $t$. Taking the maximum with the circular price $f$ gives
+the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rounded}]
+Start with
+\[
+          (n,t)=(2r+1,r),\qquad (P,D)=(4r+4,2r+1).
+\]
+These satisfy~\eqref{fareygap}. Select the fold $t$, apply
+Lemma~\ref{ceilingpeak}, and repeat with
+\begin{align*}
+        (n',t')&=(n+P,t+D),\\
+        (P',D')&=(P+2n',D+2t').
+\end{align*}
+The determinant remains one. The lower fraction $P/D$
+increases and the upper fraction $n/t$ decreases, each
+staying strictly between the previous bounds. The new
+spacing follows from $P'-2n'=P$ and $P'-2D'\ge P-2D$.
+Also $D'=3D+2t<4D$. The initial denominator is at most
+$4r$, giving the claimed bound after $h$ selections.
+
+By~\eqref{sameceil}, all later lower fractions give the same
+rounded price at each already selected fold. For each of the
+$h$ individual tests take the maximum of its graph price
+with the final circular price. This keeps its single increase
+and gives the final baseline everywhere else. Theorem~\ref{scalar}
+now applies. All positive multiples of the last denominator
+remain tight, so the fractional price is the stated one and
+reducedness excludes all other tight folds. At fold one
+the baseline is three, and no test occurs there for $r\ge2$.
+\end{proof}
+
+One can also prescribe a table at $D$ itself, together with
+the loose tables. The circular transfer used in
+Lemma~\ref{twice} supplies its isolated increase.
+An empty table there removes $D$ from the tight folds, leaving
+all higher multiples unchanged.
+
+\subsection{Counting independent loose folds}
+
+The distance to the next integer restricts how much independence
+is possible, even without marks or additional edges.
+
+\begin{prop}[Rounding residuals]\label{residual}
+Let $2D<P<3D$ with $\gcd(P,D)=1$. If $f(s)=\ceil{Ps/D}$
+admits independent tables on $E$ and no element of $E$ is a
+multiple of $D$, then
+\[
+         |E|\le \min\{3D-P,P-2D-1\}\le\floo{(D-1)/2}.
+\]
+At $D=2r+1$, $P=5r+3$, with $r\ge1$, all $r$ odd folds
+below $D$ satisfy both strict subadditivity at the test and
+$f(t+1)\ge f(t)+3$.
+\end{prop}
+\begin{proof}
+Write $b_s=D f(s)-Ps$, so $0\le b_s<D$. A loose fold has
+$b_s>0$. Fix a test $t$. For $0<i<t$, the integer
+$b_i+b_{t-i}$ is either $b_t$ or $b_t+D$. It takes the
+second value precisely when $b_i>b_t$. Thus the strict
+subadditivity required for $f+e_t$ says exactly that $b_t$
+is smaller than every preceding positive-index residual.
+In particular $t\le D$, since $b_D=0$.
+
+Two-name descent applied to $f+e_t$ gives $f(t+1)\ge f(t)+3$.
+This is equivalent to $b_t<P-2D$, by comparing
+$P(t+1)$ with $D(f(t)+2)$. The residuals at the tests are
+therefore distinct positive integers at most $b_1=3D-P$
+and strictly below $P-2D$. This proves the bound.
+
+For the last assertion $2P=5D+1$, so the fraction is reduced.
+Here $b_{2j+1}=r-j$ for $0\le j<r$ and $b_{2j}=D-j$ for
+$1\le j\le r$. The odd residuals are successive strict
+minima below $P-2D=r+1$.
+\end{proof}

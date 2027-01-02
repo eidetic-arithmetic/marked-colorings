@@ -1,0 +1,491 @@
+\section{What can a boundary remember?}\label{sec:intro}
+
+A graph has three marked vertices. At fold one we want their
+three colors equal. At fold two we want their lists to be the
+three different pairs from a set of three colors. At fold three
+we want all three pairwise intersections to have size one, with
+empty triple intersection. At fold four we want no extension at
+all. Can these be the complete tables at the indicated budgets in
+Figure~\ref{fig:request}?
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \a/\s/\n in {0/1/4,3.08/2/7,6.16/3/10,9.24/4/13}{
+  \begin{scope}[xshift=\a cm]
+    \draw[ink!40,rounded corners=3pt] (0,0) rectangle (2.8,2.25);
+    \node[text=ink,font=\small] at (1.4,1.94) {Fold $\s$};
+    \node[text=ink,font=\small] at (1.4,.29) {$\n$ names};
+  \end{scope}}
+\foreach \x/\y in {1.4/1.54,1.4/1.15,1.4/.76,
+  4.16/1.54,4.16/1.15,6.94/1.54,6.94/1.15}
+    {\fill[sea] (\x,\y) circle(3.3pt);}
+\foreach \x/\y in {4.8/1.54,4.16/.76,7.55/1.54,6.94/.76}
+    {\fill[rust] (\x,\y) circle(3.3pt);}
+\foreach \x/\y in {4.8/1.15,4.8/.76,7.55/1.15,7.55/.76}
+    {\fill[ink] (\x,\y) circle(3.3pt);}
+\foreach \a/\b in {1.54/85,1.15/46,.76/5}
+    {\draw[black,fill=black!\b] (8.16,\a) circle(3.3pt);}
+\node[font=\large] at (10.64,1.15) {$\varnothing$};
+\end{tikzpicture}
+\caption{Three marks, one list per row. Identical dots in a panel
+stand for the same name. The rightmost entries at fold three
+are private. Each picture specifies one orbit under renaming,
+except for the empty table at fold four.}\label{fig:request}
+\end{figure}
+
+The answer is yes, and it is unchanged if the four requests are
+replaced by any four unions of orbits at the same budgets.
+The small excess over the fractional price matters. Repeating an
+ordinary coloring twice is always possible. In this example it
+would buy a palette of size eight at fold two, while the second
+table is read at seven.
+
+All graphs are finite and simple. Write $[n]=\{1,\ldots,n\}$,
+including $[0]=\varnothing$, and put $\N=\{0,1,\ldots\}$. An
+\emph{$s$-fold coloring on $n$ names} of $G$ is a map
+$X:V(G)\to\lists{n}{s}$ with $X_u\cap X_v=\varnothing$ on
+every edge. Names may be unused. Let $\chi_s(G)$, the
+\emph{price at fold $s$}, be the least such $n$. Thus $\chi_0=0$.
+Write $\cf(G)=\inf_{s>0}\chi_s(G)/s$ for the fractional
+chromatic number. The infimum is attained. We recall the short
+argument in Section~\ref{sec:changes}. Call $s$ \emph{tight} if
+$\chi_s(G)=s\cf(G)$.
+
+\subsection{Completely independent tables}
+
+Fix finite sets $I$ of marks and $J$ of switches, either of
+which may be empty. In $G$ choose distinct observation vertices
+$v_i$ and distinct pairs $x_j,y_j$ of nonadjacent vertices, all
+$|I|+2|J|$ sites different. For $A\subseteq J$ let
+$\ga=G+\{x_jy_j:j\in A\}$. A tuple $X\in\lists{n}{s}^{\,I}$
+\emph{extends} if it is the restriction of a coloring to the
+$v_i$. On empty $I$ there is a unique tuple, and its extension
+just means the graph is colorable at that budget.
+
+Let $f:\N\to\N$ and let $E$ be a finite set of positive integers.
+At $s\in E$ prescribe a table
+\[
+        R_{s,A}\subseteq\lists{f(s)}{s}^{\,I}\qquad(A\subseteq J).
+\]
+There are two evident requirements.
+\begin{enumerate}
+\item Every $R_{s,A}$ is invariant under every permutation of
+the names applied simultaneously at all the marks.
+\item If $A\subseteq B$, then $R_{s,B}\subseteq R_{s,A}$.
+\end{enumerate}
+Equivalently, one may specify sets of histograms. To every name
+assign the subset of marks that use it. The multiplicities of
+these subsets, including the empty subset, classify the orbits.
+All the information in the table is joint.
+
+\begin{dfn}[Realization]\label{def:real}
+A realization at $f,E$ satisfies the following rule on $\ga$ for
+every $s,n\in\N$ and every $A\subseteq J$.
+\[
+\begin{array}{c|l}
+ \text{Budget}&\text{Tuples extending}\\ \hline
+ n<f(s)& \text{none, and there is no coloring}\\
+ n=f(s),\ s\in E & R_{s,A}\\
+ n=f(s),\ s\notin E & \text{all}\\
+ n>f(s)& \text{all}
+\end{array}
+\]
+We say $f$ admits \emph{independent tables on $E$} if every
+family satisfying the two requirements has a realization with
+the following geometry. There are $D,C>0$ and $B\ge2$ such that,
+at every order $N\ge C$, $G$ is connected and every $\ga$ has
+maximum degree at most $D$ and girth at least
+$2+\lfloor\log_B(N/C)\rfloor$. All sites in $G$ are at least
+this far apart. The observation sites keep this separation in
+every $\ga$. Constants can depend on the prescribed data.
+\end{dfn}
+
+\begin{mainthm}[Fixed fractional price]\label{fixed}
+Let $c\ge3$ be an integer. Fix $L\ge1$ and an integer $p>L$,
+with $p\ge L+2$ if $c=3$. The function
+\begin{equation}\label{comparison}
+                f_{c,p}(s)=cs+\ind{p\nmid s}
+\end{equation}
+admits independent tables on $\{1,\ldots,L\}$. At every
+setting the fractional chromatic number is $c$, the tight folds
+are $p\N$, and $cs\le\chi_s(\ga)\le cs+2$ for all $s$.
+The condition on $p$ at three is necessary.
+\end{mainthm}
+
+Figure~\ref{fig:request} uses $c=3$ and can take $p=6$.
+In this example $p=5$ would fail. A five-fold coloring on
+15 names would imply a four-fold coloring on 13 names by
+two-name descent, contradicting the empty table.
+
+The distinction between ordinary and fractional prices is
+substantial. For $L\ge2$ the least possible ordinary
+comparison price $f(1)$ is four. Keeping all $3s+1$ budgets
+through $L$, we can take \emph{any} rational fractional price
+strictly above two and at most $3+1/L$. At the upper endpoint
+the whole comparison sequence is forced. Theorem~\ref{trade}
+gives the exact range at every ordinary price. An empty table
+at fold one raises the actual ordinary price by one.
+
+There is no dependence on $I$ or $J$ in the budget. In particular
+the prescribed tuples can collectively use every name. At a given
+fold the table of \emph{extra} costs, one for each tuple on the
+comparison palette, can contain zeros and ones in any pattern
+consistent with the two requirements.
+
+\begin{cor}[Boolean functions]\label{bool}
+With $c,p,L$ as in Theorem~\ref{fixed}, let $b_s:2^J\to\{0,1\}$ be an arbitrary
+increasing function for each $1\le s\le L$. One graph and a single matching with the
+geometry of Definition~\ref{def:real} give
+\[
+              \chi_s(\ga)=f_{c,p}(s)+b_s(A)
+\]
+for all $s$, taking $b_s=0$ outside $\{1,\ldots,L\}$. In particular,
+$L$ data edges and one further edge $e$ suffice to arrange, for
+every $S\subseteq\{1,\ldots,L\}$, that the graph $H_S$ with just
+those data edges inserted satisfies
+\[
+            \chi_s(H_S)=f_{c,p}(s),\qquad
+            \chi_s(H_S+e)=f_{c,p}(s)+\ind{s\in S}.
+\]
+\end{cor}
+
+\begin{proof}
+Take $I=\varnothing$. Allow its unique tuple exactly when $b_s(A)=0$.
+For the second assertion take $J=\{1,\ldots,L\}\cup\{*\}$ and
+$b_s(A)=\ind{\{s,*\}\subseteq A}$. The edge $e$ has index $*$.
+\end{proof}
+
+The role of the schedule~\eqref{comparison} is explained by the
+next criterion. Call $f$ a \emph{graph price} if there is a
+finite graph $H$ with $\chi_s(H)=f(s)$ for all $s$. The graph
+can be disconnected and there are no restrictions on its girth
+or degree. Write $e_t(s)=\ind{s=t}$.
+
+\begin{mainthm}[Scalar criterion]\label{scalar}
+For any $f:\N\to\N$ and finite set $E$ of positive folds
+the following are equivalent.
+\begin{enumerate}
+\item $f$ admits independent tables on $E$.
+\item $f(1)\ge3$, and $f$ and each $f+e_t$, $t\in E$, are graph prices.
+\item $f(1)\ge3$, and $f+\sum_{t\in S}e_t$ is a graph price for every $S\subseteq E$.
+\end{enumerate}
+\end{mainthm}
+
+The scalar equivalence between the second and third assertions
+alone follows by disjoint union, which takes pointwise maxima
+of prices. The content is the first assertion. It gives arbitrary
+relations at those prices with a common geometry, starting from
+unrelated scalar graphs. In particular no additional geometric
+restriction arises at fractional prices arbitrarily close to two.
+
+For $P/D>2$ reduced we can give a purely arithmetic answer
+at the price $f(s)=\ceil{Ps/D}$. Start with $P-2D$ and scan
+$Df(t)-Pt$ for $t=1,\ldots,D$. Record each value strictly
+below the current minimum. Theorem~\ref{classify} says that
+the indices recorded are exactly the available tests. In
+particular the two necessary inequalities from adding
+colorings and from two-name descent suffice together.
+Theorem~\ref{maxloose} maximizes the count over the numerators
+below price three for each fixed denominator. At $3+1/D$ all
+$D$ tests can be used at the same ceiling, including fold $D$.
+
+Can all the other budgets force a given price? In
+Section~\ref{sec:erasure} we construct the largest graph price
+subject to the other upper bounds. An excess of any size at the
+missing fold gives a unit increase there with exact equality
+everywhere else. Theorem~\ref{decide} gives finite tests both for
+the baseline and for every independent fold.
+
+At a tight fold the answer has a shorter form. By
+Corollary~\ref{survival} the only obstruction to independence
+is a decomposition into two smaller tight folds.
+Theorem~\ref{mixed} allows us to prescribe \emph{all} the
+tight tables alongside the independent loose ones. One
+restriction on this infinite family already follows from
+freedom at a single sufficiently large fold, by
+Theorem~\ref{observe}.
+
+\subsection{What one pair can cost over the entire sequence}
+
+Instead of fixing a finite set of folds, fix a nonedge $xy$.
+Let $G/xy$ denote the graph identifying $x,y$ and keeping the
+union of their neighborhoods. Write
+\[
+ a_s=\chi_s(G+xy)-\chi_s(G),\qquad
+ b_s=\chi_s(G/xy)-\chi_s(G).
+\]
+Define $k_s(z)$ to be the least palette size for a coloring of
+$G$ with $|X_x\cap X_y|=z$, for $0\le z\le s$. Then insertion
+asks for $k_s(0)$, and identification for $k_s(s)$.
+
+\begin{mainthm}[Two changes at one pair]\label{two}
+Two sequences $a,b:\N\to\N$ occur together if and only if
+\begin{align}
+         a_s+b_s&\le s &&(s\in\N),\label{triangle}\\
+ d_{s+q}&=d_s+d_q &&(s\ge q,\ d=a,b)\label{rec}
+\end{align}
+for some positive integer $q$. The respective increases in
+fractional price are $a_q/q$ and $b_q/q$.
+
+For fixed $q$ one may use connected graphs with the same sequence
+$\chi_s(G)$ for all such pairs of sequences. One may simultaneously
+attain the pointwise lower bound
+\begin{equation}\label{lower}
+          k_s(z)=\chi_s(G)+\max\{0,a_s-z,b_s+z-s\}
+\end{equation}
+for every $s,z$, with tight folds $2q\N$ in all three graphs.
+\end{mainthm}
+
+Theorem~\ref{far} will give an exact replacement for
+\eqref{triangle} if we prescribe the distance between the
+two vertices. Already at distance three the costs of insertion
+and identification are subject to different bounds.
+
+The entire minimizing interval $[a_s,s-b_s]$ can
+be prescribed independently on a finite initial segment.
+It can have gaps on other graphs. Even knowing the original
+price sequence at every fold need give no way to distinguish the
+permitted changes with the same $q$.
+
+\begin{cor}[A finite prescription and two limiting slopes]\label{prefix}
+Prescribe $a_s,b_s$ on $0\le s\le L$ subject
+to~\eqref{triangle}. For any nonnegative rational $\alpha,\beta$
+with $\alpha+\beta\le1$, a connected graph can realize these
+prescriptions and
+\[
+       a_s=\floo{\alpha s},\qquad b_s=\floo{\beta s}\qquad(s>L)
+\]
+with~\eqref{lower} at every count.
+\end{cor}
+
+\begin{proof}
+Choose $q>L$ clearing both denominators.
+\end{proof}
+
+\begin{mainthm}[Where prices disagree]\label{sets}
+A set $U$ of positive integers is
+$\{s:\chi_s(G)\ne\chi_s(H)\}$ for two finite graphs with equal
+fractional chromatic number if and only if $U$ is eventually
+periodic and $U\cap q\N=\varnothing$ for some $q>0$.
+One may take $G$ connected, $H=G+xy$, and $a_s=\ind{s\in U}$,
+with all overlaps except zero at those folds, and all overlaps at
+every other fold, extending at the original price.
+
+For unequal fractional chromatic numbers the sets are exactly
+the cofinite sets of positive integers. Again one inserted edge
+suffices. Its cost can be $s$ at every sufficiently large fold.
+\end{mainthm}
+
+This answers the question suggested by the tight-fold classification
+in~\cite[Theorem AK]{EG}. For example, one cannot lose exactly the
+tight folds 1 and 4 at unchanged fractional price. If 1 was tight,
+2 was tight. Retaining 2 retains 4. Yet one missing edge can cost
+an extra name at precisely folds 1 and 4. By
+Corollary~\ref{bool} it can do so at logarithmic girth. The extra
+freedom comes from working at the actual minimum, which may be
+above the tight budget.
+
+Section~\ref{sec:splice} studies the order of graph prices.
+Any prescribed finite prefix of $h$ can coexist with eventual
+equality to a smaller graph price $f$ above two. This implies
+that a minimal increase in this order changes only finitely
+many folds. We realize each such increase by a single edge at
+logarithmic girth. A related construction detects a whole
+progression of loose folds.
+
+\subsection{Ideas and context}
+
+The two parts of the paper address different obstacles. To
+obtain Theorem~\ref{scalar}, start with a scalar obstruction at a
+single fold and try to find one edge that carries it. Increasing
+the girth first seems to make this harder. An edge becomes a
+large collection of links. Section~\ref{sec:projection} shows
+that one replacement preserves all integral prices, uniformly
+over the palette size. In the replacement, stop at the first
+link that makes the specified palette impossible. At the last
+successful step the two ends must overlap.
+
+Attaching a leaf gives a nonempty loopless relation on lists. The key observation of
+Section~\ref{sec:rigidity} is that any two endomorphisms
+of this test agreeing except perhaps at one input agree
+everywhere. Duplicating the input forces equality. At low
+fractional prices we concatenate copies so that off the chosen
+budget one can change the lists a few names at a time.
+It follows that we can enforce disjointness between distant
+vertices at just one fold. Section~\ref{sec:tables} obtains the
+whole table from that one relation. Section~\ref{sec:schedules}
+identifies the independent folds when every nontight fold
+costs one extra name above an integer slope.
+The decisive issue is whether the other budgets can force
+one particular coloring. We first meet this question in a
+construction at five using two complementary slopes.
+A product with a fractionally cheaper graph
+saves one name at the new period. A coloring at the forbidden
+fold would leave just one hole on an auxiliary circle.
+Three consecutive lists then obey a local exchange rule.
+For each output name used at two adjacent vertices this rule
+forces two entire families of inputs to be a single common
+star. Avoiding the centers of the stars recovers a forbidden
+coloring of the original graph.
+
+The same argument works with many cheaper factors at once.
+In Section~\ref{sec:rounded} we use two of them to make
+one fold independently programmable at the exact rounding
+bound. Nesting neighboring fractions gives arbitrarily many
+such folds at fractional prices arbitrarily close to two.
+In particular, when the tables are nonempty all prices can
+be the smallest allowed by the fractional chromatic number.
+
+Theorem~\ref{pentagon} locates an extremal case just above
+five halves. At every odd denominator $D=2r+1$ we attain
+the upper bound of $r$ independent loose folds. The key is a
+classification of independent sets meeting every pentagon in a
+product of Kneser graphs. Moving a pentagon one vertex at a time
+makes its intersection with such a set move on a ten-cycle.
+A nonzero winding in one factor identifies a letter which
+determines membership everywhere in the product.
+
+For longer odd cycles, a trace may have an interior hole or
+even admit no completion to a largest independent set.
+Theorem~\ref{clock} recovers the star by keeping track of the
+time until each position can change. It gives a linear number
+of independent folds at prices close to two. For example, above
+$7/3$ the folds $2,5,8,\ldots$ at the least strict budget
+are all independent, however many of them occur in the price.
+
+Section~\ref{sec:threshold} replaces the cycles by circular
+cliques. We retain a small circle to supply all early folds
+and identify two of its starts to rule it out as an output.
+At one new vertex a short letter must be both kept and lost.
+This gives the finite implications in Theorem~\ref{threshold}.
+At an integer threshold the circular frames become cliques.
+Section~\ref{sec:integer} uses an array with one more column
+than row. If one row sees enough names then every letter of the
+new factor is copied. In the remaining case we lift local
+changes of the output lists to a tree and take a median for
+each vertex. These medians give a coloring without the new
+factor. Each record low can now select its own rational line,
+including the integers. Below three a short step between
+nearby records confines almost all the tests to one arithmetic
+progression.
+
+With several spare names there is a different way to read
+a product. Divide the letters of each factor into blocks of
+$c$ letters and a remainder. On a square of inputs count
+how many names a row or column must contribute. The difficult
+point is additivity. We prove it by comparing three squares
+in a cube, charging a name with no common coordinate to the
+lines where it repeats. Up to $c-3$ spare names the resulting
+weights give the exact implication rule in Theorem~\ref{blocks}.
+At the next budget one descent already breaks the rule.
+In every cube the entire failure of additivity can be traced
+to one pair of input letters. Theorem~\ref{onepair} describes
+the possible functions of the three matchings and gives
+constructions for all of them. With arbitrarily many blocks,
+Theorem~\ref{merger} bounds the total cost by one, even for
+the separate maxima. In Theorem~\ref{controller} we recover
+the entire table of weights. Only one block can vary. Up to
+$t$ other blocks can control it by the alignment of one
+specified letter in each. Every such rule occurs.
+
+Within a Kneser alphabet there is a further freedom.
+Two blocks can exchange letters. Theorem~\ref{edgesplits}
+classifies the resulting tests on \emph{all} splits of
+the same letters. We obtain a rectangle of possible
+substitutions at each weight threshold, provided it
+contains two disjoint transversals. This excludes two
+deficient blocks in one factor. Pairing letters across
+factors then excludes a second deficiency anywhere in the
+product. At $ct+c-2$ the only new implications are
+descents from a tight sum at $t+1$ (Theorem~\ref{whole}).
+For one factor this gives Stahl's formula truncated at
+$ct+c-1$ (Corollary~\ref{wholestahl}).
+
+The sharp projection theorem also shows that the conditions
+\[
+      0\le g(s)\le c-2,\quad g(0)=0,\quad
+      g(a+b)\le g(a)+g(b),\quad g(p)=0\text{ for some }p>0
+\]
+suffice to realize \emph{every} integer sequence $cs+g(s)$
+as the prices of a graph. We can then read off the independent
+tests below the top level from the strict inequalities alone.
+At width $c-1$ one further test suffices. A fee of $c-1$
+cannot immediately precede a zero (Theorem~\ref{higher}).
+Prescribing fees subject to subadditivity alone leads to an
+order problem. After correcting each forced successor we
+either get the least graph price above the prescription or
+find that no minimal one exists (Theorem~\ref{higherleast}).
+In the latter case every finite prefix of the correction
+still occurs.
+
+How expensive is that failure of attainment?
+Section~\ref{sec:doubling} treats the alternating excesses
+$c-1,1,c-1,1,\dots$. Three lists in a Kneser graph
+determine a palette common to an entire connected graph.
+As a result, a single test at fold $k$ controls the prices
+at $2k-1$ and $2k$ of a graph of linear order
+(Theorem~\ref{double}). This gives the sharp cost of
+arbitrarily long alternating prefixes, both at fractional
+price $c$ and strictly above it (Theorem~\ref{doublecost}).
+
+The next transfer, to three consecutive folds, works also
+at rates with denominator three. For $n\ge9$ a single graph
+can register the same decision at $3k-2,3k-1,3k$, with
+budgets $nk-4,nk-2,nk$. In Theorem~\ref{sixletters}
+we find six letters in a coloring of triples, on which
+complementary lists divide a palette between them.
+The division persists along a path of copies, allowing
+the construction of Theorem~\ref{triple} to have bounded
+degree. The main counting idea is the cancellation of open
+paths in~\eqref{eq:pathidentity} and~\eqref{eq:pathcharge}.
+This determines the two blocks in Figure~\ref{fig:fours}.
+Theorem~\ref{triplecost} gives the sharp cost of a long
+sequence of missed tests.
+
+If every finite prefix is possible, what prevents a single
+graph from realizing the whole sequence? Theorem~\ref{localprice}
+gives an exact answer. When the least ratio is missed,
+Theorem~\ref{localorder} still gives all higher rates compatible
+with a given prefix and a lower bound on the entire sequence.
+At each rate it gives the least extension and computes the
+pointwise supremum.
+
+For Theorems~\ref{two} and~\ref{sets} the obstacle is arithmetic.
+Agreement between two initial segments need imply nothing about
+the tails. We separate residues by testing which multiples lie
+strictly in the first half of a circle. Two graphs of price close
+to $3s$ then separate the first block from the tail. A sum of
+such tests produces a common baseline from which every permitted
+sequence can be obtained by addition. Two paths convert these
+unmarked prices into the endpoint changes~\eqref{lower}.
+
+Multichromatic numbers of Kneser graphs were studied by
+Stahl~\cite{Stahl}. For an account of his conjecture about
+implications between individual coloring tests see van den
+Heuvel and Xu~\cite{HX}. Our projection at neighboring Farey
+fractions concerns a product with an additional graph and
+requires a circular image through every vertex of that graph.
+For comparisons at equal fractional price see
+Godsil, Roberson, Rooney, \v{S}\'amal, and
+Varvitsiotis~\cite[Theorem 4.2]{GRRSV}. On the forward problem
+of extending distant fractional precolorings see
+Kr\'al', Krnc, Kupec, Lu\v{z}ar, and Volec~\cite{KKKLV} and
+van den Heuvel et al.~\cite{HK}. Gray's inverse problems
+\cite{GrayPre,GrayMulti} concern ordinary precolorings and entire
+price profiles at a fixed fold, including changes by more than
+one. Here the budget and the size of the input lists both vary.
+Our finite simultaneous result fixes the actual prices throughout,
+with a one-name range of extra costs.
+
+The product argument for a single relation belongs to the theory
+of graph powers and primitive positive definitions. See Greenwell
+and Lov\'asz~\cite{GL}, Larose~\cite[Theorem 3.9]{Larose}, and
+Barto, Bul\'in, Krokhin, and Opr\v{s}al~\cite{BBKO}. We recall
+the argument to specify exactly what it does with repeated
+coordinates and with unused names. The transfer to high girth
+is related to sparse incomparability. Kun~\cite[Theorem 1]{Kun}
+constructs a replacement preserving homomorphisms to every
+target below a given size. Our class of constraints has bounded
+incompatibility per letter and permits arbitrarily large alphabets
+on the same replacement. The precise integral statement follows.

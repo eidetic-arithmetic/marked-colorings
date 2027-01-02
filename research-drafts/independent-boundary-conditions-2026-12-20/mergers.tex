@@ -1,0 +1,232 @@
+\section{The cost of separating groups}\label{sec:mergers}
+
+Suppose now that the lists are indexed by $[c]^N$, where
+$N$ is finite and nonempty. Keep the budget $ct+c-2$, with
+$c\ge3$, and the same disjointness condition. Fix a frame $f$.
+For $S\subseteq N$ take the square with column $a$ and row $b$
+whose input uses $f_i(a)$ for $i\in S$ and $f_i(b)$ elsewhere.
+Write $w_S$ for the least number of names repeated in a column,
+and $w_i$ for $w_{\{i\}}$. Subscripts such as $ij$ denote sets
+of positions. The dependence on the frame will be specified
+when needed.
+
+\begin{mainthm}[One unit in total]\label{merger}
+At every frame and for every partition of the positions into
+groups,
+\[
+                    t\ \le\ \sum_{\text{groups }S} w_S
+                       \ \le\ t+1 .
+\]
+Allow independent permutations of the groups, keeping the letters
+within each group synchronized. All the separate maxima are
+attained at a common frame. At any frame at most one group
+is below its maximum.
+\end{mainthm}
+
+The upper bound is sharp by the exceptional cube of
+Theorem~\ref{onepair}. The point is the absence of a factor
+depending on the number of groups. Even the loss of one at
+every binary merger would give a much weaker estimate.
+
+We can restrict the lists by taking one index per group, so it
+suffices to prove the assertion for singletons. Write $s_i$ for
+the maximum of $w_i$. By Lemma~\ref{repetitions} and
+Theorem~\ref{onepair},
+\begin{equation}\label{eq:binarycost}
+ w_\varnothing=0,\quad w_N=t,\quad w_S+w_{S^c}=t,\quad
+ \delta(S,T):=w_S+w_T-w_{S\cup T}\in\{0,1\}
+       \quad(S\cap T=\varnothing).
+\end{equation}
+For the last assertion use the cube with groups $S,T$ and their
+joint complement. In particular the lower bound follows by
+successive mergers. It remains to show $\sum_i s_i\le t+1$
+and simultaneous attainment.
+
+\subsection{Changing a matching}
+
+For a nonconstant $w_i$ write $S_i$ for the set of marked
+positions given by Theorem~\ref{witness} applied with $i$
+distinguished. It is a subset of $N\setminus\{i\}$. We say
+that $i$ uses the members of $S_i$. With two marks, both
+rules of that theorem say that $w_i$ is low precisely when the
+two marks are in the same row. Call this a \emph{pair rule}.
+Set $S_i=\varnothing$ for a constant weight. Write
+$L_i=s_i-w_i\in\{0,1\}$.
+
+A \emph{section} for $i,j$ fixes the permutations at all other
+positions and allows arbitrary permutations at these two.
+Write $\delta(i,j)$ for the cost of merging them.
+
+\begin{lem}[Variation on a section]\label{sectiontest}
+At most one of $w_i,w_j$ varies on the section. If $w_i$
+varies, then $\delta(i,j)=1-L_i$ throughout the section.
+Some frame on the section has $\delta(i,j)=0$. In particular,
+if $i$ has a pair rule using $j$, then $j$ cannot use $i$.
+\end{lem}
+\begin{proof}
+Use Theorem~\ref{onepair} with the remaining positions as a
+third group. Each weight depends on the matching of the other
+two groups. If one of the three weights varies, we can realize
+its exceptional match, giving total $t$. A pair rule using $j$
+can be changed on every section for $i,j$. If $j$ used $i$,
+its own weight could be changed at a minimum by moving the mark
+at $i$, a contradiction.
+\end{proof}
+
+We will often need to avoid two specified matches. On the same
+two positions, each match forbids just one of the $c$ cyclic
+shifts. For two different pairs one may fix the permutation at
+their common position, if any, and choose the others separately.
+
+\begin{lem}[Joint maximization]\label{jointmax}
+If $\sum_i w_i\le t+1$ at every frame, any frame maximizing
+the sum attains all the separate maxima.
+\end{lem}
+\begin{proof}
+Work at a frame maximizing the sum. Draw an arrow $j\to k$
+when changing the permutation at $j$ can lower $w_k$.
+Lemma~\ref{sectiontest} forbids opposite arrows. Each arrow
+gives $\delta(j,k)=1$, so no two arrows can have disjoint
+endpoints. Merging both pairs would give a sum below $t$.
+
+Suppose $L_i=1$. For any $j\in S_i$ moving the mark at $j$
+raises $w_i$. We can also protect any one other weight against
+a drop. Indeed, if it can drop by a change at $j$, it drops
+on just one specified match with the remaining positions by
+Theorem~\ref{onepair}. Avoid this match and the original
+match for $i$. By maximality another weight must drop. Thus
+each $j\in S_i$ has at least two outgoing arrows.
+
+Choose two members $j,k$ of $S_i$ so that $j\to k$ is absent.
+Choose an arrow from $k$ avoiding $j$, then one from $j$
+avoiding the endpoint of the first. They have disjoint
+endpoints, a contradiction.
+\end{proof}
+
+\subsection{A first failure}
+
+Suppose a violation of the bound on separate maxima occurs with
+as few positions as possible. By Lemma~\ref{jointmax} some
+frame has total at least $t+2$. Fix it for now. Merging any
+two positions reduces the sum by at most one and gives at most
+$t+1$ by minimality. Thus
+\[
+                 \sum_i w_i=t+2,\qquad
+                 \delta(i,j)=1\quad(i\ne j).
+\]
+In particular every $w_i$ is at its maximum. Otherwise moving
+one mark could raise it, contrary to Lemma~\ref{sectiontest}.
+There are at least four positions by Theorem~\ref{onepair} and
+\eqref{eq:binarycost}. There are at most five, since merging
+three disjoint pairs at this frame would give a sum of $t-1$.
+
+Call $i,j$ \emph{available} if no remaining position uses
+exactly $\{i,j\}$.
+
+\begin{lem}[Available pairs]\label{availablepair}
+In a first failure, no section on an available pair keeps both
+weights at their maxima throughout.
+\end{lem}
+\begin{proof}
+Fix any internal alignment of $i,j$ and merge them. Every
+remaining position can still attain its old maximum separately.
+For a nonconstant weight at least one of its marks is outside
+$i,j$ and is free to move. Minimality therefore gives
+\[
+              w_{ij}\le t+1-\sum_{k\ne i,j}s_k\le s_i+s_j-1
+\]
+for every frame. Apply Lemma~\ref{sectiontest} at a frame of
+zero merger cost in the section.
+\end{proof}
+
+\begin{lem}\label{fivegroups}
+A first failure cannot have five positions.
+\end{lem}
+\begin{proof}
+At the fixed frame take a singleton $i$ and divide the four
+other positions into two pairs. Merging within both pairs
+leaves a cube of total $t$. Moving the two pairs relative to
+each other cannot lower $w_i$, by Theorem~\ref{onepair}. In
+particular there is no pair rule. Its two marks could be
+placed in different pairs and then matched.
+
+Hence every pair is available. On the section through the
+fixed frame for any $i,j$, at least one of the two weights
+can drop. If $w_i$ can drop by changing $j$, it must use
+every position other than $i$. Indeed otherwise we could
+move an unused position together with $j$, contradicting the
+preceding paragraph. Thus all but at most one position use
+all four others.
+
+Two such positions must have the same type of rule. If both
+require a common row, separate two of the three remaining
+marks for each rule by avoiding two matches. This keeps both
+weights high throughout their section. If both use parity,
+match two of the three remaining marks of each rule. Impose
+the matches on different pairs so both can be made. With
+four marks the common parity must be even. Either weight can
+now drop by matching its fourth mark to its third, and rise by
+separating those two. This contradicts Lemma~\ref{sectiontest}.
+\end{proof}
+
+\begin{lem}\label{fourgroups}
+A first failure cannot have four positions.
+\end{lem}
+\begin{proof}
+First suppose no position has a pair rule. A nonconstant rule
+uses all three other positions and requires a common row or,
+at $c=3$, three distinct rows. Every pair is available. If
+two positions are constant or require a common row, avoid
+the matches between their two remaining marks, ignoring any
+constant rule. Both weights then stay high on that section.
+Otherwise two positions require distinct rows. Avoiding both
+matches now makes both weights vary, since a third mark can
+complete three distinct rows or repeat a row. Each alternative
+is impossible.
+
+Thus we can name the four positions $X,Y,U,V$ so that $X$
+has a pair rule on $U,V$. Neither $U$ nor $V$ can use $X$.
+If both were nonconstant, each would have a pair rule using
+the other, also impossible. Assume $U$ is constant.
+
+Suppose first that $V$ is constant. The pair $Y,U$ is
+available, so $Y$ must have a pair rule using $U$. Indeed if
+it ignored $U$, we could fix the alignment of $X,V$ so $Y$
+stays high. If it used all three, we could again keep it high,
+separating the two marks on $X,V$ for a common-row rule and
+matching them for a distinct-row rule. The same argument for
+$Y,V$ shows that $Y$ uses $V$. But then $X,Y$ is available
+and we can avoid both matches on $U,V$.
+
+Consequently $V$ has a pair rule on $Y,U$. Now $Y$ cannot
+use $V$. It cannot be constant by the preceding argument
+applied to $V$ and its two inputs. Thus $Y$ has a pair rule
+on $X,U$. At \emph{every} frame, Lemma~\ref{sectiontest} gives
+\[
+          w_{XV}+1=s_X+w_V,\qquad w_{YU}+1=s_Y+w_U .
+\]
+Since complementary weights sum to $t$ and $U$ is constant,
+$V$ would be constant. This is the last contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{merger}]
+The two lemmas exclude both possible sizes for a first failure.
+Apply Lemma~\ref{jointmax} and the lower bound. Two losses
+at the same frame would leave a sum of at most $t-1$.
+\end{proof}
+
+\begin{cor}[The correction at a frame]\label{cutloss}
+If the singleton sum is $t$, every cut weight is additive.
+If it is $t+1$, the correction
+\[
+                  H(S)=\sum_{i\in S}w_i-w_S
+\]
+is a monotone Boolean function, vanishes at singletons, and
+satisfies $H(S)+H(S^c)=1$.
+\end{cor}
+\begin{proof}
+The correction is nonnegative by \eqref{eq:binarycost}.
+For disjoint sets $H(S\cup T)=H(S)+H(T)+\delta(S,T)$,
+which gives monotonicity. The sum on complementary sets is
+the singleton sum less $t$.
+\end{proof}

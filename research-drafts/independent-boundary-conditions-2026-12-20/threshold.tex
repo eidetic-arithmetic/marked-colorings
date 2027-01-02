@@ -1,0 +1,412 @@
+\section{One excess incidence above a rational line}\label{sec:threshold}
+
+We pass from odd cycles to circular cliques. The change also
+raises a new problem. The first solution of $hn=qs+1$ can
+be preceded by many different strict budgets. A single extra
+factor has to supply them all without supplying the first
+solution itself.
+
+Fix a reduced fraction $q/h>2$ with $h\ge1$. Put
+\[
+             c(s)=\floo{qs/h}+1,\qquad
+             \mathcal P=\{s>0:hc(s)=qs+1\}.
+\]
+Thus $c(s)$ is the least integer strictly above the line at $s$.
+
+\begin{mainthm}[Rational thresholds]\label{threshold}
+For $t\in\mathcal P$, a finite collection of upper bounds
+$\chi_s\le n_s$ with $s>0$ and $hn_s>qs$ implies $\chi_t\le c(t)$
+on all graphs if and only if that bound is listed.
+
+Let $f$ be a graph price strictly above the line at every
+positive fold. It admits independent tables on every finite
+subset of $\{t:hf(t)=qt+1\}$.
+
+In particular, given a cutoff $L$, a single graph can have
+prices $c(s)$ for $1\le s\le L$ with one name added at
+each member of an arbitrary subset of $\mathcal P\cap[1,L]$.
+At all larger folds its prices can be $\ceil{\alpha s}$ for
+one rational $\alpha>q/h$.
+\end{mainthm}
+
+The choice $q/h=8/3$ gives the tests $1,4,7,\ldots$.
+At $q/h=13/5$ the tests are $3,8,13,\ldots$.
+In the latter case we must still supply three names at
+fold one and six at fold two, even to forbid eight at fold three.
+
+\subsection{The two circles}
+
+For $h=1$ the implication follows from Corollary~\ref{early}
+of the next section. Suppose $h\ge2$. The case $q=5$
+is Corollary~\ref{oddimplication}.
+For the proof at $q\ge7$ write
+\[
+ hn=qm+1,\quad 0<m<h,\qquad
+ N_a=n+qa,\quad K_a=m+ha,\quad P_a=\KG(N_a,K_a)
+ \qquad(a\in\N).
+\]
+The inverse of $q$ modulo $h$ determines $m$ uniquely.
+We have $2m<n<q$ and $\mathcal P=\{K_a:a\in\N\}$.
+
+In the notation of Section~\ref{sec:clock}, replace the
+$q$-cycle by $C(q,h)$, the graph on $\mathbb Z/q$ with
+two positions adjacent when their length-$h$ intervals
+are disjoint. A frame is a homomorphism from $C(q,h)$.
+The second circle is $C(n,m)$.
+
+\begin{thm}[Projection at a rational threshold]\label{orbitstar}
+In a finite nonempty product of the $P_a$, optionally with
+one additional factor $C(n,m)$, the independent sets
+occupying at least $h-1$ positions of every frame are
+exactly the stars of one letter in one coordinate.
+In the additional factor the star of $x$ consists of the
+starts $y$ with $x\in[y,y+m)$. Every homomorphism to $P_b$
+projects onto one coordinate of index $b$ and renames its
+letters bijectively. The additional factor has index zero,
+with the interval as its list.
+\end{thm}
+
+We retain the steps, anchors and winding of
+Section~\ref{sec:clock}. Here are the details that permit their
+use on the full circular clique. A maximum independent set
+of positions is still an interval of length $h$. To see this
+directly, if $S$ is a nonempty independent set, its translates
+$S+h,\ldots,S+q-h$ avoid $S$. Their union has size at least
+$|S|+q-2h$. Indeed adding each further translate adds at
+least one position, since a nonempty proper cyclic set grows
+when united with its unit translate. This gives $|S|\le h$.
+For equality the first translate has to grow by exactly one,
+so has only one consecutive component. The same argument
+applies to $C(n,m)$.
+
+In comparing two closed walks we will only need their traces
+to differ at positions among $i,i+h$ at any one time, with
+$i$ allowed to vary. The comparison by quadrilaterals still
+works since $q\ge7$. For $h=2$ the bound on the connecting
+sides needs a separate observation. Two traces sharing a
+site have anchors at distance at most one. Disjoint nonempty
+traces differing only at $i,i+h$ must be singletons there,
+with anchors at distance two.
+
+\begin{lem}[Rotating windows]\label{orbitwindow}
+For each $i\in\mathbb Z/q$ let $S_i\subseteq\mathbb Z/n$.
+Suppose adjacent positions have no adjacent pair of starts
+between their sets, and for every frame $Y$ in $C(n,m)$
+the trace $\{i:Y(i)\in S_i\}$ has size at least $h-1$.
+Use the frames
+\[
+ Y_z(i)=\ceil{\frac{n(i+1)+z}{q}}\pmod n,\qquad
+ w_i=[-n(i+1)-z]_q .
+\]
+If the trace winds in a period of $qn$ steps, all $S_i$
+consist of the windows containing one common letter.
+Inclusion in these sets for a prescribed letter already
+forces equality.
+\end{lem}
+
+\begin{proof}
+Use the displayed ceiling as an integer lift. It increases
+by $m$ or $m+1$ from $i$ to $i+h$, and by $n$ over $q$
+positions. Monotonicity gives disjoint windows at every
+adjacent pair. At a step only the site with $w_i=0$ changes,
+advancing by one. Increasing $z$ by $n$ rotates the sites
+by one, and increasing it by $q$ advances all starts by one.
+Each site sees each value $q$ times in a period.
+
+In the proof of Lemma~\ref{timing} put $\ell=j+h-1$ and use
+the following potentials in place of $C,D$ there.
+\[
+\begin{array}{c|cc}
+ T&C&D\\ \hline
+ F_j       & w_\ell+1 & w_j\\
+ U_j       & w_{j-1}  & w_\ell+q+1-n\\
+ L_{j,i}   & w_i+1    & w_i
+\end{array}
+\qquad
+\begin{aligned}
+  M&=1+nd+C'-C,\\
+  M^+&=1-(2q-n)d+D'-D .
+\end{aligned}
+\]
+Here $d$ is the signed change of anchor. The four rows of
+the transition table in that proof are unchanged.
+Indeed $w_\ell=0$ gives $w_{j-1}=1$ and $w_j=q+1-n$,
+whereas $w_{j-1}=0$ gives $w_\ell=q-1$ and
+$w_{\ell-1}=n-1$. Holds give nonnegative values and changes
+at an interior hole give strictly positive values, since
+the changing wait goes from zero to $q-1$.
+As $n<q$, the only possible nonzero winding is $-q$.
+Then $M=0$ throughout. With $e=h-|T|$ we have
+$(e'C'-eC)+e+d=0$ at every such step. Thus exactly $q$
+of the traces are short.
+
+As in Lemma~\ref{commonwindow} every row is nonempty
+and proper, and $q\sum_i|S_i|=qnh-q=q^2m$. At neighboring
+sites $i,j$ the row $S_j$ avoids $S_i+[m,n-m]$.
+The growth argument above gives $|S_i|+|S_j|\le2m$.
+Summing at each of the offsets $h$ and $h+1$ shows equality
+at every such pair. Equality determines either row from
+the other, as the whole available complement. Now $i,i+1$
+have the common neighbor $i+h+1$. All rows agree, so the
+common row is an independent set of size $m$ in $C(n,m)$.
+It is an interval, precisely the starts covering a letter.
+
+For the last assertion, the full star itself has a rotating
+trace of size $h$ or $h-1$. Each of the $n$ letters is used
+at most $h$ times and the total is $qm=hn-1$. It winds
+since $n$ steps rotate the trace by one, and the next
+$n$ steps repeat the signed changes.
+A subtrace satisfying the size condition differs in at most
+one position, so winds as well. It must therefore give a
+common row of the same size.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{orbitstar}]
+We give the changes to the product argument of
+Theorem~\ref{clockstar}, including how to transport a choice
+of letter when a start is repeated several times.
+
+\smallskip\noindent
+\emph{Realizing the windows.}
+In $P_a$ use~\eqref{tileformula} with the new $N=N_a$.
+Thus at time $z$ a letter of residue $d=[x-z]_N$ starts at
+$-h(z+d)$ modulo $q$, and occupies $h$ sites unless $d=0$,
+when it occupies $h-1$. The residues $n\le d<N$ give $a$
+copies of each full interval. Label the active residues $d<n$
+by $c\in\mathbb Z/n$ according to
+\[
+                      qc+1=z+d\pmod n .
+\]
+This is a bijection since $qm=-1\bmod n$. Their list at
+$i$ is exactly $[Y_z(i),Y_z(i)+m)$.
+
+Indeed, multiplying the site formula by $n$ gives
+\[
+    d=w_i+nv-qj,\qquad 1\le v\le h,\qquad (v,d)\ne(h,0)
+\]
+for some integer $j$. Here $v-1$ is the offset within the
+interval. Since $nh=qm+1$ and $d<n$, we get $1\le j\le m$,
+using the excluded pair for the upper bound. Conversely,
+for $1\le j\le m$, if $d-w_i+qj$ is divisible by $n$ the
+quotient is in $[1,h]$ and the excluded pair cannot arise.
+As $qY_z(i)=z+w_i\bmod n$, this divisibility is exactly
+$c=Y_z(i)+m-j\bmod n$. This proves the list formula.
+
+Hence we have a frame with lists of size $K_a$.
+Only the site $-hz-1$ changes at the next step, passing
+from the letter at $d=1$ to that at $d=0$, since
+$hN=1\bmod q$. The active labeling and the assigned bins
+of full intervals at time $z$ also give the right lists
+at $z+1$ if we advance just the active windows. The two
+changing residues have the same change for $N=n$ as for
+any $N_a$. A shift by $N$ rotates the sites by one.
+
+\smallskip\noindent
+\emph{Locating the letter.}
+Take the grid of these motions and of the additional circular
+motion if present. From any point of the grid a full round,
+moving each coordinate through its own rotation, rotates all
+the sites by one. As in Theorem~\ref{clockstar}, this rules
+out isolated traces, and commuting the steps of $q$ rounds
+gives a winding circuit of some single coordinate. If this
+is the circle, Lemma~\ref{orbitwindow} identifies a letter.
+
+In a winding palette with $a>0$, swaps of $x,x+q$ generate
+all permutations since $\gcd(q,N)=1$. The two starts are
+equal unless the addition wraps modulo $N$. On wrapping
+the second is one later and the first letter is full. Thus
+in each case the swap affects at most two sites among
+$i,i+h$. Winding is unchanged. With fixed background bins
+run just the active windows. The step agreement proved above
+identifies the two sets of named steps bijectively at each
+time. Average the signed changes over all namings for a common
+multiple of $qN$ and $qn$, as in Theorem~\ref{clockstar}.
+The mean displacement is nonzero, so some naming of the
+active windows winds. For $a=0$ the original motion already
+consists of such windows. Apply Lemma~\ref{orbitwindow} to
+their accepted starts against the fixed background. In
+particular, arbitrary frames on the small circle are allowed,
+since the bins give disjoint sets at neighboring positions.
+
+\smallskip\noindent
+\emph{Passing to arbitrary inputs.}
+For a detected palette we can now apply the successive
+exclusions in Theorem~\ref{clockstar}. For clarity, when
+two consecutive active letters other than the selected $x$
+are swapped, the complement of a changed window missing $x$
+still contains an old interval of length $n-m-1\ge m$
+containing $x$. This interval supplies a disjoint old window
+containing $x$. For adjacent bins, a swap affects only sites
+among $i,i+h$. Exclusion at an unchanged neighbor and the
+last assertion of Lemma~\ref{orbitwindow} propagate the rule.
+For an exchange between the two parts of the alphabet,
+at least $n-(m+1)\ge m$ active letters and $qa-(ha+1)\ge ha$
+background letters are free in the old alphabet, the latter
+inequality needed only for $a>0$. These arguments give
+the rule for every list in the selected coordinate.
+
+When changing another factor we need only that every changed
+site have an unchanged neighbor. This holds at a single step,
+and for the generating transpositions in every positive-index
+palette. At index zero the same swap $x,x+q$ transposes
+consecutive active letters $c,c+1$. Put $y=c+1-m$.
+Only windows starting at $y,y+m$ change, but these starts
+may occur at many sites. Choose $z$ avoiding
+\[
+                   qy-(q-1),\qquad q(y+m) \pmod n .
+\]
+This is possible since $n\ge3$. If $Y_z(i)=y$, then
+$w_i\ne q-1$, so $Y_z(i-h)=y-m$. If $Y_z(i)=y+m$,
+then $w_i\ne0$, so $Y_z(i+h)=y+2m$. Both neighbors
+are unchanged by $2m<n$. Walk to that time, perform the
+swap and walk back. This allows any permutation in the
+other palettes. The circle itself visits every start at
+site zero. We have proved the star rule on all inputs.
+
+\smallskip\noindent
+\emph{Projection.}
+In every frame of $P_b$ exactly one letter is used $h-1$
+times and the others $h$ times. The same holds for the
+interval lists of the additional factor. This gives the
+converse for stars. For any homomorphism to $P_b$ each
+output letter reads one star. All input coordinates can
+independently make any chosen letter short, using a
+permutation in a palette or a rotation in the circle.
+The unique short output excludes two distinct coordinates,
+two readings of one letter and omission of any letter in
+the coordinate used. The resulting bijection has the
+required index since $N_a$ is strictly increasing.
+\end{proof}
+
+\subsection{Changing one record}
+
+There is a difference between detecting an index and
+forbidding it. If we omit a factor, we may lose colorings
+needed to meet other bounds. We keep every factor and
+change its list at one new vertex.
+
+\begin{prop}[A graph for all the strict prices]\label{orbitbank}
+Suppose $q\ge7$. For any $L$ and $E\subseteq\mathcal P\cap[1,L]$
+there is a graph with $\chi_s=c(s)+\ind{s\in E}$ for
+$1\le s\le L$ and $h\chi_s>qs$ for every $s>0$.
+Three copies of $P_0$, one copy of each $P_a$ with
+$0<a$ and $K_a\le L$, and a single $C(n,m)$ suffice
+in the construction below.
+\end{prop}
+
+\begin{proof}
+For $0<s<m$ put $n_s=c(s)$. We have
+\[
+             n_s<n,\qquad m n_s>sn ,
+\]
+the second by $mhn_s\ge mqs+m>mqs+s=hsn$.
+On the circular input $y\in\mathbb Z/n$ use the list
+\[
+        B_s(y)=[z,z+s)\subseteq\mathbb Z/n_s,\qquad
+        z=\ceil{n_s y/n}.
+\]
+These are proper lists by the monotone lift argument of
+Lemma~\ref{orbitwindow}. They identify $-1$ with $0$,
+since $n_s<n$. Moreover, for every neighbor of zero the
+list avoids the whole interval $[0,s+1)$. Indeed, the starts
+at $m$ and $n-m$ lie respectively at least at $s+1$
+and at most at $n_s-s$.
+
+\smallskip\noindent
+\emph{Vertices and edges.}
+A regular vertex records the palette lists of a product
+vertex and its circular input with $-1$ identified with zero.
+It carries all the small lists $B_s$ as well.
+For each copy of a palette with $K_a\in E$ add one exceptional
+vertex. There is no edge between exceptional vertices.
+In every other pair of distinct vertices require disjointness
+in each corresponding list for adjacency, including every
+small list. This gives a homomorphism from the product
+to the regular vertices, since each palette list is nonempty.
+
+Specify the exceptional vertex belonging to a particular
+copy as follows. Use a frame with circular input
+$i\mapsto\ceil{ni/q}$ and the following panels in the palettes.
+Only the lists at site zero will be changed.
+\begin{itemize}
+\item In the specified copy use time zero. Delete letter
+zero at site zero. Its trace was $[0,h-1)$.
+\item In every other copy use time $q-n$. Insert the short
+letter at site zero. Its trace was $[1,h)$ since $hn=1\bmod q$.
+\item Enlarge every small list at site zero to $[0,s+1)$.
+\end{itemize}
+Use the changed lists for the exceptional vertex. Replacing
+site zero by this vertex leaves a frame. Every enlarged list
+avoids all its neighbors.
+
+\smallskip\noindent
+\emph{The lower bounds.}
+If a $K_b$-fold coloring on $N_b$ names exists, pull it back
+to the product. Theorem~\ref{orbitstar} forces a projection.
+The two starts identified in the record have different
+intervals, so a palette copy of index $b$ is read.
+Suppose $K_b\in E$ and use the frame for that copy.
+The output corresponding to zero must remain at the new
+vertex, since it already had just $h-1$ occurrences.
+Yet a regular neighbor can use zero in that copy. Take
+the other inputs from a neighbor of site zero and any
+$K_b$-set containing zero disjoint from the shortened list.
+This is possible since $N_b>2K_b$. The resulting edge
+contradicts the coloring.
+
+Even on the original product the rational line cannot be
+met. Otherwise $h$ copies of a coloring on at most $qs/h$
+names at a positive fold $s$ would give a coloring at fold
+$hs$ on $qs$ names. Add arbitrary multiples to the coloring
+from $C(n,m)$. This would give colorings at $K_{ks}$ on
+$N_{ks}$ names for every $k\ge1$, contradicting the finite
+list of indices in Theorem~\ref{orbitstar}.
+
+\smallskip\noindent
+\emph{Meeting the budgets.}
+At $K_a\le L$ its own list suffices unless the fold was
+selected. In that case one new name on all exceptional
+vertices suffices. In both statements trim surplus names
+at each vertex.
+
+For $s\le L$ outside $\mathcal P$, we prove something
+slightly stronger by induction. At any budget $N$ with
+$hN>qs$ supply proper lists of size at least $s$ everywhere,
+with a surplus of one at the exceptional vertex of a
+prescribed copy $i$ of $P_0$, if that vertex exists.
+For $s<m$ use the small lists. Otherwise $s>m$ and
+$hN\ge qs+2$. Take the lists of a copy $j\ne i$ of $P_0$.
+The remaining budget $N-n$ is strictly above the line
+at $s-m$. If $s-m=K_a$, take a copy other than $i,j$,
+using $N_a$ names. Each of the two possible losses is paid
+for by a gain in the other list. If $s-m\notin\mathcal P$,
+apply the induction with $j$ prescribed. Its surplus pays
+for the possible loss at $j$. In either case $i$ has a
+surplus. All sums use separate alphabets. Trimming now
+proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{threshold}]
+For $h\ge2$ and $q\ge7$ apply Proposition~\ref{orbitbank} with $E=\{t\}$
+and $L$ large enough to include every bound and the desired
+fold. Even a listed bound at $t$ with one more name is met.
+For $h\ge2$ and $q=5$ use Corollary~\ref{oddimplication}.
+For $h=1$ use Corollary~\ref{early} with no tight premise.
+Its proof is independent of this theorem.
+
+For a graph price $f$ and a desired test $t$, choose a
+recurrence step $p>t$ as in Lemma~\ref{common}. Retain the
+bounds $\chi_s\le f(s)$ for $0<s<2p$, $s\ne t$.
+By the implication just proved some graph satisfies them
+but fails the test at $t$. The recurrence of $f$ and
+subadditivity extend all the other bounds to infinity.
+Since $f(1)\ge3$, Lemma~\ref{oneunit} and Theorem~\ref{scalar}
+now give independent tables.
+
+Finally take $M=h(L+1)$, $\alpha=(qM+1)/(hM)$.
+The ceiling price $\ceil{\alpha s}$ is strictly above the
+line and equals $c(s)$ through $L$ at positive folds, since
+$s\le M$. Use the empty set of marks with empty tables
+precisely at the requested failures. This gives the stated
+prices including the tail.
+\end{proof}

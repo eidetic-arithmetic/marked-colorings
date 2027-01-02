@@ -1,0 +1,241 @@
+\subsection{The position of one missing incidence}
+
+A common multiple of the test folds makes Lemma~\ref{twice}
+immediately useful. To replace divisibility by coprimality we
+must save one name at the new period without losing the peak.
+The following projection allows a strictly cheaper factor in
+a categorical product. Recall that $(u,X)$ and $(v,Y)$ in
+$H\times K$ are adjacent when both $uv\in E(H)$ and
+$XY\in E(K)$.
+
+Write $C(n,t)$ for the graph of Lemma~\ref{circle} with vertices
+the starting positions of the cyclic intervals. Use an arrow for
+existence of a graph homomorphism.
+
+\begin{thm}[Projection at neighboring Farey fractions]\label{farey}
+Suppose $n,t,P,D$ are positive integers with
+\begin{equation}\label{fareygap}
+    n>2t,\qquad nD-Pt=1,\qquad
+    P\ge2D+2,\qquad P>2n .
+\end{equation}
+Let $H$ be a graph in which every vertex lies in the image of
+some homomorphism $C(n,t)\to H$. For any finite nonempty
+family of pairs of nonnegative integers $(m_i,s_i)$ with
+$ns_i\le tm_i$, put
+\[
+             K=\prod_i\KG(P+m_i,D+s_i).
+\]
+Then
+\[
+ H\times K\longrightarrow \KG(n,t)
+       \quad\Longleftrightarrow\quad H\longrightarrow \KG(n,t).
+\]
+\end{thm}
+
+Taking just $(0,0)$ adjoins $\KG(P,D)$. We will also need
+$(0,0)$ and $(n,t)$ together. A projection to $H$ gives the
+reverse implication in every case. For the forward implication
+we follow a single name through three consecutive positions.
+Notice that $D>2t$ by~\eqref{fareygap}.
+
+\begin{lem}[Three positions]\label{pulse}
+Under~\eqref{fareygap} write $X_i$ for the lists in any $t$-fold
+coloring of $C(P,D)$ on $n$ names. For every $a$,
+\[
+                   X_{a+1}\subseteq X_a\cup X_{a+2}.
+\]
+\end{lem}
+\begin{proof}
+Each name appears at most $D$ times by the circular bound.
+The sum of the loads is $Pt=nD-1$. Thus all names but one
+appear $D$ times and the remaining one appears $D-1$ times.
+
+Each such class lies in an interval of length $D$. To see
+this, fix a start $b$ in the class. All the starts in the
+class are among the paired positions
+\[
+                    (b-i,b-i+D),\qquad 0\le i<D .
+\]
+At most one position of each pair occurs, and at most one pair
+is vacant. Call the first entry left and the second entry right.
+An occupied right at $i$ rules out a left at $i+1$ and at $i+2$,
+when defined, since displacements $D+1,D+2$ give edges.
+No right can precede a left. Indeed the last such right before
+a left would require two vacant pairs. If $m$ is the last
+occupied left index, all starts in the class lie between
+$b-m$ and $b-m+D-1$ on the circle.
+
+Fill the unique hole at a position $j$. The completed intervals
+give load $t$ except for $t+1$ at $j$. If an interval ends at
+$a\ne j$, another begins at $a+1$, and hence ends at $a+D$.
+Iterating reaches $j$ in fewer than $n$ steps, since there
+are only $n$ ends and $D$ is invertible modulo $P$. Thus
+\[
+    X_a\ne X_{a+1}\quad\Longrightarrow\quad
+    j=a+iD\pmod P\quad\text{for some }0\le i\le n .
+\]
+In fact either some completed interval ends at $a$, or the
+hole is at $a+1$ and we take $i=n$. If both steps change the list,
+multiplication by $n$ gives $i\equiv n+i'\pmod P$ with
+$i,i'\in[0,n]$. Since $P>2n$, necessarily $i=n$ and $i'=0$.
+The hole is at $a+1$. Both outside lists are therefore full,
+and every interval of length $D\ge2$ containing $a+1$ contains
+at least one of its neighbors.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.52cm,y=.42cm]
+  \fill[rust!9,rounded corners=1pt] (-.46,-.52) rectangle (.46,4.52);
+  \foreach \x in {0,...,21}{
+    \node[font=\scriptsize,text=ink] at (\x,-1.1) {\x};
+    \foreach \y in {0,...,4}{\fill[black!13] (\x,\y) circle(1.2pt);}}
+  \foreach \y/\e in {4/0,3/4,2/8,1/13,0/17}{
+    \foreach \i in {0,...,8}{
+      \pgfmathtruncatemacro{\pos}{mod(22+\e-\i,22)}
+      \fill[sea] (\pos,\y) circle(3.1pt);}
+    \draw[ink,line width=.9pt] (\e+.35,\y-.27) -- (\e+.35,\y+.27);}
+  \draw[rust,fill=white,line width=1.2pt] (0,3) circle(3.4pt);
+  \node[ink,font=\small,anchor=east] at (-.75,2) {Names};
+\end{tikzpicture}
+\caption{Five names on $C(22,9)$ at fold two. The open circle
+is the missing incidence. Bars mark the ends of the completed
+intervals. Starting at $8$ and advancing by $9$ gives the
+successive ends $8,17,4,13,0$.}\label{fig:hole}
+\end{figure}
+
+We need a fact about products of uniform set systems. A row
+$X$ chooses a $k_i$-set $X_i$ from a $p_i$-set in each of
+finitely many coordinates. A \emph{move} exchanges one letter
+in every coordinate. Two moves from the same row are
+\emph{separated} if in each coordinate they have different
+departures and different arrivals. Call a family stable if,
+from any member, at least one of any two separated moves stays
+in the family. A star consists of all rows containing a given
+letter in a given coordinate.
+
+\begin{thm}[Common star]\label{star}
+Suppose $k_i\ge2$ and $p_i\ge2k_i+2$. Let $\mathcal F,\mathcal G$
+be nonempty stable families such that every $X\in\mathcal F$
+meets every $Y\in\mathcal G$ in at least one coordinate.
+Then $\mathcal F$ and $\mathcal G$ are the same star.
+\end{thm}
+\begin{proof}
+Fix $Y\in\mathcal G$ and choose $X\in\mathcal F$ minimizing
+$\sum_i |X_i\cap Y_i|$. If there were two common letters,
+choose two separated moves from $X$ dropping one in the
+first move and the other in the second. Complete the departures
+arbitrarily and take both arrivals outside $X_i\cup Y_i$ in
+each coordinate. One of the new rows lies in $\mathcal F$,
+contradicting minimality. Denote the unique common letter,
+with its coordinate understood, by $a$.
+
+Any move of $X$ preserving this unique meeting stays in
+$\mathcal F$. Indeed a separated move can drop $a$ and take
+all arrivals outside the two rows. Its row misses $Y$, so
+stability applies. This argument works for either row of
+any pair meeting just at $a$.
+
+We can now change $X$ to any row $X'$ containing $a$, one
+letter in one coordinate at a time. Consider a single such
+change. First move $Y$, keeping $a$ and avoiding both $X$
+and $X'$ elsewhere. Drop the proposed new letter if necessary,
+and take arrivals outside the union of the three rows. This
+union has at most $2k_i+1$ letters in coordinate $i$. Next
+move $X$ to $X'$ in two moves. At the changing coordinate
+make the required departure, using a temporary arrival
+outside $X$, $X'$, and the moved $Y$, then exchange this
+temporary letter for the desired one. At every other
+coordinate move out and back, keeping $a$ and avoiding the
+other row. All three moves preserve the unique meeting.
+
+Thus $\mathcal F$ contains the entire star at $a$, and by
+symmetry so does $\mathcal G$. A row missing $a$ misses
+some row in this star, which proves equality.
+\end{proof}
+
+\begin{lem}[Separated moves]\label{separatedmoves}
+Given a $t$-fold coloring of $H\times K$ on $n$ names as
+in Theorem~\ref{farey}, fix a vertex $u$ of $H$ and a name
+$z$. The rows $X$ of $K$ where $(u,X)$ uses $z$ form a
+stable family.
+\end{lem}
+\begin{proof}
+Suppose $Y,Z$ come from two separated moves out of $X$.
+We realize $Y,X,Z$ as three consecutive rows of a homomorphic
+image of $C(P,D)$ in $K$. For the $H$ coordinate use
+\[
+                   i\longmapsto\lfloor ni/P\rfloor
+                   \pmod n
+\]
+from $C(P,D)$ to $C(n,t)$, followed by a homomorphism to $H$
+taking zero to $u$. Such a map exists by rotation. The floor
+advances by at least $t$ on an advance of $D$ and by exactly
+$n$ in one turn, which proves adjacency preservation. Its
+first three values are zero.
+
+In factor $i$ of $K$ take a moving $D$-interval on $P$ letters.
+On a disjoint alphabet of size $m_i$ add an $s_i$-fold coloring
+of $C(n,t)$, available by Lemma~\ref{circle}, pulled back
+along the floor map. These extra letters stay fixed on the
+first three rows. At the middle row the backward and forward
+exchanges have distinct departures and distinct arrivals.
+Permute the alphabet to match the prescribed middle set,
+sending these two departures to the prescribed departures
+and likewise for the arrivals. The first three sets are now
+$Y_i,X_i,Z_i$. The permutations are independent in the
+different factors. Lemma~\ref{pulse} proves stability.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{farey}]
+At a vertex $u$, consider a name used here and also at some
+neighbor $v$ of $u$. Its two nonempty families from
+Lemma~\ref{separatedmoves} meet across every pair by disjointness
+on edges of the product. We have $m_i\ge 2s_i$ and
+$P\ge2D+2$, so Theorem~\ref{star} applies. In particular,
+using the name at $u$ requires including a particular letter
+in one coordinate. Choose one such requirement for each name
+shared with any neighbor.
+
+Avoid all these letters in a single row at $u$. This is
+possible even if all $n$ exclusions concern the same
+coordinate, since $P-D>n$. The resulting output list uses
+only names appearing at no neighbor. Making the choices
+independently gives the desired coloring of $H$.
+\end{proof}
+
+\begin{lem}[A common coprime period]\label{fareytest}
+For $t\ge2$, $p>2t$, and $\gcd(p,t)=1$, there is a graph
+price $g$ with $g(t)=5t+2$ and $g(s)\le f_p(s)$ for every
+$s\ne t$.
+\end{lem}
+\begin{proof}
+Choose $0<j<t$ with $jp\equiv1\bmod t$. Set
+\[
+       n=2t+j,\qquad m=3t-j,\qquad P=(np-1)/t.
+\]
+Both $n/t$ and $m/t$ are reduced and strictly above two.
+Condition~\eqref{fareygap} holds with $D=p$. In particular
+$(jp-1)/t$ is an integer at least two and $Pt=np-1>2nt$.
+
+Use the circular transfer of Lemma~\ref{twice} at ratio $n/t$.
+Realize its price $h(s)=\ceil{ns/t}+\ind{s=t}$ by the finite
+product $H$ of Kneser graphs in Section~\ref{sec:erasure},
+with no bounds erased. This use of the product needs only
+subadditivity and eventual translation of the prices, both
+proved independently below. Every vertex lies on a circular
+image. In each factor $\KG(h(s),s)$ use
+Lemma~\ref{circle} to color $C(n,t)$ at that budget and
+permute the names to get the prescribed list at zero.
+
+Now $H\times\KG(P,p)$ has price $n+1$ at $t$, by
+Theorem~\ref{farey} and projection to $H$. At $p$ it costs
+at most $P$. Join to the unmodified transfer for $m/t$.
+The sum is $5t+2$ at $t$. At $p$ it is at most
+\[
+                  P+\ceil{mp/t}=5p ,
+\]
+hence at most $5s$ on every multiple of $p$. Elsewhere,
+off $t$, the sum is bounded by the two ceilings, at most
+$5s+1$.
+\end{proof}

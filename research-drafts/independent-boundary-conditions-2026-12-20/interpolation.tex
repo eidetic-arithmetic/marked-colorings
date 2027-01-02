@@ -1,0 +1,253 @@
+\section{From scalar changes to arbitrary tables}\label{sec:tables}
+
+We prove Theorem~\ref{scalar}. For the forward implication choose
+no marks and no switches. At each $t\in E$ choose whether to
+allow the empty tuple. This gives every price in the third
+assertion. To see the lower bound, use no marks and one inserted
+edge, with all tables full. We get $f(s)\ge2s$. Now use two
+observations, no switches, and all tables full. If $f(s)=2s$
+for some $s>0$, each edge forces complementation, so the list
+at one site determines the other by connectedness. Both an
+identical and a disjoint list should be possible there.
+This proves strictness, in particular $f(1)\ge3$.
+Taking the empty subset and the singletons in the third assertion
+gives the second assertion.
+
+Assume now that we have the scalar graphs in the second
+assertion. We keep two quantitative requirements throughout
+the construction. For a separation parameter $g\ge2$, the
+order of each piece is at most $AB^g$ and its maximum degree
+at most $D$, where $A,B,D$ are independent of $g$. We may
+increase all three constants from step to step. The pieces
+are connected and have girth at least $g$. All specified sites
+of a piece are distinct and at distances at least $g$.
+
+\subsection{Free sites and a critical link}
+
+Take a graph of prices $f$ and a positive tight fold $q$,
+which exists by Lemma~\ref{common}. We have $f(q)>2q$.
+Otherwise pad to $2q$ names. Membership of one name gives
+an ordinary two-coloring. Therefore for every $n\ge f(s)$,
+\begin{equation}\label{moves}
+       qn\ge qf(s)\ge sf(q)\ge (2q+1)s,
+             \qquad q(n-2s)\ge s.
+\end{equation}
+Two $s$-sets $X,Y$ are called \emph{near} at budget $n$ if
+$|X\setminus Y|\le n-2s$. They then have a common disjoint
+$s$-set, since their union has size at most $n-s$. Also any
+two lists are joined by $q$ near steps. Exchange the elements
+of $X\setminus Y$ for the elements of $Y\setminus X$ in
+batches of size at most $n-2s$, allowing empty batches.
+
+\begin{lem}[Free sites]\label{free}
+If $f$ is a graph price with $f(1)\ge3$, there is a piece of
+prices $f$ with any given finite set of sites, such that every
+tuple extends at every budget $n\ge f(s)$.
+\end{lem}
+
+\begin{proof}
+Start with the connected product of prices $f$ in
+Section~\ref{sec:erasure}. From one vertex
+of this graph run a private path of length $2q$ to each site.
+Any preassigned list at its tip extends from the list at the
+common vertex. Use the $q$ near steps for the even positions
+and a common disjoint list for each intervening position.
+The construction preserves all prices.
+
+Use Theorem~\ref{project} with $r=1$ and girth $g$. Choose
+one representative of each site fiber, successively avoiding
+the balls of radius $g-1$ about all earlier choices. If there
+are $k$ sites, each such ball has at most $(d+1)^g$ vertices,
+so the enlarged choice $h=k+1$ in the sparse links lemma
+suffices. The new prices are unchanged by Corollary~\ref{lists}.
+To extend a tuple, color the old sites as indicated and copy to
+the fibers. The order and degree have the required bounds.
+\end{proof}
+
+Fix $t\in E$. A test for a relation on lists at $t$ must
+impose that relation at $(t,f(t))$ and accept all tuples
+at every other $(s,n)$ with $n\ge f(s)$. We will supply a
+separate lower bound on the price, so a test by itself may
+admit colorings below the baseline.
+
+\begin{lem}[Critical link]\label{critical}
+Suppose $f+e_t$ is a graph price, $f$ is a graph price,
+and $f(1)\ge3$. A two-site piece admits a nonempty loopless
+relation invariant under renaming at $(t,f(t))$. At every other
+$(s,n)$ with $n\ge f(s)$ it accepts at least the near pairs.
+
+\end{lem}
+
+\begin{proof}
+Apply Lemma~\ref{free} at the price $f+e_t$ and with girth
+parameter $g+1$, obtaining a graph $H$. Take a spanning tree
+and add the other edges in any order. The tree costs at most
+$2t$ at fold $t$, and $H$ costs $f(t)+1$. Stop just before the
+first edge $xy$ taking the price past $f(t)$, and let $U$ be
+the current graph. A path from $x$ to $y$ in $U$ has length
+at least $g$. Some pair of lists extends in $U$ at $(t,f(t))$.
+No disjoint pair does, since it would permit $xy$.
+
+Add a leaf $w$ at $x$ and use $w,y$ as the two sites. Write
+$X,Y$ for their proposed lists, and $Z$ for the list at $x$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+\draw[ink,fill=ink!4,rounded corners=10pt] (2.1,-.65) rectangle (8.2,1.1);
+\draw[ink,thick] (2.1,0) to[out=40,in=180] (3.35,.47)
+ to[out=0,in=180] (5.25,.42) to[out=0,in=140] (8.2,0);
+\draw[ink!80] (2.1,0) to[out=-35,in=180] (3.5,-.29)
+ to[out=0,in=180] (6.2,-.22) to[out=0,in=-138] (8.2,0);
+\node[text=ink] at (5.1,.81) {$U$};
+\draw[very thick,sea] (0,0)--(2.1,0);
+\draw[densely dashed,rust,thick] (2.1,0) to[out=-44,in=-136]
+ node[midway,below] {last edge, omitted} (8.2,0);
+\foreach \i/\v/\a in {0/w/X,2.1/x/Z,8.2/y/Y}{
+  \fill[ink] (\i,0) circle(2.5pt);
+  \node[above=4pt,fill=white,inner sep=1pt] at (\i,0) {$\v$};
+  \node[below=6pt,fill=white,inner sep=1pt] at (\i,0) {$\a$};}
+\node[sea] at (1.05,.27) {leaf};
+\end{tikzpicture}
+\caption{At the chosen budget, $Z$ meets $Y$ while missing $X$.
+At the other budgets on or above the baseline, the omitted edge
+could have been left in.}\label{fig:leaf}
+\end{figure}
+
+At the chosen budget some pair is possible, since any list at
+$x$ has a disjoint list for the leaf. The relation is invariant
+under renaming. It has no loops, since $X=Y$ would give $Z$
+disjoint from $Y$.
+
+At every other budget under consideration, $H$ itself fits.
+It supplies a disjoint pair at $x,y$. If $X,Y$ are near, choose
+$Z$ disjoint from $X\cup Y$ and rename this pair to $Z,Y$.
+This works even at $(t,f(t)+1)$. Adding the leaf preserves the
+geometry and increases the degree bound by at most one.
+\end{proof}
+
+\subsection{Combining relations}
+
+\begin{lem}[Conjunction and restriction]\label{paste}
+Let $f$ be a graph price with $f(1)\ge3$. Given a finite set
+of variables, impose finitely many two-site pieces as above,
+each on two distinct variables. The variables can be represented
+by sites of one piece with price at least $f$. At every
+$n\ge f(s)$ the assignments extending are precisely those satisfying
+all the tests. One may keep just a subset of the sites, testing
+existence of an assignment on the rest.
+\end{lem}
+
+\begin{proof}
+Start with the free piece on the variables. For each test identify
+its two sites with the two corresponding vertices. Interiors
+are disjoint. Each test extends using the actual names given at
+the two vertices, independently of the other tests. Forgetting
+a site now amounts to an existential quantifier.
+
+A path between distinct sites contains a segment between distinct
+sites in one of the pieces, of length at least $g$. A simple
+cycle contained in one piece already has the required length.
+If it changes pieces, it has a segment between distinct sites.
+The degree bounds and order bounds add. All estimates are
+uniform if the number of variables and the number of tests are
+bounded independently of $g$.
+\end{proof}
+
+\begin{lem}[Equality and disjointness]\label{equality}
+Under the second assertion of Theorem~\ref{scalar}, each of
+equality and disjointness has a two-site test at any $t\in E$.
+\end{lem}
+
+\begin{proof}
+For the active relation of Lemma~\ref{critical}, impose copies
+of that piece on the ordered pairs in Corollary~\ref{duplicate}.
+Apply Lemma~\ref{paste} and retain just the two copies of a single
+chosen input. At $(t,f(t))$ the corollary gives exactly equality,
+since $f(t)>2t$. At any other budget every near pair extends.
+For example, give all zeroth copies the first list, and all first
+copies the second. Every constraint sees identical or near lists.
+
+Use $q$ copies of this last piece in series. At the chosen
+budget all $q+1$ lists must agree. Elsewhere any desired end
+lists extend by the $q$ near steps of~\eqref{moves}. We now
+have an equality test. Each copy uses at most
+$4\binom{f(t)}t^2$ critical pieces, even though the active
+relation can change with $g$.
+
+For disjointness add a leaf at the first site of the equality
+test and use it in place of that site. At the exceptional
+budget the old first site must copy the second, so the new
+lists must be disjoint. Elsewhere the old site is free and
+can avoid the given list of the leaf.
+\end{proof}
+
+\begin{prop}[One table]\label{one}
+At a specified $t\in E$ any invariant relation on any finite
+number of lists has a test with the stated geometry, subject
+to the second assertion of Theorem~\ref{scalar}.
+\end{prop}
+
+\begin{proof}
+Let $R$ be the relation, $K=\lists{f(t)}t$, and suppose first
+that $R\ne\varnothing$. Regard $R$ as a matrix with one row
+for each allowed tuple and one column per observation.
+Introduce one variable for each point in $K^R$. Impose the
+disjointness test of Lemma~\ref{equality} on every adjacent pair
+in the product. For each observation take a new variable and
+equate it, by the equality test, to its column of the matrix.
+This makes even identical columns correspond to different sites.
+
+At the specified budget the assignment on $K^R$ is a coloring
+as in Lemma~\ref{rows}. It reads a single row up to renaming.
+The observations thus give an element of $R$. Every allowed
+tuple is achieved by projecting onto its row. At the other
+budgets all the tests are inactive. Apply Lemma~\ref{paste}
+and keep just the observation sites.
+
+If $R$ is empty, use the free piece for the price $f+e_t$.
+This case and the preceding one both include an empty set of
+observations.
+
+\end{proof}
+
+\subsection{All folds, all settings, and the order}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{scalar}]
+First take no switches. For each $t\in E$ use
+Proposition~\ref{one} on the same observation variables.
+In Lemma~\ref{paste} the auxiliary variables for different folds
+are kept separate. At most one table is active at any budget.
+The free piece supplies the lower bound even when $E$ is empty.
+
+For the switches include $2|J|$ further observation variables in
+pairs, and for an assignment $Y$ on all sites put
+\[
+             S(Y)=\{j:Y_{x_j}\cap Y_{y_j}=\varnothing\}.
+\]
+At fold $t$ test membership of the original observations in
+$R_{t,S(Y)}$. This relation on all variables is invariant under
+renaming. Installing the edges in $A$ forces $A\subseteq S(Y)$,
+so every successful tuple lies in $R_{t,A}$. Conversely every
+tuple in $R_{t,A}$ can be completed with $S(Y)=A$ by using
+disjoint lists on installed pairs and identical lists elsewhere.
+Here $t>0$ and $f(t)\ge2t$. At all other budgets above or on
+the baseline where the tests are inactive, just use disjoint
+lists for all pairs. This also works at fold zero.
+
+The sites were separated by at least $g\ge2$, so the new edges
+form a matching of nonedges. The degree bound increases by at
+most one. Any new simple cycle must include an old segment
+between distinct sites. A path between observation vertices
+that uses a new edge also has such a segment. Hence both
+lengths are at least $g$.
+
+Enlarge $A_0,B$ if necessary so that the resulting order is at
+most $A_0B^g$, with $A_0\ge1$ and $B\ge2$. A pendant path
+achieves any larger order. A coloring at any relevant budget
+extends along it by alternating the list at its attachment with
+a disjoint list. There is no change in the girth or in distances
+among the old sites. With $C=A_0B^2$, take
+$g=2+\lfloor\log_B(N/C)\rfloor$ at order $N\ge C$.
+This proves the first assertion.
+\end{proof}

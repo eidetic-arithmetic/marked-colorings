@@ -1,0 +1,192 @@
+\section{One weight on many positions}\label{sec:witness}
+
+Fix $c\ge3$ and a finite set $N$ of positions. The lists
+\[
+      F(x,v),\qquad x\in[c],\qquad v\in[c]^N,
+\]
+have size $t$ on $ct+c-2$ names. Two lists are disjoint if their
+indices differ in every position, including the first. The
+distinguished index $x$ can stand for a whole group of letters
+that move together.
+
+A \emph{frame} $f=(f_i)_{i\in N}$ specifies one permutation of
+$[c]$ per position. Its row $r$ is the point $f(r)=(f_i(r))_i$.
+Consider the square with entry $F(x,f(r))$ in column $x$ and
+row $r$. Write $w(f)$ for the minimum number of names repeated
+in a column. How much can we change $w$ by permuting the letters
+in each position independently?
+
+\begin{mainthm}[Witnesses for one weight]\label{witness}
+The weight is constant or has two consecutive values. In the
+latter case one can mark one letter at each of some positions
+so that one of the following rules specifies exactly the frames
+of smaller weight.
+\begin{enumerate}
+\item All the marked letters are in the same row.
+\item $c=3$ and the three rows contain the same parity of
+marked letters.
+\end{enumerate}
+At least two positions are marked. Moving just one mark to a
+different row at a minimum restores the maximum.
+\end{mainthm}
+
+Here the second alternative arises from following one
+weight in isolation. In Section~\ref{sec:controller} we use
+the other weights to rule out every minimum with marks in
+different rows.
+
+\subsection{Exchanges between minimum frames}
+
+For a point $v$, let $L(v)$ be $t$ minus the number of names
+repeated in $F(*,v)$, with negative values set to zero. By Lemma~\ref{repetitions},
+\[
+                    w(f)=\max_r L(f(r)).
+\]
+At least two rows attain this maximum. Indeed, assign names
+to lines as in that lemma. There are only $c-2$ excess
+assignments, so at least two rows have minimum count. In each,
+the number of repeated names is exactly that count.
+
+Let $m$ be the smallest weight. Call a frame of weight $m$
+low. For $S\subseteq N$ precompose $f_i$ by $\sigma$ for
+$i\in S$, obtaining $f^S_\sigma$. By Theorem~\ref{onepair}
+on the distinguished position, $S$, and the remaining
+positions, the function $\sigma\mapsto w(f^S_\sigma)$ is constant
+or has the form $b-\ind{\sigma r=s}$. Taking the inverse matching
+merely interchanges $r$ and $s$. At a low frame the identity is a
+minimum, so $r=s$ in the second case. Label $S$ by this row $r$,
+and use the symbol $\bot$ in the constant case. Denote the
+label by $d(S)$, suppressing the frame.
+
+\begin{lem}[Reading and moving a label]\label{swaplabels}
+Take a low frame. For distinct rows $u,v$ let $z$ take its
+entries from row $u$ on $S$ and from $v$ elsewhere. Then
+\[
+     L(z)>m\quad\Longleftrightarrow\quad d(S)\in\{u,v\}.
+\]
+In this event $L(z)=m+1$. Complementary sets have the same
+label. If exchanging $u,v$ on $S$ keeps the frame low, the
+labels of subsets of $S$ undergo this transposition, and
+labels of sets disjoint from $S$ stay fixed.
+\end{lem}
+\begin{proof}
+Exchange $u,v$ on $S$. At most the two changed rows can
+have values above $m$. The maximum is attained twice, so if
+it rises both attain $m+1$.
+
+For any fixed row $r$, testing the pairs $\{r,s\}$ for all
+$s\ne r$ recovers a label. The label $\bot$ gives no positive
+test, $r$ gives all $c-1$, and any other row gives just its
+own. This proves the complement assertion by reversing the
+two roles in a mixture. For a low exchange, take $r$ outside
+$\{u,v\}$. To test a set $T$, use entries of $s$ on $T$
+and of $r$ elsewhere. For $T$ disjoint from $S$ the point
+is unchanged. For $T\subseteq S$ the point is the old one
+with $s$ replaced by its transposed row. This proves both
+transport rules.
+\end{proof}
+
+At a low frame mark $f_i(r)$ whenever $d(\{i\})=r\ne\bot$.
+Call such positions active. Under every low exchange these
+marked letters are preserved. Moreover we can rearrange the
+unmarked letters independently while keeping all labels. Use
+transpositions at one position fixing its marked row if it has
+one. For each cut, one side is disjoint from that position, so
+Lemma~\ref{swaplabels} gives the assertion. In testing a point by
+a mixture of two rows we therefore need only arrange that the
+correct set of marks is present. The unmarked entries can then
+be chosen as desired.
+
+\begin{lem}[Three labels]\label{trilabel}
+For disjoint $S,T$ the labels of $S,T,S\cup T$ are, up to
+order,
+\[
+  (\bot,\bot,\bot),\qquad (i,i,\bot),\qquad(i,i,i),\qquad
+  (i,j,k)\quad\text{with all three rows distinct}.
+\]
+The last case requires $c=3$. If two active singleton labels
+are different, the third case is impossible for every $S,T$.
+\end{lem}
+\begin{proof}
+No pair of rows contains exactly one of the three labels,
+counted with multiplicity. Indeed if the first label is
+outside the pair, exchange the pair on $S$. The label on
+$T$ has not changed. Exchanging the same pair on $T$ now
+gives the exchange on $S\cup T$, so the last two labels
+are both in the pair or both outside. Interchange $S,T$
+for the other implication. A label other than $\bot$ occurring
+just once could be isolated by pairing it with any unused row.
+This proves the list.
+
+For the last assertion suppose all three labels were
+$i\ne\bot$. Consider the
+partition into $S,T,(S\cup T)^c$, still with labels $i$.
+Some part contains an active singleton with a different label
+$j$. Thus $c=3$ by applying the list to that singleton and an
+untouched part. Removing the singleton from its own part and
+adding it to another now gives the third label $k$ to both
+changed parts. They and the untouched part would have labels
+$k,k,i$, which is impossible.
+\end{proof}
+
+\subsection{The two rules}
+
+\begin{proof}[Proof of Theorem~\ref{witness}]
+Suppose first that no low frame has two different active
+singleton labels. If there are no marks at some low frame,
+all frames are low by rearranging unmarked letters. Otherwise
+fix a low frame with all marks in row $i$. By the list of triples
+and induction, every label is $\bot$ or $i$ and every set with
+no marks has label $\bot$. A cut separating some marks from
+others must have label $i$, since otherwise we could exchange
+$i$ with a different row on one side and remain low. The two
+active labels would then be different. There must be at least
+two marks, by considering the complement of an active singleton.
+
+Any point can be obtained by taking row $i$ where the point
+contains the mark, and one other row elsewhere, after arranging
+unmarked letters. Lemma~\ref{swaplabels} now gives $L=m+1$
+when the point contains some but not all marks, and $L\le m$
+otherwise. Taking the row maximum proves the first rule.
+
+Suppose next that a low frame has two distinct active labels.
+By Lemma~\ref{trilabel} on the two singletons, $c=3$. Each
+pair of rows $\{i,j\}$ now meets an even number of the labels
+of $S,T,S\cup T$ for disjoint $S,T$. Induction gives
+\[
+ d(S)\in\{i,j\}
+ \quad\Longleftrightarrow\quad
+ \#\{\ell\in S:d(\{\ell\})\in\{i,j\}\}\text{ is odd}.
+\]
+The full set has label $\bot$, so all three rows contain
+the same parity of marks, say $\epsilon$.
+
+Keep two occupied rows $i,j$. While a third row $k$ has at
+least two marks, move two of them to $i$ by exchanging $i,k$
+on those positions. The parity formula shows that the exchange
+keeps the frame low. It still has two occupied rows, so the
+formula applies again. This leaves zero or one mark in row $k$.
+
+Let $z$ be a point. If there is a mark in row $k$ and it
+occurs in $z$, choose a mark absent from $z$ if possible.
+Exchange these two marks by transposing their rows at their two
+positions. Again the parity test keeps the frame low and
+preserves the row parities. Row $k$ now has just the missing
+mark. At least two rows are still occupied. Thus, except when
+$\epsilon=1$ and $z$ contains all marks, the marks of $z$
+can be supplied by $i,j$ alone.
+
+Start with row $j$ and use row $i$ on precisely the positions
+where the presence of a mark must change. These positions all
+have their mark in $i$ or $j$. By the parity formula and
+Lemma~\ref{swaplabels}, after arranging the other letters,
+$L(z)=m+1$ if the number of marks in $z$ has parity different
+from $\epsilon$, and $L(z)\le m$ otherwise. In the excluded
+case the other two rows of any frame through $z$ have no
+marks and attain $m+1$. The maximum cannot be larger as it
+is attained twice.
+
+This gives the second rule, since equal row parities at three
+are necessarily the parity of the total number of marks.
+Moving any one mark destroys either type of minimum.
+\end{proof}

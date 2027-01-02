@@ -1,0 +1,181 @@
+\section{The small covers}\label{sec:seven}
+
+We finish Proposition~\ref{coverread}. Each family has a
+name. The total \emph{slack} is
+\[
+         \sigma=\sum_E\bigl(|O(E)|-1-d(E)\bigr)\ge0 .
+\]
+Let $b_x$ be the sum of the degrees of letter $x$ over all
+families. It differs from the required incidence
+\begin{equation}\label{eq:pointdemand}
+        \binom{w-1}2(1+d_x)+(w-2)(h-d_x)
+\end{equation}
+by an integer between zero and $\sigma$. The sum of these
+differences is $3\sigma$. We use the degree information of
+Lemma~\ref{triptypes} to locate the slack.
+
+\subsection{Seven letters with ordinary demand}
+
+\begin{lem}\label{seventop}
+If $w=7$ and $h=0$, at least one of the three families
+is top.
+\end{lem}
+\begin{proof}
+Otherwise their sizes are $12,12,12$ or $12,12,11$,
+since they cover 35 triples. In a size-twelve family two
+letters have degree two, and the other degrees are one
+modulo three. The degree-two pairs for the size-twelve
+families are disjoint. Two twos would give a total degree
+of at most $2+2+10<15$.
+
+With three families of size twelve, the six letters in
+these pairs each have total degree one modulo three.
+This requires at least six excess incidences while there
+are only three. With one family of size eleven, the slack
+is zero. On the four letters of the two pairs the degree
+in this last family must be divisible by three, contrary
+to Lemma~\ref{triptypes}.
+\end{proof}
+
+We will use a rule on a set of four letters $B$ and a
+disjoint triple $T$. Suppose that for each pair $A$ in
+$B$ and $t\in T$, the triple $A\cup\{t\}$ uses a nonempty
+subset of two specified names, and opposite pairs in $B$
+with different third letters cannot share a name.
+Then each pair has just one name, independent of $t$.
+Indeed, for any two choices of $t$ a different third letter
+on the opposite pair excludes one name from both choices.
+The six pairs therefore split into a three-edge star and
+a triangle, one per name. Each name gets one edge from
+each opposite pair, so its three edges are pairwise
+intersecting.
+
+\begin{lem}\label{sevenone}
+At $w=7,h=0$ there are disjoint triples $S,T$ for which
+the mixed triples have precisely one name each, depending
+only on the side they meet twice, with different names on
+the two sides.
+\end{lem}
+\begin{proof}
+Take a top family. Suppose first it is majority on $T$.
+Every triple using one letter of $T$ and two of the four
+remaining letters uses one of the other two names.
+Apply the four-letter rule to these names, and take for
+$S$ the triangle. A triple using two letters of $T$ and
+one of $S$ must use the majority name alone. Indeed, the
+three letters of the four outside this triple contain both
+a star edge and a triangle edge. Either edge with the
+unused letter of $T$ excludes its name.
+
+In the other case the top family has center $a$ and
+exceptional triple $T$. Let $S$ consist of the remaining
+three letters. The mixed triples of $S\cup T$ use only
+the other two names, and complementary ones use opposite
+names. For fixed $s\in S$ the triples on $s$ and two letters
+of $T$ have a common name $c_s$, since
+$\{a\}\cup(S\setminus\{s\})$ needs one of those two names
+and misses all these triples. This latter triple therefore
+has the opposite name, as does each triple on $S\setminus
+\{s\}$ and one letter of $T$.
+
+Suppose $c_s$ differs from both other choices. A member of
+its family missing $s$ must contain at least two letters
+of $T$. It must also meet every $\{s,t,p\}$ for $t\in T$,
+$p\in S\setminus\{s\}$, since each has name $c_s$.
+This forces the member to be $T$. But $T$ misses
+$\{a\}\cup(S\setminus\{p\})$ for $p\ne s$, another triple
+of name $c_s$. Thus $s$ would be a common letter. The
+three choices agree, proving the assertion.
+\end{proof}
+
+\subsection{Extra demand}
+
+\begin{lem}\label{sevenextra}
+If $h>0$ then $w=7$ and $h=1$. Write $x$ for the letter
+of extra demand. The four families are top, and the only
+slack consists of two disjoint triples $P,Q$ off $x$
+covered twice each.
+\end{lem}
+\begin{proof}
+Call a letter ordinary when $d_x=0$ at that letter. For
+$w=9,h=1$ the maximum slack is two, so all six families
+must be top. Each ordinary letter requires 35 incidences.
+No number between 35 and 37 is congruent to $6\cdot3$
+modulo five.
+
+At $w=8,h=1$ at most three units of slack are available.
+At least four families are top. With five top families
+each ordinary letter has between 27 and 30 incidences and
+hence exactly 27 by reduction modulo four. The nine excess
+incidences cannot all occur at the extra letter. With a
+single family of size fourteen the slack is one. At an
+ordinary degree-two letter of that family, the total has
+residue two modulo four, impossible for 27 or 28.
+
+At $w=7,h=2$ all five families must be top and the slack
+is zero. An ordinary letter requires 25 incidences,
+impossible modulo three.
+
+By Lemma~\ref{demandrange} only $w=7,h=1$ remains.
+Four families are needed, with total size at least 50.
+The required degrees are 30 at $x$ and 20 elsewhere.
+A single family of size twelve among three top families
+would give residue one modulo three at five letters,
+impossible at the ordinary ones since the slack would be one.
+Two families of size twelve leave no slack, so at every
+ordinary letter both must give residue one. The two
+degree-two letters of either family preclude this.
+A family of size eleven would also leave zero slack and
+its degree-one letter has the wrong residue, even if it
+is $x$.
+
+Thus all four are top, and the slack is two. Modulo
+three the totals must be 30 at $x$ and 21 at every other
+letter. Each ordinary letter occurs once in the slack, as
+claimed.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{coverread}]
+We have the required cardinality by Lemma~\ref{demandrange}.
+At $h=0$, Lemmas~\ref{openpath} and~\ref{sevenone} give the
+two sides and their two names. Completing any crossing pair
+once on either side gives disjoint name sets, as required.
+
+Take now $P,Q,x$ as in Lemma~\ref{sevenextra}. The two
+names on $P$ and the two on $Q$ partition the four names.
+All four triples in $B=P\cup\{x\}$ have both $P$ names,
+since they need two names and miss $Q$. Similarly on
+$Q\cup\{x\}$. Consequently a member of either $P$ family
+must meet $B$ in at least two letters.
+
+For each pair in $B$ and each third letter from $Q$, exactly
+one of the two $P$ names occurs. First, pairs off $x$ need a
+name and cannot use a $Q$ name. They exclude at least one
+$P$ name on each opposite pair with a different third
+letter. Thus a triple on $x$ and one letter of each side
+can use at most one $P$ name and, by symmetry, at most one
+$Q$ name. It needs two, so both bounds hold with equality.
+This also excludes a second $P$ name on pairs off $x$.
+The four-letter rule now gives a star and a triangle on
+each four.
+
+If both stars have center $x$, omit $x$ and use $P,Q$.
+The mixed triples have just the two triangle names between
+them and satisfy both tests as for ordinary demand.
+Otherwise assume after interchange that the first star
+has center $y\ne x$. Take
+\[
+            S=B\setminus\{y\},\qquad T=Q,\qquad
+            R=\{\text{first triangle name}\}\cup O(Q).
+\]
+Here $|R|=3=2+d(S\cup T)$. A mixed triple meeting $S$
+twice uses the first triangle name and, if it contains
+$x$, one $Q$ name. A mixed triple meeting $T$ twice uses
+only $Q$ names, both if it contains $x$ and one otherwise.
+Thus part~1 holds. For a crossing pair off $x$, complete
+it once on either side avoiding $x$. The two name sets are
+disjoint. For a crossing pair containing $x$, completion
+on the $T$ side gives only $Q$ names, and completion on the
+$S$ side gives just one of those names. This proves part~2
+also in the last case.
+\end{proof}

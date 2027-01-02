@@ -1,0 +1,477 @@
+\section{Sharp independence near price two}\label{sec:clock}
+
+A pentagon can be replaced by any longer odd cycle. For instance,
+suppose a graph has a two-fold coloring on five names and an
+eight-fold coloring on nineteen names. Both prices lie just above
+$7/3$ times the fold. Together they still fail to imply a five-fold
+coloring on twelve names. We can even require \emph{every} other
+fold in an arbitrarily long initial interval to admit the smallest
+budget strictly above $7/3$ times the fold.
+
+Throughout this section put $q=2h+1$ with $h\ge3$, and write
+\[
+  K_a=h(a+1)-1,\qquad N_a=q(a+1)-2=2K_a+a+1,\qquad
+  P_a=\KG(N_a,K_a) \quad(a\in\N).
+\]
+These are exactly the positive solutions of $hN_a=qK_a+1$.
+
+\begin{mainthm}[Independent folds above an odd cycle]\label{clock}
+Let $f$ be any graph price with $hf(s)>qs$ for every $s>0$.
+It admits independent tables on any finite set of folds $t$
+with $hf(t)=qt+1$.
+
+At $P=N_r$, $D=K_r$, the price $f(s)=\ceil{Ps/D}$
+admits independent tables on $E$ if and only if
+\[
+                  E\subseteq\{h-1,2h-1,\ldots,(r+1)h-1\}.
+\]
+Thus $r=P-2D-1$ loose folds can be used at once, together
+with the first tight fold.
+\end{mainthm}
+
+For fixed $h$ the fraction tends to $2+1/h$ as $r$ grows.
+The number of loose tests is linear in the denominator, with
+limiting proportion $1/h$. In particular, for $h=3$ and $r=2$
+the price $\ceil{19s/8}$ permits independent tables on folds
+two, five, and eight.
+
+\subsection{Nearly full traces}
+
+Use positions in $\mathbb Z/q$, with edges between $i$ and
+$i+h$. A frame is a homomorphism from this cycle. We count
+positions, including repetitions. A full independent set of
+positions has size $h$ and is an interval
+$F_j=[j,j+h)$ in the order of increasing residues. Indeed,
+in graph order there is just one pair of consecutive omissions
+and the set otherwise alternates. The two orders are related
+by $2h=-1$ in $\mathbb Z/q$.
+
+\begin{thm}[Odd-cycle projections]\label{clockstar}
+Take a finite nonempty product of the $P_a$. Optionally include
+one more factor $C_{q-4}$. An independent set occupies at least
+$h-1$ positions of every frame if and only if it is the star of
+one letter in one $P_a$ coordinate. Every homomorphism from
+this product to $P_b$ projects onto a coordinate with $a=b$
+and renames its letters bijectively.
+\end{thm}
+
+The proof requires control over \emph{when} a trace can change.
+To see the issue, a set of $h-1$ positions can be an interval,
+a full interval with an interior hole, or a set with no completion
+at all. We first explain how to count winding in these states
+and then give the timing bound illustrated in Figure~\ref{fig:clock}.
+
+A step changes at most one position. Write $T$
+for the trace of the given independent set. A trace with no
+completion is isolated under steps, since any change must
+pass through a full interval. Among completable traces use
+the following notation, anchoring each of them at $j$.
+\[
+  F_j,\qquad U_j=[j,j+h-1),\qquad
+  L_{j,i}=F_j\setminus\{i\}\quad(j<i<j+h-1).
+\]
+Here the inequalities are read on the indicated interval.
+The full completions of $U_j$ are $F_j$ and $F_{j-1}$.
+The other states have a unique completion. This follows by
+looking at the first and last occupied sites of the interval.
+In particular, the anchor commutes with rotation.
+
+Sum the signed changes $d=0,\pm1$ of the anchor in the integers.
+A closed walk has winding divisible by $q$. A nonzero winding
+visits every anchor, by cutting the cycle at an omitted anchor.
+Since the anchor itself is occupied and the position $h$ ahead
+is vacant, every site takes both membership values.
+
+Two steps in different coordinates commute without changing the
+sum. Around their square the total is a multiple of $q$ of
+absolute value at most four. Also two closed walks have equal
+winding if their traces differ in at most two positions at each
+time. Give a constant walk winding zero. If one walk winds,
+it visits a full trace. At that time a short trace on the
+other walk must be contained in this full trace, since otherwise
+the traces differ in at least three positions. Thus both walks
+have anchors throughout. At corresponding times the traces
+share at least $h-2$ sites, so their containing full intervals
+have starts at cyclic distance at most two. Around each
+quadrilateral comparing two steps the sum now has absolute
+value at most six, still less than $q$. Summing cancels the
+connecting sides.
+
+\subsection{Two clocks}
+
+For $\delta=1,2$ put $m=h-\delta$ and $n=2m+1=q-2\delta$.
+Take the cycle on $\mathbb Z/n$ with edges $y,y+m$.
+At each time $z$ the following map gives a frame in this cycle.
+Write $[\,\cdot\,]_q$ for least nonnegative residue. Choose $u$
+with $uq=1\bmod n$, and constants $c,b$. Put
+\begin{equation}\label{clockformula}
+  w_i=[2\delta i+c-z]_q,\qquad
+  Y_z(i)= b+u(z+w_i) \pmod n.
+\end{equation}
+In fact $q=2\delta\bmod n$, so $u=-m$ works for $\delta=1$,
+and $u=m^2$ works for $\delta=2$. In both cases $u\delta=-m$.
+From $i$ to $i+h$ the wait $w_i$ changes by $-\delta$ or
+$q-\delta$, so $Y_z$ changes by $\pm m$.
+At a step only the position with $w_i=0$ can change,
+and its value increases by one. Also
+\[
+              Y_{z+n}(i)=Y_z(i+1),\qquad
+              Y_{z+q}(i)=Y_z(i)+1 .
+\]
+Thus in $qn$ steps each site sees each value exactly $q$ times.
+
+\begin{lem}[Timing]\label{timing}
+Consider a closed walk of $qn$ steps on traces, all of size
+$h-1$ or $h$. At time $z$ allow only the position with
+$w_i=0$ in~\eqref{clockformula} to change. If the winding
+is nonzero, it is $-q$, and exactly $q\delta$ of the $qn$
+traces have size $h-1$.
+\end{lem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.58cm,y=-.39cm,font=\small]
+\node[anchor=east] at (-.6,-1.5) {Site};
+\node[anchor=west] at (9.4,-1.5) {Trace};
+\node[anchor=west] at (12.6,-1.5) {Change};
+\foreach \i in {0,...,8} {
+  \node at (\i,-1.5) {\i};
+  \draw[ink!17] (\i,-.7) -- (\i,10.65);}
+\foreach \z/\j/\s/\w/\state/\txt in {
+   0/4/4/7/F/{lose 7},1/4/3/5/U/{},2/4/3/3/U/{gain 3},
+   3/3/4/1/F/{},4/3/4/8/F/{},5/3/4/6/F/{lose 6},
+   6/3/3/4/U/{},7/3/3/2/U/{gain 2},8/2/4/0/F/{},
+   9/2/4/7/F/{},10/2/4/5/F/{lose 5}}{
+  \node[anchor=east,text=ink] at (-.6,\z) {$z=\z$};
+  \draw[sea!26,line width=5.8pt,line cap=round] (\j,\z) -- ({\j+\s-1},\z);
+  \foreach \i in {0,...,8}{
+    \ifnum\i<\j \fill[ink!30] (\i,\z) circle (1pt);
+    \else\ifnum\i<\numexpr\j+\s\relax
+        \fill[sea] (\i,\z) circle (2.1pt);
+    \else \fill[ink!30] (\i,\z) circle (1pt);\fi\fi}
+  \draw[rust,thick] (\w,\z) circle (4.1pt);
+  \node[anchor=west] at (9.4,\z) {$\state_{\j}$};
+  \node[anchor=west,text=rust] at (12.6,\z) {\txt};}
+\end{tikzpicture}
+\caption{Two passages on the nine-cycle, with $\delta=2$,
+$c=-1$, and $b=0$. A position is occupied when
+$Y_z(i)\in\{0,4\}$ in $\mathbb Z/5$. The ring marks the
+site allowed to change on the next step. Five steps separate
+losses. Two short traces follow each loss.}\label{fig:clock}
+\end{figure}
+
+\begin{proof}
+The waits decrease by one, resetting from zero to $q-1$.
+Write $\ell=j+h-1$. For each state define two potentials at
+the current time by the table
+\[
+\begin{array}{c|cc}
+ T&C&D\\ \hline
+ F_j       & w_\ell+\delta &w_j\\
+ U_j       & w_{j-1}       &w_\ell+3\delta\\
+ L_{j,i}   & w_i+\delta    &w_i .
+\end{array}
+\]
+For a step with signed anchor change $d$, let primes denote
+the values at the new state and time. The two quantities
+\[
+       M=1+(q-2\delta)d+C'-C,\qquad
+       M^+=1-(q+2\delta)d+D'-D
+\]
+are nonnegative. For a hold this is the wait rule. Entering
+or leaving $L_{j,i}$ gives strict inequalities since $w_i$
+resets and $d=0$. The other four cases are
+\[
+\begin{array}{c|cc|c}
+ \text{step}& M&M^+&\text{wait equal to zero}\\ \hline
+ F_j\to U_j     &0&q&w_\ell\\
+ U_j\to F_{j-1} &0&q&w_{j-1}\\
+ F_{j-1}\to U_j &q&0&w_{j-1}\\
+ U_j\to F_j     &q&0&w_\ell .
+\end{array}
+\]
+Indeed, at $w_\ell=0$ we have $w_j=3\delta$ and
+$w_{j-1}=\delta$. At $w_{j-1}=0$ we have
+$w_\ell=q-\delta$ and $w_{\ell-1}=q-3\delta$.
+Here $3\delta<q$.
+
+Summing round the walk cancels the potentials. For winding
+$w$ this gives
+\[
+           qn+nw\ge0,\qquad qn-(q+2\delta)w\ge0 .
+\]
+The only nonzero multiple of $q$ in this range is $-q$.
+Consequently $M=0$ at every step. Put $e=h-|T|$ and
+$W=e(C+1-\delta)$. At each step with $M=0$,
+\[
+                         W'-W+e+\delta d=0.
+\]
+For a hold with $e=1$ the potential $C$ drops by one.
+For the first two rows of the table, $W$ changes respectively
+from zero to zero and from $1-\delta$ to zero. Summing gives
+$\sum e=q\delta$, as claimed.
+\end{proof}
+
+\begin{lem}[One common window test]\label{commonwindow}
+For each site $i$ specify a set $S_i\subseteq\mathbb Z/n$.
+Suppose that $S_i$ and $S_{i+h}$ contain no adjacent pair,
+one from each set. Suppose also that for every frame $Y$ in
+the $n$-cycle the trace $\{i:Y(i)\in S_i\}$ has size at
+least $h-1$. If the trace winds on~\eqref{clockformula},
+then $\delta=1$ and for some $x$,
+\[
+                  y\in S_i\quad\Longleftrightarrow\quad
+                  x\in[y,y+m)
+                  \qquad\text{for all }i,y.
+\]
+For $\delta=1$ inclusion of each $S_i$ in this prescribed
+set of windows already forces equality, even without winding.
+\end{lem}
+\begin{proof}
+Count the occupied sites over a whole period. By
+Lemma~\ref{timing} and the uniform visits,
+\[
+             q\sum_i |S_i|=qnh-q\delta=q^2m .
+\]
+Each $S_i$ is nonempty and proper, by the two membership
+values at every site. Its translates by $m$ and $-m$ are
+distinct since $2m=-1\bmod n$. Both are disjoint from
+$S_{i+h}$, so $|S_i|+|S_{i+h}|\le n-1=2m$.
+The sum forces equality everywhere. Thus both neighboring
+sets are the whole complement of the two translates.
+They coincide. Since $2h=-1\bmod q$, all the sets coincide.
+The common set is independent of size $m$ in the $n$-cycle,
+so it is an interval of $m$ consecutive starts, exactly the
+windows containing some $x$.
+
+Traverse the $n$-cycle once, inserting $\delta$ backtracks
+on the edge $x+1,x+1+m$. Neither window there contains $x$.
+In the resulting frame only $m$ positions have windows
+containing $x$, each such window appearing once. This rules
+out $\delta=2$. When $\delta=1$ all $m$ positions must be
+accepted if only these windows are allowed. Rotating the
+frame proves the assertion at every site.
+\end{proof}
+
+\subsection{Finding the coordinate}
+
+\begin{proof}[Proof of Theorem~\ref{clockstar}]
+It suffices to work with the extra cycle present. A set or map
+on the smaller product pulls back along the projection forgetting
+that cycle. We begin with an independent set $A$ occupying at
+least $h-1$ positions of every frame.
+
+\smallskip\noindent
+\emph{Input frames.}
+For $P_a$ write $N=N_a$, $K=K_a$. Give letter $x\in\mathbb Z/N$
+the least residue $d=[x-z]_N$ at time $z$. Its positions are
+\begin{equation}\label{tileformula}
+     [j,j+h-\ind{d=0}),\qquad j=-h(z+d)\pmod q.
+\end{equation}
+For the first $q-2$ letters, $0\le d<q-2$, the list at $i$
+is a window of length $m=h-1$. Specifically, label these letters
+by $y\in\mathbb Z/(q-2)$ with $d=[2y-z]_{q-2}$. Then the
+window is
+\[
+        [Y_z(i),Y_z(i)+m),\qquad
+        \delta=1,\quad c=2,\quad b=u=-m
+\]
+in~\eqref{clockformula}. To verify this, write $w=w_i$.
+Membership in~\eqref{tileformula} means
+$w=[d+2t+2]_q$ for some $0\le t<h-\ind{d=0}$.
+Membership of $y$ in the window means
+$d=[w+1+2s]_{q-2}$ for some $0\le s<m$.
+If $d+2t+2<q$ take $s=m-1-t$, and otherwise take
+$s=m-t$. Conversely, if $w+1+2s<q-2$ take $t=m-s$,
+and otherwise take $t=m-1-s$. The bounds on $s,t$ follow
+in both cases, including when $d=0$.
+
+The remaining $qa$ letters give $a$ copies of each $F_j$.
+Consequently each list has size $m+ha=K$, and adjacent
+lists in graph order are disjoint. Only the residues $d=0,1$
+change their positions at the next step. The first gains
+position $-hz-1$, since $-hN=-1\bmod q$, and the second
+loses that position. Increasing time by $N$ replaces the
+list at $i$ by the old list at $i+1$.
+
+Use~\eqref{clockformula} with $\delta=2$, $c=-1$, $b=0$
+in the extra factor. Denote the length of a single rotation
+in each factor by $N$, thus $N=q-4$ for this last factor.
+Move the coordinates in turn through one rotation apiece
+and repeat for $q$ rounds. An isolated trace cannot occur
+anywhere on the grid of these motions. From there a single
+round would preserve it and also rotate it by one, impossible
+for a nonempty proper subset. Each round changes the anchor
+by $-1\bmod q$ and has the same integer displacement, since
+the signed steps are invariant under rotation. As in
+Theorem~\ref{transversal}, commute the steps to perform
+all $qN$ moves of each factor consecutively. One such
+circuit winds with the other coordinates fixed.
+
+\smallskip\noindent
+\emph{Reduction to windows.}
+In the extra factor, against any fixed context, take $S_i$
+to be the values giving membership of the product vertex in
+$A$ at site $i$. Adjacent values at adjacent sites would give
+adjacent product vertices, and any frame in this factor is
+legal. Lemma~\ref{commonwindow} rules out winding.
+Hence a winding factor is some $P_a$.
+
+For $a>0$ its winding is unchanged by permutations of its
+letters. Indeed the swaps of $x,x+q$ generate all permutations,
+since $q(a+1)=2\bmod N$ and $q$ is odd. When the residue
+$d+q$ does not wrap, the two interval starts coincide.
+On wrapping, the second start is one later and the first
+interval is full. In both cases the two occurrence sets differ
+in at most two positions, so the comparison of walks applies.
+
+Fix a bin of $a$ letters on each $F_j$ and run just the
+window motion on the $q-2$ active letters. At any time the
+step for this motion agrees with the full step under one
+bijection of names. Indeed assign the active names according
+to $d=[2y-z]_{q-2}$ and match the bins with the other full
+intervals. These agree at the second end of the step too,
+since only the letters at $d=0,1$ change and their changes
+in~\eqref{tileformula} are independent of $a$.
+Average over all bijections for a common multiple of the
+periods $qN$ and $q(q-2)$. The mean signed displacements
+agree step by step. Thus some naming of the window motion
+has nonzero winding. For $a=0$ use the original motion.
+
+At site $i$ let $S_i$ consist of the starts of the active
+windows which give membership in $A$ with these bins and
+this context. Adjacent starts in the short cycle give
+disjoint windows. The bins at adjacent sites are disjoint,
+so the hypotheses of Lemma~\ref{commonwindow} hold.
+The rule on every window at every site is membership of
+one active letter $x$.
+
+\smallskip\noindent
+\emph{Arbitrary orders and lists.}
+Swap consecutive active letters, both different from $x$.
+Every new window missing $x$ is disjoint from an old window
+containing $x$. For an unchanged window use one of the
+two length-$m$ intervals in its complement. For a changed
+one the old complement loses an end letter, different from
+$x$, leaving the required old window. At an adjacent site
+the old window is accepted, so the new window must be
+rejected. Lemma~\ref{commonwindow} now forces all the new
+windows containing $x$. The allowed swaps generate all
+permutations fixing $x$, since deleting $x$ from the cyclic
+order leaves a path. Thus with the bins fixed, every
+$m$-subset of the active alphabet obeys the rule.
+
+Changing a different coordinate at one site or two adjacent
+sites preserves the rule on the windows. This also holds for
+swapping two bin letters on $F_j$ and $F_{j+1}$, which
+affects only $j,j+h$. In each case every affected site has
+an unaffected neighbor. A window missing $x$ has a disjoint
+window containing $x$ there. Exclusion and
+Lemma~\ref{commonwindow} again suffice. In particular
+all arrangements of the bins are now available.
+
+Consider any transposition of slots fixing the selected
+letter, even between the active part and the bins. A new
+list missing $x$ is contained in the old list enlarged by at
+most one other letter. At a neighboring site we can avoid
+this entire enlarged list while including $x$. There are
+at least $(2m+1)-(m+1)=m$ free active letters, including $x$.
+For $a\ge1$ there are at least
+\[
+                        qa-(ha+1)\ \ge\ ha
+\]
+free bin letters, enough to fill all bins at that site by
+rearrangement. For $a=0$ none are needed. The disjoint old
+list is accepted, so the new list is rejected. Apply the
+window lemma once more. These transpositions realize every
+naming fixing $x$. Hence the rule holds on arbitrary lists
+in the detected factor.
+
+Finally prescribe arbitrary lists at site zero in the other
+coordinates. For a palette, we can walk to a time when the
+swap of $x',x'+q$ changes only one site or two adjacent
+sites, perform the swap, and walk back. For $a>0$ take
+$d=0$ for $x'$. For $a=0$ take $d=1$, when the second
+residue is $3<q-2$ and the full starts are one apart.
+These swaps generate all permutations. In the extra factor
+the motion itself visits every value at zero. Thus the rule
+holds everywhere in the product.
+
+\smallskip\noindent
+\emph{All output letters.}
+In any frame of $P_b$ each letter occurs at most $h$ times.
+Since $hN_b-qK_b=1$, exactly one letter occurs $h-1$ times
+and all others occur $h$ times. This proves the converse for
+stars. In any map to $P_b$ each output letter therefore reads
+one star. In~\eqref{tileformula} we can designate the short
+letter of each factor independently. Two readings in distinct
+factors or repeated readings of one letter could both be made
+short. Omitting a letter from the single factor used could
+leave no short reading at all. Hence we have one bijection
+of alphabets and the selected index is $b$.
+\end{proof}
+
+\subsection{Finite implications and matching diagrams}
+
+\begin{cor}[Finite implications above an odd cycle]\label{clockimp}
+Suppose $hn=qt+1$. A finite collection of upper bounds
+$\chi_s\le n_s$ with $hn_s>qs$ implies $\chi_t\le n$
+for all graphs if and only if it contains that very bound.
+\end{cor}
+\begin{proof}
+Write $t=K_b$. In the absence of the bound, take the
+product of the $P_a$ for an initial segment of indices omitting
+$b$, and include $C_{q-4}$. Go at least through $b+1$ and
+far enough to include all requested folds in the blocks
+$ah\le s\le K_a$. Theorem~\ref{clockstar} forbids the
+desired coloring.
+
+In block $a$ the least strict budget is $2s+a+1$. For
+$a\ne b$ two-name descent from $K_a$ gives exactly that
+budget. At $s=K_b$ descend from $K_{b+1}$, spending one
+more name. To cover $s<K_b$ in block $b>0$, add folds
+$K_0$ and $K_{b-1}$ to reach $K_b-1$ with the least strict
+budget, then descend. For $b=0$ start instead with the
+$(h-2)$-fold coloring of $C_{q-4}$ on $q-4$ names, given
+by the intervals $[y,y+h-2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{clock}]
+Use Corollary~\ref{clockimp} through the finite cutoff in
+the proof of Theorem~\ref{pentagon}. This gives the first
+assertion by the same scalar criterion.
+
+For the second, $hP=qD+1$. At each $t=K_a\le D$ we have
+$P t\le D N_a$ by cross multiplication, so the rounded price
+satisfies $hf(t)=qt+1$. Conversely any independent fold
+must satisfy $0<t\le D$ and have residual $b_t=Df(t)-Pt$
+strictly below $P-2D=r+1$, by the proof of
+Proposition~\ref{residual}. Consequently
+\[
+                D(hf(t)-qt)=t+h b_t \le D+hr<2D .
+\]
+The positive integer on the left after division by $D$ is
+one, and $t$ is among the stated folds.
+\end{proof}
+
+\begin{cor}[All diagrams at fixed price]\label{clockfamily}
+Fix a reduced $P/D>q/h$. For a matching whose every setting
+has fractional chromatic number $P/D$, the families
+\[
+            A\longmapsto\{s:h\chi_s(\ga)=qs+1\}
+\]
+are exactly the decreasing families of subsets of
+\[
+             \{s:s\equiv -1\bmod h,\quad (hP-qD)s\le D\}.
+\]
+Every such family occurs with the geometry of
+Definition~\ref{def:real}.
+\end{cor}
+\begin{proof}
+For $s=K_a$ the inequality is equivalent to $Ps\le D N_a$,
+so the indicated set consists exactly of the folds of excess
+one at the rounded price. At these folds equality with the
+rounded price persists under deletion of switches. Apply
+Theorem~\ref{clock} there with the empty tuple, as in
+Corollary~\ref{oddfamily}.
+\end{proof}

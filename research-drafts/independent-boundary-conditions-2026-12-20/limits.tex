@@ -1,0 +1,261 @@
+\section{From all finite prefixes to one graph}\label{sec:limits}
+
+There is a common reason for the missing limits in
+Sections~\ref{sec:higher}--\ref{sec:three}. Suppose the
+graphs are allowed to vary with the length of the prescribed
+prefix. All their orders, degrees, and periods may tend to
+infinity. When does one finite graph suffice?
+
+Call $f\colon\N\to\N$ \emph{local} if for every $L$ a graph
+price agrees with $f$ through $L$, including zero. In particular
+$f(0)=0$ and $f$ is subadditive. Write
+\[
+    \alpha(f)=\inf_{s\ge1} f(s)/s,\qquad
+    \gamma_L(f)=\min_{1\le s\le L} f(s)/s\quad(L\ge1).
+\]
+For a graph price the infimum is the fractional price. We
+include the empty graph, of price zero.
+
+\begin{customthm}{AK}[Attainment]\label{localprice}
+A local sequence $f$ is a graph price if and only if
+$f(q)/q=\alpha(f)$ for some $q>0$.
+\end{customthm}
+
+\subsection{Finite implication}
+
+For an arbitrary sequence $u\colon\N\to\N$ consider the upper
+bounds $\chi_s\le u(s)$. Whether graphs can meet these bounds
+with equality is immaterial here. Write $P_L(u)$ for the
+price of
+\[
+                   \prod_{1\le s\le L}\KG(u(s),s).
+\]
+A factor with fewer than $s$ letters has no vertices. As in
+Proposition~\ref{largest}, projection gives the upper bounds,
+and choosing one coloring per factor gives a homomorphism
+to this product. Thus $P_L(u)$ is the greatest graph price
+satisfying the first $L$ bounds. The prices $P_L(u)$ decrease
+weakly with $L$.
+
+\begin{lem}\label{localbasis}
+If $u(q)/q=\alpha(u)$ for some $q>0$, a finite prefix of
+these bounds implies them all, even for subadditive sequences
+vanishing at zero.
+\end{lem}
+\begin{proof}
+Put $p=u(q)$. In each residue class modulo $q$ choose a
+positive $t$ minimizing the nonnegative integer
+$qu(t)-pt$. Keep the prefix through $q$ and all these
+representatives. If $s$ is beyond it, then $s=t+mq$ for the
+chosen representative in its class and an integer $m\ge0$.
+Minimality gives $u(t)+mp\le u(s)$. A subadditive sequence
+satisfying the prefix bounds therefore satisfies the bound
+at $s$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{localprice}]
+If $f$ is local then $f\le P_L(f)$ at \emph{every} fold.
+Indeed, at fold $s$ use a witness through $\max(s,L)$,
+which maps to the product. In particular $P_L(f)$ agrees
+with $f$ through $L$. Under attainment, Lemma~\ref{localbasis}
+gives $P_L(f)\le f$ for all sufficiently large $L$. The
+converse follows by clearing denominators in an optimal
+fractional coloring.
+\end{proof}
+
+\begin{prop}[Arbitrary upper bounds]\label{localcaps}
+The following alternatives are exhaustive.
+\begin{enumerate}
+\item If $\alpha(u)<2$ or the infimum is attained, finitely
+many bounds suffice and there is a greatest graph price below $u$.
+\item If $\alpha(u)=2$ without attainment, the greatest such
+price is $2s$, but no finite list suffices.
+\item If $\alpha(u)>2$ without attainment, there is no maximal
+graph price below $u$. For any graph price $g\le u$ of rate
+above two one can raise just its first positive tight entry
+by one.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+A bound strictly below $2s$ excludes every edge. If some
+bound is strictly below $s$, it excludes every vertex.
+These tests suffice in the low case. In the case of attainment
+use Lemma~\ref{localbasis} and the product.
+
+For $\alpha(u)\ge2$ without attainment, the rounded price
+$\ceil{\gamma_L(u)s}$ exists by Lemma~\ref{circle}.
+It meets the first $L$ bounds but must violate a later one.
+When $\alpha(u)=2$, every graph price below $u$ has a
+positive attaining fold of ratio at most two. A coloring
+there gives an ordinary two-coloring by membership of one
+name, so the price is at most $2s$.
+
+Now let $\alpha(u)>2$ and $g\le u$. If $g(1)\le2$, a rounded
+price of rational rate strictly between two and $\alpha(u)$
+strictly improves it. Otherwise its rate is above two.
+At the first positive tight fold $d$ we have $g(d)<u(d)$,
+since equality would give
+\[
+                  \alpha(g)=u(d)/d\ge\alpha(u)\ge\alpha(g).
+\]
+The fold $d$ cannot split into smaller positive tight folds.
+Apply Corollary~\ref{survival} to remove just $d$.
+\end{proof}
+
+The second case occurs already for $u(s)=2s+1$ at positive
+folds. This sequence, with zero at the origin, is local.
+For any $L\ge1$ use the rounded price of rate $2+1/L$.
+
+\subsection{Extensions at a specified rate}
+
+If a local $f$ misses its infimum, no finite prefix of its
+bounds suffices. Indeed, otherwise the proof of
+Theorem~\ref{localprice} would give one graph. Thus in the
+next theorem $\alpha(f)\ge2$ and all $\gamma_L(f)>2$.
+
+\begin{customthm}{AL}[Both ends of the extension order]\label{localorder}
+Let $f$ be local with unattained infimum, and fix $L\ge1$.
+Consider graph prices $g\ge f$ agreeing with $f$ through $L$.
+\begin{enumerate}
+\item Their rates are precisely the rationals $\beta$ with
+\[
+                    \alpha(f)<\beta\le\gamma_L(f).
+\]
+At each such rate the least price is
+\begin{equation}\label{eq:leasthigher}
+                    H_\beta(s)=\max\{f(s),\ceil{\beta s}\}.
+\end{equation}
+\item At every one of these rates the pointwise supremum
+is $P_L(f)$. At the upper endpoint it is the greatest price.
+At any smaller rate there is no maximal price. Starting at
+any $g$ of that rate one can approach $P_L(f)$ by a weakly
+increasing sequence of prices at that rate, each differing
+from $g$ at only finitely many folds.
+\item Without a fixed rate, each such $g$ admits a smaller
+price with strictly smaller rate, still majorizing $f$ and
+agreeing with $f$ through any prescribed longer prefix.
+\end{enumerate}
+\end{customthm}
+
+The key is that all witnesses for one short prefix can be
+controlled at large folds, even though their orders are
+unbounded.
+
+\begin{lem}\label{localmaximum}
+For any local $f$ and graph price $h$ of rate
+$\beta>\alpha(f)$, the function $\max(f,h)$ is a graph price
+and eventually equals $h$.
+\end{lem}
+\begin{proof}
+Write $\beta=a/b$ with $b>0$ and choose $q>0$ with
+$bf(q)<aq$. For $s=mq+r$, $0\le r<q$, any subadditive $v$
+agreeing with $f$ through $q$ satisfies
+\[
+             bv(s)\le bm f(q)+br f(1)
+                     \le maq-m+bq f(1).
+\]
+For $m\ge bq f(1)$ this is at most $as\le bh(s)$.
+Use this both for $f$ and for a graph price agreeing with it
+through $\max\{q,bq^2 f(1)\}$. Their maxima with $h$ coincide
+everywhere. A disjoint union realizes the latter maximum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{localorder}]
+The upper bound on the rate follows by testing the prefix.
+Equality of the rate with $\alpha(f)$ would force attainment
+by $f$ at a positive tight fold of $g$. For a rational rate in
+the indicated interval apply Lemma~\ref{localmaximum} to the
+rounded price of Lemma~\ref{circle}. The resulting price
+\eqref{eq:leasthigher} agrees with the prefix, has rate
+$\beta$, and is necessary as a lower bound even for rates
+above $\beta$.
+
+The product price $P_L(f)$ agrees with the prefix and
+dominates $f$. Its rate is $\gamma_L(f)$ since it dominates
+even the rounded price at this rate. For any $g$ in the
+theorem we have $g\le P_L(f)$ and $g(1)\ge3$.
+Apply Theorem~\ref{splice} to keep any desired initial
+segment of $P_L(f)$ between these two prices and preserve
+the tail of $g$. This gives the monotone approximation and
+preserves the rate. When $g\ne P_L(f)$, including a fold
+of disagreement gives a strict increase.
+
+Finally choose $N$ at least as large as the newly requested
+prefix and so large that $\gamma_N(f)<\alpha(g)$.
+Then $H_{\gamma_N(f)}\le g$ by~\eqref{eq:leasthigher},
+with strict inequality of rates.
+\end{proof}
+
+\subsection{A rate for every missed prefix}
+
+Take $n\ge9$ and $f(0)=0$, and for $t=3k-r$ put
+\[
+             f(t)=nk-2r+1\qquad(k\ge1,\ 0\le r\le2).
+\]
+Theorem~\ref{triplecost} gives locality. We have
+$3f(t)-nt=(n-6)r+3$. Thus $\alpha(f)=n/3$ is missed and
+$\gamma_{3L}(f)=(nL+1)/(3L)$.
+
+\begin{cor}\label{localtriple}
+The rates of graph prices at least $f$ and agreeing with $f$
+through $3L$, $L\ge1$, are exactly the rationals in
+\[
+                     \left(\frac n3,\frac{nL+1}{3L}\right].
+\]
+Given a connected graph for the rounded price at any such
+$a/b$, one can obtain the least extension at this rate by
+identifying one vertex with a vertex of a connected graph
+of order $O_n(D(b))$ and degree at most $5B_n-1$.
+\end{cor}
+\begin{proof}
+Use Theorem~\ref{localorder}. For the cost, take
+$Q=(n-6)b+1$ and use the graph of Theorem~\ref{triplecost}
+with $M=Q\N$. Its price is at most $f$, and can differ
+only for $k\ge Q$. There
+\[
+             (3a-nb)t\ge t\ge3Q-2>2(n-6)b\ge b(n-6)r .
+\]
+Hence $at/b>nk-2r$ and the rounded price already pays $f(t)$.
+Taking the maximum with the rounded price therefore gives
+\eqref{eq:leasthigher}. Identifying one vertex of each graph
+realizes the maximum, since one permutation can always align
+the two lists on that vertex.
+\end{proof}
+
+For example take $n=9$, $L=3$, and the largest rate $28/9$.
+The excess of the least extension over $3t$ is the larger of
+the repeating pattern $3,2,1$ and the staircase $\ceil{t/9}$.
+Figure~\ref{fig:higherline} shows how the three classes
+respond to the same increase in rate.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.39cm,y=.62cm,font=\small]
+\foreach \y in {1,2,3,4}{
+  \draw[ink!18] (.4,\y)--(30.6,\y);
+  \node[anchor=east] at (.23,\y) {$\y$};}
+\draw[ink!60] (.4,4.35)--(.4,.32)--(30.6,.32);
+\foreach \x in {1,3,6,9,12,15,18,21,24,27,30}
+  \node[anchor=north] at (\x,.32) {$\x$};
+\foreach \x in {9.5,18.5,27.5}
+  \draw[ink!30,densely dotted] (\x,.32)--(\x,4.5);
+\draw[sea,line width=1pt] (.55,1)--(9.5,1)--(9.5,2)--(18.5,2)
+     --(18.5,3)--(27.5,3)--(27.5,4)--(30.5,4);
+\foreach \x in {1,...,30}{
+  \pgfmathtruncatemacro\y{3-mod(\x-1,3)}
+  \pgfmathtruncatemacro\z{max(\y,ceil(\x/9))}
+  \ifnum\y<\z
+    \draw[rust!65] (\x,\y)--(\x,\z);
+    \filldraw[draw=rust,fill=white] (\x,\y) circle (2pt);
+  \fi
+  \fill[ink] (\x,\z) circle (2.3pt);}
+\node[anchor=west] at (.3,4.9) {Excess over $3t$};
+\node[anchor=east] at (31,4.9) {Fold $t$};
+\end{tikzpicture}
+\caption{The least extension at $28/9$. Filled dots give its
+prices after subtracting $3t$. The line gives the rounded
+lower bound on this scale. Open circles show the old values
+where they change. The first strict increases in the three
+classes occur at $12$, $20$, and $28$.}
+\label{fig:higherline}
+\end{figure}

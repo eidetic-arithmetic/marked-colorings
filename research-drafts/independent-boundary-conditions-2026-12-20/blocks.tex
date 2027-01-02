@@ -1,0 +1,332 @@
+\section{Products with several spare names}\label{sec:blocks}
+
+Inside a certain range there is a complete answer to the
+implication problem of Section~\ref{sec:integer}. The number
+of premises, their folds, and their individual excesses are
+unrestricted. Only the excess in the conclusion matters.
+
+\begin{mainthm}[The product rule]\label{blocks}
+Fix $c\ge3$ and $0\le d\le c-3$. Let $(s_i,n_i)$ be a
+finite nonempty family of integer pairs with $s_i>0$ and
+$n_i\ge cs_i$. For $t>0$ the following are equivalent.
+\begin{enumerate}
+\item Every graph satisfying $\chi_{s_i}\le n_i$ for all $i$
+satisfies $\chi_t\le ct+d$.
+\item $\displaystyle
+  \prod_i\KG(n_i,s_i)\longrightarrow\KG(ct+d,t)$.
+\item There are nonnegative integers $w_i$ with
+\begin{equation}\label{weightbill}
+             \sum_i s_iw_i=t,\qquad
+             \sum_i(n_i-cs_i)w_i\le d .
+\end{equation}
+\end{enumerate}
+The upper limit on $d$ is best possible for every $c$.
+\end{mainthm}
+
+For example, suppose $\chi_4\le20$ and $\chi_7\le35$.
+At fold ten no universal bound of 52 follows, since ten
+is not a sum of fours and sevens. The bound 53 follows by
+adding the two colorings and descending once. If we add the
+premise $\chi_6\le31$, the best bound becomes 51.
+The two tight premises alone cannot supply a ten-fold coloring
+on 50 names, and the third premise would use up at least
+one spare name.
+
+At zero excess the factorization in~\cite[Theorem 16.1]{EG}
+describes every map. Here we will recover the cost of a sum of
+projections from a given map. There is no requirement that this
+map itself be a sum of projections.
+
+\begin{cor}[Immediately before a sum]\label{beforeasum}
+If $M$ is generated additively by the $s_i$, then
+$Y=\prod_i\KG(cs_i,s_i)$ satisfies
+\[
+\begin{array}{ll}
+   \chi_t(Y)\ge ct+c-2 & (t\notin M),\\
+   \chi_t(Y)= ct+c-2 & (t\notin M,\ t+1\in M).
+\end{array}
+\]
+For one factor with $n\ge cs$ the lower bound holds for
+$\KG(n,s)$ whenever $s\nmid t$. When $n=cs$ and $s\mid t+1$
+it is exact for these folds.
+\end{cor}
+\begin{proof}
+Take $d=c-3$ in Theorem~\ref{blocks} to rule out every lower
+budget. For equality use addition at $t+1$ followed by
+two-name descent. The same lower bound for a larger alphabet
+follows by restriction to $cs$ letters.
+\end{proof}
+
+In the notation $t=qs-r$, $0\le r<s$, Stahl's conjecture
+for a single $\KG(n,s)$ predicts $qn-2r$~\cite{Stahl,HX}.
+For $n=cs$ this is $ct+(c-2)r$. The corollary gives this value
+for $r=1$ and a lower bound independent of $r$ for $r>1$.
+Corollary~\ref{wholestahl} below will increase that lower
+bound by one for every $r>1$.
+For comparison see~\cite[Theorems 1.5--1.7 and 2.3]{HX},
+including the case $q=1$ and the exact range
+$r\le s/(n-2s)$.
+
+\subsection{The weight of a square}
+
+Assume there is a map as in Theorem~\ref{blocks}. Its output
+lists are $t$-subsets of a fixed alphabet $\Omega$ of size
+$ct+d$. Start with $cs_i$ letters of each input alphabet,
+partitioned into $s_i$ blocks of $c$ letters. Index the letters
+in each block by $[c]$. Choosing one letter per block gives a
+product vertex. For a group of blocks, vary the choice jointly
+in that group and jointly in its complement. This gives a
+square of lists. Our first aim is to recover how much the
+group contributes to the fold.
+
+In any $c$ by $c$ square of $t$-sets on $\Omega$ assume
+cells in different rows and different columns have disjoint
+lists. Assign every name to a row or a column containing all
+its occurrences. Such a line exists as in Lemma~\ref{column}.
+For a singleton or an unused name choose any eligible line.
+Write $r,b$ for the minimum row and column counts. Looking at
+the cell at their intersection and counting all names gives
+\[
+              t\le r+b,\qquad c(r+b)\le ct+d.
+\]
+Thus $r+b=t$. Call a row or column \emph{normal} when its
+count attains the corresponding minimum. The sum of all line
+counts in excess of the minima is $d$.
+
+\begin{lem}[Comparison]\label{comparisonblocks}
+The column weight $b$ is independent of the assignment.
+It is unchanged if two such squares agree outside the
+union of at most two rows and at most one column.
+Transposition interchanges the two weights.
+\end{lem}
+\begin{proof}
+Choose a row outside the two allowed rows that is normal
+in the first square. This is possible since $c-2>d$.
+Write $r',b'$ for the other minima. Let the second square
+assign $r'+e$ names to our row. Of the shared columns at
+least $c-1-(d-e)\ge e+2$ are normal in the second square.
+Each corresponding cell contains at least $r'$ assigned
+row names from its set of $r'+e$. A name in two such
+cells must be assigned to the row in the first square.
+
+If $r'>r$, take one of the cells first. Each further cell
+requires a name outside the $r$ assigned to the first row,
+hence private among these cells. There are at least $e+1$
+further cells. Together they would require more than
+$r'+e$ assigned row names in the second square. Thus
+$r'\le r$. Reverse the comparison. This also proves
+uniqueness on a fixed square, and the assertion about
+transposition follows.
+\end{proof}
+
+The proof includes a useful observation. In a fixed row
+of any such square, at least $r$ names occur in two or more
+columns. In fact a row with $r+e$ assigned names has at
+least $e+3$ normal columns. The same private-name count
+applies.
+
+\subsection{Three groups of blocks}
+
+Consider a cube $F(x,y,z)$ of $t$-sets on $\Omega$, with
+$x,y,z\in[c]$, in which two cells are disjoint if they differ
+in all three indices. Form three squares with row $j$ and
+column $i$,
+\begin{equation}\label{cubesquares}
+           F(i,j,j),\qquad F(j,i,j),\qquad F(j,j,i).
+\end{equation}
+Denote their column weights by $a,b,e$. Each weight is
+unchanged by independent permutations of the three indices
+of the cube. A transposition either permutes columns or
+changes at most two rows. Use Lemma~\ref{comparisonblocks}.
+
+\begin{thm}[Three weights]\label{threeweights}
+In every such cube $a+b+e=t$.
+\end{thm}
+
+The next proof keeps track of the names having no common
+coordinate among their occurrences. Assign every other name
+to one coordinate and its common value. Assign unused names
+arbitrarily in the same manner. Let $P_x,Q_y,R_z$ be the
+counts at the individual values of the three coordinates,
+and $P,Q,R$ their respective totals. If $m$ names are
+unassigned,
+\begin{equation}\label{cubesum}
+                       P+Q+R+m=ct+d.
+\end{equation}
+For each unassigned name and each coordinate value some
+occurrence avoids that value.
+
+\begin{proof}[Proof of $a+b+e\le t$]
+In the first square assign the first-coordinate names to
+their columns and the second- and third-coordinate names
+to their rows. Charge each unassigned name to a containing
+line of the square. Suppose $k$ of them go to columns.
+Such a name charged to column $i$ occurs in at most two
+of its cells. Take an occurrence $(x,y,z)$ with $x\ne i$.
+For compatibility at $(i,j,j)$ we need $j=y$ or $j=z$.
+
+Write $P+k=ca+q$. Thus $q\ge0$ is the total column excess,
+and at least $c-d+q\ge q+3$ rows are normal. In each such
+row the cells use at least $ca$ incidences of column names,
+of which at most $P$ come from the first coordinate.
+If $D=ca-P>0$, counting the remaining incidences gives
+\[
+                     (q+3)D\le2k=2(q+D).
+\]
+Thus $D\le1$. We have $ca\le P+1$ and, when $m=0$, even
+$ca\le P$. Apply this to all three squares. If $m>0$ we get
+\[
+                c(a+b+e)\le ct+d-m+3<c(t+1).
+\]
+If $m=0$, use the stronger bounds to obtain the same conclusion.
+\end{proof}
+
+\begin{lem}[Line counts]\label{linecounts}
+There exist nonnegative integers $M_{xy}$ with
+\begin{equation}\label{cubeineq}
+       P_x+Q_y+M_{xy}\ge t-e\quad(x,y\in[c]),\qquad
+       \sum_{x,y} M_{xy}\le m .
+\end{equation}
+The same holds on rotating the coordinates and weights.
+\end{lem}
+\begin{proof}
+Count in $M_{xy}$ the unassigned names occurring at least
+twice on the line $(x,y,*)$. No unassigned name can do so
+on two distinct lines. If the pairs differ in both indices
+we can choose different last indices, giving disjoint cells.
+If they agree at $x$ and differ at $y$, choose an occurrence
+avoiding $x$. Comparing with two points on the first line
+forces its second index to equal the first $y$. The other
+line forces a different second index. The last case is
+symmetric.
+
+For given $x,y$ permute the matching of the first two
+coordinates in the third square of~\eqref{cubesquares},
+pairing $x$ with $y$. The column weight stays $e$. The
+corresponding row has at least $t-e$ names occurring twice
+in it, by the observation after Lemma~\ref{comparisonblocks}.
+Each is assigned to $x$ or $y$, or counted in $M_{xy}$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.58cm,y=.58cm,font=\small]
+\foreach \u in {0,11}{
+  \begin{scope}[xshift=\u*.58cm]
+    \fill[ink!3] (0,0) rectangle (5,5);
+    \draw[step=1,ink!35,thin] (0,0) grid (5,5);
+  \end{scope}}
+\draw[ink,thick] (2,0) rectangle (3,5);
+\node[ink] at (2.5,5.5) {$i$};
+\foreach \y in {.5,1.5,2.5,3.5,4.5}{
+  \draw[ink!55] (2.5,\y) circle (.21);}
+\foreach \y/\s in {1.5/z,3.5/y}{
+  \fill[sea] (2.5,\y) circle (.21);
+  \node[left,sea] at (-.2,\y) {$\s$};}
+\node[ink] at (2.5,-.7) {One column of $F(i,j,j)$};
+\foreach \i in {0,...,4}{
+  \fill[sea] (11.5+\i,1.5) circle (.18);
+  \fill[sea] (12.5,.5+\i) circle (.18);}
+\fill[rust] (12.5,1.5) circle (.21);
+\node[ink] at (12.5,5.5) {$y_0$};
+\node[left,ink] at (10.8,1.5) {$x_0$};
+\node[ink] at (13.5,-.7) {The $2c-1$ pairs in the sum};
+\end{tikzpicture}
+\caption{Two counts for $c=5$. At left an occurrence
+$(x,y,z)$ with $x\ne i$ leaves just the two indicated
+possibilities when $y\ne z$. At right, sum~\eqref{cubeineq}
+where $x=x_0$ or $y=y_0$, counting the intersection once.}
+\label{fig:two-counts}
+\end{figure}
+
+\begin{proof}[Proof of $a+b+e\ge t$]
+Suppose $a+b+e=t-h$ with $h\ge1$. Summing~\eqref{cubeineq}
+gives $c(P+Q)+m\ge c^2(t-e)$. Sum also over the three
+choices of coordinate pair and substitute~\eqref{cubesum}.
+We obtain
+\[
+                    c^2h+(2c-3)m\le2cd.
+\]
+Since $d<c$, we have $h=1$. Also $m<c$ since $2c-3\ge c$.
+
+Take $x$ minimizing $P_x$. Summing~\eqref{cubeineq} over $y$
+and its counterpart for $P_x,R_z$ over $z$ gives
+\[
+         2cP_x+Q+R+2m\ge c(2t-b-e)=c(t+a+1).
+\]
+By~\eqref{cubesum} and $P\ge cP_x$, this implies
+$cP_x\ge c(a+1)-d-m$. Since $d+m<2c$, we get $P_x\ge a$.
+Thus every value of every coordinate meets its corresponding
+weight.
+
+For at least two coordinates the minimum must equal the
+weight, since otherwise $P+Q+R\ge c(a+b+e+2)=c(t+1)$.
+Suppose $P_{x_0}=a$ and $Q_{y_0}=b$. Sum~\eqref{cubeineq}
+on the row $x=x_0$ and the column $y=y_0$, counting the
+intersection once as in Figure~\ref{fig:two-counts}. Each
+of the $2c-1$ pairs requires one unit above $a+b$. Thus
+\[
+                    P-ca+Q-cb+m\ge 2c-1.
+\]
+But $R\ge ce$, so~\eqref{cubesum} bounds the left side
+by $c+d\le2c-3$. This completes the proof of
+Theorem~\ref{threeweights}.
+\end{proof}
+
+\subsection{From the cube to the product}
+
+\begin{proof}[Proof of Theorem~\ref{blocks}]
+The first two statements are equivalent by the universal
+property of the product. Given~\eqref{weightbill}, take
+$w_i$ copies of the $i$th coloring on disjoint alphabets.
+This proves sufficiency.
+
+For necessity use the blocks at the beginning of the proof.
+For any set $A$ of blocks write $b(A)$ for the weight of
+the square selecting letter $i$ in the blocks of $A$ and
+letter $j$ elsewhere, with column $i$ and row $j$. The
+weights of complementary sets sum to $t$ by transposition.
+For a partition into three parts, possibly empty, take an
+index per part. Theorem~\ref{threeweights} gives total
+weight $t$. Comparing with the two parts obtained by
+joining two of them shows
+\[
+               b(A\cup B)=b(A)+b(B)\quad(A\cap B=\varnothing).
+\]
+In particular the empty set has weight zero, and the singleton
+weights sum to $t$.
+
+All singleton weights in one factor agree. Interchange two
+blocks of that factor one pair of corresponding letters at
+a time. In the square for the first singleton each swap affects
+at most one row and one column. Lemma~\ref{comparisonblocks}
+keeps the weight fixed. The resulting square is the square
+for the second singleton, since a vertex records only the set
+of selected letters. Denote the common value for factor $i$
+by $w_i$. We have proved $\sum_i s_iw_i=t$.
+
+It remains to pay for the $n_i-cs_i$ unused input letters.
+Fix one block of each factor. For each extra letter in
+factor $i$ replace the choice in its fixed block by that
+letter, using background row $j$ in all other blocks. This
+gives an extra column of the singleton square. Replace one
+of the original columns by this one. The column weight
+is still $w_i$ by comparison. The observation after
+Lemma~\ref{comparisonblocks}, applied to the transpose,
+gives at least $w_i$ names occurring in two or more rows
+of this extra column.
+
+None of these repeated names occurs on the original diagonal.
+For any diagonal cell choose a different row in the extra
+column. The input sets are then disjoint in every factor.
+Nor can two extra columns share a repeated name. Choose
+two different rows. Each altered letter is outside the
+original alphabet of its factor and distinct from every
+other alteration there. This works also for two distinct
+factors. The original diagonal uses $ct$ names, leaving just
+$d$ for all these charges. This proves~\eqref{weightbill}.
+
+Finally take the single premise $(t+1,c(t+1))$. It implies
+$(t,ct+c-2)$ by two-name descent, although no sum of the input
+folds equals $t$. This proves sharpness.
+\end{proof}

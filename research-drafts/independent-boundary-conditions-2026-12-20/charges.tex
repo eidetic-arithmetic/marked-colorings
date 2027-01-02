@@ -1,0 +1,141 @@
+\section{Charges on letters}\label{sec:charges}
+
+We turn to the existence assertion of Theorem~\ref{sixletters}.
+Charge a name to a letter common to all the triples using
+it, whenever such a letter exists. Break ties arbitrarily.
+This convention also charges every unused name. Write $C_x$
+for the names charged to $x$, $p_x=|C_x|$, and $M$ for the
+uncharged names. A letter is \emph{low} if $p_x<k$.
+
+\subsection{At most six low letters}
+
+\begin{lem}\label{sixfew}
+If there are at most six low letters the choices in
+Theorem~\ref{sixletters} exist.
+\end{lem}
+\begin{proof}
+Choose $U$ of size six including all low letters.
+Put $D=M\cup\bigcup_{x\in U}C_x$. The outside charges give
+$|D|\le 6k-4$, while any two complementary triples of $U$
+require $6k-4$ names in $D$. Hence all outside groups $C_x$
+have size $k$ and each complementary pair of lists partitions $D$.
+
+Call a pair $A$ in $U$ bad if $|I_A|\ge2k-1$. There is no
+path $ab,bc,cd$ of bad pairs on four distinct letters.
+Indeed, $I_{ab}\cup I_{bc}$ lies in the list on $abc$, so
+at most $k-1$ names of $I_{bc}$ lie outside $I_{ab}$. The
+same holds with $I_{cd}$. The two end intersections are
+disjoint by completing the end pairs to complementary triples.
+This bounds the middle intersection by $2k-2$.
+
+If the bad pairs contain a triangle, take as $J$ the nine
+pairs crossing between it and the remaining three letters.
+They are all good by the path exclusion. A triple is active
+exactly when it meets both sides. The collection is linked,
+since any two pairs in it have a common disjoint partner.
+
+Otherwise every triple contains a good pair. Take all the good
+pairs for $J$. Each has a disjoint partner. If the bad edges
+are a matching, a perfect matching of good pairs exists,
+by extending the bad matching to a perfect one and shifting
+the partners cyclically. If $ab,bc$ are bad, every edge from
+$a$ or $c$ to the remaining three letters is good. If $b$
+has a good neighbor, match $b$ to it and use two such edges
+for $a,c$. If $b$ has none, the other five letters have all
+their pairs good. After relabeling, the pairs
+$12,34,15,23,45$ give a cycle of disjointness steps.
+Thus $J$ contains a linked collection in every case.
+
+For $A\in J$ the list on $A\cup\{x\}$ with $x\notin U$
+has at least $k$ names outside $D$ by~\eqref{eq:coreforce}.
+The only available outside names are those of $C_x$, proving
+the assertion with $P_x=C_x$.
+\end{proof}
+
+\subsection{The covering problem}
+
+Let $H$ be the set of low letters, $w=|H|\ge7$. For $x\in H$
+write $d_x=k-1-p_x$, and put $d(E)=\sum_{x\in E}d_x$ and
+$h=d(H)$. The number of uncharged names satisfies
+\begin{equation}\label{eq:freecount}
+      |M|=w-4+h-b,\qquad b=\sum_{x\notin H}(p_x-k)\ge0.
+\end{equation}
+A triple $E$ in $H$ needs at least $1+d(E)$ uncharged names.
+
+The triples using an uncharged name are pairwise intersecting
+and have no common letter. Restrict them to $H$. Even if this
+creates a common letter $x\in H$, one can still enlarge the
+restriction to an intersecting family on $H$ without a common
+letter. Take a triple using the name off $x$ in the original
+alphabet and complete its part in $H$ to a triple $T$ of $H$
+off $x$. Use $T$ and all triples through $x$ meeting $T$.
+This works also for an empty restriction. Enlarge each resulting
+family to an inclusion-maximal intersecting family. We call such
+a maximal family without a common letter \emph{full}. Write
+$O(E)\subseteq M$ for the names whose enlarged family contains
+$E$. Thus
+\begin{equation}\label{eq:need}
+   F(E)\subseteq O(E)\cup\bigcup_{x\in E} C_x,\qquad
+                 |O(E)|\ge1+d(E).
+\end{equation}
+Equality in the second relation forces equality in the first.
+This recovery of the original list is essential.
+
+\begin{prop}[Six letters in a cover]\label{coverread}
+Suppose $|M|\le w-4+h$ full families on $w\ge7$ letters,
+indexed by $M$ and allowing repetitions, satisfy
+$|O(E)|\ge1+d(E)$ for each triple $E$, with all $d_x$
+nonnegative integers. Then $w\le8$ and $|M|=w-4+h$.
+There are two disjoint triples $S,T$, with $U=S\cup T$,
+and $R\subseteq M$ of size $2+d(U)$, such that
+\begin{enumerate}
+\item for each triple $E$ in $U$ meeting both sides,
+$O(E)\subseteq R$ and $|O(E)|=1+d(E)$,
+\item for each $a\in S,b\in T$ there are $c\in S\setminus\{a\}$
+and $y\in T\setminus\{b\}$ with
+\[
+        |O(\{a,b,c\})\cap O(\{a,b,y\})|\le d_a+d_b .
+\]
+\end{enumerate}
+\end{prop}
+
+We prove this proposition in the next two sections.
+First we finish the deduction of Theorem~\ref{sixletters}.
+
+\begin{proof}[Proof of Theorem~\ref{sixletters}, assuming
+Proposition~\ref{coverread}]
+By Lemma~\ref{sixfew} we may work with the enlarged families
+above. By~\eqref{eq:freecount} all letters outside $H$
+have exactly $k$ charges. Take $J$ to be all nine pairs between
+$S$ and $T$, and let
+\[
+                        D=R\cup\bigcup_{x\in U} C_x .
+\]
+Then $|D|=2+d(U)+6(k-1)-d(U)=6k-4$. By~\eqref{eq:need}
+all active lists lie in $D$ and complementary ones exhaust it.
+The two triples of part~2 intersect in $\{a,b\}$. A charged
+name common to their lists is charged to $a$ or $b$. Hence
+\[
+             |I_{\{a,b\}}|\le p_a+p_b+d_a+d_b=2k-2 .
+\]
+
+It remains to recover the outside groups. A known group at
+$x\notin U$ will mean $k$ names outside $D$ absent from
+$F(A\cup\{y\})$ whenever $A\in J$ and $y\notin U$ differs
+from $x$. Keep the known groups disjoint. Initially we have
+the groups $C_x$ for $x\notin H$, leaving $j=w-6\le2$ letters
+outside $U$ without a known group.
+
+For each such letter $x$ the portions of $F(A\cup\{x\})$
+outside $D$ have size at least $k$ by~\eqref{eq:coreforce}
+and lie in the remaining $jk$ names. If $j=1$ this determines
+the group. If $j=2$ the two letters give complementary
+portions along disjoint pairs in $J$. As in
+Figure~\ref{fig:triplerow}, each portion has size $k$
+and is constant for that letter because $J$ is linked.
+The recovered set qualifies as a known group, since every
+pair has a disjoint partner. Once every outside letter has a
+group, the absence rule forces the full group of the appended
+letter in every selected entry. This proves existence.
+The persistence argument was given in Section~\ref{sec:three}.
+\end{proof}

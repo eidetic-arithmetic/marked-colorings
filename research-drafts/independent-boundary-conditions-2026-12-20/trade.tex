@@ -1,0 +1,95 @@
+\section{The ordinary price and the limiting rate}\label{sec:trade}
+
+The first tight fold can be very late. How much of the
+fractional price can one recover just from the ordinary price
+and the ability to prescribe a finite sequence of tables?
+Write the \emph{rate} of a graph price $u$ as
+$\inf_{s>0}u(s)/s$.
+
+\begin{mainthm}[Ordinary price, rate, and number of tests]\label{trade}
+Let $L\ge1$ and let $k$ be a positive integer. For a
+rational $\lambda>2$ there is a graph price $u$ of rate
+$\lambda$ with $u(1)=k$ admitting independent tables on
+$\{1,\ldots,L\}$ if and only if
+\[
+       k\ge3,\qquad k\ge4\ \text{if }L\ge2,\qquad
+       \lambda\le k-1+1/L.
+\]
+For fixed admissible $k,L$ the pointwise greatest such price,
+allowing the rate to vary, is
+\[
+                  H(s)=\ceil{(k-1+1/L)s}.
+\]
+At the upper endpoint of the range of rates this is the only
+possible price. At every permitted rate $u$ can be taken to
+agree with $H$ through $L$ and with $\ceil{\lambda s}$ for
+all sufficiently large $s$. In this construction the rate at
+every setting of the matching is $\lambda$.
+\end{mainthm}
+
+\begin{proof}
+The first bound follows from Theorem~\ref{scalar}. Descent at
+fold one gives $u(2)\ge k+3$. If $L\ge2$, strict subadditivity
+at two gives $u(2)\le2k-1$. Thus $k\ge4$ in this case.
+Applying strict subadditivity to $1+(s-1)$ successively gives
+\begin{equation}\label{prefixbound}
+             u(s)\le(k-1)s+1\qquad(1\le s\le L).
+\end{equation}
+In particular $\lambda\le u(L)/L\le k-1+1/L$.
+Write any fold as $aL+b$ with $0\le b<L$. Adding $a$ copies
+of fold $L$ and one of fold $b$ bounds $u$ above by $H$.
+At equality of the rates, rounding the fractional lower bound
+gives $H$ in the other direction.
+
+For sufficiency, $H$ is a graph price by Lemma~\ref{circle}.
+At $L=1$ the only requested test is tight at its first fold.
+At $L\ge2$ the numerator $(k-1)L+1$ has remainder one
+modulo $L$, and $k-1\ge3$. Thus Corollary~\ref{ceilinterval}
+gives independence through $L$ in both cases.
+Apply Theorem~\ref{allchanges} to $h=H$ and
+$f(s)=\ceil{\lambda s}$. This keeps all the tests and the
+claimed prefix, with eventual equality to $f$. At each
+setting the price changes by one at precisely the folds with
+empty tables. The fractional lower bound still holds, and it
+is attained at every sufficiently large multiple of the
+denominator of $\lambda$.
+\end{proof}
+
+\begin{cor}[Prescribed lower prices]\label{lowertrade}
+For $k,L$ as in Theorem~\ref{trade} suppose $f$ is a graph
+price with $f(1)\ge3$. There is a graph price $u\ge f$
+with $u(1)=k$ and independent tables through $L$ if and only if
+\[
+                     f(s)\le(k-1)s+1\qquad(1\le s\le L).
+\]
+One may also require eventual equality with $f$ and the same
+feasible increases through $L$ as at $H$.
+\end{cor}
+\begin{proof}
+Necessity is~\eqref{prefixbound}. For sufficiency the same
+division by $L$ gives $f\le H$ everywhere, and
+Theorem~\ref{allchanges} applies.
+\end{proof}
+
+\begin{cor}[Four ordinary names]\label{fourordinary}
+For $k=4$ the entire prefix is forced,
+$u(s)=3s+1$ for $1\le s\le L$.
+For every rational $2<\lambda\le3$ and every $L\ge1$
+one can realize all these tests as loose tests at rate
+$\lambda$.
+\end{cor}
+\begin{proof}
+The rise by at least three at each test gives the lower
+bound $4+3(s-1)$. Use~\eqref{prefixbound} and
+Theorem~\ref{trade}. The price $3s+1$ strictly exceeds
+$\lambda s$ on the whole interval.
+\end{proof}
+
+For instance, keep the four palettes in Figure~\ref{fig:request}
+and allow any tables there. At rate $13/4$ the price outside
+the four tests has to be $\ceil{13s/4}$. At rate three one can
+arrange the first tight fold at six. At rate $5/2$ one can
+instead attain $\ceil{5s/2}$ at all sufficiently large folds.
+Thus for any prescribed number of initial tests, identical
+tables on these palettes can occur at rate three and at rates
+arbitrarily close to two.

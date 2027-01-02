@@ -1,0 +1,244 @@
+\section{All position weights}\label{sec:controller}
+
+Retain the array on $[c]^N$ from Section~\ref{sec:mergers}.
+In particular the lists have size $t$ on $ct+c-2$ names,
+$c\ge3$, and lists at points differing everywhere are disjoint.
+The weight $w_i(f)$ counts the minimum number of repeated
+names in a column when position $i$ varies in the columns and
+the other positions follow the frame $f$ in the rows.
+We now prescribe these functions on \emph{all} frames.
+
+\begin{customthm}{AA}[The entire table of position weights]\label{controller}
+A table of functions $w_i$ occurs if and only if it has one
+of the following two forms, with $s_i$ nonnegative integers.
+\begin{enumerate}
+\item $\sum_i s_i=t$ and $w_i=s_i$ for every $i$.
+\item $\sum_i s_i=t+1$. Choose a position $x$, a set
+$D\subseteq N\setminus\{x\}$ of size $k\ge2$, and one letter
+in each position of $D$. Require $s_i>0$ for $i\in D\cup\{x\}$.
+Then
+\[
+     w_i=s_i\quad(i\ne x),\qquad
+     w_x(f)=s_x-
+     \ind{\text{the chosen letters lie in one row of }f}.
+\]
+\end{enumerate}
+In the second case $k\le t$, with equality possible for every
+$t\ge2$.
+\end{customthm}
+
+The same theorem applies after passing to groups with fixed
+internal alignments. It classifies the weights on the resulting
+positions. It does not prescribe the tables for different
+groupings independently.
+
+\subsection{Two marks in different rows}
+
+Call a position low at a frame if its weight is below its
+maximum $s_i$. At such a frame every merger costs zero by
+Theorem~\ref{merger} and Corollary~\ref{cutloss}. A turn on
+$S$ permutes the rows by a common permutation at every position
+of $S$.
+
+\begin{lem}[One turn]\label{controllerturn}
+If $x$ is low, no single turn can bring a different position
+to a low value.
+\end{lem}
+\begin{proof}
+We may omit $x$ from the turning set $S$, first making its
+change at $x$ alone. This leaves $w_x$ unchanged.
+If another position were low at the destination, $w_x$ would
+have risen by Theorem~\ref{merger}. Apply Theorem~\ref{onepair}
+to the cube on $x,S$, and the rest. A rise in $w_x$ gives
+$\delta(x,S)=1$ at the destination, a contradiction.
+\end{proof}
+
+\begin{lem}[The common row]\label{controllerrule}
+For a variable weight $w_x$ the first rule of
+Theorem~\ref{witness} always suffices.
+\end{lem}
+\begin{proof}
+Suppose $c=3$ and the parity rule holds.
+At a low frame suppose the marks at $y,u$ occupy
+different rows $i,j$. Move the mark at $u$ to the third
+row $l$. Now $w_x=s_x$ whatever permutation is used at $y$.
+Indeed the move changed the parities at $j,l$, and moving a
+mark from $i$ cannot repair these two changes. Also $w_y=s_y$
+whatever permutation is used at $x$. Make that choice before
+the move at $u$ and use Lemma~\ref{controllerturn}.
+
+Consequently the section for $x,y$ has both weights at
+maximum throughout. Choose permutations on it giving cost
+zero by Lemma~\ref{sectiontest}. At this frame
+\[
+                       w_{xy}=s_x+s_y .
+\]
+Turn $u$ again. We can retain this equality while moving its
+mark out of row $l$. Indeed, apply Theorem~\ref{onepair} to
+the groups $xy,u$, and the rest. A decrease in $w_{xy}$ can
+occur only at a specified match. Avoid that match and the
+match keeping the mark of $u$ in row $l$.
+
+The mark at $u$ now occupies row $i$ or $j$. By placing
+the mark at $y$ in the other of these rows we restore the
+original parities. Thus $w_x$ can be low on this last section
+for $x,y$, and moving the mark at $y$ can raise it.
+Lemma~\ref{sectiontest} gives
+$w_{xy}=s_x+w_y-1$ throughout this section, a contradiction.
+
+Hence at every low frame all marks are together. Since such a
+frame exists and the parity test is identical for every choice
+of a common row, this condition suffices as well.
+\end{proof}
+
+\begin{lem}[Uniqueness]\label{controllerunique}
+At most one position can vary. Every position bearing a mark
+for a variable weight has positive weight.
+\end{lem}
+\begin{proof}
+Suppose $x,y$ vary. Put all the marks for $x$ in one row.
+Put each mark for $y$ there too, unless its position already
+has a different mark in that row. Put the remaining marks for
+$y$ in a second row. Thus $x$ is low and the marks for $y$
+can be brought together in a single turn. This contradicts
+Lemma~\ref{controllerturn}.
+
+At a low frame for $x$, moving a mark at $y$ raises $w_x$.
+In the cube on $x,y$, and the rest, the exceptional pattern of
+Theorem~\ref{onepair} gives $w_y\ge1$.
+\end{proof}
+
+\subsection{A matching that works for every remaining frame}
+
+For two constant positions $i,j$, fix a frame on the remaining
+positions. Either $\delta(i,j)=0$ for all relative matchings
+of $i,j$ or it is one except at a specified match. This is
+Theorem~\ref{onepair} on the cube with the remaining positions
+as one group. We can interchange the quantifiers.
+
+\begin{lem}[A free matching]\label{freealignment}
+Two positions with constant weights admit a relative matching
+with merger cost zero at every frame on the remaining positions.
+\end{lem}
+\begin{proof}
+Consider just the $c$ cyclic shifts $g$ as relative matchings
+of $i,j$. For each shift let $E_g$ be the condition
+$\delta(i,j)=1$ on the remaining frame. At any frame either
+none or exactly $c-1$ of the conditions hold.
+
+Suppose for a contradiction that every $E_g$ is nonempty.
+After merging $i,j$ with shift $g$, the weight of this new
+position is $s_i+s_j-\ind{E_g}$. By
+Lemma~\ref{controllerrule}, $E_g$ says that certain marks are
+in one row. Use an empty set of marks for a condition that
+always holds.
+
+Take any frame $f$ on the remaining positions, and any subset
+$S$ of these positions. Use all cyclic shifts $h$ in turns
+on $S$. Make the matrix
+\[
+                       M_{g,h}=\ind{E_g(f^S_h)} .
+\]
+A column has zero or $c-1$ ones. A row has zero, one, or
+$c$ ones. Indeed if the marks are split across the cut, the
+two parts must each be aligned internally, and then a unique
+shift brings them together.
+
+Any two nonzero columns coincide. They have a common one
+since $c\ge3$, so some row is full. Thus every column is
+nonzero. If the two columns missed different rows then each
+of those rows would have its only one in the other column.
+A third column would miss both rows.
+
+Take a frame satisfying $E_g$ and failing $E_{g'}$. Keep
+the marks for $g$ in row one. Each mark for $g'$ is now
+forced to row one, forbidden row one, or unrestricted.
+These choices are independent at different positions.
+If any mark is forced, put all nonforced marks in row two,
+using it at least once since $E_{g'}$ failed. Otherwise
+use rows two and three, using both. There are at least two
+marks since the condition can fail. We still have $E_g$ and
+failure of $E_{g'}$. Turn just the positions bearing the
+marks for $g'$ in one of their two rows. A cyclic shift can
+bring all these marks together. This gives two different
+nonzero columns, a contradiction.
+
+Thus all the $E_g$ would be identical, also impossible since
+a nonzero column has just $c-1$ ones. Some shift gives the
+required matching.
+\end{proof}
+
+\begin{proof}[Necessity in Theorem~\ref{controller}]
+If all weights are constant, merge two positions with a free
+matching. All weights are again constant, and the sum stays
+the same. Continue to a single position, whose weight is $t$.
+If a position varies, Lemmas~\ref{controllerrule}
+and~\ref{controllerunique} give the rule, uniqueness, and
+positivity. By Theorem~\ref{merger} the sum of the maxima is
+$t+1$. This gives $k\le t$.
+\end{proof}
+
+\subsection{Using all the marks}
+
+\begin{lem}[Descent on all subsets]\label{subdescent}
+For $k\ge2$ there are sets $B(S)\subseteq[k-2]$ for every
+$S\subseteq[k]$, preserving disjointness, with
+\[
+                  |B(S)|=\min(k-2,\max(0,|S|-1)).
+\]
+\end{lem}
+\begin{proof}
+Delete the final two letters. If neither was in $S$, drop
+the least remaining member if possible. If both were in $S$,
+adjoin the least missing letter if possible. This gives the
+stated size. For disjoint inputs a conflict can only come from
+a newly added letter. If it belongs to the other input, it is
+that input's least member and is dropped.
+\end{proof}
+
+\begin{proof}[Sufficiency in Theorem~\ref{controller}]
+An extra unit at a single position costs $c$ fresh names,
+one for each letter there. Append the name of the chosen
+letter to every list. In the square for this position a new
+name repeats in each column. For any other position the new
+names in a column are all different. This proves the first
+case starting with the empty lists on $c-2$ names.
+
+In the second case it suffices to give weight one to every
+marked position, maximum one to $x$, and weight zero elsewhere.
+The fold is $k$. Use one name for each unmarked letter at the
+$k$ marked positions, $c$ names $A_u$ indexed by the letters
+at $x$, and $k-2$ further names. There are
+\[
+                          k(c-1)+c+k-2=ck+c-2
+\]
+names. Identify the marked positions with $[k]$. Let $S$
+be those at which the input uses the marked letter. Take the
+$k-|S|$ names of the chosen unmarked letters and the set
+$B(S)$ from the further names. Complete the list as follows.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Set of marks present & Additional names\\
+\midrule
+Empty & None\\
+Nonempty and proper & $A_u$, where $u$ is the letter at $x$\\
+Full & Two fixed distinct $A$ names\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are $k$ names altogether. Inputs differing everywhere
+have disjoint sets $S$. A full set is paired only with an
+empty one, and two nonempty proper sets receive different
+$A$ names. Lemma~\ref{subdescent} gives disjointness on the
+further names.
+
+In a column for $x$, the sets of marks present in different
+rows are disjoint. Thus only an $A$ name can repeat. If the
+marks are together none repeats. If they occupy at least two
+rows then $A_u$ repeats and is the only such name. Hence
+$w_x$ has the stated rule. Each marked position must have
+positive weight by Lemma~\ref{controllerunique}. The sum of
+the maxima forces all the required values. Adding units
+finishes the construction.
+\end{proof}

@@ -1,0 +1,181 @@
+\section{The two price sequences at a nonedge}\label{sec:changes}
+
+We now prove Theorems~\ref{two} and~\ref{sets}. Their necessity
+uses a recurrence available for every fixed graph. The converse
+will use the same unmarked price to support any two prescribed
+sequences with the same recurrence step.
+
+\subsection{Necessary conditions}
+
+\begin{lem}[A common step]\label{common}
+For finitely many graphs there is a positive integer $q$ tight
+for all of them with
+\[
+              \chi_{s+q}(G)=\chi_s(G)+\chi_q(G)
+                          \qquad(s\ge q)
+\]
+on each graph.
+\end{lem}
+
+\begin{proof}
+We recall the elementary eventual recurrence, for which
+\cite[Theorem 9.1]{EG} also determines the least shift.
+The minimum total nonnegative weight on independent sets
+covering each vertex with weight at least one is attained at
+a rational solution of a finite linear program. Every $s$-fold
+coloring at positive $s$ gives such a cover by using weight
+$1/s$ per name. Clearing a denominator $d$ in an optimal solution
+gives a $d$-fold coloring after trimming surplus memberships.
+Thus the minimum is $\cf(G)$ and some positive fold is tight.
+Take $d$ common by multiplication.
+
+Adding colorings on disjoint palettes proves subadditivity.
+Consequently $\chi_s(G)-s\cf(G)$ is nonincreasing along
+each residue class modulo $d$, bounded below by zero, and
+decreases by integer steps. It stabilizes. There are finitely
+many graphs and residues. Take a multiple $q$ of $d$ past all
+the stabilization thresholds.
+\end{proof}
+
+\begin{lem}[The endpoint bound]\label{ends}
+For every nonedge $xy$ we have~\eqref{triangle}, and
+\[
+       k_s(z)\ge\chi_s(G)+\max\{0,a_s-z,b_s+z-s\}.
+\]
+\end{lem}
+
+\begin{proof}
+From overlap $z$ replace the common names on $y$ by $z$ fresh
+ones. The resulting disjoint pair permits insertion. To identify
+the vertices, retain the $z$ common names and use the same
+$s-z$ fresh ones on both lists. These changes give
+\[
+    \chi_s(G+xy)\le k_s(z)+z,\qquad
+    \chi_s(G/xy)\le k_s(z)+s-z .
+\]
+Now take $z$ attained at $\chi_s(G)$ and add the inequalities to
+get~\eqref{triangle}.
+\end{proof}
+
+\begin{proof}[Necessity in Theorem~\ref{two}]
+Apply Lemma~\ref{common} to the three graphs. Subtracting
+the recurrences gives~\eqref{rec}. For \emph{any} $q$
+satisfying~\eqref{rec}, we have $d_{kq}=k d_q$ by induction
+on $k\ge1$. Taking $kq$ tight for all three graphs gives the
+claimed increases in fractional price.
+\end{proof}
+
+\subsection{One price supporting all the increments}
+
+Fix $q\ge1$ and put
+\begin{equation}\label{fullbase}
+             F_q(s)=3s+4q W_{2q}(s)+2q B_q(s).
+\end{equation}
+
+\begin{lem}[A common baseline]\label{shift}
+Let $0\le d_s\le s$ be integers satisfying
+$d_{s+q}=d_s+d_q$ for $s\ge q$. Then $F_q+d$ is a graph price.
+It has fractional price $3+4q(16q+6)+d_q/q$ and tight folds
+$2q\N$. In particular $F_q$ itself is a graph price.
+\end{lem}
+
+\begin{proof}
+Separate the rounded slope from a bounded correction by setting
+\[
+        \ell_s=\ceil{d_qs/q},\qquad
+        w_s=2qB_q(s)+d_s-\ell_s .
+\]
+The correction vanishes on multiples of $q$, including zero.
+It is periodic with step $q$ from $s=q$ onward. On $0\le s<2q$
+both $d_s$ and $\ell_s$ belong to $[0,s]$. Hence
+$0\le w_s\le4q$ everywhere.
+
+For $1\le i\le4q$ let $U_i=\{s:w_s\ge i\}$. Each $U_i$ fits
+$2q$ in the sense of Section~\ref{sec:residues}. In particular
+it avoids both forbidden residues because $w$ vanishes on the
+multiples of $q$. By Proposition~\ref{unit}, insertion gives a
+graph of price $W_{2q}(s)+\ind{s\in U_i}$. Join all these graphs
+and a circular graph of slope $3+d_q/q$. The resulting price is
+\[
+          4q W_{2q}(s)+w_s+3s+\ell_s=F_q(s)+d_s .
+\]
+Each term in the first expression is at least its linear lower
+bound, using zero as the bound on $w_s$. The first term has
+strict excess off $2q\N$. All bounds are met simultaneously
+on $2q\N$. This proves the assertions, including $d=0$.
+\end{proof}
+
+\begin{lem}[Two short paths]\label{paths}
+The prices at overlap $z$ for paths of lengths two and three
+with their ends marked are $3s-z$ and $2s+z$, respectively.
+\end{lem}
+
+\begin{proof}
+On the shorter path the middle list must avoid the union of
+the end lists, of size $2s-z$. On the longer path the two middle
+lists are disjoint and miss all $z$ common names. Conversely put
+on each middle vertex the $s-z$ names private to the opposite
+end and complete the two lists with disjoint sets of $z$ fresh
+names.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.82cm,y=.58cm,font=\small]
+ \draw[->,ink] (-.35,0)--(9,0) node[right] {$z$};
+ \draw[->,ink] (0,-.25)--(0,4.05) node[above] {extra names};
+ \draw[ink!55,densely dashed] (0,2)--(8,2)--(8,0);
+ \draw[ink!55,densely dashed] (3,0)--(3,-.23) (6,0)--(6,-.23);
+ \draw[sea,very thick] (0,3)--(3,0)--(6,0)--(8,2);
+ \foreach \x/\y in {0/3,1/2,2/1,3/0,4/0,5/0,6/0,7/1,8/2}
+       \fill[sea] (\x,\y) circle(2.65pt);
+ \foreach \x/\a in {0/0,3/a_s,6/s-b_s,8/s}
+     \node[below=3pt] at (\x,0) {$\a$};
+ \node[left] at (0,3) {$a_s$};
+ \node[right] at (8,2) {$b_s$};
+ \draw[<->,rust] (3,-1.25)--node[below]{minimizers}(6,-1.25);
+\end{tikzpicture}
+\caption{The simultaneous minimum in~\eqref{lower}, illustrated
+at $s=8$, $a_s=3$, and $b_s=2$. The two paths supply the
+sloping parts. Only integer values of $z$ are used.}\label{fig:ends}
+\end{figure}
+
+\begin{proof}[Sufficiency in Theorem~\ref{two}]
+Use Lemma~\ref{shift} for $d=0,a,b$. Take a free marked pair
+at $3s$ from Lemma~\ref{three} and the two marked paths of
+Lemma~\ref{paths}. Join them separately to unmarked graphs of
+prices $F_q$, $F_q+a$, and $F_q+b$, respectively. Identify the
+three corresponding pairs. Lemma~\ref{cost} gives
+\[
+  k_s(z)=\max\big\{F_q(s)+3s,\,
+            F_q(s)+a_s+3s-z,\,
+            F_q(s)+b_s+2s+z\big\}.
+\]
+The last two terms are both at most the first exactly on the
+integer interval $[a_s,s-b_s]$, which is nonempty
+by~\eqref{triangle}. Thus $\chi_s(G)=F_q(s)+3s$ and we
+have~\eqref{lower}. The graph is connected. Adding $3s$ to
+each of the three prices in Lemma~\ref{shift} preserves its
+tight folds. The original fractional price is
+$6+4q(16q+6)$.
+
+If two named $s$-sets in a particular palette have overlap
+$z$, they extend precisely when the palette has at least
+$k_s(z)$ names. Necessity is immediate and sufficiency follows
+by adding unused names and permuting the alphabet.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sets}]
+Take $q$ from Lemma~\ref{common} for $G,H$. With equal slopes
+their prices agree on $q\N$ and their difference is periodic
+from $q$ onward. The converse was proved in
+Proposition~\ref{unit} and the paragraph following it.
+
+With different slopes the difference grows in absolute value
+along every residue class modulo $q$. This gives cofiniteness.
+Conversely for a cofinite set $U$ choose $L$ with every $s>L$
+in $U$. Apply Corollary~\ref{prefix} with $a_s=\ind{s\in U}$
+and $b_s=0$ up through $L$ and $(\alpha,\beta)=(1,0)$.
+Insertion raises the fractional price by one and costs $s$
+at every fold past $L$.
+\end{proof}

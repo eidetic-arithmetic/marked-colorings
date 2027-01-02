@@ -1,0 +1,150 @@
+\section{All prices in a strip}\label{sec:levels}
+
+How much of a graph price can we rewrite using just
+subadditivity? We can raise as many entries as we please,
+provided each \emph{new} entry is at most $cs+c-2$ and we
+respect one condition about attaining the rate.
+
+\begin{mainthm}[Increases]\label{increases}
+Fix an integer $c\ge3$. Let $f$ be any graph price with
+$f(s)\ge cs$ throughout. Suppose $h:\N\to\N$ satisfies
+\begin{equation}\label{bandedit}
+       f(s)\le h(s)\le\max\{f(s),cs+c-2\}\qquad(s\in\N).
+\end{equation}
+Then $h$ is a graph price if and only if $h(0)=0$, $h$ is
+subadditive, and
+\begin{equation}\label{attaincondition}
+       (\exists p>0,\ f(p)=cp)\quad\Longrightarrow\quad
+       (\exists q>0,\ h(q)=cq).
+\end{equation}
+For finitely many changes the last condition is automatic.
+\end{mainthm}
+
+\begin{proof}
+Suppose a subadditive $u$ with $u(0)=0$ lies above the line
+$cs$ and meets it at $p>0$. On each residue class modulo $p$
+the nonnegative integers $u(s)-cs$ form a nonincreasing
+sequence. In particular they are bounded. If $f$ meets the
+line, $h(s)-cs$ is therefore bounded by~\eqref{bandedit}.
+Any graph with prices $h$ then has fractional chromatic number
+$c$ and attains it, giving~\eqref{attaincondition}. The other
+two conditions are necessary by addition. If there are just
+finitely many changes and $f(p)=cp$, use any sufficiently
+large multiple of $p$.
+
+Conversely assume the three conditions. We first find $B>0$
+such that the bounds $h(s)$ for $1\le s\le B$ imply all
+bounds $h(s)$ by addition. When $h$ meets the line at $q>0$,
+in each residue class choose an index minimizing the excess.
+All later indices in that class have this same excess.
+Take $B$ at least $q$ and at least all the chosen indices.
+One can reach any larger fold from its chosen index by
+adding copies of $q$.
+
+Otherwise $f$ also misses the line at all positive folds.
+Its fractional price is strictly greater than $c$, by
+attainment. Hence $f(s)>cs+c-2$ eventually and $h$ agrees
+with $f$ there. Take a step $p$ of~\eqref{tail} for $f$
+beyond the last change. Then $h$ satisfies the same recurrence,
+and $B=2p$ suffices.
+
+Let $v$ be the graph price of $\prod_{s=1}^B\KG(h(s),s)$.
+Projection and the choice of $B$ give $v\le h$. Suppose that
+$v(t)<h(t)$ at a changed fold $t$. The product would admit
+a $t$-fold coloring on $h(t)-1$ names. This budget lies between
+$ct$ and $ct+c-3$. By Theorem~\ref{blocks}, there is a sum of
+folds $s\le B$ equal to $t$ with total cost at most $h(t)-1$,
+contradicting subadditivity of $h$. Thus $\max\{f,v\}=h$,
+realized by disjoint union.
+\end{proof}
+
+\begin{mainthm}[The full strip]\label{fullstrip}
+Let $c\ge3$ be an integer and $g:\N\to\{0,\ldots,c-2\}$.
+Then $s\mapsto cs+g(s)$ is a graph price if and only if
+\[
+    g(0)=0,\qquad g(a+b)\le g(a)+g(b)\quad(a,b\in\N),
+    \qquad g(p)=0\text{ for some }p>0 .
+\]
+The width $c-2$ is best possible.
+\end{mainthm}
+
+\begin{proof}
+Apply Theorem~\ref{increases} to the price $cs$ of the
+complete graph on $c$ vertices. At width $c-1$ take
+$g(s)=(c-1)\ind{s\ \mathrm{odd}}$. This satisfies all three
+conditions. A two-fold coloring on $2c$ names implies a
+one-fold coloring on $2c-2$, whereas $c+g(1)=2c-1$.
+\end{proof}
+
+\begin{cor}[Strict splits]\label{strictsplits}
+For $c,f$ as in Theorem~\ref{increases}, let $E$ be a finite
+set of positive folds with $f(t)<ct+c-2$ for each $t\in E$.
+Then $E$ admits independent tables at $f$ if and only if
+\begin{equation}\label{splitstrict}
+             f(t)<f(a)+f(b)\qquad(t\in E,\ a+b=t,\ a,b>0).
+\end{equation}
+No upper bound on $f$ is needed outside $E$.
+\end{cor}
+\begin{proof}
+By Theorem~\ref{scalar} it suffices to test $f+e_t$ for
+each $t\in E$. These increases fall under Theorem~\ref{increases}.
+The only subadditivity inequalities at risk are the displayed
+splits, and strictness is exactly what is needed.
+\end{proof}
+
+This gives a description by nested sets in which the cost of a
+fold is the first level at which it occurs.
+
+\begin{cor}[Nested sets]\label{nestedsets}
+Let $c\ge3$ be an integer. The families $(T_i)_{i\ge0}$
+arising as
+\[
+       T_i=\{s:f(s)\le cs+i\},\qquad cs\le f(s)\le cs+c-2
+\]
+for a graph price $f$ are precisely the increasing families
+of subsets of $\N$ satisfying
+\[
+  0\in T_0,\quad T_0\ne\{0\},\quad T_{c-2}=\N,\qquad
+  T_j+T_k\subseteq T_{j+k}\quad(j,k\in\N).
+\]
+For each $t>0$ in $T_{c-3}$, let $i$ be its first level.
+It admits independent tables if and only if it has no
+representation $t=a+b$ with $a,b>0$, $a\in T_j$, $b\in T_k$,
+and $j+k\le i$. Any finite set of the qualifying folds can
+be used together, with a matching as in Definition~\ref{def:real}.
+\end{cor}
+\begin{proof}
+Set $g(s)=\min\{i:s\in T_i\}$. The four requirements and
+monotonicity give precisely the conditions in
+Theorem~\ref{fullstrip} and $T_i=\{s:g(s)\le i\}$. Apply
+Corollary~\ref{strictsplits}.
+\end{proof}
+
+\begin{cor}[Order of increases]\label{orderincreases}
+For graph prices $f,h$ in Theorem~\ref{increases}, we can
+make the changes in increasing order of the folds, one unit
+at a time. More precisely, for every $t$ and every integer $n$
+between $f(t)$ and $h(t)$ the function
+\[
+                u(s)=\begin{cases}
+                  h(s)&s<t,\\
+                  n&s=t,\\
+                  f(s)&s>t
+                \end{cases}
+\]
+is a graph price.
+
+More generally, in any cover of a graph price $f\ge cs$ that
+changes several folds, the first change must be at a fold $t$
+with $f(t)\ge ct+c-2$.
+\end{cor}
+\begin{proof}
+For a positive split of a fold at most $t$ both summands use
+$h$. At a larger fold subadditivity follows from $u\ge f$
+and subadditivity of $f$. Apply Theorem~\ref{increases} with
+only finitely many changes. For the second assertion take the
+least changed fold. The upper price still uses $f$ on every
+positive split of this fold, so~\eqref{splitstrict} holds.
+If $f(t)<ct+c-2$, Corollary~\ref{strictsplits} gives the
+intermediate graph price $f+e_t$, contradicting the cover.
+\end{proof}

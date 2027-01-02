@@ -1,0 +1,132 @@
+\section{A rigidity lemma for one changed input}\label{sec:rigidity}
+
+Fix $n>2t>0$. Write $K=\lists{n}{t}$. Consider a binary
+relation $D$ on $K$ invariant under simultaneous permutations
+of $[n]$. An endomorphism is a map $u:K\to K$ satisfying
+$D(X,Y)\Rightarrow D(u(X),u(Y))$. We will use this notion even
+when $D$ is given to us only through the existence of a graph
+testing it.
+
+\begin{lem}[Local rigidity]\label{local}
+If $D$ is nonempty and irreflexive, two endomorphisms agreeing
+off one input must agree everywhere.
+\end{lem}
+
+\begin{proof}
+Let $M\subseteq K$ be an independent set of maximum size, where
+independence means that no ordered pair in $M^2$ lies in $D$.
+It is nonempty since there are no loops, and proper since there
+is an edge. For any endomorphism $u$ and any permutation $\sigma$
+of the names,
+\begin{equation}\label{inverse}
+                |\{X:\sigma u(X)\in M\}|=|M|.
+\end{equation}
+Indeed, the set on the left is independent. Its size averages
+to $|M|$ over $\sigma$ by transitivity on $K$, since each input
+contributes with probability $|M|/|K|$. This is the averaging
+argument of the no-homomorphism lemma~\cite{AC}.
+
+Two maps as in the lemma have equal contributions away from the
+exceptional input. At that input their values, say $U,V$, must
+therefore satisfy
+\[
+                 \sigma U\in M\ \Longleftrightarrow\
+                 \sigma V\in M\qquad\text{for every }\sigma.
+\]
+This defines a permutation-invariant equivalence relation on
+$K$. If $U\ne V$, exchange a name of $V\setminus U$ with a name
+outside $U\cup V$. The exchange fixes $U$, so $V$ is equivalent
+to the set obtained from it by the exchange. Every pair differing
+by one exchange is a permutation of this pair. All $t$-sets can
+be joined by exchanges, and we would have one equivalence class.
+This contradicts $\varnothing\ne M\ne K$.
+\end{proof}
+
+\begin{cor}[Duplicating a list]\label{duplicate}
+Replace each $X\in K$ by two variables $X_0,X_1$. Whenever
+$D(X,Y)$ holds, require $D(X_i,Y_j)$ for all $i,j\in\{0,1\}$.
+In every assignment of values from $K$ satisfying these conditions,
+the two variables at each $X$ have equal values. At any one
+chosen $X$ their common value can be prescribed arbitrarily.
+\end{cor}
+
+\begin{proof}
+Taking the zeroth copy at every input gives an endomorphism.
+Changing just one choice to the first copy gives another.
+Apply Lemma~\ref{local}. To prescribe a value use a permutation
+on all inputs, the same for both copies.
+\end{proof}
+
+The construction uses at most $4|K|^2$ ordered pairs of variables.
+It applies without knowing which pairs form the relation ahead
+of time. This uniformity will let us choose the girth before
+finding the relation.
+
+\subsection{Reading one of several rows}
+
+The second rigidity fact concerns ordinary disjointness. We
+include a proof to make explicit the difference between fixing
+one input of a map and recovering an entire coordinate of a
+product. For a nonempty finite set $P$, two members of $K^P$
+are adjacent if their entries are disjoint in every coordinate.
+
+\begin{lem}[Projection]\label{rows}
+Every $t$-fold coloring of $K^P$ on $n$ names has the form
+$X\mapsto\sigma X_j$ for a single $j\in P$ and a single
+permutation $\sigma$ of $[n]$.
+\end{lem}
+
+\begin{proof}
+We give the equal-ratio case of the exchange argument
+in~\cite[Section 16]{EG}. The source and target use the same
+$n,t$. Place $n$ points on a circle and at point $i$ take the
+$t$ consecutive positions starting there. In each coordinate
+use a separate permutation of the $n$ names on the positions.
+This gives a cyclic sequence of $n$ vertices of $K^P$.
+For any output name $a$, the positions whose output contains
+$a$ correspond to pairwise intersecting arcs. There are at
+most $t$ of them. To see this, fix one such start at 0. The
+other possible starts are $i$ and $i-t$ for $1\le i<t$.
+At most one of each pair works since their arcs are disjoint.
+Counting all $nt$ memberships, every output name must occur at
+exactly $t$ positions in \emph{every} such sequence.
+
+Let $w(X)$ be the indicator of $a$ in the output. Fix $j$ and
+distinct input names $x,y$ in coordinate $j$. A context $C$
+consists of all other entries and a $(t-1)$-set avoiding $x,y$
+at $j$. Write $C+x$ for adjoining $x$ there. We claim that
+\[
+                         w(C+y)-w(C+x)
+\]
+is independent of $C$. First take two coordinatewise disjoint
+contexts $C,D$. Make $C+x$ and $D+y$ the vertices at starts
+0 and $t$. In coordinate $j$ put $x,y$ at positions $t-1,t$.
+This is possible since the two displayed arcs are disjoint.
+Exchanging $x,y$ changes only those two starts. The count $t$
+for $a$ stays fixed, proving equality of the differences at
+$C,D$.
+
+Contexts are connected under coordinatewise disjointness.
+Indeed one can get from any context to any other by single
+exchanges, altering just one entry at a time. Two consecutive
+contexts have a common disjoint context. Each ordinary coordinate
+needs $t$ names outside a union of size at most $t+1$. Coordinate
+$j$ needs $t-1$ names outside a union of size at most $t$ in
+an alphabet of size $n-2$. Both requirements hold for $n>2t$.
+
+Since $0<t<n$, the circle count makes $w$ nonconstant. Somewhere
+a single exchange gains $a$, so for that choice of $j,x,y$ the
+difference is one everywhere. Every tuple containing $y$ and
+omitting $x$ in coordinate $j$ uses $a$. A tuple omitting $y$
+at $j$ has a disjoint neighbor of this form, hence omits $a$.
+The circle count now gives the converse, since $y$ occurs
+exactly $t$ times on every circle and any tuple occurs on some
+circle. Thus $a$ reads exactly the presence of $y$ at $j$.
+
+Apply this conclusion to all output names. Within any given
+coordinate, the numbers of names reading its different letters
+are equal, by comparing total output sizes before and after one
+exchange. Any used coordinate therefore requires all $n$ output
+names. Exactly one coordinate is used, with multiplicity one
+for each letter.
+\end{proof}
